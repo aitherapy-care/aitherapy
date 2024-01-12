@@ -1,7 +1,24 @@
-import Image from 'next/image'
+import Topbar from "@/components/Topbar";
 
-export default function Home() {
+import Hero from "@/sections/Hero";
+import Info from "@/sections/Info";
+import UserReviews from "@/sections/UserReviews";
+import Pricing from "@/sections/Pricing";
+import FAQ from "@/sections/FAQ";
+import Footer from "@/sections/Footer";
+
+const LandingPage: React.FC = () => {
   return (
-    <h1>aitherapy</h1>
+    <>
+      <Topbar />
+      <Hero />
+      <Info />
+      <UserReviews />
+      <Pricing />
+      <FAQ />
+      <Footer />
+    </>
   );
-}
+};
+
+export default LandingPage;
