@@ -16,6 +16,15 @@ const config: Config = {
       },
     },
   },
-  plugins: [],
+  plugins: [require("daisyui")],
+  daisyui: {
+    themes: [
+      {
+        aitherapy: {
+          primary: '#3664FD',
+        },
+      }
+    ]
+  }
 }
 export default config
