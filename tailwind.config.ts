@@ -7,6 +7,9 @@ const config: Config = {
     './app/**/*.{js,ts,jsx,tsx,mdx}',
   ],
   theme: {
+    colors: {
+      'primary': '#3664FD',
+    },
     extend: {
       fontFamily: {
         sans: ['var(--font-poppins)'],
