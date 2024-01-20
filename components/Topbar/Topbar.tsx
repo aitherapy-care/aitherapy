@@ -4,7 +4,7 @@ import logo from '@/public/aitherapy-logo.svg';
 
 const Topbar: React.FC = () => {
   return (
-    <nav className='flex items-center justify-between px-[5.25rem] py-12'>
+    <header className='flex items-center justify-between px-global-x-xl py-global-y'>
       <div className="flex-1 flex justify-start items-center gap-4">
         <Image src={logo} alt='aitherapy logo' />
         <span className='text-[2rem] font-bold leading-[5.5rem]'>
@@ -13,8 +13,10 @@ const Topbar: React.FC = () => {
         </span>
       </div>
       <div className="flex justify-end items-center gap-4">
+        <button className='btn btn-primary btn-outline w-[10.5rem] h-12 py-[0.875rem] px-[2.3425rem] font-bold border-[1px] rounded-lg hover:!text-white'>Login</button>
+        <button className='btn btn-primary w-[10.5rem] h-12 py-[0.875rem] px-[2.3425rem] font-bold border-[1px] rounded-lg text-white'>Try For Free</button>
       </div>
-    </nav>
+    </header>
   )
 };
 

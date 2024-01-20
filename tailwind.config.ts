@@ -5,15 +5,26 @@ const config: Config = {
     './pages/**/*.{js,ts,jsx,tsx,mdx}',
     './components/**/*.{js,ts,jsx,tsx,mdx}',
     './app/**/*.{js,ts,jsx,tsx,mdx}',
+    './sections/**/*.{js,ts,jsx,tsx,mdx}',
   ],
   theme: {
-    colors: {
-      'primary': '#3664FD',
-    },
     extend: {
       fontFamily: {
         sans: ['var(--font-poppins)'],
       },
+      colors: {
+        'primary': '#3664FD',
+        'input-bg': '#4F80FB08',
+        'infobox-bg': '#547BFD1A',
+        'border-dark': '#09162E',
+        'dark-text': '#2B2A35',
+        'light-text': '#706E81',
+      },
+      padding: {
+        'global-x-md': '5.25rem',
+        'global-x-xl': '10rem',
+        'global-y': '3rem',
+      }
     },
   },
   plugins: [require("daisyui")],
@@ -22,6 +33,7 @@ const config: Config = {
       {
         aitherapy: {
           primary: '#3664FD',
+          white: '#FFFFFF',
         },
       }
     ]
