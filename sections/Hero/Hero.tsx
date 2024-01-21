@@ -9,7 +9,7 @@ import verifiedIcon from "@/public/verified.svg";
 const Hero: React.FC = () => {
   return (
     <main className='flex flex-col items-stretch px-[10rem] py-global-y gap-[8.5rem]'>
-      <div className="flex items-center justify-between">
+      <header className="flex items-center justify-between">
         <div className="flex flex-col justify-center items-start">
           <h1 className="text-[2.5rem] font-bold inline-block">
             Mental Health Support at
@@ -22,7 +22,7 @@ const Hero: React.FC = () => {
               placeholder="Your Email Address"
               className="input input-bordered input-primary bg-input-bg w-full max-w-xs focus:outline-none"
             />
-            <button className="btn btn-circle btn-outline btn-primary w-[3rem]">
+            <button className="btn btn-circle btn-outline btn-primary w-[3rem]" aria-label='Signup'>
               <FontAwesomeIcon className='text-xl' icon={faArrowRightLong}></FontAwesomeIcon>
             </button>
           </div>
@@ -34,8 +34,9 @@ const Hero: React.FC = () => {
           className="w-[30vw] h-auto"
           width={550}
           height={265}
+          priority
         />
-      </div>
+      </header>
       <div className='self-center rounded-3xl border-[1px] border-primary bg-infobox-bg flex p-8 gap-8 max-w-[60rem]'>
         <div className="rounded-3xl border-[1px] border-primary p-5 flex items-center gap-4 flex-1">
           <Image src={secureIcon} alt='' />
