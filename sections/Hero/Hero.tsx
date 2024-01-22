@@ -8,7 +8,7 @@ import verifiedIcon from "@/public/verified.svg";
 
 const Hero: React.FC = () => {
   return (
-    <main className='flex flex-col items-stretch px-[10rem] py-global-y gap-[8.5rem]'>
+    <main className='flex flex-col items-stretch my-[10rem] px-global-x-xl py-global-y gap-[8.5rem]'>
       <header className="flex items-center justify-between">
         <div className="flex flex-col justify-center items-start">
           <h1 className="text-[2.5rem] font-bold inline-block">

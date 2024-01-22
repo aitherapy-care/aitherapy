@@ -1,4 +1,7 @@
+"use client";
 import Topbar from "@/components/Topbar";
+
+import useShadowOnScroll from '@/hooks/useShadowOnScroll';
 
 import Hero from "@/sections/Hero";
 import Info from "@/sections/Info";
@@ -8,16 +11,18 @@ import FAQ from "@/sections/FAQ";
 import Footer from "@/sections/Footer";
 
 const LandingPage: React.FC = () => {
+  const { onScrollHandler, boxShadow } = useShadowOnScroll();
+
   return (
-    <>
-      <Topbar />
+    <div className='w-screen h-screen overflow-y-scroll' onScroll={onScrollHandler}>
+      <Topbar boxShadow={boxShadow} />
       <Hero />
       <Info />
       <UserReviews />
       <Pricing />
       <FAQ />
       <Footer />
-    </>
+    </div>
   );
 };
 

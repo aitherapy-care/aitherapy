@@ -19,11 +19,15 @@ const config: Config = {
         'border-dark': '#09162E',
         'dark-text': '#2B2A35',
         'light-text': '#706E81',
+        'card': '#F7F7F7',
       },
       padding: {
         'global-x-md': '5.25rem',
         'global-x-xl': '10rem',
         'global-y': '3rem',
+      },
+      backgroundImage: {
+        'info': "url('/public/aitherapy-bg.svg)",
       }
     },
   },
