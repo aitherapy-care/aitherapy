@@ -14,7 +14,7 @@ const LandingPage: React.FC = () => {
   const { onScrollHandler, boxShadow } = useShadowOnScroll();
 
   return (
-    <div className='w-screen h-screen overflow-y-scroll' onScroll={onScrollHandler}>
+    <div className='w-screen h-screen overflow-y-scroll scroll-smooth' onScroll={onScrollHandler}>
       <Topbar boxShadow={boxShadow} />
       <Hero />
       <Info />

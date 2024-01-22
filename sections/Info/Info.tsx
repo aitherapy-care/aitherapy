@@ -5,7 +5,7 @@ import phoneImage from '@/public/info-phone.svg';
 
 const Info: React.FC = () => {
   return (
-    <section className='bg-primary px-global-x-xl flex items-center relative gap-[5rem] mt-[6.5rem] h-[476px]'>
+    <section className='bg-primary px-global-x-xl flex items-center relative gap-[5rem] my-[5rem] h-[30rem]'>
       <ul className='timeline timeline-vertical text-white [&>li]:flex [&>li]:mb-4'>
         <li>
           <div className='timeline-middle mr-5'>
@@ -35,8 +35,8 @@ const Info: React.FC = () => {
           </div>
         </li>
       </ul>
-      <Image src={phoneImage} alt='' sizes='20vw' className='absolute left-[45vw] h-[550px] bottom-0 md:left-[55vw]' />
-      <Image src={bgImage} alt='' className='absolute right-[-2rem] top-[8rem]' />
+      <Image src={phoneImage} alt='aitherapy communicating with a user on their phone' sizes='20vw' className='absolute left-[45vw] bottom-0 md:left-[55vw]' />
+      <Image src={bgImage} alt='' className='absolute left-[72vw] top-[8rem] md:left-[68vw]' />
     </section>
   );
 };
