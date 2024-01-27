@@ -53,7 +53,7 @@ const Info = () => {
       <Image
         src={bgImage}
         alt=""
-        className="absolute bottom-0 -right-[50%] sm:-right-[6%] sm:top-16 lg:top-[8rem]"
+        className="absolute bottom-0 -right-[30%] sm:-right-[6%] sm:top-16 lg:top-[8rem]"
       />
     </section>
   );
