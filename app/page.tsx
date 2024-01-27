@@ -10,7 +10,7 @@ import Pricing from "@/sections/Pricing";
 import FAQ from "@/sections/FAQ";
 import Footer from "@/sections/Footer";
 
-const LandingPage: React.FC = () => {
+const LandingPage = () => {
   const { onScrollHandler, boxShadow } = useShadowOnScroll();
 
   return (
@@ -19,7 +19,7 @@ const LandingPage: React.FC = () => {
       <Hero />
       <Info />
       <UserReviews />
-      <Pricing />
+      {/* <Pricing /> */}
       <FAQ />
       <Footer />
     </div>

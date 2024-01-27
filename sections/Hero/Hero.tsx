@@ -6,9 +6,9 @@ import heroImage from "@/public/hero-image.svg";
 import secureIcon from "@/public/secure.svg";
 import verifiedIcon from "@/public/verified.svg";
 
-const Hero: React.FC = () => {
+const Hero = () => {
   return (
-    <main className='flex flex-col items-stretch my-[10rem] px-global-x-xl py-global-y gap-[8.5rem]'>
+    <main className='flex flex-col items-stretch mt-[10rem] px-global-x-md lg:px-global-x-lg 2xl:px-global-x-xl py-global-y gap-[8.5rem] h-screen'>
       <header className="flex items-center justify-between">
         <div className="flex flex-col justify-center items-start">
           <h1 className="text-[2.5rem] font-bold inline-block">
@@ -42,7 +42,7 @@ const Hero: React.FC = () => {
           <Image src={secureIcon} alt='' />
           <article>
             <header>
-              <h2 className='text-[1rem] leading-5 font-semibold text-dark-text mb-[6px]'>Private and Secure</h2>
+              <h2 className='text-base leading-5 font-semibold text-dark-text mb-[6px]'>Private and Secure</h2>
             </header>
             <p className='text-xs leading-6 text-light-text'>Keeping conversations private and safe 
             is our top priority. We will never sell or share users&apos; data for 
@@ -53,7 +53,7 @@ const Hero: React.FC = () => {
           <Image src={verifiedIcon} alt='' />
           <article>
             <header>
-              <h2 className='text-[1rem] leading-5 font-semibold text-dark-text mb-[6px]'>Clinically Validated</h2>
+              <h2 className='text-base leading-5 font-semibold text-dark-text mb-[6px]'>Clinically Validated</h2>
             </header>
             <p className='text-xs leading-6 text-light-text'>aitherapy is designed based on the latest 
             research available in the mental health field to provide users with the most effective solutions.</p>

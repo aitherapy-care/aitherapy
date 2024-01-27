@@ -22,12 +22,35 @@ const config: Config = {
         'card': '#F7F7F7',
       },
       padding: {
-        'global-x-md': '5.25rem',
+        'global-x-md': '1rem',
+        'global-x-lg': '5.5rem',
         'global-x-xl': '10rem',
         'global-y': '3rem',
       },
       backgroundImage: {
         'info': "url('/public/aitherapy-bg.svg)",
+      },
+      keyframes: {
+        slideDown: {
+          '0%': {
+            height: '0',
+            opacity: '0',
+          },
+          '100%': {
+            height: 'var(--radix-accordion-content-height)',
+            opacity: '1',
+          },
+        },
+        slideUp: {
+          '0%': {
+            height: 'var(--radix-accordion-content-height)',
+            opacity: '1',
+          },
+          '100%': {
+            height: '0',
+            opacity: '0',
+          },
+        }
       }
     },
   },

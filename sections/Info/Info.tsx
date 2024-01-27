@@ -3,9 +3,9 @@ import Image from 'next/image';
 import bgImage from '@/public/aitherapy-bg.svg';
 import phoneImage from '@/public/info-phone.svg';
 
-const Info: React.FC = () => {
+const Info = () => {
   return (
-    <section className='bg-primary px-global-x-xl flex items-center relative gap-[5rem] my-[5rem] h-[30rem]'>
+    <section className='bg-primary px-global-x-md lg:px-global-x-lg 2xl:px-global-x-xl flex items-center relative gap-[5rem] my-[5rem] h-[30rem]'>
       <ul className='timeline timeline-vertical text-white [&>li]:flex [&>li]:mb-4'>
         <li>
           <div className='timeline-middle mr-5'>
@@ -18,7 +18,7 @@ const Info: React.FC = () => {
         <li>
           <hr className='bg-white !w-[2px] !h-[5rem] mr-7 ml-[7px]' />
           <div className='timeline-end'>
-            <p className='text-[1rem] leading-6'><span className='font-semibold'>Create a Free Account</span> today!</p>
+            <p className='text-base leading-6'><span className='font-semibold'>Create a Free Account</span> today!</p>
           </div>
         </li>
         <li>
@@ -31,7 +31,7 @@ const Info: React.FC = () => {
         </li>
         <li>
           <div className='timeline-end ml-10'>
-            <p className='text-[1rem] leading-6'>Use it anywhere and anytime easily.</p>
+            <p className='text-base leading-6'>Use it anywhere and anytime easily.</p>
           </div>
         </li>
       </ul>

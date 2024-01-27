@@ -5,9 +5,9 @@ import avatarOne from '@/public/avatar-1.png';
 import avatarTwo from '@/public/avatar-2.png';
 import avatarThree from '@/public/avatar-3.png';
 
-const UserReviews: React.FC = () => {
+const UserReviews = () => {
   return (
-    <section className='px-global-x-xl flex items-center relative gap-[4.5rem] my-[5rem]'>
+    <section className='px-global-x-md lg:px-global-x-lg 2xl:px-global-x-xl flex items-center relative gap-[4.5rem] my-[5rem]'>
       <article className='rounded-3xl flex flex-col items-start bg-card pt-10 pb-20 px-6 flex-1 h-[27.5rem] relative'>
         <Image src={blockquoteImage} alt='' />
         <blockquote className='text-xl font-medium mt-9 mb-8'>
@@ -16,7 +16,7 @@ const UserReviews: React.FC = () => {
         </blockquote>
         <div className='flex items-center justify-start gap-4 absolute bottom-20'>
           <Image src={avatarOne} alt='' width={48} height={48} className='rounded-full' />
-          <span className='text-[1rem] leading-6 font-semibold'>Tom P.</span>
+          <span className='text-base leading-6 font-semibold'>Tom P.</span>
         </div>
       </article>
       <article className='rounded-3xl flex flex-col items-start bg-card pt-10 pb-20 px-6 flex-1 h-[27.5rem] relative'>
@@ -26,7 +26,7 @@ const UserReviews: React.FC = () => {
         </blockquote>
         <div className='flex items-center justify-start gap-4 absolute bottom-20'>
           <Image src={avatarTwo} alt='' width={48} height={48} className='rounded-full' />
-          <span className='text-[1rem] leading-6 font-semibold'>Elizabeth M.</span>
+          <span className='text-base leading-6 font-semibold'>Elizabeth M.</span>
         </div>
       </article>
       <article className='rounded-3xl flex flex-col items-start bg-card pt-10 pb-20 px-6 flex-1 h-[27.5rem] relative'>
@@ -37,7 +37,7 @@ const UserReviews: React.FC = () => {
         </blockquote>
         <div className='flex items-center justify-start gap-4 absolute bottom-20'>
           <Image src={avatarThree} alt='' width={48} height={48} className='rounded-full' />
-          <span className='text-[1rem] leading-6 font-semibold'>Nick G.</span>
+          <span className='text-base leading-6 font-semibold'>Nick G.</span>
         </div>
       </article>
     </section>

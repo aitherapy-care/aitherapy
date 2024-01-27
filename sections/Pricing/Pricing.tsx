@@ -1,4 +1,4 @@
-const Pricing: React.FC = () => {
+const Pricing = () => {
   return (
     <div>
       Pricing
