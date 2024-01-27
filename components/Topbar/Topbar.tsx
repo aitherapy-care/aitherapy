@@ -12,7 +12,7 @@ interface TopbarProps {
 const Topbar = ({ boxShadow }: TopbarProps) => {
   return (
     <header
-      className="drawer drawer-end flex items-center justify-between px-4 sm:px-global-x-sm lg:px-global-x-lg 2xl:px-global-x-xl pt-[2rem] fixed top-0 w-screen bg-white z-10"
+      className="drawer drawer-end flex items-center justify-between px-4 sm:px-global-x-sm lg:px-global-x-lg 2xl:px-global-x-xl pt-8 pb-2 fixed top-0 w-screen bg-white z-10"
       style={{ boxShadow }}
     >
       <div className="flex-1 flex justify-start items-center gap-2 sm:gap-4">

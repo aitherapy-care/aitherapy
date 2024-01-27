@@ -14,7 +14,7 @@ const LandingPage = () => {
   const { onScrollHandler, boxShadow } = useShadowOnScroll();
 
   return (
-    <div className='w-screen h-screen overflow-y-scroll scroll-smooth' onScroll={onScrollHandler}>
+    <div className='max-w-screen h-screen overflow-y-scroll overflow-x-hidden scroll-smooth' onScroll={onScrollHandler}>
       <Topbar boxShadow={boxShadow} />
       <Hero />
       <Info />

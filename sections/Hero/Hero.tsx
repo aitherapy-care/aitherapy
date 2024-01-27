@@ -8,7 +8,7 @@ import verifiedIcon from "@/public/verified.svg";
 
 const Hero = () => {
   return (
-    <main className="flex flex-col items-stretch mt-[4rem] sm:mt-[6rem] lg:mt-[8rem] xl:mt-[10rem] px-4 sm:px-global-x-sm lg:px-global-x-lg 2xl:px-global-x-xl py-global-y gap-[4.5rem] sm:gap-[8.5rem] h-screen">
+    <main className="flex flex-col items-stretch mt-[5rem] sm:mt-[6rem] lg:mt-[8rem] xl:mt-[10rem] px-4 sm:px-global-x-sm lg:px-global-x-lg 2xl:px-global-x-xl py-global-y gap-[5rem] sm:gap-[8.5rem] min-h-screen">
       <header className="flex items-center justify-between">
         <div className="flex flex-col justify-center items-start">
           <h1 className="text-[1.25rem] md:text-[2rem] lg:text-[2.5rem] font-bold inline-block">
@@ -37,12 +37,12 @@ const Hero = () => {
         </div>
         <Image
           src={heroImage}
-          alt=""
+          alt="communication leading to mental health improvements"
           className="w-[30vw] h-auto hidden sm:block"
           priority
         />
       </header>
-      <div className="self-center rounded-3xl border-[1px] border-primary bg-infobox-bg flex flex-col p-8 gap-8 sm:flex-row max-w-[60rem]">
+      <div className="self-center rounded-3xl border-[1px] border-primary bg-infobox-bg flex flex-col p-4 gap-6 sm:p-8 sm:gap-8 sm:flex-row max-w-[60rem]">
         <div className="rounded-3xl border-[1px] border-primary p-5 flex items-center gap-4 flex-1">
           <Image src={secureIcon} alt="" />
           <article>
