@@ -8,17 +8,17 @@ import faqPlus from "@/public/faq-plus.svg";
 const FAQ = () => {
   return (
     <article className="px-4 sm:px-global-x-sm lg:px-global-x-lg 2xl:px-global-x-xl py-global-y">
-      <h2 className="text-primary text-[3.5rem] font-bold leading-[4rem]">
+      <h2 className="text-primary text-[2.25rem] md:text-[3rem] lg:text-[3.5rem] font-bold leading-[4rem]">
         FAQ
       </h2>
       <Accordion.Root
         type="multiple"
-        className="mt-[13.5rem] w-full relative"
+        className="mt-16 lg:mt-[13.5rem] w-full relative"
       >
         <Accordion.Item value="data-safety" className="group mb-8 bg-white">
           <Accordion.Header className="mb-8">
             <Accordion.Trigger className="group flex w-full justify-between">
-              <h3 className="text-xl font-semibold">Is my data safe?</h3>
+              <h3 className="text-lg lg:text-xl font-semibold">Is my data safe?</h3>
               <Image
                 src={faqPlus}
                 alt=""
@@ -31,7 +31,7 @@ const FAQ = () => {
               ></FontAwesomeIcon>
             </Accordion.Trigger>
           </Accordion.Header>
-          <Accordion.Content className="leading-8 tracking-[0.0125em] text-base data-[state=open]:animate-[slideDown_0.3s_ease] data-[state=closed]:animate-[slideUp_0.3s_ease]">
+          <Accordion.Content className="text-sm leading-6 lg:leading-8 tracking-[0.0125em] lg:text-base data-[state=open]:animate-[slideDown_0.3s_ease] data-[state=closed]:animate-[slideUp_0.3s_ease]">
             At aitherapy, we prioritize your data&apos;s security. Utilizing
             advanced encryption, adhering to strict data protection laws like
             GDPR, and maintaining a ready incident response plan, we ensure your
@@ -45,7 +45,7 @@ const FAQ = () => {
         <Accordion.Item value="aitherapy-help" className="group mb-8 bg-white">
           <Accordion.Header className="mb-8">
             <Accordion.Trigger className="group flex w-full justify-between">
-              <h3 className="text-xl font-semibold">
+              <h3 className="text-lg lg:text-xl font-semibold">
                 How can aitherapy help me?
               </h3>
               <Image
@@ -60,7 +60,7 @@ const FAQ = () => {
               ></FontAwesomeIcon>
             </Accordion.Trigger>
           </Accordion.Header>
-          <Accordion.Content className="leading-8 tracking-[0.0125em] text-base data-[state=open]:animate-[slideDown_0.3s_ease] data-[state=closed]:animate-[slideUp_0.3s_ease]">
+          <Accordion.Content className="text-sm leading-6 lg:leading-8 tracking-[0.0125em] lg:text-base data-[state=open]:animate-[slideDown_0.3s_ease] data-[state=closed]:animate-[slideUp_0.3s_ease]">
             AI Therapy is here to offer a safe space where you can talk about
             your feelings without judgment. Think of me as a listening ear,
             ready to understand and support you. While I&apos;m not a

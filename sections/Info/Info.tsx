@@ -12,7 +12,7 @@ const Info = () => {
             <span className="w-4 h-4 border-2 border-white rounded-lg inline-block"></span>
           </div>
           <div className="timeline-end">
-            <p className="text-[18px] leading-5 mb-1">
+            <p className="text-sm md:text-[18px] md:leading-5 mb-1">
               Start your journey with <b>aitherapy</b> today.
             </p>
           </div>
@@ -20,7 +20,7 @@ const Info = () => {
         <li>
           <hr className="bg-white !w-[2px] !h-[5rem] mr-7 ml-[7px]" />
           <div className="timeline-end">
-            <p className="text-base leading-6">
+            <p className="text-sm md:text-base md:leading-6">
               <span className="font-semibold">Create a Free Account</span>{" "}
               today!
             </p>
@@ -31,14 +31,14 @@ const Info = () => {
             <span className="w-4 h-4 border-2 border-white rounded-lg inline-block"></span>
           </div>
           <div className="timeline-end">
-            <p className="text-[18px] leading-5 mb-1">
+            <p className="text-sm md:text-[18px] md:leading-5 mb-1">
               Get help anywhere, anytime
             </p>
           </div>
         </li>
         <li>
           <div className="timeline-end ml-10">
-            <p className="text-base leading-6">
+            <p className="text-sm md:text-base md:leading-6">
               Use it anywhere and anytime easily.
             </p>
           </div>
