@@ -7,7 +7,7 @@ import avatarThree from '@/public/avatar-3.png';
 
 const UserReviews = () => {
   return (
-    <section className='px-global-x-md lg:px-global-x-lg 2xl:px-global-x-xl flex items-center relative gap-[4.5rem] my-[5rem]'>
+    <section className='px-4 sm:px-global-x-sm lg:px-global-x-lg 2xl:px-global-x-xl flex items-center relative gap-[4.5rem] my-[5rem]'>
       <article className='rounded-3xl flex flex-col items-start bg-card pt-10 pb-20 px-6 flex-1 h-[27.5rem] relative'>
         <Image src={blockquoteImage} alt='' />
         <blockquote className='text-xl font-medium mt-9 mb-8'>

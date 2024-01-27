@@ -22,7 +22,7 @@ const config: Config = {
         'card': '#F7F7F7',
       },
       padding: {
-        'global-x-md': '1rem',
+        'global-x-sm': '2rem',
         'global-x-lg': '5.5rem',
         'global-x-xl': '10rem',
         'global-y': '3rem',

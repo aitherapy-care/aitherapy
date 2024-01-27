@@ -5,7 +5,7 @@ import phoneImage from '@/public/info-phone.svg';
 
 const Info = () => {
   return (
-    <section className='bg-primary px-global-x-md lg:px-global-x-lg 2xl:px-global-x-xl flex items-center relative gap-[5rem] my-[5rem] h-[30rem]'>
+    <section className='bg-primary px-4 sm:px-global-x-sm lg:px-global-x-lg 2xl:px-global-x-xl flex items-center relative gap-[5rem] my-[5rem] h-[30rem]'>
       <ul className='timeline timeline-vertical text-white [&>li]:flex [&>li]:mb-4'>
         <li>
           <div className='timeline-middle mr-5'>

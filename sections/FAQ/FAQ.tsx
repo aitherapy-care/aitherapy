@@ -7,7 +7,7 @@ import faqPlus from "@/public/faq-plus.svg";
 
 const FAQ = () => {
   return (
-    <article className="px-global-x-md lg:px-global-x-lg 2xl:px-global-x-xl py-global-y">
+    <article className="px-4 sm:px-global-x-sm lg:px-global-x-lg 2xl:px-global-x-xl py-global-y">
       <h2 className="text-primary text-[3.5rem] font-bold leading-[4rem]">
         FAQ
       </h2>
