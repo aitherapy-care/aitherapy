@@ -10,26 +10,26 @@ const Drawer = () => {
     <>
       <div className="drawer-content"></div>
       <div className="drawer-side">
-        <ul className="menu px-4 pt-8 min-w-full min-h-full bg-white text-base-content text-base flex flex-col gap-4 shadow-inner">
-          <div className='flex justify-between items-center mb-8'>
-            <div className="flex-1 flex justify-start items-center gap-2 sm:gap-4">
+        <ul className="menu px-4 pt-8 min-w-full min-h-full overflow-hidden bg-white text-base-content text-base flex flex-col justify-start gap-4 shadow-inner">
+          <li className='list-none flex flex-row justify-between items-start mb-8'>
+            <span className="flex-1 inline-flex flex-row justify-start items-center p-0 gap-2 sm:gap-4">
               <Image src={aitherapyLogo} alt="aitherapy logo" className='inline-block' />
               <span className="text-2xl sm:text-[2rem] font-bold sm:leading-[5.5rem]">
                 <span className="text-primary">ai</span>
                 <span>therapy</span>
               </span>
-            </div>
+            </span>
             <label
               htmlFor="sidebar"
               aria-label="close sidebar"
-              className="drawer-overlay"
+              className="drawer-overlay p-0 pt-2"
             >
               <FontAwesomeIcon
                 className="text-primary text-2xl sm:text-3xl hover:cursor-pointer swap-on"
                 icon={faXmark}
               ></FontAwesomeIcon>
             </label>
-          </div>
+          </li>
           <li>
             <a className="hover:bg-slate-200 border-[1px] border-slate-200">
               Login
@@ -40,16 +40,18 @@ const Drawer = () => {
               Try For Free
             </a>
           </li>
-          <div className="flex flex-col h-48 justify-end self-center">
-            <div>
-              <span>© {new Date().getFullYear()}{" "}</span>
+          <li className="list-none flex flex-col absolute bottom-4 justify-end self-center">
+            <div className='flex items-end'>
+              <span className='text-xs'>© {new Date().getFullYear()}{" "}</span>
+              <div className='flex items-end'>
               <Image src={aitherapyLogo} alt="aitherapy logo" className='inline-block mx-1' width={18} height={18} />
-              <span className="text-[1rem] leading-[5.5rem] font-bold">
+              <span className="text-[1rem] leading-4 font-bold">
                 <span className="text-primary">ai</span>therapy
               </span>
-              . <span className='text-sm text-slate-700'>All rights reserved.</span>
+              </div>
             </div>
-          </div>
+              <span className='text-xs text-slate-700'>All rights reserved.</span>
+          </li>
         </ul>
       </div>
     </>

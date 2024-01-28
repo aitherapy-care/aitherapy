@@ -20,11 +20,14 @@ const Footer = () => {
           </div>
         </div>
       </div>
-      <div className='flex justify-between items-center'>
-        <span className='text-white self-start text-sm mr-10 md:text-base md:leading-6 md:mr-40'>© {new Date().getFullYear()} aitherapy</span>
-        <div className='flex flex-col sm:flex-row justify-center items-center gap-4 sm:gap-10'>
-          <a href='#' className='no-underline text-white text-sm mr-5 md:text-base md:leading-6 md:mr-10'>Privacy Policy</a>
-          <a href='#' className='no-underline text-white text-sm md:text-base md:leading-6'>User Agreement</a>
+      <div className='flex flex-col items-start gap-4 sm:flex-row justify-between sm:items-center'>
+        <span className=''>
+          <span className='text-white self-start text-xs sm:text-sm md:text-base md:leading-6'>Copyright © {new Date().getFullYear()} aitherapy.</span>
+          <span className='text-white self-start text-xs sm:text-sm md:text-base md:leading-6'>{" "}All rights reserved.</span>
+        </span>
+        <div className='flex justify-center items-center gap-2'>
+          <a href='#' aria-label='Visit aitherapy on Instagram' className='no-underline text-white text-xs sm:text-sm mr-5 md:text-base md:leading-6 md:mr-10 lg:hover:underline transition-all'>Privacy Policy</a>
+          <a href='#' aria-label='Visit aitherapy on LinkedIn' className='no-underline text-white text-xs sm:text-sm md:text-base md:leading-6 lg:hover:underline transition-all'>User Agreement</a>
         </div>
       </div>
     </section>
