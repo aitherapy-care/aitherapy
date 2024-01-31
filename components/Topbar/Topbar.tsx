@@ -17,7 +17,7 @@ const Topbar = ({ boxShadow }: TopbarProps) => {
     >
       <div className="flex-1 flex justify-start items-center gap-2 sm:gap-4">
         <Image src={logo} alt="aitherapy logo" />
-        <span className="text-2xl sm:text-[2rem] font-bold sm:leading-[5.5rem]">
+        <span className="text-2xl md:text-[2rem] font-bold sm:leading-10 md:leading-[5.5rem]">
           <span className="text-primary">ai</span>
           <span>therapy</span>
         </span>

@@ -9,7 +9,7 @@ import verifiedIcon from "@/public/verified.svg";
 const Hero = () => {
   return (
     <main className="flex flex-col items-stretch mt-[5rem] sm:mt-[6rem] lg:mt-[8rem] xl:mt-[10rem] px-4 sm:px-global-x-sm lg:px-global-x-lg 2xl:px-global-x-xl py-global-y gap-[5rem] sm:gap-[8.5rem] min-h-screen">
-      <header className="flex items-center justify-between">
+      <header className="flex flex-col gap-8 sm:flex-row justify-center items-center sm:justify-between">
         <div className="flex flex-col justify-center items-start">
           <h1 className="text-[1.25rem] md:text-[2rem] lg:text-[2.5rem] font-bold inline-block">
             Mental Health Support at
@@ -26,7 +26,7 @@ const Hero = () => {
             />
             <button
               className="btn btn-circle btn-sm btn-outline btn-primary md:btn-md"
-              aria-label="Signup"
+              aria-label="Sign Up"
             >
               <FontAwesomeIcon
                 className="text-base md:text-xl"
@@ -38,7 +38,7 @@ const Hero = () => {
         <Image
           src={heroImage}
           alt="communication leading to mental health improvements"
-          className="w-[30vw] h-auto hidden sm:block"
+          className="w-[50vw] sm:w-[30vw] h-auto"
           priority
         />
       </header>

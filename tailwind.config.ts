@@ -20,6 +20,7 @@ const config: Config = {
         'dark-text': '#2B2A35',
         'light-text': '#706E81',
         'card': '#F7F7F7',
+        'gray-link': '#B3B3B3',
       },
       padding: {
         'global-x-sm': '2rem',
@@ -28,7 +29,7 @@ const config: Config = {
         'global-y': '3rem',
       },
       backgroundImage: {
-        'info': "url('/public/aitherapy-bg.svg)",
+        'auth-decoration': "url('/auth-decoration.svg')",
       },
       keyframes: {
         slideDown: {
