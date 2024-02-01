@@ -1,7 +1,7 @@
 "use client";
-import Topbar from "@/components/Topbar";
+import Topbar from "./components/Topbar";
 
-import useShadowOnScroll from '@/hooks/useShadowOnScroll';
+import useShadowOnScroll from './hooks/useShadowOnScroll';
 
 import Hero from "./sections/Hero";
 import Info from "./sections/Info";
