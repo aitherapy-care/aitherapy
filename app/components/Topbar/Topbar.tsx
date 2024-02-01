@@ -1,7 +1,8 @@
 import Image from "next/image";
+import Link from "next/link";
 
-import HamburgerMenu from '../HamburgerMenu';
-import Drawer from '../Drawer';
+import HamburgerMenu from "../HamburgerMenu";
+import Drawer from "../Drawer";
 
 import logo from "@/public/aitherapy-logo.svg";
 
@@ -23,12 +24,18 @@ const Topbar = ({ boxShadow }: TopbarProps) => {
         </span>
       </div>
       <div className="justify-end items-center gap-4 hidden md:flex">
-        <button className="btn btn-primary btn-outline w-[10.5rem] h-12 py-[0.875rem] px-[2.3425rem] font-bold border-[1px] rounded-lg hover:!text-white">
+        <Link
+          href="/signin"
+          className="btn btn-primary btn-outline w-[10.5rem] h-12 py-[0.875rem] px-[2.3425rem] font-bold border-[1px] rounded-lg hover:!text-white"
+        >
           Login
-        </button>
-        <button className="btn btn-primary w-[10.5rem] h-12 py-[0.875rem] px-[2.3425rem] font-bold border-[1px] rounded-lg text-white">
+        </Link>
+        <Link
+          href="/signup"
+          className="btn btn-primary w-[10.5rem] h-12 py-[0.875rem] px-[2.3425rem] font-bold border-[1px] rounded-lg text-white"
+        >
           Try For Free
-        </button>
+        </Link>
       </div>
       <HamburgerMenu />
       <Drawer />

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from 'next/link';
 
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faXmark } from "@fortawesome/free-solid-svg-icons";
@@ -31,14 +32,14 @@ const Drawer = () => {
             </label>
           </li>
           <li>
-            <a className="hover:bg-slate-200 border-[1px] border-slate-200">
+            <Link href="/signin" className="hover:bg-slate-200 border-[1px] border-slate-200">
               Login
-            </a>
+            </Link>
           </li>
           <li>
-            <a className="text-primary hover:bg-slate-200 border-[1px] border-slate-200">
+            <Link href="/signup" className="text-primary hover:bg-slate-200 border-[1px] border-slate-200">
               Try For Free
-            </a>
+            </Link>
           </li>
           <li className="list-none flex flex-col absolute bottom-4 justify-end self-center">
             <div className='flex items-end'>
