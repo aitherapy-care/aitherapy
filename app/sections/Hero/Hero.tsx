@@ -2,6 +2,8 @@ import Image from "next/image";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowRightLong } from "@fortawesome/free-solid-svg-icons";
 
+import TextInput from '@/app/components/TextInput';
+
 import heroImage from "@/public/hero-image.svg";
 import secureIcon from "@/public/secure.svg";
 import verifiedIcon from "@/public/verified.svg";
@@ -19,11 +21,7 @@ const Hero = () => {
             Create a free account today.
           </p>
           <div className="flex gap-3">
-            <input
-              type="text"
-              placeholder="Your Email Address"
-              className="input h-8 text-sm md:h-12 md:text-base md:leading-6 input-bordered input-primary bg-input-bg w-full max-w-xs focus:outline-none"
-            />
+            <TextInput placeholder="Your Email Address" />
             <button
               className="btn btn-circle btn-sm btn-outline btn-primary md:btn-md"
               aria-label="Sign Up"

@@ -1,3 +1,5 @@
+import TextInput from '@/app/components/TextInput';
+
 const ResetPassword = () => {
   return (
     <>
@@ -12,11 +14,7 @@ const ResetPassword = () => {
         </h2>
       </div>
       <div className="flex flex-col">
-        <input
-          type="text"
-          placeholder="Your Email Address"
-          className="input h-12 text-sm md:h-12 md:text-base md:leading-6 input-bordered input-primary bg-input-bg w-full max-w-xs focus:outline-none shadow-md"
-        />
+        <TextInput placeholder="Your Email Address" />
       </div>
       <div className="flex flex-col">
         <button

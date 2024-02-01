@@ -1,3 +1,5 @@
+import TextInput from '@/app/components/TextInput';
+
 const Signup = () => {
   return (
     <>
@@ -10,16 +12,8 @@ const Signup = () => {
         </h2>
       </div>
       <div className="flex flex-col gap-3">
-        <input
-          type="text"
-          placeholder="Your Email Address"
-          className="input h-12 text-sm md:h-12 md:text-base md:leading-6 input-bordered input-primary bg-input-bg w-full max-w-xs focus:outline-none shadow-md"
-        />
-        <input
-          type="password"
-          placeholder="Password"
-          className="input h-12 text-sm md:h-12 md:text-base md:leading-6 input-bordered input-primary bg-input-bg w-full max-w-xs focus:outline-none shadow-md"
-        />
+        <TextInput placeholder="Your Email Address" />
+        <TextInput placeholder="Password" />
       </div>
       <button className="btn btn-primary text-white" aria-label="Sign Up">
         Sign Up
