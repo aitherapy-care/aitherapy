@@ -3,12 +3,12 @@ import Topbar from "@/components/Topbar";
 
 import useShadowOnScroll from '@/hooks/useShadowOnScroll';
 
-import Hero from "@/sections/Hero";
-import Info from "@/sections/Info";
-import UserReviews from "@/sections/UserReviews";
-import Pricing from "@/sections/Pricing";
-import FAQ from "@/sections/FAQ";
-import Footer from "@/sections/Footer";
+import Hero from "./sections/Hero";
+import Info from "./sections/Info";
+import UserReviews from "./sections/UserReviews";
+import Pricing from "./sections/Pricing";
+import FAQ from "./sections/FAQ";
+import Footer from "./sections/Footer";
 
 const LandingPage = () => {
   const { onScrollHandler, boxShadow } = useShadowOnScroll();
