@@ -1,14 +1,32 @@
+import { useRef } from "react";
+
 import Image from "next/image";
+import { useRouter } from "next/navigation";
+
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowRightLong } from "@fortawesome/free-solid-svg-icons";
 
-import TextInput from '@/app/components/TextInput';
+import TextInput, { TextInputHandle } from "@/app/components/TextInput";
 
 import heroImage from "@/public/hero-image.svg";
 import secureIcon from "@/public/secure.svg";
 import verifiedIcon from "@/public/verified.svg";
 
 const Hero = () => {
+  const inputRef = useRef<TextInputHandle>(null);
+
+  const router = useRouter();
+
+  const handleCTASubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    if (!inputRef.current?.checkValidity()) {
+      return;
+    }
+
+    router.push(`/signup?email=${inputRef.current?.getValue()}`);
+  };
+
   return (
     <main className="flex flex-col items-stretch mt-[5rem] sm:mt-[6rem] lg:mt-[8rem] xl:mt-[10rem] px-4 sm:px-global-x-sm lg:px-global-x-lg 2xl:px-global-x-xl py-global-y gap-[5rem] sm:gap-[8.5rem] min-h-screen">
       <header className="flex flex-col gap-8 sm:flex-row justify-center items-center sm:justify-between">
@@ -20,18 +38,25 @@ const Hero = () => {
           <p className="text-base md:text-[1.5rem] leading-[4rem]">
             Create a free account today.
           </p>
-          <div className="flex gap-3">
-            <TextInput placeholder="Your Email Address" />
+          <form className="flex gap-3 h-16" onSubmit={handleCTASubmit}>
+            <TextInput
+              type="email"
+              required
+              placeholder="Your Email Address"
+              name="Email address"
+              ref={inputRef}
+            />
             <button
               className="btn btn-circle btn-sm btn-outline btn-primary md:btn-md"
               aria-label="Sign Up"
+              type="submit"
             >
               <FontAwesomeIcon
                 className="text-base md:text-xl"
                 icon={faArrowRightLong}
               ></FontAwesomeIcon>
             </button>
-          </div>
+          </form>
         </div>
         <Image
           src={heroImage}

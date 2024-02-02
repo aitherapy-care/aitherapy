@@ -1,6 +1,21 @@
-import TextInput from '@/app/components/TextInput';
+"use client";
+import { useRef } from "react";
+
+import TextInput, { TextInputHandle } from "@/app/components/TextInput";
 
 const ResetPassword = () => {
+  const emailRef = useRef<TextInputHandle>(null);
+
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    const isEmailValid = emailRef.current?.checkValidity();
+
+    if (!isEmailValid) {
+      return;
+    }
+  };
+
   return (
     <>
       <div className="flex flex-col items-start">
@@ -13,17 +28,22 @@ const ResetPassword = () => {
           adress.
         </h2>
       </div>
-      <div className="flex flex-col">
-        <TextInput placeholder="Your Email Address" />
-      </div>
-      <div className="flex flex-col">
+      <form className="flex flex-col gap-3" onSubmit={handleSubmit}>
+        <TextInput
+          ref={emailRef}
+          placeholder="Your Email Address"
+          name="Email address"
+          type="email"
+          required
+        />
         <button
           className="btn btn-primary text-white max-w-[20rem]"
           aria-label="Send reset password link"
+          type="submit"
         >
           Send
         </button>
-      </div>
+      </form>
     </>
   );
 };
