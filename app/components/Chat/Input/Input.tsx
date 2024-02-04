@@ -6,12 +6,11 @@ import sendMessageToGPT from '@/app/actions/sendMessageToGPT';
 
 import sendIcon from "@/public/home/send-chat.svg";
 
-type InputProps = React.HTMLProps<HTMLTextAreaElement> & {
-  onSend: () => void;
-};
+type InputProps = React.HTMLProps<HTMLTextAreaElement>;
 
 const Input = (props: InputProps) => {
   const formRef = useRef<HTMLFormElement>(null);
+  const messageAreaRef = useRef<HTMLTextAreaElement>(null);
 
   const handleInput = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
     event.currentTarget.style.height = "1px";
@@ -27,10 +26,19 @@ const Input = (props: InputProps) => {
     }
   }
 
+  const handleMessageSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    if (messageAreaRef.current) {
+      messageAreaRef.current.value = "";
+    }
+  }
+
   return (
-    <form action={sendMessageToGPT} ref={formRef} className="absolute bottom-16 w-[64vw] left-1/2 -translate-x-1/2">
+    <form action={sendMessageToGPT} ref={formRef} onSubmit={handleMessageSubmit} className="absolute bottom-16 w-[64vw] left-1/2 -translate-x-1/2">
       <div className='w-full h-full relative'>
         <textarea
+          ref={messageAreaRef}
           name='message'
           onChange={handleInput}
           onKeyDown={handleKeydown}

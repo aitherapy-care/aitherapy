@@ -31,11 +31,11 @@ const Home = () => {
           </span>
         </div>
       </header>
-      <main className="h-screen w-screen bg-light-base overflow-y-scroll relative pt-36">
+      <main className="h-screen w-screen bg-light-base overflow-y-scroll relative pt-36 px-12">
         <div className="chat chat-start">
-          <div className="chat-bubble chat-bubble-primary">{message}</div>
+          <div className="chat-bubble chat-bubble-primary text-white">{message}</div>
         </div>
-        <Input onSend={() => { sendMessageToGPT(message); }} />
+        <Input />
       </main>
     </>
   );
