@@ -1,0 +1,25 @@
+"use client";
+import Image from 'next/image';
+
+import logo from "@/public/aitherapy-logo.svg";
+import { Input } from '../components/Chat';
+const Home = () => {
+  return (
+    <>
+      <header className='fixed top-0 px-16 bg-white w-screen shadow-sm z-10'>
+        <div className="flex-1 flex py-4 justify-start items-center gap-2">
+          <Image src={logo} width={24} height={24} alt="aitherapy logo" />
+          <span className="text-sm md:text-xl font-bold">
+            <span className="text-primary">ai</span>
+            <span>therapy</span>
+          </span>
+        </div>
+      </header>
+      <main className='h-screen w-screen bg-light-base overflow-y-scroll relative pt-36'>
+        <Input />
+      </main>
+    </>
+  );
+};
+
+export default Home;

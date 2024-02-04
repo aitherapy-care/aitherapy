@@ -1,16 +1,36 @@
 "use client";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
+
+import { useRouter } from "next/navigation";
 
 import Link from "next/link";
 
 import TextInput, { TextInputHandle } from "@/app/components/TextInput";
+import { onAuthStateChanged, signInUserWithEmailAndPassword } from '@/app/lib/firebase/auth';
 
 const Signin = () => {
   const emailRef = useRef<TextInputHandle>(null);
   const passwordRef = useRef<TextInputHandle>(null);
 
+  const router = useRouter();
+
+  useEffect(() => {
+    onAuthStateChanged((user) => {
+      if (user) {
+        router.push("/home");
+      }
+    });
+  }, [router]);
+
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+
+    const emailValue = emailRef.current?.getValue();
+    const passwordValue = passwordRef.current?.getValue();
+
+    if (!emailValue || !passwordValue) {
+      return;
+    }
 
     const isEmailValid = emailRef.current?.checkValidity();
     const isPasswordValid = passwordRef.current?.checkValidity();
@@ -18,6 +38,8 @@ const Signin = () => {
     if (!isEmailValid || !isPasswordValid) {
       return;
     }
+
+    signInUserWithEmailAndPassword(emailValue, passwordValue);
   };
 
   return (

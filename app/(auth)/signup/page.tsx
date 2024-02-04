@@ -1,20 +1,41 @@
 "use client";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 
-import { useSearchParams } from "next/navigation";
+import { useSearchParams, useRouter } from "next/navigation";
+
+import {
+  signUpUserWithEmailAndPassword,
+  onAuthStateChanged,
+} from "@/app/lib/firebase/auth";
 
 import TextInput, { TextInputHandle } from "@/app/components/TextInput";
 
 const Signup = () => {
   const searchParams = useSearchParams();
+  const router = useRouter();
 
   const email = searchParams.get("email") || "";
 
   const emailRef = useRef<TextInputHandle>(null);
   const passwordRef = useRef<TextInputHandle>(null);
 
+  useEffect(() => {
+    onAuthStateChanged((user) => {
+      if (user) {
+        router.push("/home");
+      }
+    });
+  }, [router]);
+
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+
+    const emailValue = emailRef.current?.getValue();
+    const passwordValue = passwordRef.current?.getValue();
+
+    if (!emailValue || !passwordValue) {
+      return;
+    }
 
     const isEmailValid = emailRef.current?.checkValidity();
     const isPasswordValid = passwordRef.current?.checkValidity();
@@ -22,6 +43,8 @@ const Signup = () => {
     if (!isEmailValid || !isPasswordValid) {
       return;
     }
+
+    signUpUserWithEmailAndPassword(emailValue, passwordValue);
   };
 
   return (

@@ -39,11 +39,10 @@ const TextInput = forwardRef<TextInputHandle, TextInputProps>(
         setTouched(true);
         return handleValidity();
       },
-      getValue: () => inputValue,
+      getValue: () => inputValue || "",
     }));
 
     const handleValidity = useCallback(() => {
-      console.log('inputValue', inputValue)
       if (required && !inputValue) {
         setHasError(true);
         setErrorText(`${name} is required to proceed`);
