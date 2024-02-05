@@ -1,24 +1,48 @@
-"use client";
-import { useEffect, useState } from "react";
-import Image from "next/image";
+'use client';
+import { useCallback, useEffect } from 'react';
+import Image from 'next/image';
 
-import logo from "@/public/aitherapy-logo.svg";
-import { Input } from "@components/Chat";
+import useChatStore from '@store';
+
+import { Input } from '@components/Chat';
+
+import logo from '@/public/aitherapy-logo.svg';
 
 import getStarterGPTMessage from '@actions/getStarterGPTMessage';
 
 const Home = () => {
-  const [message, setMessage] = useState("");
+  const messages = useChatStore(state => state.messages);
+  const addGptMessage = useChatStore(state => state.addGptMessage);
 
-  const getStarterMessage = async () => {
+  const getStarterMessage = useCallback(async () => {
     const response = await getStarterGPTMessage();
-
-    setMessage(response);
-  }
+    addGptMessage(response);
+  }, [addGptMessage]);
 
   useEffect(() => {
     getStarterMessage();
-  }, []);
+  }, [getStarterMessage]);
+
+  const mapMessagesToChat = () =>
+    messages.map(message => {
+      if (message.sender === 'user') {
+        return (
+          <div className="chat chat-end" key={message.text}>
+            <div className="chat-bubble chat-bubble-primary text-white">
+              {message.text}
+            </div>
+          </div>
+        );
+      } else {
+        return (
+          <div className="chat chat-start" key={message.text}>
+            <div className="chat-bubble chat-bubble-primary text-white">
+              {message.text}
+            </div>
+          </div>
+        );
+      }
+    });
 
   return (
     <>
@@ -32,9 +56,7 @@ const Home = () => {
         </div>
       </header>
       <main className="h-screen w-screen bg-light-base overflow-y-scroll relative pt-36 px-12">
-        <div className="chat chat-start">
-          <div className="chat-bubble chat-bubble-primary text-white">{message}</div>
-        </div>
+        {mapMessagesToChat()}
         <Input />
       </main>
     </>
