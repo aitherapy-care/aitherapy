@@ -1,17 +1,17 @@
-"use server";
-import openAI from "@lib/openai";
+'use server';
+import openAI from '@lib/openai';
 
 export default async function sendMessageToGPT(message: string) {
   const completion = await openAI.chat.completions.create({
     messages: [
       {
-        role: "user",
+        role: 'user',
         content: message,
       },
     ],
-    model: "gpt-3.5-turbo",
+    model: 'gpt-3.5-turbo',
     n: 1,
   });
 
-  return completion.choices[0].message.content || "";
+  return completion.choices[0].message.content || '';
 }

@@ -6,9 +6,9 @@ import { useSearchParams, useRouter } from "next/navigation";
 import {
   signUpUserWithEmailAndPassword,
   onAuthStateChanged,
-} from "@/app/lib/firebase/auth";
+} from "@lib/firebase/auth";
 
-import TextInput, { TextInputHandle } from "@/app/components/TextInput";
+import TextInput, { TextInputHandle } from "@components/TextInput";
 
 const Signup = () => {
   const searchParams = useSearchParams();

@@ -8,7 +8,7 @@ import { Input } from '@components/Chat';
 
 import logo from '@/public/aitherapy-logo.svg';
 
-import getStarterGPTMessage from '@actions/getStarterGPTMessage';
+import getStarterGPTMessage from '@/app/actions/gptActions/getStarterGPTMessage';
 
 const Home = () => {
   const messages = useChatStore(state => state.messages);

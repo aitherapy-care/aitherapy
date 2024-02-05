@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 
 import TextInput, { TextInputHandle } from "@/app/components/TextInput";
-import { onAuthStateChanged, signInUserWithEmailAndPassword } from '@/app/lib/firebase/auth';
+import { onAuthStateChanged, signInUserWithEmailAndPassword } from '@lib/firebase/auth';
 
 const Signin = () => {
   const emailRef = useRef<TextInputHandle>(null);
