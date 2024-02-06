@@ -1,23 +1,29 @@
 import { Message } from '@aitherapy/types';
 
-type BubbleProps = React.ComponentPropsWithoutRef<'div'> & { message: Message };
+type BubbleProps = React.ComponentPropsWithoutRef<'div'> & {
+  message: Message;
+  bubbleClasses?: string;
+};
 
 const Bubble = ({
   message: { sender, text },
+  bubbleClasses,
   className,
   ...otherProps
 }: BubbleProps) => {
-  if (sender === 'user') {
-    return (
-      <div className={`chat chat-end ${className}`} {...otherProps}>
-        <div className="chat-bubble chat-bubble-primary text-white">{text}</div>
-      </div>
-    );
-  }
+  const chatClassname = `chat ${
+    sender === 'user' ? 'chat-end' : 'chat-start'
+  } ${className}`;
+
+  const bubbleClassname = `chat-bubble ${
+    sender === 'user'
+      ? 'chat-bubble-primary text-white'
+      : 'chat-bubble-primary text-white'
+  } ${bubbleClasses}`;
 
   return (
-    <div className={`chat chat-start ${className}`}>
-      <div className="chat-bubble chat-bubble-primary text-white">{text}</div>
+    <div className={chatClassname} {...otherProps}>
+      <div className={bubbleClassname}>{text}</div>
     </div>
   );
 };
