@@ -1,4 +1,4 @@
-import type { Config } from 'tailwindcss'
+import type { Config } from 'tailwindcss';
 
 const config: Config = {
   content: [
@@ -13,7 +13,7 @@ const config: Config = {
         sans: ['var(--font-poppins)'],
       },
       colors: {
-        'primary': '#3664FD',
+        primary: '#3664FD',
         'primary-light': '#E6EFFF',
         'light-base': '#F4F6FC',
         'input-bg': '#4F80FB08',
@@ -21,7 +21,7 @@ const config: Config = {
         'border-dark': '#09162E',
         'dark-text': '#2B2A35',
         'light-text': '#706E81',
-        'card': '#F7F7F7',
+        card: '#F7F7F7',
         'gray-link': '#B3B3B3',
         'chat-border': '#E1E6EF',
       },
@@ -54,11 +54,11 @@ const config: Config = {
             height: '0',
             opacity: '0',
           },
-        }
-      }
+        },
+      },
     },
   },
-  plugins: [require("daisyui")],
+  plugins: [require('daisyui')],
   daisyui: {
     themes: [
       {
@@ -66,8 +66,8 @@ const config: Config = {
           primary: '#3664FD',
           white: '#FFFFFF',
         },
-      }
-    ]
-  }
-}
-export default config
+      },
+    ],
+  },
+};
+export default config;

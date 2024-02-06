@@ -1,8 +1,8 @@
-import type { Metadata } from "next";
+import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: "aitherapy",
-  description: "Welcome home!",
+  title: 'aitherapy',
+  description: 'Welcome home!',
 };
 
 export default function HomeLayout({

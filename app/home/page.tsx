@@ -30,16 +30,16 @@ const Home = () => {
 
   return (
     <>
-      <header className="fixed top-0 px-16 bg-white w-screen shadow-sm z-10">
-        <div className="flex-1 flex py-4 justify-start items-center gap-2">
+      <header className="fixed top-0 z-10 w-screen bg-white px-16 shadow-sm">
+        <div className="flex flex-1 items-center justify-start gap-2 py-4">
           <Image src={logo} width={24} height={24} alt="aitherapy logo" />
-          <span className="text-sm md:text-xl font-bold">
+          <span className="text-sm font-bold md:text-xl">
             <span className="text-primary">ai</span>
             <span>therapy</span>
           </span>
         </div>
       </header>
-      <main className="h-screen w-screen bg-light-base overflow-y-scroll relative pt-36 px-12">
+      <main className="relative h-screen w-screen overflow-y-scroll bg-light-base px-12 pt-36">
         {mapMessagesToChat()}
         <Input />
       </main>

@@ -1,28 +1,28 @@
-"use client";
-import { useEffect, useRef } from "react";
+'use client';
+import { useEffect, useRef } from 'react';
 
-import { useSearchParams, useRouter } from "next/navigation";
+import { useSearchParams, useRouter } from 'next/navigation';
 
 import {
   signUpUserWithEmailAndPassword,
   onAuthStateChanged,
-} from "@lib/firebase/auth";
+} from '@lib/firebase/auth';
 
-import TextInput, { TextInputHandle } from "@components/TextInput";
+import TextInput, { TextInputHandle } from '@components/TextInput';
 
 const Signup = () => {
   const searchParams = useSearchParams();
   const router = useRouter();
 
-  const email = searchParams.get("email") || "";
+  const email = searchParams.get('email') || '';
 
   const emailRef = useRef<TextInputHandle>(null);
   const passwordRef = useRef<TextInputHandle>(null);
 
   useEffect(() => {
-    onAuthStateChanged((user) => {
+    onAuthStateChanged(user => {
       if (user) {
-        router.push("/home");
+        router.push('/home');
       }
     });
   }, [router]);
@@ -50,10 +50,10 @@ const Signup = () => {
   return (
     <>
       <div className="flex flex-col items-start">
-        <h1 className="text-xl leading-normal font-medium md:text-[1.5rem]">
+        <h1 className="text-xl font-medium leading-normal md:text-[1.5rem]">
           Sign Up
         </h1>
-        <h2 className="text-light-text text-[14px] leading-6 -tracking-[0.28px]">
+        <h2 className="text-[14px] leading-6 -tracking-[0.28px] text-light-text">
           Start your journey today.
         </h2>
       </div>

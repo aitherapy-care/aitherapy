@@ -1,37 +1,37 @@
-import Image from "next/image";
+import Image from 'next/image';
 
-import bgImage from "@/public/aitherapy-bg.svg";
-import phoneImage from "@/public/info-phone.svg";
+import bgImage from '@/public/aitherapy-bg.svg';
+import phoneImage from '@/public/info-phone.svg';
 
 const Info = () => {
   return (
-    <section className="bg-primary px-4 py-16 lg:py-8 gap-8 sm:px-global-x-sm lg:px-global-x-lg 2xl:px-global-x-xl flex flex-col h-screen lg:flex-row items-center relative lg:gap-[5rem] lg:my-[5rem] lg:h-[30rem]">
-      <ul className="timeline timeline-vertical text-white [&>li]:flex [&>li]:mb-4">
+    <section className="relative flex h-screen flex-col items-center gap-8 bg-primary px-4 py-16 sm:px-global-x-sm lg:my-[5rem] lg:h-[30rem] lg:flex-row lg:gap-[5rem] lg:px-global-x-lg lg:py-8 2xl:px-global-x-xl">
+      <ul className="timeline timeline-vertical text-white [&>li]:mb-4 [&>li]:flex">
         <li>
           <div className="timeline-middle mr-5">
-            <span className="w-4 h-4 border-2 border-white rounded-lg inline-block"></span>
+            <span className="inline-block h-4 w-4 rounded-lg border-2 border-white"></span>
           </div>
           <div className="timeline-end">
-            <p className="text-sm md:text-[18px] md:leading-5 mb-1">
+            <p className="mb-1 text-sm md:text-[18px] md:leading-5">
               Start your journey with <b>aitherapy</b> today.
             </p>
           </div>
         </li>
         <li>
-          <hr className="bg-white !w-[2px] !h-[5rem] mr-7 ml-[7px]" />
+          <hr className="ml-[7px] mr-7 !h-[5rem] !w-[2px] bg-white" />
           <div className="timeline-end">
             <p className="text-sm md:text-base md:leading-6">
-              <span className="font-semibold">Create a Free Account</span>{" "}
+              <span className="font-semibold">Create a Free Account</span>{' '}
               today!
             </p>
           </div>
         </li>
         <li>
           <div className="timeline-middle mr-5">
-            <span className="w-4 h-4 border-2 border-white rounded-lg inline-block"></span>
+            <span className="inline-block h-4 w-4 rounded-lg border-2 border-white"></span>
           </div>
           <div className="timeline-end">
-            <p className="text-sm md:text-[18px] md:leading-5 mb-1">
+            <p className="mb-1 text-sm md:text-[18px] md:leading-5">
               Get help anywhere, anytime
             </p>
           </div>
@@ -52,7 +52,7 @@ const Info = () => {
       <Image
         src={bgImage}
         alt=""
-        className="absolute top-0 -right-[30%] sm:-right-[6%] sm:top-16 lg:top-[8rem]"
+        className="absolute -right-[30%] top-0 sm:-right-[6%] sm:top-16 lg:top-[8rem]"
       />
     </section>
   );

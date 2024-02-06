@@ -1,21 +1,21 @@
-import Image from "next/image";
+import Image from 'next/image';
 
-import blockquoteImage from "@/public/blockquote.svg";
-import avatarOne from "@/public/avatar-1.png";
-import avatarTwo from "@/public/avatar-2.png";
-import avatarThree from "@/public/avatar-3.png";
+import avatarOne from '@/public/avatar-1.png';
+import avatarTwo from '@/public/avatar-2.png';
+import avatarThree from '@/public/avatar-3.png';
+import blockquoteImage from '@/public/blockquote.svg';
 
 const UserReviews = () => {
   return (
-    <section className="px-4 sm:px-global-x-sm lg:px-global-x-lg 2xl:px-global-x-xl flex flex-col lg:flex-row items-center relative gap-[2.5rem] xl:gap-[4.5rem] my-[2rem] lg:my-[5rem]">
-      <article className="rounded-3xl flex flex-col items-start bg-card pt-10 pb-20 px-6 flex-1 h-[27.5rem] lg:h-[32rem] relative w-full">
+    <section className="relative my-[2rem] flex flex-col items-center gap-[2.5rem] px-4 sm:px-global-x-sm lg:my-[5rem] lg:flex-row lg:px-global-x-lg xl:gap-[4.5rem] 2xl:px-global-x-xl">
+      <article className="relative flex h-[27.5rem] w-full flex-1 flex-col items-start rounded-3xl bg-card px-6 pb-20 pt-10 lg:h-[32rem]">
         <Image src={blockquoteImage} alt="" />
-        <blockquote className="text-base lg:text-xl font-medium mt-9 mb-8">
+        <blockquote className="mb-8 mt-9 text-base font-medium lg:text-xl">
           “Finding aithreapy has been a<br /> game-changer for me. It actually
           listens and offers valuable insights, making me feel understood and
           supported like never before.”
         </blockquote>
-        <div className="flex items-center justify-start gap-4 absolute bottom-10 lg:bottom-20">
+        <div className="absolute bottom-10 flex items-center justify-start gap-4 lg:bottom-20">
           <Image
             src={avatarOne}
             alt=""
@@ -23,16 +23,18 @@ const UserReviews = () => {
             height={48}
             className="rounded-full"
           />
-          <span className="text-sm lg:text-base lg:leading-6 font-semibold">Tom P.</span>
+          <span className="text-sm font-semibold lg:text-base lg:leading-6">
+            Tom P.
+          </span>
         </div>
       </article>
-      <article className="rounded-3xl flex flex-col items-start bg-card pt-10 pb-20 px-6 flex-1 h-[27.5rem] lg:h-[32rem] relative w-full">
+      <article className="relative flex h-[27.5rem] w-full flex-1 flex-col items-start rounded-3xl bg-card px-6 pb-20 pt-10 lg:h-[32rem]">
         <Image src={blockquoteImage} alt="" />
-        <blockquote className="text-base lg:text-xl font-medium mt-9 mb-8">
+        <blockquote className="mb-8 mt-9 text-base font-medium lg:text-xl">
           “As someone who felt hesitant about traditional therapy, iListen has
           been a revelation for me.”
         </blockquote>
-        <div className="flex items-center justify-start gap-4 absolute bottom-10 lg:bottom-20">
+        <div className="absolute bottom-10 flex items-center justify-start gap-4 lg:bottom-20">
           <Image
             src={avatarTwo}
             alt=""
@@ -40,18 +42,18 @@ const UserReviews = () => {
             height={48}
             className="rounded-full"
           />
-          <span className="text-sm lg:text-base lg:leading-6 font-semibold">
+          <span className="text-sm font-semibold lg:text-base lg:leading-6">
             Elizabeth M.
           </span>
         </div>
       </article>
-      <article className="rounded-3xl flex flex-col items-start bg-card pt-10 pb-20 px-6 flex-1 h-[27.5rem] lg:h-[32rem] relative w-full">
+      <article className="relative flex h-[27.5rem] w-full flex-1 flex-col items-start rounded-3xl bg-card px-6 pb-20 pt-10 lg:h-[32rem]">
         <Image src={blockquoteImage} alt="" />
-        <blockquote className="text-base lg:text-xl font-medium mt-9 mb-8">
+        <blockquote className="mb-8 mt-9 text-base font-medium lg:text-xl">
           “iListen has been a lifeline for me. It gives me the privacy I need to
           open up and find the support I crave in my life.”
         </blockquote>
-        <div className="flex items-center justify-start gap-4 absolute bottom-10 lg:bottom-20">
+        <div className="absolute bottom-10 flex items-center justify-start gap-4 lg:bottom-20">
           <Image
             src={avatarThree}
             alt=""
@@ -59,7 +61,9 @@ const UserReviews = () => {
             height={48}
             className="rounded-full"
           />
-          <span className="text-sm lg:text-base lg:leading-6 font-semibold">Nick G.</span>
+          <span className="text-sm font-semibold lg:text-base lg:leading-6">
+            Nick G.
+          </span>
         </div>
       </article>
     </section>

@@ -1,7 +1,7 @@
-"use client";
-import { useRef } from "react";
+'use client';
+import { useRef } from 'react';
 
-import TextInput, { TextInputHandle } from "@components/TextInput";
+import TextInput, { TextInputHandle } from '@components/TextInput';
 
 const ResetPassword = () => {
   const emailRef = useRef<TextInputHandle>(null);
@@ -19,10 +19,10 @@ const ResetPassword = () => {
   return (
     <>
       <div className="flex flex-col items-start">
-        <h1 className="text-xl leading-normal font-medium md:text-[1.5rem]">
+        <h1 className="text-xl font-medium leading-normal md:text-[1.5rem]">
           Reset Your Password
         </h1>
-        <h2 className="text-light-text text-[14px] leading-6 -tracking-[0.28px] max-w-[20rem] lg:max-w-none">
+        <h2 className="max-w-[20rem] text-[14px] leading-6 -tracking-[0.28px] text-light-text lg:max-w-none">
           We will send you an email for you to reset your
           <br className="hidden lg:block" /> password. Please enter your email
           adress.
@@ -37,7 +37,7 @@ const ResetPassword = () => {
           required
         />
         <button
-          className="btn btn-primary text-white max-w-[20rem]"
+          className="btn btn-primary max-w-[20rem] text-white"
           aria-label="Send reset password link"
           type="submit"
         >

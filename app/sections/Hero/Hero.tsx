@@ -28,17 +28,17 @@ const Hero = () => {
   };
 
   return (
-    <main className="flex flex-col items-stretch mt-[5rem] sm:mt-[6rem] lg:mt-[8rem] xl:mt-[10rem] px-4 sm:px-global-x-sm lg:px-global-x-lg 2xl:px-global-x-xl py-global-y gap-[5rem] sm:gap-[8.5rem] min-h-screen">
-      <header className="flex flex-col gap-8 sm:flex-row justify-center items-center sm:justify-between">
-        <div className="flex flex-col justify-center items-start">
-          <h1 className="text-[1.25rem] md:text-[2rem] lg:text-[2.5rem] font-bold inline-block">
+    <main className="mt-[5rem] flex min-h-screen flex-col items-stretch gap-[5rem] px-4 py-global-y sm:mt-[6rem] sm:gap-[8.5rem] sm:px-global-x-sm lg:mt-[8rem] lg:px-global-x-lg xl:mt-[10rem] 2xl:px-global-x-xl">
+      <header className="flex flex-col items-center justify-center gap-8 sm:flex-row sm:justify-between">
+        <div className="flex flex-col items-start justify-center">
+          <h1 className="inline-block text-[1.25rem] font-bold md:text-[2rem] lg:text-[2.5rem]">
             Mental Health Support at
             <br /> Your Fingertips
           </h1>
-          <p className="text-base md:text-[1.5rem] leading-[4rem]">
+          <p className="text-base leading-[4rem] md:text-[1.5rem]">
             Create a free account today.
           </p>
-          <form className="flex gap-3 h-16" onSubmit={handleCTASubmit}>
+          <form className="flex h-16 gap-3" onSubmit={handleCTASubmit}>
             <TextInput
               type="email"
               required
@@ -47,7 +47,7 @@ const Hero = () => {
               ref={inputRef}
             />
             <button
-              className="btn btn-circle btn-sm btn-outline btn-primary md:btn-md"
+              className="btn btn-circle btn-outline btn-primary btn-sm md:btn-md"
               aria-label="Sign Up"
               type="submit"
             >
@@ -61,16 +61,16 @@ const Hero = () => {
         <Image
           src={heroImage}
           alt="communication leading to mental health improvements"
-          className="w-[50vw] sm:w-[30vw] h-auto"
+          className="h-auto w-[50vw] sm:w-[30vw]"
           priority
         />
       </header>
-      <div className="self-center rounded-3xl border-[1px] border-primary bg-infobox-bg flex flex-col p-4 gap-6 sm:p-8 sm:gap-8 sm:flex-row max-w-[60rem]">
-        <div className="rounded-3xl border-[1px] border-primary p-5 flex items-center gap-4 flex-1">
+      <div className="flex max-w-[60rem] flex-col gap-6 self-center rounded-3xl border-[1px] border-primary bg-infobox-bg p-4 sm:flex-row sm:gap-8 sm:p-8">
+        <div className="flex flex-1 items-center gap-4 rounded-3xl border-[1px] border-primary p-5">
           <Image src={secureIcon} alt="" />
           <article>
             <header>
-              <h2 className="text-base leading-5 font-semibold text-dark-text mb-[6px]">
+              <h2 className="mb-[6px] text-base font-semibold leading-5 text-dark-text">
                 Private and Secure
               </h2>
             </header>
@@ -81,11 +81,11 @@ const Hero = () => {
             </p>
           </article>
         </div>
-        <div className="rounded-3xl border-[1px] border-border-dark p-5 flex items-center gap-4 flex-1">
+        <div className="flex flex-1 items-center gap-4 rounded-3xl border-[1px] border-border-dark p-5">
           <Image src={verifiedIcon} alt="" />
           <article>
             <header>
-              <h2 className="text-base leading-5 font-semibold text-dark-text mb-[6px]">
+              <h2 className="mb-[6px] text-base font-semibold leading-5 text-dark-text">
                 Clinically Validated
               </h2>
             </header>

@@ -1,8 +1,8 @@
-import type { Metadata } from "next";
+import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: "Welcome to aitherapy!",
-  description: "Get mental health to feel better!",
+  title: 'Welcome to aitherapy!',
+  description: 'Get mental health to feel better!',
 };
 
 export default function SigninLayout({

@@ -1,7 +1,7 @@
-import Image from "next/image";
+import Image from 'next/image';
 
-import phoneImage from "@/public/auth-phone.svg";
-import aitherapyLogo from "@/public/aitherapy-logo.svg";
+import phoneImage from '@/public/auth-phone.svg';
+import aitherapyLogo from '@/public/aitherapy-logo.svg';
 
 export default function AuthLayout({
   children,
@@ -9,8 +9,8 @@ export default function AuthLayout({
   children: React.ReactNode;
 }) {
   return (
-    <section className="w-screen h-screen flex items-start py-[120px] md:py-0 md:items-center justify-center">
-      <div className="h-full flex-1 rounded-r-[20px] bg-primary bg-auth-decoration bg-repeat bg-auto bg-center hidden md:flex justify-center items-center">
+    <section className="flex h-screen w-screen items-start justify-center py-[120px] md:items-center md:py-0">
+      <div className="hidden h-full flex-1 items-center justify-center rounded-r-[20px] bg-primary bg-auth-decoration bg-auto bg-center bg-repeat md:flex">
         <Image
           priority
           src={phoneImage}
@@ -19,7 +19,7 @@ export default function AuthLayout({
           className="max-w-4/5"
         />
       </div>
-      <div className="w-full md:w-[55vw] flex-1 xl:flex-grow-[2] flex justify-center items-center">
+      <div className="flex w-full flex-1 items-center justify-center md:w-[55vw] xl:flex-grow-[2]">
         <div className="flex flex-col gap-6">
           <div className="flex items-center justify-start gap-4">
             <Image
@@ -29,7 +29,7 @@ export default function AuthLayout({
               width={43}
               height={35}
             />
-            <span className="text-2xl leading-[88px] md:text-[2rem] font-bold">
+            <span className="text-2xl font-bold leading-[88px] md:text-[2rem]">
               <span className="text-primary">ai</span>
               <span>therapy</span>
             </span>

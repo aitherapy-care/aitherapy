@@ -71,7 +71,7 @@ const TextInput = forwardRef<TextInputHandle, TextInputProps>(
     };
 
     const errorElement = hasError && (
-      <p className="text-red-500 text-sm mt-2">{errorText}</p>
+      <p className="mt-2 text-sm text-red-500">{errorText}</p>
     );
 
     return (
@@ -80,7 +80,7 @@ const TextInput = forwardRef<TextInputHandle, TextInputProps>(
           ref={inputRef}
           type={type}
           placeholder={placeholder}
-          className={`input h-8 text-sm md:h-12 md:text-base md:leading-6 input-bordered input-primary bg-input-bg w-full max-w-xs focus:outline-none ${
+          className={`input input-bordered input-primary h-8 w-full max-w-xs bg-input-bg text-sm focus:outline-none md:h-12 md:text-base md:leading-6 ${
             hasError ? 'input-error' : ''
           }`}
           value={inputValue}

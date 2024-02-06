@@ -51,20 +51,20 @@ const Input = (props: InputProps) => {
     <form
       ref={formRef}
       onSubmit={handleMessageSubmit}
-      className="absolute bottom-16 w-[64vw] left-1/2 -translate-x-1/2"
+      className="absolute bottom-16 left-1/2 w-[64vw] -translate-x-1/2"
     >
-      <div className="w-full h-full relative">
+      <div className="relative h-full w-full">
         <textarea
           ref={messageAreaRef}
           name="message"
           onChange={handleInput}
           onKeyDown={handleKeydown}
           placeholder="Message aitherapy..."
-          className="textarea w-full pr-20 border-chat-border h-16 text-[1rem] resize-none !outline-0 focus:!outline-0 focus:outline-none focus:border-primary relative"
+          className="textarea relative h-16 w-full resize-none border-chat-border pr-20 text-[1rem] !outline-0 focus:border-primary focus:outline-none focus:!outline-0"
           {...props}
         ></textarea>
         <button
-          className="btn btn-ghost btn-circle absolute bottom-2 right-6 hover:bg-slate-100 pl-1"
+          className="btn btn-circle btn-ghost absolute bottom-2 right-6 pl-1 hover:bg-slate-100"
           type="submit"
         >
           <Image src={sendIcon} alt="Send your message to aitherapy" />

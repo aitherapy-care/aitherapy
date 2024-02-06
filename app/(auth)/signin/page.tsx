@@ -1,12 +1,15 @@
-"use client";
-import { useEffect, useRef } from "react";
+'use client';
+import { useEffect, useRef } from 'react';
 
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 
-import { onAuthStateChanged, signInUserWithEmailAndPassword } from '@lib/firebase/auth';
+import {
+  onAuthStateChanged,
+  signInUserWithEmailAndPassword,
+} from '@lib/firebase/auth';
 
-import TextInput, { TextInputHandle } from "@components/TextInput";
+import TextInput, { TextInputHandle } from '@components/TextInput';
 
 const Signin = () => {
   const emailRef = useRef<TextInputHandle>(null);
@@ -15,9 +18,9 @@ const Signin = () => {
   const router = useRouter();
 
   useEffect(() => {
-    onAuthStateChanged((user) => {
+    onAuthStateChanged(user => {
       if (user) {
-        router.push("/home");
+        router.push('/home');
       }
     });
   }, [router]);
@@ -45,10 +48,10 @@ const Signin = () => {
   return (
     <>
       <div className="flex flex-col items-start">
-        <h1 className="text-xl leading-normal font-medium md:text-[1.5rem]">
+        <h1 className="text-xl font-medium leading-normal md:text-[1.5rem]">
           Sign In
         </h1>
-        <h2 className="text-light-text text-[14px] leading-6 -tracking-[0.28px]">
+        <h2 className="text-[14px] leading-6 -tracking-[0.28px] text-light-text">
           Welcome back.
         </h2>
       </div>
@@ -76,7 +79,7 @@ const Signin = () => {
         </button>
         <Link
           href="/reset-password"
-          className="text-[12px] leading-normal underline text-gray-link"
+          className="text-[12px] leading-normal text-gray-link underline"
         >
           Forgot Password
         </Link>
