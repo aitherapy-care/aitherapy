@@ -1,30 +1,30 @@
-import { useRef } from "react";
+import { useRef } from 'react';
 
-import Image from "next/image";
+import Image from 'next/image';
 
-import sendMessageToGPT from "@/app/actions/gptActions/sendMessageToGPT";
+import sendMessageToGPT from '@/app/actions/gptActions/sendMessageToGPT';
 
-import useChatStore from "@/app/store";
+import useChatStore from '@/app/store';
 
-import sendIcon from "@/public/home/send-chat.svg";
+import sendIcon from '@/public/home/send-chat.svg';
 
-type InputProps = React.HTMLProps<HTMLTextAreaElement>;
+type InputProps = React.ComponentPropsWithoutRef<'textarea'>;
 
 const Input = (props: InputProps) => {
   const formRef = useRef<HTMLFormElement>(null);
   const messageAreaRef = useRef<HTMLTextAreaElement>(null);
 
-  const addGptMessage = useChatStore((state) => state.addGptMessage);
-  const addUserMessage = useChatStore((state) => state.addUserMessage);
+  const addGptMessage = useChatStore(state => state.addGptMessage);
+  const addUserMessage = useChatStore(state => state.addUserMessage);
 
   const handleInput = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
-    event.currentTarget.style.height = "1px";
+    event.currentTarget.style.height = '1px';
     event.currentTarget.style.height =
-      16 + event.currentTarget.scrollHeight + "px";
+      16 + event.currentTarget.scrollHeight + 'px';
   };
 
   const handleKeydown = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
-    if (event.key === "Enter" && !event.shiftKey) {
+    if (event.key === 'Enter' && !event.shiftKey) {
       event.preventDefault();
 
       formRef.current?.requestSubmit();
@@ -32,7 +32,7 @@ const Input = (props: InputProps) => {
   };
 
   const handleMessageSubmit = async (
-    event: React.FormEvent<HTMLFormElement>
+    event: React.FormEvent<HTMLFormElement>,
   ) => {
     event.preventDefault();
 
@@ -42,8 +42,8 @@ const Input = (props: InputProps) => {
 
     addUserMessage(messageAreaRef.current.value);
     const gptResponse = await sendMessageToGPT(messageAreaRef.current.value);
-    
-    messageAreaRef.current.value = "";
+
+    messageAreaRef.current.value = '';
     addGptMessage(gptResponse);
   };
 

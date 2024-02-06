@@ -1,14 +1,14 @@
-"use client";
+'use client';
 import {
   forwardRef,
   useRef,
   useState,
   useImperativeHandle,
   useCallback,
-  useEffect
-} from "react";
+  useEffect,
+} from 'react';
 
-type TextInputProps = React.HTMLProps<HTMLInputElement>;
+type TextInputProps = React.ComponentPropsWithoutRef<'input'>;
 export type TextInputHandle = {
   checkValidity: () => boolean;
   getValue: () => string;
@@ -19,17 +19,17 @@ const emailPattern = /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$/;
 const TextInput = forwardRef<TextInputHandle, TextInputProps>(
   (
     {
-      placeholder = "",
-      type = "text",
-      value = "",
+      placeholder = '',
+      type = 'text',
+      value = '',
       required,
-      name = "This field",
+      name = 'This field',
     },
-    ref
+    ref,
   ) => {
     const [inputValue, setInputValue] = useState(`${value}`);
     const [hasError, setHasError] = useState(false);
-    const [errorText, setErrorText] = useState("");
+    const [errorText, setErrorText] = useState('');
     const [touched, setTouched] = useState(false);
 
     const inputRef = useRef(null);
@@ -39,7 +39,7 @@ const TextInput = forwardRef<TextInputHandle, TextInputProps>(
         setTouched(true);
         return handleValidity();
       },
-      getValue: () => inputValue || "",
+      getValue: () => inputValue || '',
     }));
 
     const handleValidity = useCallback(() => {
@@ -48,7 +48,7 @@ const TextInput = forwardRef<TextInputHandle, TextInputProps>(
         setErrorText(`${name} is required to proceed`);
         return false;
       } else if (
-        type === "email" &&
+        type === 'email' &&
         !new RegExp(emailPattern).test(inputValue)
       ) {
         setHasError(true);
@@ -81,7 +81,7 @@ const TextInput = forwardRef<TextInputHandle, TextInputProps>(
           type={type}
           placeholder={placeholder}
           className={`input h-8 text-sm md:h-12 md:text-base md:leading-6 input-bordered input-primary bg-input-bg w-full max-w-xs focus:outline-none ${
-            hasError ? "input-error" : ""
+            hasError ? 'input-error' : ''
           }`}
           value={inputValue}
           onChange={handleChange}
@@ -89,9 +89,9 @@ const TextInput = forwardRef<TextInputHandle, TextInputProps>(
         {errorElement}
       </div>
     );
-  }
+  },
 );
 
-TextInput.displayName = "TextInput";
+TextInput.displayName = 'TextInput';
 
 export default TextInput;

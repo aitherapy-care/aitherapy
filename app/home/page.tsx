@@ -5,6 +5,7 @@ import Image from 'next/image';
 import useChatStore from '@store';
 
 import { Input } from '@components/Chat';
+import Bubble from '@components/Chat/Bubble';
 
 import logo from '@/public/aitherapy-logo.svg';
 
@@ -24,25 +25,7 @@ const Home = () => {
   }, [getStarterMessage]);
 
   const mapMessagesToChat = () =>
-    messages.map(message => {
-      if (message.sender === 'user') {
-        return (
-          <div className="chat chat-end" key={message.text}>
-            <div className="chat-bubble chat-bubble-primary text-white">
-              {message.text}
-            </div>
-          </div>
-        );
-      } else {
-        return (
-          <div className="chat chat-start" key={message.text}>
-            <div className="chat-bubble chat-bubble-primary text-white">
-              {message.text}
-            </div>
-          </div>
-        );
-      }
-    });
+    messages.map(message => <Bubble message={message} key={message.text} />);
 
   return (
     <>

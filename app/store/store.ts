@@ -1,9 +1,5 @@
 import { create } from 'zustand';
-
-type Message = {
-  text: string;
-  sender: 'user' | 'gpt';
-};
+import { type Message } from '@aitherapy/types';
 
 type ChatState = {
   messages: Message[];
