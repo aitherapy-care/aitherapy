@@ -1,4 +1,4 @@
-import { useState, UIEvent } from 'react';
+import { UIEvent, useState } from 'react';
 
 const useShadowOnScroll = () => {
   const [scrollTop, setScrollTop] = useState(0);

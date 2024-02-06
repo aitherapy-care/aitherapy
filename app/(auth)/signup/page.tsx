@@ -1,11 +1,11 @@
 'use client';
 import { useEffect, useRef } from 'react';
 
-import { useSearchParams, useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 
 import {
-  signUpUserWithEmailAndPassword,
   onAuthStateChanged,
+  signUpUserWithEmailAndPassword,
 } from '@lib/firebase/auth';
 
 import TextInput, { TextInputHandle } from '@components/TextInput';
