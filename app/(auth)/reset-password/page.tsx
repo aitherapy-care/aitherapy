@@ -1,7 +1,7 @@
 "use client";
 import { useRef } from "react";
 
-import TextInput, { TextInputHandle } from "@/app/components/TextInput";
+import TextInput, { TextInputHandle } from "@components/TextInput";
 
 const ResetPassword = () => {
   const emailRef = useRef<TextInputHandle>(null);

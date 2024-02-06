@@ -9,7 +9,7 @@ import Bubble from '@components/Chat/Bubble';
 
 import logo from '@/public/aitherapy-logo.svg';
 
-import getStarterGPTMessage from '@/app/actions/gptActions/getStarterGPTMessage';
+import { getStarterGPTMessage } from '@actions/gptActions';
 
 const Home = () => {
   const messages = useChatStore(state => state.messages);

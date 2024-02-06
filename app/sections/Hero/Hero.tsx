@@ -1,16 +1,16 @@
-import { useRef } from "react";
+import { useRef } from 'react';
 
-import Image from "next/image";
-import { useRouter } from "next/navigation";
+import Image from 'next/image';
+import { useRouter } from 'next/navigation';
 
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faArrowRightLong } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faArrowRightLong } from '@fortawesome/free-solid-svg-icons';
 
-import TextInput, { TextInputHandle } from "@/app/components/TextInput";
+import TextInput, { TextInputHandle } from '@components/TextInput';
 
-import heroImage from "@/public/hero-image.svg";
-import secureIcon from "@/public/secure.svg";
-import verifiedIcon from "@/public/verified.svg";
+import heroImage from '@/public/hero-image.svg';
+import secureIcon from '@/public/secure.svg';
+import verifiedIcon from '@/public/verified.svg';
 
 const Hero = () => {
   const inputRef = useRef<TextInputHandle>(null);
