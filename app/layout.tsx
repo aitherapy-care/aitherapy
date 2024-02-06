@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
-import Head from 'next/head';
 import { Poppins } from 'next/font/google';
+import Head from 'next/head';
+
+import { config } from '@fortawesome/fontawesome-svg-core';
 
 import './globals.css';
 import '@fortawesome/fontawesome-svg-core/styles.css';
-import { config } from '@fortawesome/fontawesome-svg-core';
 
 config.autoAddCss = false;
 

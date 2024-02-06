@@ -1,7 +1,8 @@
-import * as Accordion from '@radix-ui/react-accordion';
 import Image from 'next/image';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+
 import { faMinus } from '@fortawesome/free-solid-svg-icons/faMinus';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import * as Accordion from '@radix-ui/react-accordion';
 
 import faqPlus from '@/public/faq-plus.svg';
 
