@@ -3,8 +3,8 @@ import { useRef } from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowRightLong } from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
 import TextInput, { TextInputHandle } from '@components/TextInput';
 

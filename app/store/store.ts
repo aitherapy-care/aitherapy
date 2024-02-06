@@ -1,5 +1,5 @@
-import { create } from 'zustand';
 import { type Message } from '@aitherapy/types';
+import { create } from 'zustand';
 
 type ChatState = {
   messages: Message[];

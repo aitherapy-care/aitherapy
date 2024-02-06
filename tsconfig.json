@@ -20,13 +20,13 @@
     ],
     "paths": {
       "@/*": ["./*"],
+      "@actions/*": ["./app/actions/*"],
+      "@aitherapy/types": ["./app/lib/types.ts"],
       "@app/*": ["./app/*"],
-      "@lib/*": ["./app/lib/*"],
       "@components/*": ["./app/components/*"],
       "@hooks/*": ["./app/hooks/*"],
-      "@actions/*": ["./app/actions/*"],
-      "@store": ["./app/store/index.ts"],
-      "@aitherapy/types": ["./app/lib/types.ts"]
+      "@lib/*": ["./app/lib/*"],
+      "@store": ["./app/store/index.ts"]
     }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],

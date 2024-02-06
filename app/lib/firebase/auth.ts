@@ -1,9 +1,9 @@
 import {
+  createUserWithEmailAndPassword,
+  NextOrObserver,
+  onAuthStateChanged as _onAuthStateChanged,
   signInWithEmailAndPassword,
   signOut,
-  createUserWithEmailAndPassword,
-  onAuthStateChanged as _onAuthStateChanged,
-  NextOrObserver,
   User,
 } from "firebase/auth";
 

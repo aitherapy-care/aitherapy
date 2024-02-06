@@ -2,9 +2,9 @@ import { useRef } from 'react';
 
 import Image from 'next/image';
 
-import sendMessageToGPT from '@actions/gptActions/sendMessageToGPT';
-
 import useChatStore from '@store';
+
+import { sendMessageToGPT } from '@actions/gptActions';
 
 import sendIcon from '@/public/home/send-chat.svg';
 

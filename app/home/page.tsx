@@ -1,15 +1,16 @@
 'use client';
 import { useCallback, useEffect } from 'react';
+
 import Image from 'next/image';
 
 import useChatStore from '@store';
+
+import { getStarterGPTMessage } from '@actions/gptActions';
 
 import { Input } from '@components/Chat';
 import Bubble from '@components/Chat/Bubble';
 
 import logo from '@/public/aitherapy-logo.svg';
-
-import { getStarterGPTMessage } from '@actions/gptActions';
 
 const Home = () => {
   const messages = useChatStore(state => state.messages);

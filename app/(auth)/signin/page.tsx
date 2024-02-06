@@ -1,12 +1,12 @@
 "use client";
 import { useEffect, useRef } from "react";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 
-import Link from "next/link";
+import { onAuthStateChanged, signInUserWithEmailAndPassword } from '@lib/firebase/auth';
 
 import TextInput, { TextInputHandle } from "@components/TextInput";
-import { onAuthStateChanged, signInUserWithEmailAndPassword } from '@lib/firebase/auth';
 
 const Signin = () => {
   const emailRef = useRef<TextInputHandle>(null);
