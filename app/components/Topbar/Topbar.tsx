@@ -6,7 +6,7 @@ import HamburgerMenu from '../HamburgerMenu';
 import logo from '@/public/aitherapy-logo.svg';
 
 interface TopbarProps {
-  boxShadow: string;
+  boxShadow?: string;
 }
 
 const Topbar = ({ boxShadow }: TopbarProps) => {

@@ -1,8 +1,8 @@
 'use client';
+import Footer from './components/Footer';
 import Topbar from './components/Topbar';
 import useShadowOnScroll from './hooks/useShadowOnScroll';
 import FAQ from './sections/FAQ';
-import Footer from './sections/Footer';
 import Hero from './sections/Hero';
 import Info from './sections/Info';
 // import Pricing from './sections/Pricing';

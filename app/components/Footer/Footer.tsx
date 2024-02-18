@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 
 import logoLight from '@/public/aitherapy-logo-light.svg';
 import instagramIcon from '@/public/instagram-icon.svg';
@@ -21,9 +22,9 @@ const Footer = () => {
         <div className="flex w-full justify-between">
           <a
             className="text-base text-white no-underline md:text-[18px] md:leading-6"
-            href="mailto:support@aitherapy.com"
+            href="mailto:info@aitherapy.com"
           >
-            support@aitherapy.com
+            info@aitherapy.com
           </a>
           <div className="flex items-center gap-10 md:gap-20">
             <a href="https://www.instagram.com/aitherapy_/" target="_blank">
@@ -54,20 +55,20 @@ const Footer = () => {
           </span>
         </span>
         <div className="flex items-center justify-center gap-2">
-          <a
-            href="#"
+          <Link
+            href="/privacy-policy"
             aria-label="Visit aitherapy on Instagram"
             className="mr-5 text-xs text-white no-underline transition-all sm:text-sm md:mr-10 md:text-base md:leading-6 lg:hover:underline"
           >
             Privacy Policy
-          </a>
-          <a
-            href="#"
+          </Link>
+          <Link
+            href="/terms-and-conditions"
             aria-label="Visit aitherapy on LinkedIn"
             className="text-xs text-white no-underline transition-all sm:text-sm md:text-base md:leading-6 lg:hover:underline"
           >
-            User Agreement
-          </a>
+            Terms and Conditions
+          </Link>
         </div>
       </div>
     </section>

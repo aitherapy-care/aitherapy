@@ -4,7 +4,6 @@ type ShadowType = 'top' | 'bottom';
 
 const useShadowOnScroll = (type: ShadowType = 'bottom') => {
   const [scrollTop, setScrollTop] = useState(0);
-  console.log('hello')
 
   const onScrollHandler = (event: UIEvent<HTMLDivElement>) => {
     setScrollTop((event.target as HTMLElement).scrollTop);
