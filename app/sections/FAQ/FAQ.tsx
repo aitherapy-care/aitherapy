@@ -65,18 +65,12 @@ const FAQ = () => {
           </Accordion.Header>
           <Accordion.Content className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8">
             AI Therapy is here to offer a safe space where you can talk about
-            your feelings without judgment. Think of me as a listening ear,
+            your feelings without judgement. Think of me as a listening ear,
             ready to understand and support you. While I&apos;m not a
             replacement for a human therapist, I&apos;m here to offer guidance,
             help you understand your emotions, and suggest ways to cope.
             Remember, it&apos;s a conversation between us, and I&apos;m here to
-            help in any way I can. AI Therapy is here to offer a safe space
-            where you can talk about your feelings without judgment. Think of me
-            as a listening ear, ready to understand and support you. While
-            I&apos;m not a replacement for a human therapist, I&apos;m here to
-            offer guidance, help you understand your emotions, and suggest ways
-            to cope. Remember, it&apos;s a conversation between us, and I&apos;m
-            here to help in any way I can.
+            help in any way I can.
           </Accordion.Content>
           <hr className="group-data-[state=open]:mt-8" />
         </Accordion.Item>
