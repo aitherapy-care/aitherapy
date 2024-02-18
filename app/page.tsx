@@ -9,11 +9,12 @@ import Info from './sections/Info';
 import UserReviews from './sections/UserReviews';
 
 const LandingPage = () => {
-  const { onScrollHandler, boxShadow } = useShadowOnScroll();
+  const { onScrollHandler, boxShadow } = useShadowOnScroll('bottom');
 
+  // TODO: onScrollHandler not working
   return (
     <div
-      className="max-w-screen h-screen overflow-x-hidden overflow-y-scroll scroll-smooth"
+      className="max-w-screen overflow-y-scroll scroll-smooth"
       onScroll={onScrollHandler}
     >
       <Topbar boxShadow={boxShadow} />

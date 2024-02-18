@@ -14,13 +14,14 @@ const Input = (props: InputProps) => {
   const formRef = useRef<HTMLFormElement>(null);
   const messageAreaRef = useRef<HTMLTextAreaElement>(null);
 
-  const addGptMessage = useChatStore(state => state.addGptMessage);
-  const addUserMessage = useChatStore(state => state.addUserMessage);
+  const addUserMessageToStore = useChatStore(state => state.addUserMessage);
+  const addPendingGptMessageToStore = useChatStore(state => state.addPendingGptMessage);
+  const setGptMessageText = useChatStore(state => state.setGptMessageText);
 
   const handleInput = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
     event.currentTarget.style.height = '1px';
     event.currentTarget.style.height =
-      16 + event.currentTarget.scrollHeight + 'px';
+      18 + event.currentTarget.scrollHeight + 'px';
   };
 
   const handleKeydown = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
@@ -36,22 +37,27 @@ const Input = (props: InputProps) => {
   ) => {
     event.preventDefault();
 
-    if (!messageAreaRef.current || !messageAreaRef.current.value) {
+    const submitValue = messageAreaRef.current?.value;
+
+    if (!submitValue) {
       return;
     }
 
-    addUserMessage(messageAreaRef.current.value);
-    const gptResponse = await sendMessageToGPT(messageAreaRef.current.value);
-
+    addUserMessageToStore(submitValue);
     messageAreaRef.current.value = '';
-    addGptMessage(gptResponse);
+    // Fix textarea size remaining the same after submit
+    messageAreaRef.current.style.height = '64px';
+    addPendingGptMessageToStore();
+
+    const gptResponse = await sendMessageToGPT(submitValue);
+    setGptMessageText(gptResponse);
   };
 
   return (
     <form
       ref={formRef}
       onSubmit={handleMessageSubmit}
-      className="absolute bottom-16 left-1/2 w-[64vw] -translate-x-1/2"
+      className="w-[80vw] sm:w-[64vw]"
     >
       <div className="relative h-full w-full">
         <textarea
@@ -60,14 +66,14 @@ const Input = (props: InputProps) => {
           onChange={handleInput}
           onKeyDown={handleKeydown}
           placeholder="Message aitherapy..."
-          className="textarea relative h-16 w-full resize-none border-chat-border pr-20 text-[1rem] !outline-0 focus:border-primary focus:outline-none focus:!outline-0"
+          className="textarea relative h-16 max-h-28 md:max-h-32 lg:max-h-48 w-full resize-none border-chat-border pr-16 lg:pr-20 text-sm lg:text-base !outline-0 focus:border-primary focus:outline-none focus:!outline-0"
           {...props}
         ></textarea>
         <button
-          className="btn btn-circle btn-ghost absolute bottom-2 right-6 pl-1 hover:bg-slate-100"
+          className="btn btn-circle btn-ghost absolute bottom-2 right-2 lg:right-6 pl-1 hover:bg-slate-100"
           type="submit"
         >
-          <Image src={sendIcon} alt="Send your message to aitherapy" />
+          <Image src={sendIcon} className='w-[18px] h-[21px] md:w-6 md:h-[27px]' alt="Send your message to aitherapy" />
         </button>
       </div>
     </form>

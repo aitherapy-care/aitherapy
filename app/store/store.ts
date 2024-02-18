@@ -7,7 +7,8 @@ type ChatState = {
 
 type ChatActions = {
   addUserMessage: (message: string) => void;
-  addGptMessage: (message: string) => void;
+  addPendingGptMessage: () => void;
+  setGptMessageText: (text: string) => void;
 };
 
 const useChatStore = create<ChatState & ChatActions>(set => ({
@@ -16,9 +17,16 @@ const useChatStore = create<ChatState & ChatActions>(set => ({
     set(state => ({
       messages: [...state.messages, { text: message, sender: 'user' }],
     })),
-  addGptMessage: message =>
+  addPendingGptMessage: () =>
     set(state => ({
-      messages: [...state.messages, { text: message, sender: 'gpt' }],
+      messages: [...state.messages, { isPending: true, sender: 'gpt' }],
+    })),
+  setGptMessageText: (text: string) =>
+    set(state => ({
+      messages: [
+        ...state.messages.slice(0, -1),
+        { isPending: false, text, sender: 'gpt' },
+      ],
     })),
 }));
 

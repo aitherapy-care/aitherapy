@@ -1,5 +1,5 @@
 'use client';
-import { useCallback, useEffect } from 'react';
+import React, { useCallback, useEffect } from 'react';
 
 import Image from 'next/image';
 
@@ -14,19 +14,23 @@ import logo from '@/public/aitherapy-logo.svg';
 
 const Home = () => {
   const messages = useChatStore(state => state.messages);
-  const addGptMessage = useChatStore(state => state.addGptMessage);
+  const addPendingGptMessageToStore = useChatStore(state => state.addPendingGptMessage);
+  const setGptMessageText = useChatStore(state => state.setGptMessageText);
 
   const getStarterMessage = useCallback(async () => {
+    addPendingGptMessageToStore();
     const response = await getStarterGPTMessage();
-    addGptMessage(response);
-  }, [addGptMessage]);
+    setGptMessageText(response);
+  }, [addPendingGptMessageToStore, setGptMessageText]);
 
   useEffect(() => {
     getStarterMessage();
   }, [getStarterMessage]);
 
   const mapMessagesToChat = () =>
-    messages.map(message => <Bubble message={message} key={message.text} />);
+    React.Children.toArray(
+      messages.map(message => <Bubble message={message} />),
+    );
 
   return (
     <>
@@ -39,9 +43,13 @@ const Home = () => {
           </span>
         </div>
       </header>
-      <main className="relative h-screen w-screen overflow-y-scroll bg-light-base px-12 pt-36">
-        {mapMessagesToChat()}
-        <Input />
+      <main className="flex h-screen w-screen flex-col bg-light-base">
+        <div className="flex h-full w-full flex-col items-stretch overflow-x-hidden overflow-y-scroll px-6 lg:px-12 pb-4 pt-24">
+          {mapMessagesToChat()}
+        </div>
+        <div className="flex w-screen items-center justify-center py-8">
+          <Input />
+        </div>
       </main>
     </>
   );

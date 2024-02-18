@@ -1,4 +1,5 @@
 export type Message = {
-  text: string;
+  text?: string;
   sender: 'user' | 'gpt';
+  isPending?: boolean;
 };

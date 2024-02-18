@@ -6,7 +6,7 @@ type BubbleProps = React.ComponentPropsWithoutRef<'div'> & {
 };
 
 const Bubble = ({
-  message: { sender, text },
+  message: { sender, text, isPending },
   bubbleClasses,
   className,
   ...otherProps
@@ -17,9 +17,19 @@ const Bubble = ({
 
   const bubbleClassname = `chat-bubble ${
     sender === 'user'
-      ? 'chat-bubble-primary text-white'
+      ? 'chat-bubble-white text-black'
       : 'chat-bubble-primary text-white'
-  } ${bubbleClasses}`;
+  } ${bubbleClasses} text-sm lg:text-base max-w-[60vw] lg:max-w-[40vw]`;
+
+  if (isPending) {
+    return (
+      <div className={chatClassname} {...otherProps}>
+        <div className={bubbleClassname}>
+          <span className="loading loading-dots loading-md"></span>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className={chatClassname} {...otherProps}>
