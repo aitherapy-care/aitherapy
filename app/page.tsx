@@ -14,7 +14,7 @@ const LandingPage = () => {
   // TODO: onScrollHandler not working
   return (
     <div
-      className="max-w-screen overflow-y-scroll scroll-smooth"
+      className="max-w-screen scroll-smooth"
       onScroll={onScrollHandler}
     >
       <Topbar boxShadow={boxShadow} />

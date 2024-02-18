@@ -48,7 +48,7 @@ const Input = (props: InputProps) => {
     // Fix textarea size remaining the same after submit
     messageAreaRef.current.style.height = '64px';
     addPendingGptMessageToStore();
-
+    
     const gptResponse = await sendMessageToGPT(submitValue);
     setGptMessageText(gptResponse);
   };

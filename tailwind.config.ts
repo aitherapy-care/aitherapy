@@ -15,6 +15,7 @@ const config: Config = {
       colors: {
         primary: '#3664FD',
         'primary-light': '#E6EFFF',
+        'chat-border': '#A3C6FF',
         'light-base': '#F4F6FC',
         'input-bg': '#4F80FB08',
         'infobox-bg': '#547BFD1A',
@@ -23,7 +24,6 @@ const config: Config = {
         'light-text': '#706E81',
         card: '#F7F7F7',
         'gray-link': '#B3B3B3',
-        'chat-border': '#E1E6EF',
       },
       padding: {
         'global-x-sm': '2rem',

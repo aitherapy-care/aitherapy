@@ -1,5 +1,5 @@
 'use client';
-import React, { useCallback, useEffect } from 'react';
+import React, { useCallback, useEffect, useRef } from 'react';
 
 import Image from 'next/image';
 
@@ -13,8 +13,12 @@ import Bubble from '@components/Chat/Bubble';
 import logo from '@/public/aitherapy-logo.svg';
 
 const Home = () => {
+  const messageContainerRef = useRef<HTMLDivElement>(null);
+
   const messages = useChatStore(state => state.messages);
-  const addPendingGptMessageToStore = useChatStore(state => state.addPendingGptMessage);
+  const addPendingGptMessageToStore = useChatStore(
+    state => state.addPendingGptMessage,
+  );
   const setGptMessageText = useChatStore(state => state.setGptMessageText);
 
   const getStarterMessage = useCallback(async () => {
@@ -27,10 +31,23 @@ const Home = () => {
     getStarterMessage();
   }, [getStarterMessage]);
 
+  useEffect(() => {
+    scrollToBottom();
+  });
+
   const mapMessagesToChat = () =>
     React.Children.toArray(
       messages.map(message => <Bubble message={message} />),
     );
+
+  const scrollToBottom = () => {
+    if (!messageContainerRef.current) {
+      return;
+    }
+
+    messageContainerRef.current.scrollTop =
+      messageContainerRef.current.scrollHeight;
+  };
 
   return (
     <>
@@ -44,7 +61,10 @@ const Home = () => {
         </div>
       </header>
       <main className="flex h-screen w-screen flex-col bg-light-base">
-        <div className="flex h-full w-full flex-col items-stretch overflow-x-hidden overflow-y-scroll px-6 lg:px-12 pb-4 pt-24">
+        <div
+          ref={messageContainerRef}
+          className="flex h-full w-full flex-col items-stretch overflow-x-hidden overflow-y-scroll px-6 pb-4 pt-24 lg:px-12"
+        >
           {mapMessagesToChat()}
         </div>
         <div className="flex w-screen items-center justify-center py-8">

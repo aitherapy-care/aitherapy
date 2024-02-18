@@ -15,11 +15,11 @@ const Bubble = ({
     sender === 'user' ? 'chat-end' : 'chat-start'
   } ${className}`;
 
-  const bubbleClassname = `chat-bubble ${
+  const bubbleClassname = `chat-bubble before:content-none !rounded-2xl ${
     sender === 'user'
-      ? 'chat-bubble-white text-black'
+      ? 'text-black bg-white border-[1px] border-chat-border'
       : 'chat-bubble-primary text-white'
-  } ${bubbleClasses} text-sm lg:text-base max-w-[60vw] lg:max-w-[40vw]`;
+  } ${bubbleClasses} text-sm lg:text-base max-w-[60vw] lg:max-w-[40vw] break-words`;
 
   if (isPending) {
     return (
