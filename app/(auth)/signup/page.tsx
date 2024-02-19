@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useRef } from 'react';
 
+import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 
 import {
@@ -73,9 +74,23 @@ const Signup = () => {
           type="password"
           required
         />
-        <button className="btn btn-primary text-white" aria-label="Sign Up">
+        <button
+          className="btn btn-primary mb-5 text-white"
+          aria-label="Sign Up"
+        >
           Sign Up
         </button>
+        <p className="max-w-64 text-xs text-slate-400">
+          By signing up, you agree to the aitherapy&apos;s{' '}
+          <Link href="/terms-and-conditions" className="underline">
+            Terms and Conditions
+          </Link>{' '}
+          and{' '}
+          <Link href="/privacy-policy" className="underline">
+            Privacy Policy
+          </Link>
+          .
+        </p>
       </form>
     </>
   );
