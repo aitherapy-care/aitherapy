@@ -10,6 +10,8 @@ import { getStarterGPTMessage } from '@actions/gptActions';
 import { Input } from '@components/Chat';
 import Bubble from '@components/Chat/Bubble';
 
+import { freeBetaTooltipText } from './config';
+
 import logo from '@/public/aitherapy-logo.svg';
 
 const Home = () => {
@@ -51,13 +53,26 @@ const Home = () => {
 
   return (
     <>
-      <header className="fixed top-0 z-10 w-screen bg-white px-16 shadow-sm">
-        <div className="flex flex-1 items-center justify-start gap-2 py-4">
-          <Image src={logo} width={24} height={24} alt="aitherapy logo" />
-          <span className="text-sm font-bold md:text-xl">
-            <span className="text-primary">ai</span>
-            <span>therapy</span>
-          </span>
+      <header className="fixed top-0 z-10 w-screen bg-white px-4 shadow-sm md:px-16">
+        <div className="flex flex-1 items-center justify-between py-4">
+          <div className="flex items-center gap-2">
+            <Image src={logo} width={24} height={24} alt="aitherapy logo" />
+            <span className="text-sm font-bold md:text-xl">
+              <span className="text-primary">ai</span>
+              <span>therapy</span>
+            </span>
+          </div>
+          <div
+            className="tooltip tooltip-bottom tooltip-primary text-wrap break-words rounded-full before:max-w-52"
+            data-tip={freeBetaTooltipText}
+          >
+            <div className="border-gray-light rounded-full border-[1px] bg-light-base px-4 py-2 text-sm font-semibold md:px-8 md:text-lg">
+              Free{' '}
+              <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+                Beta
+              </span>
+            </div>
+          </div>
         </div>
       </header>
       <main className="flex h-screen w-screen flex-col bg-light-base">
