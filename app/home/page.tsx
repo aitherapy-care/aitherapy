@@ -1,19 +1,11 @@
 'use client';
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 
 import { onAuthStateChanged } from '@lib/firebase/auth';
 
-import useChatStore from '@store';
-
-import { getStarterGPTMessage } from '@actions/gptActions';
-
-import { Input } from '@components/Chat';
-import Bubble from '@components/Chat/Bubble';
-
-// import { freeBetaTooltipText } from './config';
 import logo from '@/public/aitherapy-logo.svg';
 
 const Home = () => {
@@ -29,42 +21,6 @@ const Home = () => {
       setAuthPending(false);
     });
   }, [router]);
-
-  const messageContainerRef = useRef<HTMLDivElement>(null);
-
-  const messages = useChatStore(state => state.messages);
-  const addPendingGptMessageToStore = useChatStore(
-    state => state.addPendingGptMessage,
-  );
-  const setGptMessageText = useChatStore(state => state.setGptMessageText);
-
-  const getStarterMessage = useCallback(async () => {
-    addPendingGptMessageToStore();
-    const response = await getStarterGPTMessage();
-    setGptMessageText(response);
-  }, [addPendingGptMessageToStore, setGptMessageText]);
-
-  useEffect(() => {
-    getStarterMessage();
-  }, [getStarterMessage]);
-
-  useEffect(() => {
-    scrollToBottom();
-  });
-
-  const mapMessagesToChat = () =>
-    React.Children.toArray(
-      messages.map(message => <Bubble message={message} />),
-    );
-
-  const scrollToBottom = () => {
-    if (!messageContainerRef.current) {
-      return;
-    }
-
-    messageContainerRef.current.scrollTop =
-      messageContainerRef.current.scrollHeight;
-  };
 
   if (authPending) {
     return (
@@ -85,29 +41,20 @@ const Home = () => {
               <span>therapy</span>
             </span>
           </div>
-          {/* <div
-            className="tooltip tooltip-bottom tooltip-primary text-wrap break-words rounded-full before:max-w-52"
-            data-tip={freeBetaTooltipText}
-          > */}
-          <div className="border-gray-light rounded-full border-[1px] bg-light-base px-4 py-2 text-sm font-semibold md:px-8 md:text-lg">
+          <div className="rounded-full border-[1px] border-gray-light bg-light-base px-4 py-2 text-sm font-semibold md:px-8 md:text-lg">
             Free{' '}
             <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
               Beta
             </span>
           </div>
-          {/* </div> */}
         </div>
       </header>
       <main className="flex h-screen w-screen flex-col bg-light-base">
-        <div
-          ref={messageContainerRef}
-          className="flex h-full w-full flex-col items-stretch overflow-x-hidden overflow-y-scroll px-6 pb-4 pt-24 lg:px-12"
-        >
-          {mapMessagesToChat()}
-        </div>
-        <div className="flex w-screen items-center justify-center py-8">
-          <Input />
-        </div>
+        <iframe
+          src="https://interfaces.zapier.com/embed/chatbot/clt0gjjo0001713fn6tjm5og1"
+          className="mt-6 max-h-full max-w-full"
+          allow="clipboard-write *"
+        ></iframe>
       </main>
     </>
   );

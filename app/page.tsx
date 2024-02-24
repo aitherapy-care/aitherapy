@@ -11,7 +11,6 @@ import useShadowOnScroll from './hooks/useShadowOnScroll';
 import FAQ from './sections/FAQ';
 import Hero from './sections/Hero';
 import Info from './sections/Info';
-// import Pricing from './sections/Pricing';
 import UserReviews from './sections/UserReviews';
 
 const LandingPage = () => {
@@ -34,7 +33,6 @@ const LandingPage = () => {
       <Hero />
       <Info />
       <UserReviews />
-      {/* <Pricing /> */}
       <FAQ />
       <Footer />
     </div>
