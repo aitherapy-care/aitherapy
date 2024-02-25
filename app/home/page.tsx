@@ -31,7 +31,7 @@ const Home = () => {
   }
 
   return (
-    <>
+    <main className="h-screen w-screen overflow-hidden bg-light-base">
       <header className="fixed top-0 z-10 w-screen bg-white px-4 shadow-sm md:px-16">
         <div className="flex flex-1 items-center justify-between py-4">
           <div className="flex items-center gap-2">
@@ -49,14 +49,13 @@ const Home = () => {
           </div>
         </div>
       </header>
-      <main className="flex h-screen w-screen flex-col bg-light-base">
-        <iframe
-          src="https://interfaces.zapier.com/embed/chatbot/clt0gjjo0001713fn6tjm5og1"
-          className="mt-6 max-h-full max-w-full"
-          allow="clipboard-write *"
-        ></iframe>
-      </main>
-    </>
+      <iframe
+        src="https://interfaces.zapier.com/embed/chatbot/clt0gjjo0001713fn6tjm5og1"
+        allow="clipboard-write *"
+        className="mt-[10vh] h-svh w-screen lg:mt-[60vh]"
+        width="100%"
+      ></iframe>
+    </main>
   );
 };
 
