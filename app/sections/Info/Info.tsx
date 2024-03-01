@@ -5,7 +5,7 @@ import phoneImage from '@/public/info-phone.svg';
 
 const Info = () => {
   return (
-    <section className="relative flex h-screen flex-col-reverse items-center gap-8 bg-primary px-4 py-8 md:py-16 sm:px-global-x-sm lg:my-[5rem] lg:h-[30rem] lg:flex-row lg:gap-[5rem] lg:px-global-x-lg lg:py-8 2xl:px-global-x-xl">
+    <section className="relative flex h-full flex-col-reverse items-center gap-8 bg-primary px-4 py-2 pt-[640px] md:py-16 md:pt-[640px] sm:px-global-x-sm lg:my-[5rem] lg:h-[30rem] lg:flex-row lg:gap-[5rem] lg:px-global-x-lg lg:py-8 2xl:px-global-x-xl">
       <ul className="timeline timeline-vertical text-white [&>li]:mb-4 [&>li]:flex">
         <li>
           <div className="timeline-middle mr-5">
@@ -50,7 +50,7 @@ const Info = () => {
         className="absolute -top-8 sm:-top-16 lg:top-auto lg:bottom-0 lg:left-[55vw]"
         quality={100}
         width={300}
-        height={300}
+        height={450}
       />
       <Image
         src={bgImage}
