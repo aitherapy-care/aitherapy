@@ -3,7 +3,7 @@ import Link from 'next/link';
 
 import logoLight from '@/public/aitherapy-logo-light.svg';
 import instagramIcon from '@/public/instagram-icon.svg';
-import linkedinIcon from '@/public/linkedin-icon.svg';
+import twitterIcon from '@/public/twitter-icon.svg';
 
 const Footer = () => {
   return (
@@ -34,11 +34,11 @@ const Footer = () => {
                 className="h-5 w-5 md:h-6 md:w-6"
               />
             </a>
-            <a href="#" target="_blank">
+            <a href="https://twitter.com/AITherapy_" target="_blank">
               <Image
-                src={linkedinIcon}
+                src={twitterIcon}
                 alt=""
-                className="h-5 w-5 md:h-6 md:w-6"
+                className="h-5 w-5 md:h-6 md:w-6 filter invert"
               />
             </a>
           </div>

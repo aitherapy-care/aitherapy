@@ -16,13 +16,13 @@ import UserReviews from './sections/UserReviews';
 const LandingPage = () => {
   const router = useRouter();
 
-  useEffect(() => {
-    onAuthStateChanged(user => {
-      if (user) {
-        router.push('/home');
-      }
-    });
-  }, [router]);
+  // useEffect(() => {
+  //   onAuthStateChanged(user => {
+  //     if (user) {
+  //       router.push('/home');
+  //     }
+  //   });
+  // }, [router]);
 
   const { onScrollHandler, boxShadow } = useShadowOnScroll('bottom');
 

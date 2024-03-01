@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Poppins } from 'next/font/google';
 import Head from 'next/head';
+import Script from 'next/script';
 
 import { config } from '@fortawesome/fontawesome-svg-core';
 
@@ -50,6 +51,16 @@ export default function RootLayout({
         <meta name="msapplication-TileColor" content="#da532c" />
         <meta name="theme-color" content="#ffffff" />
       </Head>
+      <Script src="https://www.googletagmanager.com/gtag/js?id=G-K77S6ZNEBK" />
+      <Script id="google-analytics">
+        {`
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+
+          gtag('config', 'G-K77S6ZNEBK');
+        `}
+      </Script>
       <body className={`${poppins.variable} font-sans`}>{children}</body>
     </html>
   );
