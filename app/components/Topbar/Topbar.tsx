@@ -12,16 +12,16 @@ interface TopbarProps {
 const Topbar = ({ boxShadow }: TopbarProps) => {
   return (
     <header
-      className="drawer drawer-end fixed top-0 z-10 flex w-screen items-center justify-between bg-white px-4 pb-2 pt-8 sm:px-global-x-sm lg:px-global-x-lg 2xl:px-global-x-xl"
+      className="drawer drawer-end fixed top-0 z-10 flex w-screen items-center justify-between bg-white p-4 sm:px-global-x-sm lg:px-global-x-lg 2xl:px-global-x-xl"
       style={{ boxShadow }}
     >
-      <a className="flex flex-1 items-center justify-start gap-2 sm:gap-4" href='/'>
+      <Link className="flex flex-1 items-center justify-start gap-2 sm:gap-4" href='/'>
         <Image src={logo} alt="aitherapy logo" />
         <span className="text-2xl font-bold sm:leading-10 md:text-[2rem] md:leading-[5.5rem]">
           <span className="text-primary">ai</span>
           <span>therapy</span>
         </span>
-      </a>
+      </Link>
       <div className="hidden items-center justify-end gap-4 md:flex">
         <Link
           href="/signin"

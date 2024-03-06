@@ -75,7 +75,7 @@ const TextInput = forwardRef<TextInputHandle, TextInputProps>(
     );
 
     return (
-      <div>
+      <div className='w-full'>
         <input
           ref={inputRef}
           type={type}

@@ -55,7 +55,7 @@ const Signin = () => {
           Welcome back.
         </h2>
       </div>
-      <form className="flex flex-col gap-3" onSubmit={handleSubmit}>
+      <form className="flex flex-col gap-3 w-80" onSubmit={handleSubmit}>
         <TextInput
           ref={emailRef}
           placeholder="Your Email Address"

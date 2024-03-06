@@ -47,10 +47,10 @@ const Info = () => {
       <Image
         src={phoneImage}
         alt="aitherapy communicating with a user on their phone"
-        className="absolute -top-8 sm:-top-16 lg:top-auto lg:bottom-0 lg:left-[55vw]"
+        className="absolute -top-8 sm:-top-10 lg:top-auto lg:bottom-0 lg:left-[55vw]"
         quality={100}
         width={300}
-        height={450}
+        height={400}
       />
       <Image
         src={bgImage}

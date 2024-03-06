@@ -38,9 +38,10 @@ const Hero = () => {
           <p className="text-base leading-[4rem] md:text-[1.5rem]">
             Create a free account today.
           </p>
-          <form className="flex h-16 gap-3" onSubmit={handleCTASubmit}>
+          <form className="flex h-16 gap-3 w-80" onSubmit={handleCTASubmit}>
             <TextInput
               type="email"
+              className='min-w-80'
               required
               placeholder="Your Email Address"
               name="Email address"
