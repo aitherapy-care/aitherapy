@@ -6,8 +6,9 @@ import {
   signOut,
   User,
 } from 'firebase/auth';
+import { doc, setDoc } from 'firebase/firestore';
 
-import { auth } from './firebase';
+import { auth, db } from './firebase';
 
 export function onAuthStateChanged(cb: NextOrObserver<User>) {
   return _onAuthStateChanged(auth, cb);
@@ -19,6 +20,11 @@ export async function signUpUserWithEmailAndPassword(
 ) {
   try {
     await createUserWithEmailAndPassword(auth, email, password);
+    await setDoc(doc(db, "users", email), {
+      email,
+      signupDate: Date.now(),
+      lastLogin: Date.now(),
+    });
   } catch (error) {
     console.error('Error creating user with email and password', error);
   }
@@ -30,6 +36,10 @@ export async function signInUserWithEmailAndPassword(
 ) {
   try {
     await signInWithEmailAndPassword(auth, email, password);
+    const userRef = doc(db, "users", email);
+    setDoc(userRef, {
+      lastLogin: Date.now(),
+    }, { merge: true });
   } catch (error) {
     console.error('Error signing in with email and password', error);
   }
