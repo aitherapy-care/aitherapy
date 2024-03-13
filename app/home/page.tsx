@@ -75,7 +75,7 @@ const Home = () => {
           therapy!
         </motion.span>
         <motion.span
-          className="text-2xl font-bold sm:leading-10 md:text-[2rem] md:leading-[5.5rem]"
+          className="text-sm leading-10 md:text-[1.5rem] md:leading-[5.5rem]"
           initial={{ opacity: 0, y: 100 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1 }}
