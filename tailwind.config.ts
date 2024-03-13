@@ -35,6 +35,7 @@ const config: Config = {
       },
       backgroundImage: {
         'auth-decoration': "url('/auth-decoration.svg')",
+        'welcome-bg': "url('/welcome-bg.svg')",
       },
       keyframes: {
         slideDown: {

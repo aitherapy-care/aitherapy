@@ -2,6 +2,7 @@
 import { useEffect } from 'react';
 
 import { useRouter } from 'next/navigation';
+import { useCookies } from 'next-client-cookies';
 
 import { onAuthStateChanged } from '@lib/firebase/auth';
 
@@ -16,13 +17,19 @@ import UserReviews from './sections/UserReviews';
 const LandingPage = () => {
   const router = useRouter();
 
+  const cookies = useCookies();
+
   useEffect(() => {
     onAuthStateChanged(user => {
       if (user) {
         router.push('/home');
+        cookies.set('ait_authenticated', new Date().toISOString(), {
+          sameSite: "Lax",
+          secure: true,
+        });
       }
     });
-  }, [router]);
+  }, [cookies, router]);
 
   const { onScrollHandler, boxShadow } = useShadowOnScroll('bottom');
 
