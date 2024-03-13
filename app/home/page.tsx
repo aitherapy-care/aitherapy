@@ -10,6 +10,7 @@ import { motion } from 'framer-motion';
 import { onAuthStateChanged } from '@lib/firebase/auth';
 
 import logo from '@/public/aitherapy-logo.svg';
+import welcomeBg from '@/public/welcome-bg.svg';
 
 const Home = () => {
   const [authPending, setAuthPending] = useState(false);
@@ -61,10 +62,11 @@ const Home = () => {
         </div>
       </header>
       <motion.div
-        className="absolute left-0 top-0 flex h-svh w-screen flex-col items-center z-50 justify-center bg-white bg-welcome-bg bg-cover bg-center"
+        className="absolute left-0 top-0 flex h-svh w-screen flex-col items-center z-50 bg-white justify-center"
         animate={{ opacity: 0, transitionEnd: { display: 'none' } }}
         transition={{ delay: 3, duration: 1.5 }}
       >
+        <Image src={welcomeBg} fill objectFit='cover' objectPosition='center' alt="background image" />
         <motion.span
           className="text-2xl font-bold sm:leading-10 md:text-[2rem] md:leading-[5.5rem]"
           initial={{ opacity: 0, y: -50 }}
