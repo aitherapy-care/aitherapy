@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react';
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import { useCookies } from 'next-client-cookies';
 
 import {
   onAuthStateChanged,
@@ -17,13 +18,19 @@ const Signin = () => {
 
   const router = useRouter();
 
+  const cookies = useCookies();
+
   useEffect(() => {
     onAuthStateChanged(user => {
       if (user) {
         router.push('/home');
+        cookies.set('ait_authenticated', new Date().toISOString(), {
+          sameSite: "Lax",
+          secure: true,
+        });
       }
     });
-  }, [router]);
+  }, [cookies, router]);
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
