@@ -66,7 +66,7 @@ const Home = () => {
         animate={{ opacity: 0, transitionEnd: { display: 'none' } }}
         transition={{ delay: 3, duration: 1.5 }}
       >
-        <Image src={welcomeBg} fill objectFit='cover' objectPosition='center' alt="background image" />
+        <Image src={welcomeBg} fill alt="background image" className='object-center object-cover' />
         <motion.span
           className="text-2xl font-bold sm:leading-10 md:text-[2rem] md:leading-[5.5rem]"
           initial={{ opacity: 0, y: -50 }}

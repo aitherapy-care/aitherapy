@@ -15,23 +15,21 @@ const Subscribe = () => {
 
   const cookies = useCookies();
 
-  useEffect(() => {
-    if (cookies.get('ait_authenticated')) {
-      return;
-    }
-    router.push('/signin');
-  }, [cookies, router]);
+  // useEffect(() => {
+  //   if (cookies.get('ait_authenticated')) {
+  //     return;
+  //   }
+  //   router.push('/signin');
+  // }, [cookies, router]);
 
   return (
     <main className="h-screen w-screen overflow-hidden">
-      <motion.div className="absolute left-0 top-0 flex h-svh w-screen flex-col items-center justify-start gap-12 py-global-x-lg">
+      <motion.div className="absolute left-0 top-0 flex h-svh w-screen flex-col items-center justify-start md:justify-center gap-8 lg:gap-12 pt-global-x-lg md:pb-global-x-xl md:pt-global-x-sm lg:pt-global-x-xl">
         <Image
           src={subscribeBg}
           fill
-          objectFit="cover"
-          objectPosition="center"
           alt="background image"
-          className='-z-10'
+          className="-z-10 object-cover object-center"
         />
         <motion.header
           className="flex items-center gap-2"
@@ -63,19 +61,24 @@ const Subscribe = () => {
             Anytime, Anywhere
           </motion.p>
         </div>
-        <div className="flex items-end justify-center gap-12">
-          <motion.div className="flex flex-col gap-8 rounded-3xl border-2 border-black bg-white px-8 py-12">
+        <div className="flex items-end justify-center gap-12 flex-col md:flex-row">
+          <motion.div
+            className="flex flex-col gap-4 lg:gap-8 rounded-3xl border-2 border-black bg-white px-4 lg:px-8 py-6 lg:py-12"
+            initial={{ opacity: 0, y: 100 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.75 }}
+          >
             <div className="flex flex-col gap-1">
-              <span className="text-center text-xl font-bold">Monthly</span>
-              <span className="text-center text-lg line-through">
+              <span className="text-center text-lg lg:text-xl font-bold">Monthly</span>
+              <span className="text-center text-base lg:text-lg line-through">
                 $30/month
               </span>
-              <span className="text-center text-2xl font-bold">$27/month</span>
+              <span className="text-center text-xl lg:text-2xl font-bold">$27/month</span>
             </div>
             <motion.button className="btn bg-black px-16 text-white hover:bg-slate-800">
               Start Free Trial
             </motion.button>
-            <div className="flex flex-col gap-2">
+            <div className="flex-col gap-2 hidden lg:flex">
               <span className="text-center font-semibold">
                 Join our growing community
                 <br />
@@ -85,30 +88,35 @@ const Subscribe = () => {
               </span>
             </div>
           </motion.div>
-          <motion.div className="relative rounded-3xl border-2 border-primary bg-white">
-            <div className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 rounded-full px-6 bg-white border-[1px] border-black font-bold">
+          <motion.div
+            className="relative rounded-3xl border-2 border-primary bg-white"
+            initial={{ opacity: 0, y: 100 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 1.05 }}
+          >
+            <div className="absolute left-1/2 -top-1 lg:top-0 -translate-x-1/2 -translate-y-1/2 rounded-full border-[1px] border-black bg-white px-6 font-bold text-sm lg:text-base">
               BEST VALUE
             </div>
-            <div className="bg-primary py-4 text-center text-3xl rounded-t-[20px] w-full font-bold text-white">
+            <div className="w-full rounded-t-[20px] bg-primary py-3 lg:py-4 text-center text-xl lg:text-3xl font-bold text-white">
               SAVE 46%
             </div>
-            <div className="flex flex-col gap-8 px-8 py-12">
+            <div className="flex flex-col gap-4 lg:gap-8 px-4 lg:px-8 py-6 lg:py-12">
               <div className="flex flex-col gap-1">
-                <span className="text-center text-xl font-bold">Annual</span>
-                <span className="text-center text-lg line-through">
+                <span className="text-center text-lg base:text-xl font-bold">Annual</span>
+                <span className="text-center text-base lg:text-lg line-through">
                   $22/month
                 </span>
-                <span className="text-center text-2xl font-bold">
+                <span className="text-center text-xl lg:text-2xl font-bold">
                   $16.42/mo
                 </span>
-                <span className="text-center text-lg">
+                <span className="text-center text-base lg:text-lg">
                   ($197 billed annually)
                 </span>
               </div>
               <motion.button className="btn btn-primary px-16 text-white">
                 Start Free Trial
               </motion.button>
-              <div className="flex flex-col gap-2">
+              <div className="flex-col gap-2 hidden lg:flex">
                 <span className="text-center font-semibold">
                   Join our growing community
                   <br />
