@@ -15,6 +15,8 @@ const Subscribe = () => {
 
   const cookies = useCookies();
 
+  const stripeCheckoutDomain = "/api/stripe/checkout";
+
   // useEffect(() => {
   //   if (cookies.get('ait_authenticated')) {
   //     return;
@@ -23,14 +25,14 @@ const Subscribe = () => {
   // }, [cookies, router]);
 
   return (
-    <main className="h-screen w-screen overflow-hidden">
-      <motion.div className="absolute left-0 top-0 flex h-svh w-screen flex-col items-center justify-start md:justify-center gap-8 lg:gap-12 pt-global-x-lg md:pb-global-x-xl md:pt-global-x-sm lg:pt-global-x-xl">
-        <Image
-          src={subscribeBg}
-          fill
-          alt="background image"
-          className="-z-10 object-cover object-center"
-        />
+    <main className="min-h-full w-screen lg:overflow-hidden">
+      <Image
+        src={subscribeBg}
+        fill
+        alt="background image"
+        className="-z-10 object-cover object-center"
+      />
+      <motion.div className="absolute left-0 top-0 flex h-screen w-screen flex-col items-center justify-start gap-8 pt-12 md:justify-center md:pb-global-x-xl md:pt-global-x-sm lg:gap-12 lg:pt-global-x-xl">
         <motion.header
           className="flex items-center gap-2"
           initial={{ opacity: 0, scale: 0.5 }}
@@ -61,24 +63,30 @@ const Subscribe = () => {
             Anytime, Anywhere
           </motion.p>
         </div>
-        <div className="flex items-end justify-center gap-12 flex-col md:flex-row">
-          <motion.div
-            className="flex flex-col gap-4 lg:gap-8 rounded-3xl border-2 border-black bg-white px-4 lg:px-8 py-6 lg:py-12"
+        <div className="flex flex-col items-end justify-center gap-12 md:flex-row">
+          <motion.form
+            className="flex flex-col gap-4 rounded-3xl border-2 border-black bg-white px-4 py-6 lg:gap-8 lg:px-8 lg:py-12"
+            action={stripeCheckoutDomain}
+            method='POST'
             initial={{ opacity: 0, y: 100 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.75 }}
           >
             <div className="flex flex-col gap-1">
-              <span className="text-center text-lg lg:text-xl font-bold">Monthly</span>
-              <span className="text-center text-base lg:text-lg line-through">
+              <span className="text-center text-lg font-bold lg:text-xl">
+                Monthly
+              </span>
+              <span className="text-center text-base line-through lg:text-lg">
                 $30/month
               </span>
-              <span className="text-center text-xl lg:text-2xl font-bold">$27/month</span>
+              <span className="text-center text-xl font-bold lg:text-2xl">
+                $27/month
+              </span>
             </div>
-            <motion.button className="btn bg-black px-16 text-white hover:bg-slate-800">
+            <motion.button className="btn bg-black px-16 text-white hover:bg-slate-800 text-base lg:text-lg rounded-2xl" type='submit'>
               Start Free Trial
             </motion.button>
-            <div className="flex-col gap-2 hidden lg:flex">
+            <div className="hidden flex-col gap-2 lg:flex">
               <span className="text-center font-semibold">
                 Join our growing community
                 <br />
@@ -87,36 +95,40 @@ const Subscribe = () => {
                 Anytime, Anywhere.
               </span>
             </div>
-          </motion.div>
-          <motion.div
+          </motion.form>
+          <motion.form
             className="relative rounded-3xl border-2 border-primary bg-white"
+            action={stripeCheckoutDomain}
+            method='POST'
             initial={{ opacity: 0, y: 100 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 1.05 }}
           >
-            <div className="absolute left-1/2 -top-1 lg:top-0 -translate-x-1/2 -translate-y-1/2 rounded-full border-[1px] border-black bg-white px-6 font-bold text-sm lg:text-base">
+            <div className="absolute -top-1 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border-[1px] border-black bg-white px-6 text-sm font-bold lg:top-0 lg:text-base">
               BEST VALUE
             </div>
-            <div className="w-full rounded-t-[20px] bg-primary py-3 lg:py-4 text-center text-xl lg:text-3xl font-bold text-white">
+            <div className="w-full rounded-t-[20px] bg-primary py-3 text-center text-xl font-bold text-white lg:py-4 lg:text-3xl">
               SAVE 46%
             </div>
-            <div className="flex flex-col gap-4 lg:gap-8 px-4 lg:px-8 py-6 lg:py-12">
+            <div className="flex flex-col gap-4 px-4 py-6 lg:gap-8 lg:px-8 lg:py-12">
               <div className="flex flex-col gap-1">
-                <span className="text-center text-lg base:text-xl font-bold">Annual</span>
-                <span className="text-center text-base lg:text-lg line-through">
+                <span className="base:text-xl text-center text-lg font-bold">
+                  Annual
+                </span>
+                <span className="text-center text-base line-through lg:text-lg">
                   $22/month
                 </span>
-                <span className="text-center text-xl lg:text-2xl font-bold">
+                <span className="text-center text-xl font-bold lg:text-2xl">
                   $16.42/mo
                 </span>
                 <span className="text-center text-base lg:text-lg">
                   ($197 billed annually)
                 </span>
               </div>
-              <motion.button className="btn btn-primary px-16 text-white">
+              <motion.button className="btn btn-primary px-16 text-white text-base lg:text-lg rounded-2xl" type='submit'>
                 Start Free Trial
               </motion.button>
-              <div className="flex-col gap-2 hidden lg:flex">
+              <div className="hidden flex-col gap-2 lg:flex">
                 <span className="text-center font-semibold">
                   Join our growing community
                   <br />
@@ -126,7 +138,7 @@ const Subscribe = () => {
                 </span>
               </div>
             </div>
-          </motion.div>
+          </motion.form>
         </div>
       </motion.div>
     </main>
