@@ -1,5 +1,5 @@
 'use client';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
@@ -15,7 +15,9 @@ const Subscribe = () => {
 
   const cookies = useCookies();
 
-  const stripeCheckoutDomain = "/api/stripe/checkout";
+  const stripeCheckoutDomain = '/api/stripe/checkout';
+
+  const userEmail = cookies.get('ait_user_email');
 
   // useEffect(() => {
   //   if (cookies.get('ait_authenticated')) {
@@ -67,11 +69,13 @@ const Subscribe = () => {
           <motion.form
             className="flex flex-col gap-4 rounded-3xl border-2 border-black bg-white px-4 py-6 lg:gap-8 lg:px-8 lg:py-12"
             action={stripeCheckoutDomain}
-            method='POST'
+            method="POST"
             initial={{ opacity: 0, y: 100 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.75 }}
           >
+            <input type="hidden" name="email" value={userEmail} />
+            <input type="hidden" name="plan" value="monthly" />
             <div className="flex flex-col gap-1">
               <span className="text-center text-lg font-bold lg:text-xl">
                 Monthly
@@ -83,7 +87,10 @@ const Subscribe = () => {
                 $27/month
               </span>
             </div>
-            <motion.button className="btn bg-black px-16 text-white hover:bg-slate-800 text-base lg:text-lg rounded-2xl" type='submit'>
+            <motion.button
+              className="btn rounded-2xl bg-black px-16 text-base text-white hover:bg-slate-800 lg:text-lg"
+              type="submit"
+            >
               Start Free Trial
             </motion.button>
             <div className="hidden flex-col gap-2 lg:flex">
@@ -99,11 +106,13 @@ const Subscribe = () => {
           <motion.form
             className="relative rounded-3xl border-2 border-primary bg-white"
             action={stripeCheckoutDomain}
-            method='POST'
+            method="POST"
             initial={{ opacity: 0, y: 100 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 1.05 }}
           >
+            <input type="hidden" name="email" value={userEmail} />
+            <input type="hidden" name="plan" value="annual" />
             <div className="absolute -top-1 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border-[1px] border-black bg-white px-6 text-sm font-bold lg:top-0 lg:text-base">
               BEST VALUE
             </div>
@@ -125,7 +134,10 @@ const Subscribe = () => {
                   ($197 billed annually)
                 </span>
               </div>
-              <motion.button className="btn btn-primary px-16 text-white text-base lg:text-lg rounded-2xl" type='submit'>
+              <motion.button
+                className="btn btn-primary rounded-2xl px-16 text-base text-white lg:text-lg"
+                type="submit"
+              >
                 Start Free Trial
               </motion.button>
               <div className="hidden flex-col gap-2 lg:flex">

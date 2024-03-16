@@ -23,7 +23,11 @@ const LandingPage = () => {
     onAuthStateChanged(user => {
       if (user) {
         router.push('/home');
-        cookies.set('ait_authenticated', new Date().toISOString(), {
+        cookies.set('ait_authenticated', user.uid, {
+          sameSite: "Lax",
+          secure: true,
+        });
+        cookies.set('ait_user_email', user.email!, {
           sameSite: "Lax",
           secure: true,
         });
