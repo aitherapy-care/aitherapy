@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useCookies } from 'next-client-cookies';
 
 import { onAuthStateChanged } from '@lib/firebase/auth';
+import { getIsUserSubscribed } from '@lib/utils';
 
 import Footer from './components/Footer';
 import Topbar from './components/Topbar';
@@ -21,17 +22,19 @@ const LandingPage = () => {
 
   useEffect(() => {
     onAuthStateChanged(user => {
-      if (user) {
-        router.push('/home');
-        cookies.set('ait_authenticated', user.uid, {
-          sameSite: "Lax",
-          secure: true,
-        });
-        cookies.set('ait_user_email', user.email!, {
-          sameSite: "Lax",
-          secure: true,
-        });
+      if (!user || !user.email) {
+        return;
       }
+  
+      router.push('/home');
+      cookies.set('ait_authenticated', user.uid, {
+        sameSite: "Lax",
+        secure: true,
+      });
+      cookies.set('ait_user_email', user.email!, {
+        sameSite: "Lax",
+        secure: true,
+      });
     });
   }, [cookies, router]);
 

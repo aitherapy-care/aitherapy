@@ -7,6 +7,8 @@ import { useCookies } from 'next-client-cookies';
 
 import { motion } from 'framer-motion';
 
+import { getIsUserSubscribed } from '@lib/utils';
+
 import logo from '@/public/aitherapy-logo.svg';
 import subscribeBg from '@/public/welcome-bg.svg';
 
@@ -17,14 +19,22 @@ const Subscribe = () => {
 
   const stripeCheckoutDomain = '/api/stripe/checkout';
 
-  const userEmail = cookies.get('ait_user_email');
+  const userEmail = cookies.get('ait_user_email') || '';
 
-  // useEffect(() => {
-  //   if (cookies.get('ait_authenticated')) {
-  //     return;
-  //   }
-  //   router.push('/signin');
-  // }, [cookies, router]);
+  useEffect(() => {
+    if (!cookies.get('ait_authenticated')) {
+      router.push('/signin');
+      return;
+    }
+    
+    const redirectIfSubscribed = async (userEmail: string) => {
+      const userSubscribed = await getIsUserSubscribed(userEmail);
+      userSubscribed && router.push('/home');
+      return;
+    };
+
+    redirectIfSubscribed(userEmail);
+  }, [cookies, router, userEmail]);
 
   return (
     <main className="min-h-full w-screen lg:overflow-hidden">

@@ -1,59 +1,99 @@
-import type { NextApiRequest, NextApiResponse } from 'next';
-
-import type { Stripe } from 'stripe';
+import { NextRequest, NextResponse } from 'next/server';
 
 import AitStripe from '@lib/stripe';
 
-type Plan = 'monthly' | 'annual';
+import type { CheckoutSessionCreateParams, PlanDetails } from '../types';
 
-type PlanDetails = {
-  email: string;
-  plan: Plan;
-};
+export async function GET() {
+  const signinUrl = `${process.env.NEXT_PUBLIC_APP_URL}/signin`;
 
-export default async function handler(
-  req: NextApiRequest,
-  res: NextApiResponse,
-) {
-  if (req.method === 'GET') {
-    const signinUrl = `${process.env.NEXT_PUBLIC_APP_URL}/signin`;
+  const headers: HeadersInit = {
+    Location: signinUrl,
+  };
 
-    res.status(302).redirect(signinUrl).setHeader('Location', signinUrl);
-  } else if (req.method === 'POST') {
-    try {
-      const { email: customerEmail, plan }: PlanDetails = req.body;
+  return new Response(null, {
+    status: 302,
+    headers,
+  });
+}
 
-      const customer = await AitStripe.customers.retrieve(customerEmail);
+export async function POST(req: NextRequest, res: NextResponse) {
+  try {
+    const bufferString = await req.text();
 
-      const successUrl = `${process.env.NEXT_PUBLIC_APP_URL}/home`;
-      const returnUrl = `${process.env.NEXT_PUBLIC_APP_URL}/subscribe`;
-      const priceId =
+    // Parse the string as form data
+    const formData = new URLSearchParams(bufferString);
+
+    const body: PlanDetails = Object.fromEntries(formData.entries());
+    const { email: customerEmail = '', plan = '' } = body;
+
+    // Check if user exists in Stripe by email.
+    const customerList = await AitStripe.customers.list({
+      email: customerEmail,
+    });
+
+    // If customer exists, retrieve their Stripe ID.
+    const customerId = customerList.data[0]?.id;
+
+    const successUrl = `${process.env.NEXT_PUBLIC_APP_URL}/home`;
+    const returnUrl = `${process.env.NEXT_PUBLIC_APP_URL}/subscribe`;
+
+    const environment = process.env.ENVIRONMENT;
+    let priceId;
+
+    if (environment === 'staging') {
+      priceId =
         plan === 'monthly'
-          ? process.env.STRIPE_MONTHLY_PRICE_ID
-          : process.env.STRIPE_ANNUAL_PRICE_ID;
-
-      const checkoutParams: Stripe.Checkout.SessionCreateParams = {
-        success_url: successUrl,
-        cancel_url: returnUrl,
-        mode: 'subscription',
-        customer_email: customerEmail,
-        line_items: [
-          {
-            price: priceId,
-            quantity: 1,
-          },
-        ],
-        ...(customer && { customer: customer.id }),
-      };
-
-      const checkoutSession =
-        await AitStripe.checkout.sessions.create(checkoutParams);
-
-      const checkoutUrl = checkoutSession.url!;
-      res.redirect(checkoutUrl).setHeader('Location', checkoutUrl);
-    } catch (error) {
-      console.log(error);
-      res.status(500).end();
+          ? process.env.STRIPE_TEST_MONTHLY_PRICE_ID!
+          : process.env.STRIPE_TEST_ANNUAL_PRICE_ID!;
+    } else {
+      priceId =
+        plan === 'monthly'
+          ? process.env.STRIPE_MONTHLY_PRICE_ID!
+          : process.env.STRIPE_ANNUAL_PRICE_ID!;
     }
+
+    const checkoutParams: CheckoutSessionCreateParams = {
+      success_url: successUrl,
+      cancel_url: returnUrl,
+      mode: 'subscription',
+      line_items: [
+        {
+          price: priceId,
+          quantity: 1,
+        },
+      ],
+      allow_promotion_codes: true,
+      metadata: {
+        plan,
+      },
+      subscription_data: {
+        trial_period_days: 30,
+      },
+      payment_method_collection: 'always',
+    };
+
+    if (customerId) {
+      checkoutParams.customer = customerId;
+    } else {
+      checkoutParams.customer_email = customerEmail;
+    }
+
+    const checkoutSession =
+      await AitStripe.checkout.sessions.create(checkoutParams);
+
+    const checkoutUrl = checkoutSession.url!;
+
+    const headers: HeadersInit = {
+      Location: checkoutUrl as string,
+    };
+
+    return new Response(null, {
+      status: 302,
+      headers: headers,
+    });
+  } catch (error) {
+    console.log(error);
+    return new Response(null, { status: 500 });
   }
 }
