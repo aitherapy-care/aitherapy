@@ -23,14 +23,10 @@ export async function POST(req: NextRequest, res: NextResponse) {
 
     switch (event.type) {
       case 'checkout.session.completed': {
-        const checkoutSessionCompleted = event.data.object;
-        const checkoutSessionId = checkoutSessionCompleted.id;
+        const checkoutSession = event.data.object;
 
-        const checkout =
-          await AitStripe.checkout.sessions.retrieve(checkoutSessionId);
-
-        const customerEmail = checkout.customer_details?.email || '';
-        const { plan } = checkout.metadata as CheckoutSessionMetadata;
+        const customerEmail = checkoutSession.customer_details?.email || '';
+        const { plan } = checkoutSession.metadata as CheckoutSessionMetadata;
 
         const userRef = doc(db, 'users', customerEmail);
         await setDoc(
