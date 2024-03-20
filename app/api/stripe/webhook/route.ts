@@ -29,11 +29,8 @@ export async function POST(req: NextRequest, res: NextResponse) {
         const checkout =
           await AitStripe.checkout.sessions.retrieve(checkoutSessionId);
 
-        const customerEmail = checkout.customer_email || '';
+        const customerEmail = checkout.customer_details?.email || '';
         const { plan } = checkout.metadata as CheckoutSessionMetadata;
-
-        console.log('plan', plan)
-        console.log('customerEmail', customerEmail)
 
         const userRef = doc(db, 'users', customerEmail);
         await setDoc(
