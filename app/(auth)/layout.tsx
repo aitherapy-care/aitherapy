@@ -16,8 +16,8 @@ export default function AuthLayout({
           priority
           src={phoneImage}
           alt="aitherapy communicating with a user on their phone"
-          sizes="(max-width: 1024px) 26vw, (max-width: 1280px) 40vw, 50vw"
-          className='h-[80%]'
+          className='h-[60%] lg:h-[80%] w-auto'
+          sizes='100vw'
           quality={100}
         />
       </div>
