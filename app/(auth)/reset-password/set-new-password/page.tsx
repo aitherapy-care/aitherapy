@@ -22,6 +22,7 @@ const SetNewPassword = () => {
   const [pending, setPending] = useState(false);
 
   const passwordRef = useRef<TextInputHandle>(null);
+  const passwordAgainRef = useRef<TextInputHandle>(null);
 
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -35,12 +36,16 @@ const SetNewPassword = () => {
     event.preventDefault();
 
     const isPasswordValid = passwordRef.current?.checkValidity();
+    const isPasswordAgainValid = passwordRef.current?.checkValidity();
 
-    if (!isPasswordValid) {
+    if (!isPasswordValid || !isPasswordAgainValid) {
       return;
     }
 
-    if (!passwordRef.current?.getValue()) {
+    if (
+      !passwordRef.current?.getValue() ||
+      !passwordAgainRef.current?.getValue()
+    ) {
       return;
     }
 
@@ -108,6 +113,7 @@ const SetNewPassword = () => {
               required
             />
             <TextInput
+              ref={passwordAgainRef}
               placeholder="New Password"
               name="Password Again"
               type="password"
