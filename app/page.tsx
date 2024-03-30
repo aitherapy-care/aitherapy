@@ -25,16 +25,17 @@ const LandingPage = () => {
       if (!user || !user.email) {
         return;
       }
-  
-      router.push('/home');
+
       cookies.set('ait_authenticated', user.uid, {
-        sameSite: "Lax",
+        sameSite: 'Lax',
         secure: true,
       });
       cookies.set('ait_user_email', user.email!, {
-        sameSite: "Lax",
+        sameSite: 'Lax',
         secure: true,
       });
+
+      router.push('/home');
     });
   }, [cookies, router]);
 

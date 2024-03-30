@@ -19,7 +19,6 @@ type PasswordResetState =
 const SetNewPassword = () => {
   const [passwordResetState, setPasswordResetState] =
     useState<PasswordResetState>('pendingEmail');
-  const [passwordResetEmail, setPasswordResetEmail] = useState('');
   const [pending, setPending] = useState(false);
 
   const passwordRef = useRef<TextInputHandle>(null);
@@ -63,9 +62,9 @@ const SetNewPassword = () => {
   useEffect(() => {
     switch (mode) {
       case 'resetPassword': {
+        setPending(true);
         verifyResetPassword(actionCode)
-          .then(email => {
-            setPasswordResetEmail(email);
+          .then(() => {
             setPasswordResetState('pendingPasswordSet');
             setPending(false);
           })
@@ -125,9 +124,6 @@ const SetNewPassword = () => {
           </form>
         </>
       );
-    }
-    case 'resetSuccess': {
-
     }
     case 'invalidCode': {
       return (

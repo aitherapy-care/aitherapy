@@ -73,7 +73,7 @@ const TextInput = forwardRef<TextInputHandle, TextInputProps>(
         }
 
         if (
-          mustBeSameWith?.current?.getValue() &&
+          mustBeSameWith &&
           mustBeSameWith?.current?.getValue() !== inputValue
         ) {
           setHasError(true);

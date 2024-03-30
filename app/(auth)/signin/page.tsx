@@ -28,13 +28,20 @@ const Signin = () => {
 
   useEffect(() => {
     onAuthStateChanged(user => {
-      if (user) {
-        router.push('/home');
-        cookies.set('ait_authenticated', new Date().toISOString(), {
-          sameSite: "Lax",
-          secure: true,
-        });
+      if (!user || !user.email) {
+        return;
       }
+
+      cookies.set('ait_authenticated', user.uid, {
+        sameSite: 'Lax',
+        secure: true,
+      });
+      cookies.set('ait_user_email', user.email!, {
+        sameSite: 'Lax',
+        secure: true,
+      });
+
+      router.push('/home');
     });
   }, [cookies, router]);
 
@@ -61,10 +68,13 @@ const Signin = () => {
   return (
     <>
       <div className="flex flex-col items-start">
-        { redirectFrom === 'reset-password' && (
-          <div className='flex gap-2'>
+        {redirectFrom === 'reset-password' && (
+          <div className="flex gap-2">
             <Image src={greenCheckmark} alt="" />
-            <span className='text-base'>Your password has <br className='hidden lg:block' /> successfully changed</span>
+            <span className="text-base">
+              Your password has <br className="hidden lg:block" /> successfully
+              changed
+            </span>
           </div>
         )}
         <h1 className="text-xl font-medium leading-normal md:text-[1.5rem]">
@@ -74,7 +84,7 @@ const Signin = () => {
           Welcome back.
         </h2>
       </div>
-      <form className="flex flex-col gap-3 w-80" onSubmit={handleSubmit}>
+      <form className="flex w-80 flex-col gap-3" onSubmit={handleSubmit}>
         <TextInput
           ref={emailRef}
           placeholder="Your Email Address"
