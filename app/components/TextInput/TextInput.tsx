@@ -1,6 +1,7 @@
 'use client';
 import {
   forwardRef,
+  RefObject,
   useCallback,
   useEffect,
   useImperativeHandle,
@@ -8,10 +9,15 @@ import {
   useState,
 } from 'react';
 
-type TextInputProps = React.ComponentPropsWithoutRef<'input'>;
+type TextInputProps = React.ComponentPropsWithoutRef<'input'> & {
+  mustBeSameWith?: RefObject<TextInputHandle>;
+};
 export type TextInputHandle = {
   checkValidity: () => boolean;
   getValue: () => string;
+  getName: () => string;
+  setHasError: (value: boolean) => void;
+  setErrorText: (value: string) => void;
 };
 
 const emailPattern = /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$/;
@@ -24,6 +30,7 @@ const TextInput = forwardRef<TextInputHandle, TextInputProps>(
       value = '',
       required,
       name = 'This field',
+      mustBeSameWith = null,
     },
     ref,
   ) => {
@@ -40,6 +47,9 @@ const TextInput = forwardRef<TextInputHandle, TextInputProps>(
         return handleValidity();
       },
       getValue: () => inputValue || '',
+      getName: () => name || '',
+      setHasError: (value: boolean) => setHasError(value),
+      setErrorText: (value: string) => setErrorText(value),
     }));
 
     const handleValidity = useCallback(() => {
@@ -47,18 +57,34 @@ const TextInput = forwardRef<TextInputHandle, TextInputProps>(
         setHasError(true);
         setErrorText(`${name} is required to proceed`);
         return false;
-      } else if (
-        type === 'email' &&
-        !new RegExp(emailPattern).test(inputValue)
-      ) {
+      }
+
+      if (type === 'email' && !new RegExp(emailPattern).test(inputValue)) {
         setHasError(true);
         setErrorText(`${name} is not valid`);
         return false;
       }
 
+      if (type === 'password') {
+        if (inputValue.length < 8) {
+          setHasError(true);
+          setErrorText(`${name} must be at least 8 characters`);
+          return false;
+        }
+
+        if (
+          mustBeSameWith?.current?.getValue() &&
+          mustBeSameWith?.current?.getValue() !== inputValue
+        ) {
+          setHasError(true);
+          setErrorText(`${mustBeSameWith?.current?.getName()}s do not match`);
+          return false;
+        }
+      }
+
       setHasError(false);
       return true;
-    }, [inputValue, name, required, type]);
+    }, [inputValue, mustBeSameWith, name, required, type]);
 
     useEffect(() => {
       if (touched) {
@@ -75,12 +101,12 @@ const TextInput = forwardRef<TextInputHandle, TextInputProps>(
     );
 
     return (
-      <div className='w-full'>
+      <div className="w-full">
         <input
           ref={inputRef}
           type={type}
           placeholder={placeholder}
-          className={`input input-bordered input-primary h-8 w-full max-w-xs bg-input-bg text-sm focus:outline-none md:h-12 md:text-base md:leading-6 ${
+          className={`input input-bordered input-primary min-h-8 w-full max-w-xs bg-input-bg text-sm focus:outline-none md:h-12 md:text-base md:leading-6 ${
             hasError ? 'input-error' : ''
           }`}
           value={inputValue}

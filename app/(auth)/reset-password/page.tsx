@@ -1,12 +1,23 @@
 'use client';
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
+
+import { collection, getDocs, query, where } from 'firebase/firestore';
 
 import TextInput, { TextInputHandle } from '@components/TextInput';
 
+import { db } from '@/app/lib/firebase';
+import { sendPasswordResetEmailTo } from '@/app/lib/firebase/auth';
+
+type ResetEmailState = 'pendingEmail' | 'emailSent';
+
 const ResetPassword = () => {
+  const [resetEmailState, setResetEmailState] =
+    useState<ResetEmailState>('pendingEmail');
+  const [isSubmitButtonDisabled, setIsSubmitButtonDisabled] = useState(false);
+
   const emailRef = useRef<TextInputHandle>(null);
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmitMail = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
     const isEmailValid = emailRef.current?.checkValidity();
@@ -14,7 +25,76 @@ const ResetPassword = () => {
     if (!isEmailValid) {
       return;
     }
+
+    setIsSubmitButtonDisabled(true);
+
+    const usersRef = collection(db, 'users');
+    const q = query(
+      usersRef,
+      where('email', '==', emailRef.current?.getValue()),
+    );
+    const userQuerySnaphot = await getDocs(q);
+
+    if (!userQuerySnaphot.size) {
+      emailRef.current?.setHasError(true);
+      emailRef.current?.setErrorText(
+        'A user could not be found with this email address',
+      );
+      setIsSubmitButtonDisabled(false);
+      return;
+    }
+
+    try {
+      sendPasswordResetEmailTo(emailRef.current?.getValue() || '');
+    } catch (error) {
+      console.error('Error sending password reset email', error);
+    }
+
+    setIsSubmitButtonDisabled(false);
+    setResetEmailState('emailSent');
   };
+
+  let statusText = (
+    <h2 className="max-w-[20rem] text-[14px] leading-6 -tracking-[0.28px] text-light-text lg:max-w-none">
+      We will send you an email for you to reset your
+      <br className="hidden lg:block" /> password. Please enter your email
+      adress.
+    </h2>
+  );
+
+  let body = (
+    <form className="flex flex-col gap-6" onSubmit={handleSubmitMail}>
+      <TextInput
+        ref={emailRef}
+        placeholder="Your Email Address"
+        name="Email address"
+        type="email"
+        required
+      />
+      <button
+        className="btn btn-primary max-w-[20rem] text-white relative"
+        disabled={isSubmitButtonDisabled}
+        aria-label="Send reset password link"
+        type="submit"
+      >
+        {isSubmitButtonDisabled && (
+          <span className="loading loading-spinner absolute left-4"></span>
+        )}
+        Send
+      </button>
+    </form>
+  );
+
+  if (resetEmailState === 'emailSent') {
+    statusText = (
+      <h2 className="max-w-[20rem] text-[14px] leading-6 -tracking-[0.28px] text-light-text lg:max-w-none">
+        We have sent you an email with a link to reset your password. Please
+        check your email.
+      </h2>
+    );
+
+    body = <></>;
+  }
 
   return (
     <>
@@ -22,28 +102,9 @@ const ResetPassword = () => {
         <h1 className="text-xl font-medium leading-normal md:text-[1.5rem]">
           Reset Your Password
         </h1>
-        <h2 className="max-w-[20rem] text-[14px] leading-6 -tracking-[0.28px] text-light-text lg:max-w-none">
-          We will send you an email for you to reset your
-          <br className="hidden lg:block" /> password. Please enter your email
-          adress.
-        </h2>
+        {statusText}
       </div>
-      <form className="flex flex-col gap-3" onSubmit={handleSubmit}>
-        <TextInput
-          ref={emailRef}
-          placeholder="Your Email Address"
-          name="Email address"
-          type="email"
-          required
-        />
-        <button
-          className="btn btn-primary max-w-[20rem] text-white"
-          aria-label="Send reset password link"
-          type="submit"
-        >
-          Send
-        </button>
-      </form>
+      {body}
     </>
   );
 };
