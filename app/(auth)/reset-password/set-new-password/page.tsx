@@ -36,7 +36,7 @@ const SetNewPassword = () => {
     event.preventDefault();
 
     const isPasswordValid = passwordRef.current?.checkValidity();
-    const isPasswordAgainValid = passwordRef.current?.checkValidity();
+    const isPasswordAgainValid = passwordAgainRef.current?.checkValidity();
 
     if (!isPasswordValid || !isPasswordAgainValid) {
       return;
