@@ -1,8 +1,9 @@
 'use client';
 import { useEffect, useRef } from 'react';
 
+import Image from 'next/image';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 
 import {
   onAuthStateChanged,
@@ -11,11 +12,16 @@ import {
 
 import TextInput, { TextInputHandle } from '@components/TextInput';
 
+import greenCheckmark from '@/public/green-checkmark.svg';
+
 const Signin = () => {
   const emailRef = useRef<TextInputHandle>(null);
   const passwordRef = useRef<TextInputHandle>(null);
 
   const router = useRouter();
+  const searchParams = useSearchParams();
+
+  const redirectFrom = searchParams.get('redirect_from') || '';
 
   useEffect(() => {
     onAuthStateChanged(user => {
@@ -48,6 +54,12 @@ const Signin = () => {
   return (
     <>
       <div className="flex flex-col items-start">
+        { redirectFrom === 'reset-password' && (
+          <div className='flex gap-2'>
+            <Image src={greenCheckmark} alt="" />
+            <span className='text-base'>Your password has <br className='hidden lg:block' /> successfully changed</span>
+          </div>
+        )}
         <h1 className="text-xl font-medium leading-normal md:text-[1.5rem]">
           Sign In
         </h1>

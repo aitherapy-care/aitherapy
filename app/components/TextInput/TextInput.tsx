@@ -16,6 +16,8 @@ export type TextInputHandle = {
   checkValidity: () => boolean;
   getValue: () => string;
   getName: () => string;
+  setHasError: (value: boolean) => void;
+  setErrorText: (value: string) => void;
 };
 
 const emailPattern = /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$/;
@@ -46,6 +48,8 @@ const TextInput = forwardRef<TextInputHandle, TextInputProps>(
       },
       getValue: () => inputValue || '',
       getName: () => name || '',
+      setHasError: (value: boolean) => setHasError(value),
+      setErrorText: (value: string) => setErrorText(value),
     }));
 
     const handleValidity = useCallback(() => {
@@ -68,11 +72,12 @@ const TextInput = forwardRef<TextInputHandle, TextInputProps>(
           return false;
         }
 
-        if (mustBeSameWith?.current?.getValue() !== inputValue) {
+        if (
+          mustBeSameWith?.current?.getValue() &&
+          mustBeSameWith?.current?.getValue() !== inputValue
+        ) {
           setHasError(true);
-          setErrorText(
-            `${name} must be the same as ${mustBeSameWith?.current?.getName()}`,
-          );
+          setErrorText(`${mustBeSameWith?.current?.getName()}s do not match`);
           return false;
         }
       }
@@ -101,7 +106,7 @@ const TextInput = forwardRef<TextInputHandle, TextInputProps>(
           ref={inputRef}
           type={type}
           placeholder={placeholder}
-          className={`input input-bordered input-primary h-8 w-full max-w-xs bg-input-bg text-sm focus:outline-none md:h-12 md:text-base md:leading-6 ${
+          className={`input input-bordered input-primary min-h-8 w-full max-w-xs bg-input-bg text-sm focus:outline-none md:h-12 md:text-base md:leading-6 ${
             hasError ? 'input-error' : ''
           }`}
           value={inputValue}
