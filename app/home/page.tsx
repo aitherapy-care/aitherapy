@@ -2,9 +2,12 @@
 import React, { useEffect, useState } from 'react';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useCookies } from 'next-client-cookies';
 
+import { faBars, faXmark } from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { getIsUserSubscribed } from '@utils';
 import { motion } from 'framer-motion';
 
@@ -15,6 +18,7 @@ import welcomeBg from '@/public/welcome-bg.svg';
 
 const Home = () => {
   const [authPending, setAuthPending] = useState(true);
+  const [userMail, setUserMail] = useState('');
 
   const router = useRouter();
 
@@ -26,6 +30,8 @@ const Home = () => {
         router.push('/');
         return;
       }
+
+      setUserMail(user.email);
 
       const redirectIfNotSubscribed = async (userEmail: string) => {
         const userSubscribed = await getIsUserSubscribed(userEmail);
@@ -49,7 +55,7 @@ const Home = () => {
 
   return (
     <main className="h-screen w-screen overflow-hidden bg-light-base">
-      <header className="fixed top-0 z-10 w-screen bg-white px-4 shadow-sm md:px-16">
+      <header className="drawer drawer-end fixed top-0 z-10 w-screen bg-white px-4 shadow-sm md:px-16">
         <div className="flex flex-1 items-center justify-between py-4">
           <div className="flex items-center gap-2">
             <Image src={logo} width={24} height={24} alt="aitherapy logo" />
@@ -58,11 +64,87 @@ const Home = () => {
               <span>therapy</span>
             </span>
           </div>
-          <div className="rounded-full border-[1px] border-gray-light bg-light-base px-4 py-2 text-sm font-semibold md:px-8 md:text-lg">
-            Free{' '}
-            <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-              Beta
-            </span>
+          <div className="flex items-center justify-center gap-8">
+            <div className="rounded-full border-[1px] border-gray-light bg-light-base px-4 py-2 text-sm font-semibold md:px-8 md:text-lg">
+              Free{' '}
+              <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+                Beta
+              </span>
+            </div>
+            <div>
+              <input type="checkbox" className="drawer-toggle" id="user-menu" />
+              <label
+                htmlFor="user-menu"
+                className="flex items-center justify-center"
+              >
+                <FontAwesomeIcon
+                  className="swap-on text-xl text-primary hover:cursor-pointer sm:text-2xl"
+                  icon={faBars}
+                ></FontAwesomeIcon>
+              </label>
+              <div className="drawer-content"></div>
+              <div className="drawer-side md:w-[50%] md:inset-x-[50%] xl:w-[20%] xl:inset-x-[80%]">
+                <div className="menu p-0 flex min-h-full min-w-full flex-col justify-start gap-4 overflow-hidden bg-white text-base text-base-content shadow-inner [&>li]:cursor-none">
+                  <div className="py-4 px-4 md:px-16 flex flex-row items-center justify-end">
+                    <label
+                      htmlFor="user-menu"
+                      aria-label="close menu"
+                      className="drawer-overlay p-0 pt-2"
+                    >
+                      <FontAwesomeIcon
+                        className="swap-on text-2xl text-primary hover:cursor-pointer sm:text-3xl"
+                        icon={faXmark}
+                      ></FontAwesomeIcon>
+                    </label>
+                  </div>
+                  <div className='flex flex-col items-center justify-start gap-2'>
+                    <Image
+                      src={logo}
+                      width={64}
+                      alt="aitherapy logo"
+                      className="inline-block"
+                    />
+                    <span>{userMail}</span>
+                  </div>
+                  <div className='flex flex-col gap-4 px-8'>
+                    <Link
+                      href="/signin"
+                      className="border-[1px] rounded-lg border-slate-200 hover:bg-slate-200 px-4 py-2"
+                    >
+                      Manage My Subscription
+                    </Link>
+                    <Link
+                      href="/signup"
+                      className="border-[1px] rounded-lg border-slate-200 hover:bg-slate-200 px-4 py-2"
+                    >
+                      Reset Password
+                    </Link>
+                  </div>
+                  <div className="absolute bottom-4 flex list-none flex-col justify-end self-center">
+                    <div className="flex items-end">
+                      <span className="text-xs">
+                        © {new Date().getFullYear()}{' '}
+                      </span>
+                      <div className="flex items-end">
+                        <Image
+                          src={logo}
+                          alt="aitherapy logo"
+                          className="mx-1 inline-block"
+                          width={18}
+                          height={18}
+                        />
+                        <span className="text-[1rem] font-bold leading-4">
+                          <span className="text-primary">ai</span>therapy
+                        </span>
+                      </div>
+                    </div>
+                    <span className="text-xs text-slate-700">
+                      All rights reserved.
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </header>
