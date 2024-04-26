@@ -120,11 +120,10 @@ const Home = () => {
                       Reset Password
                     </Link>
                   </div>
-                  <div className="absolute bottom-4 flex list-none flex-col justify-end self-center">
+                  <div className="absolute bottom-8 flex list-none flex-col gap-4 justify-end items-center self-center">
+                    <button className='btn btn-primary rounded-3xl py-1 px-8 text-white'>Log Out</button>
+                    <span className='text-base font-bold'>Anytime, Anywhere</span>
                     <div className="flex items-end">
-                      <span className="text-xs">
-                        © {new Date().getFullYear()}{' '}
-                      </span>
                       <div className="flex items-end">
                         <Image
                           src={logo}
@@ -138,9 +137,6 @@ const Home = () => {
                         </span>
                       </div>
                     </div>
-                    <span className="text-xs text-slate-700">
-                      All rights reserved.
-                    </span>
                   </div>
                 </div>
               </div>
