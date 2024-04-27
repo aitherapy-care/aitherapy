@@ -11,7 +11,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { getIsUserSubscribed } from '@utils';
 import { motion } from 'framer-motion';
 
-import { onAuthStateChanged } from '@lib/firebase/auth';
+import { onAuthStateChanged, signOutUser} from '@lib/firebase/auth';
 
 import logo from '@/public/aitherapy-logo.svg';
 import welcomeBg from '@/public/welcome-bg.svg';
@@ -114,14 +114,14 @@ const Home = () => {
                       Manage My Subscription
                     </Link>
                     <Link
-                      href="/signup"
+                      href={`/reset-password?userMail=${userMail}`}
                       className="border-[1px] rounded-lg border-slate-200 hover:bg-slate-200 px-4 py-2"
                     >
                       Reset Password
                     </Link>
                   </div>
                   <div className="absolute bottom-8 flex list-none flex-col gap-4 justify-end items-center self-center">
-                    <button className='btn btn-primary rounded-3xl py-1 px-8 text-white'>Log Out</button>
+                    <button className='btn btn-primary rounded-3xl py-1 px-8 text-white' onClick={() => signOutUser()}>Log Out</button>
                     <span className='text-base font-bold'>Anytime, Anywhere</span>
                     <div className="flex items-end">
                       <div className="flex items-end">

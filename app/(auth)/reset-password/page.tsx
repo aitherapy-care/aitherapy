@@ -1,6 +1,8 @@
 'use client';
 import { useRef, useState } from 'react';
 
+import { useSearchParams } from 'next/navigation';
+
 import { collection, getDocs, query, where } from 'firebase/firestore';
 
 import TextInput, { TextInputHandle } from '@components/TextInput';
@@ -14,6 +16,10 @@ const ResetPassword = () => {
   const [resetEmailState, setResetEmailState] =
     useState<ResetEmailState>('pendingEmail');
   const [isSubmitButtonDisabled, setIsSubmitButtonDisabled] = useState(false);
+
+  const searchParams = useSearchParams();
+
+  const userMail = searchParams?.get('userMail') || '';
 
   const emailRef = useRef<TextInputHandle>(null);
 
@@ -69,6 +75,7 @@ const ResetPassword = () => {
         placeholder="Your Email Address"
         name="Email address"
         type="email"
+        value={userMail}
         required
       />
       <button
