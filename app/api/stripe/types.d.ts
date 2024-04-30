@@ -14,3 +14,7 @@ export type CheckoutSessionMetadata = Stripe.Metadata & {
 export type CheckoutSessionCreateParams = Stripe.Checkout.SessionCreateParams & {
   metadata: CheckoutSessionMetadata;
 }
+
+export type BillingPortalDetails = {
+  email: string;
+}
