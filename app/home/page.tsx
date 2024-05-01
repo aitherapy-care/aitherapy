@@ -100,7 +100,7 @@ const Home = () => {
                 ></FontAwesomeIcon>
               </label>
               <div className="drawer-content"></div>
-              <div className="drawer-side md:w-[50%] md:inset-x-[50%] xl:w-[20%] xl:inset-x-[80%]">
+              <div className="drawer-side md:w-[50%] md:inset-x-[50%] xl:w-[20%] xl:inset-x-[80%] overflow-hidden">
                 <div className="menu p-0 flex min-h-full min-w-full flex-col justify-start gap-4 overflow-hidden bg-white text-base text-base-content shadow-inner [&>li]:cursor-none">
                   <div className="py-4 px-4 md:px-16 flex flex-row items-center justify-end">
                     <label
