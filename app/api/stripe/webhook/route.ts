@@ -11,7 +11,6 @@ export async function POST(req: NextRequest, res: NextResponse) {
   try {
     const headers = req.headers;
     const sig = headers.get('stripe-signature') || '';
-    console.log('sig', sig);
 
     let event;
 

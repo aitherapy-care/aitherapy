@@ -24,6 +24,8 @@ const Home = () => {
 
   const cookies = useCookies();
 
+  const stripeCustomerPortalRoute = '/api/stripe/manage-subscription';
+
   useEffect(() => {
     onAuthStateChanged(user => {
       if (!user || !user.email) {
@@ -44,6 +46,21 @@ const Home = () => {
       setAuthPending(false);
     });
   }, [cookies, router]);
+
+  const handleManageSubscriptionClick = async () => {
+    const portalResponse = await fetch(stripeCustomerPortalRoute, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ email: userMail }),
+    });
+
+    const body = await portalResponse.json();
+    const portalUrl = body.portalUrl;
+
+    window.location.href = portalUrl;
+  }
 
   if (authPending) {
     return (
@@ -107,12 +124,12 @@ const Home = () => {
                     <span>{userMail}</span>
                   </div>
                   <div className='flex flex-col gap-4 px-8'>
-                    <Link
-                      href="/signin"
-                      className="border-[1px] rounded-lg border-slate-200 hover:bg-slate-200 px-4 py-2"
+                    <button
+                      onClick={handleManageSubscriptionClick}
+                      className="border-[1px] rounded-lg border-slate-200 text-start hover:bg-slate-200 px-4 py-2"
                     >
                       Manage My Subscription
-                    </Link>
+                    </button>
                     <Link
                       href={`/reset-password?userMail=${userMail}`}
                       className="border-[1px] rounded-lg border-slate-200 hover:bg-slate-200 px-4 py-2"

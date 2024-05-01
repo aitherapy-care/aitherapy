@@ -21,12 +21,7 @@ export async function GET() {
 
 export async function POST(req: NextRequest, res: NextResponse) {
   try {
-    const bufferString = await req.text();
-
-    // Parse the string as form data
-    const formData = new URLSearchParams(bufferString);
-
-    const body = Object.fromEntries(formData.entries()) as BillingPortalDetails;
+    const body: BillingPortalDetails = await req.json();
     const { email: customerEmail = '' } = body;
 
     // Check if user exists in Stripe by email.
@@ -49,14 +44,7 @@ export async function POST(req: NextRequest, res: NextResponse) {
 
     const portalUrl = portalSession.url!;
 
-    const headers: HeadersInit = {
-      Location: portalUrl as string,
-    };
-
-    return new Response(null, {
-      status: 302,
-      headers: headers,
-    });
+    return new Response(JSON.stringify({ portalUrl }));
   } catch (error) {
     console.log(error);
     return new Response(null, { status: 500 });
