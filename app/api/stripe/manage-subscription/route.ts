@@ -46,7 +46,7 @@ export async function POST(req: NextRequest, res: NextResponse) {
 
     return new Response(JSON.stringify({ portalUrl }));
   } catch (error) {
-    console.log(error);
+    console.error(error);
     return new Response(null, { status: 500 });
   }
 }
