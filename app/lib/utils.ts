@@ -10,5 +10,5 @@ export const getIsUserSubscribed = async (userMail: string) => {
     return false;
   }
 
-  return await userSnapshot.data().subscriptionActive;
+  return userSnapshot.data().subscriptionActive;
 };
