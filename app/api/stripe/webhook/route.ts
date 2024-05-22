@@ -28,7 +28,7 @@ export async function POST(req: NextRequest, res: NextResponse) {
 
     // event = AitStripe.webhooks.constructEvent(body, header, endpointSecret);
     // --- END CONFIGURATION FOR TESTING ---
-    
+
     event = AitStripe.webhooks.constructEvent(body, sig, endpointSecret);
 
     switch (event.type) {
@@ -43,9 +43,11 @@ export async function POST(req: NextRequest, res: NextResponse) {
           userRef,
           {
             subscriptionActive: true,
-            subscriptionEndDate: new Date(new Date().setMonth(
-              new Date().getMonth() + (plan === 'monthly' ? 1 : 12),
-            )),
+            subscriptionEndDate: new Date(
+              new Date().setMonth(
+                new Date().getMonth() + (plan === 'monthly' ? 1 : 12),
+              ),
+            ),
             subscriptionStartDate: new Date(),
             plan,
           },
@@ -60,9 +62,15 @@ export async function POST(req: NextRequest, res: NextResponse) {
         let planName;
 
         if (environment === 'staging') {
-          planName = planId === process.env.STRIPE_TEST_MONTHLY_PRICE_ID ? 'monthly' : 'annual';
+          planName =
+            planId === process.env.STRIPE_TEST_MONTHLY_PRICE_ID
+              ? 'monthly'
+              : 'annual';
         } else {
-          planName = planId === process.env.STRIPE_MONTHLY_PRICE_ID ? 'monthly' : 'annual';
+          planName =
+            planId === process.env.STRIPE_MONTHLY_PRICE_ID
+              ? 'monthly'
+              : 'annual';
         }
 
         const customerId = updatedSubscription.customer as string;
@@ -71,7 +79,7 @@ export async function POST(req: NextRequest, res: NextResponse) {
         if (customer.deleted) {
           break;
         }
-        
+
         const customerEmail = customer.email || '';
         const userRef = doc(db, 'users', customerEmail);
         const userSnapshot = await getDoc(userRef);
@@ -81,15 +89,19 @@ export async function POST(req: NextRequest, res: NextResponse) {
         }
 
         const userPlan = userSnapshot.data().plan;
-        const subscriptionEndDate: Date = userSnapshot.data().subscriptionEndDate;
+        const subscriptionEndDate: Date =
+          userSnapshot.data().subscriptionEndDate;
 
         if (userPlan !== planName) {
           await setDoc(
             userRef,
             {
-              subscriptionEndDate: new Date(new Date().setMonth(
-                subscriptionEndDate.getMonth() + (userPlan === 'monthly' ? 1 : 12),
-              )),
+              subscriptionEndDate: new Date(
+                new Date().setMonth(
+                  subscriptionEndDate.getMonth() +
+                    (userPlan === 'monthly' ? 1 : 12),
+                ),
+              ),
               plan: planName,
             },
             { merge: true },
@@ -106,7 +118,7 @@ export async function POST(req: NextRequest, res: NextResponse) {
         if (customer.deleted) {
           break;
         }
-        
+
         const customerEmail = customer.email || '';
         const userRef = doc(db, 'users', customerEmail);
         await setDoc(

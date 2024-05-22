@@ -38,7 +38,7 @@ const Footer = () => {
               <Image
                 src={twitterIcon}
                 alt=""
-                className="h-5 w-5 md:h-6 md:w-6 filter invert"
+                className="h-5 w-5 invert filter md:h-6 md:w-6"
               />
             </a>
           </div>

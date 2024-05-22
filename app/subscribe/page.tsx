@@ -26,7 +26,7 @@ const Subscribe = () => {
       router.push('/signin');
       return;
     }
-    
+
     const redirectIfSubscribed = async (userEmail: string) => {
       const userSubscribed = await getIsUserSubscribed(userEmail);
       userSubscribed && router.push('/home');

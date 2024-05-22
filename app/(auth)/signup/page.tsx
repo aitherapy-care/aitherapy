@@ -58,7 +58,7 @@ const Signup = () => {
           Start your journey today.
         </h2>
       </div>
-      <form className="flex flex-col gap-3 w-80" onSubmit={handleSubmit}>
+      <form className="flex w-80 flex-col gap-3" onSubmit={handleSubmit}>
         <TextInput
           ref={emailRef}
           placeholder="Your Email Address"

@@ -16,14 +16,14 @@ export default function AuthLayout({
           priority
           src={phoneImage}
           alt="aitherapy communicating with a user on their phone"
-          className='h-[60%] lg:h-[80%] w-auto'
-          sizes='100vw'
+          className="h-[60%] w-auto lg:h-[80%]"
+          sizes="100vw"
           quality={100}
         />
       </div>
       <div className="flex w-full flex-1 items-center justify-center md:w-[55vw] xl:flex-grow-[2]">
         <div className="flex flex-col gap-6">
-          <Link className="flex items-center justify-start gap-4" href='/'>
+          <Link className="flex items-center justify-start gap-4" href="/">
             <Image
               priority
               src={aitherapyLogo}

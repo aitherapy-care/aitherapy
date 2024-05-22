@@ -79,7 +79,7 @@ const ResetPassword = () => {
         required
       />
       <button
-        className="btn btn-primary max-w-[20rem] text-white relative"
+        className="btn btn-primary relative max-w-[20rem] text-white"
         disabled={isSubmitButtonDisabled}
         aria-label="Send reset password link"
         type="submit"
