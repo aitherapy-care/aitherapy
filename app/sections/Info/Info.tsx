@@ -5,7 +5,7 @@ import phoneImage from '@/public/info-phone.svg';
 
 const Info = () => {
   return (
-    <section className="relative flex h-full flex-col-reverse items-center gap-8 bg-primary px-4 py-2 pt-[640px] md:py-16 md:pt-[640px] sm:px-global-x-sm lg:my-[5rem] lg:h-[30rem] lg:flex-row lg:gap-[5rem] lg:px-global-x-lg lg:py-8 2xl:px-global-x-xl">
+    <section className="relative flex h-full flex-col-reverse items-center gap-8 bg-primary px-4 py-2 pt-[640px] sm:px-global-x-sm md:py-16 md:pt-[640px] lg:my-[5rem] lg:h-[30rem] lg:flex-row lg:gap-[5rem] lg:px-global-x-lg lg:py-8 2xl:px-global-x-xl">
       <ul className="timeline timeline-vertical text-white [&>li]:mb-4 [&>li]:flex">
         <li>
           <div className="timeline-middle mr-5">
@@ -47,7 +47,7 @@ const Info = () => {
       <Image
         src={phoneImage}
         alt="aitherapy communicating with a user on their phone"
-        className="absolute -top-8 sm:-top-10 lg:top-auto lg:bottom-0 lg:left-[55vw]"
+        className="absolute -top-8 sm:-top-10 lg:bottom-0 lg:left-[55vw] lg:top-auto"
         quality={100}
         width={300}
         height={400}

@@ -9,12 +9,13 @@ export type PlanDetails = {
 
 export type CheckoutSessionMetadata = Stripe.Metadata & {
   plan?: string;
-}
+};
 
-export type CheckoutSessionCreateParams = Stripe.Checkout.SessionCreateParams & {
-  metadata: CheckoutSessionMetadata;
-}
+export type CheckoutSessionCreateParams =
+  Stripe.Checkout.SessionCreateParams & {
+    metadata: CheckoutSessionMetadata;
+  };
 
 export type BillingPortalDetails = {
   email: string;
-}
+};

@@ -23,11 +23,15 @@ export async function signUpUserWithEmailAndPassword(
 ) {
   try {
     await createUserWithEmailAndPassword(auth, email, password);
-    await setDoc(doc(db, 'users', email), {
-      email,
-      signupDate: Date.now(),
-      lastLogin: Date.now(),
-    });
+    await setDoc(
+      doc(db, 'users', email),
+      {
+        email,
+        signupDate: new Date(),
+        lastLogin: new Date(),
+      },
+      { merge: true },
+    );
   } catch (error) {
     console.error('Error creating user with email and password', error);
   }
@@ -43,7 +47,7 @@ export async function signInUserWithEmailAndPassword(
     setDoc(
       userRef,
       {
-        lastLogin: Date.now(),
+        lastLogin: new Date(),
       },
       { merge: true },
     );

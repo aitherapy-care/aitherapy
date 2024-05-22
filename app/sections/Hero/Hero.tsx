@@ -38,10 +38,10 @@ const Hero = () => {
           <p className="text-base leading-[4rem] md:text-[1.5rem]">
             Create a free account today.
           </p>
-          <form className="flex h-16 gap-3 w-80" onSubmit={handleCTASubmit}>
+          <form className="flex h-16 w-80 gap-3" onSubmit={handleCTASubmit}>
             <TextInput
               type="email"
-              className='min-w-80'
+              className="min-w-80"
               required
               placeholder="Your Email Address"
               name="Email address"
@@ -75,7 +75,7 @@ const Hero = () => {
                 Private and Secure
               </h2>
             </header>
-            <p className="text-xs md:text-sm leading-6 text-light-text">
+            <p className="text-xs leading-6 text-light-text md:text-sm">
               Keeping conversations private and safe is our top priority. We
               will never sell or share users&apos; data for advertising or
               marketing purposes.
@@ -90,7 +90,7 @@ const Hero = () => {
                 Clinically Validated
               </h2>
             </header>
-            <p className="text-xs md:text-sm leading-6 text-light-text">
+            <p className="text-xs leading-6 text-light-text md:text-sm">
               aitherapy is designed based on the latest research available in
               the mental health field to provide users with the most effective
               solutions.

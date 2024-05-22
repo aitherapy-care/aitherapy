@@ -11,7 +11,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { getIsUserSubscribed } from '@utils';
 import { motion } from 'framer-motion';
 
-import { onAuthStateChanged, signOutUser} from '@lib/firebase/auth';
+import { onAuthStateChanged, signOutUser } from '@lib/firebase/auth';
 
 import logo from '@/public/aitherapy-logo.svg';
 import welcomeBg from '@/public/welcome-bg.svg';
@@ -60,7 +60,7 @@ const Home = () => {
     const portalUrl = body.portalUrl;
 
     window.location.href = portalUrl;
-  }
+  };
 
   if (authPending) {
     return (
@@ -93,9 +93,9 @@ const Home = () => {
               ></FontAwesomeIcon>
             </label>
             <div className="drawer-content"></div>
-            <div className="drawer-side md:w-[50%] md:inset-x-[50%] xl:w-[20%] xl:inset-x-[80%] overflow-hidden">
-              <div className="menu p-0 flex min-h-full min-w-full flex-col justify-start gap-4 overflow-hidden bg-white text-base text-base-content shadow-inner [&>li]:cursor-none">
-                <div className="py-4 px-4 md:px-16 flex flex-row items-center justify-end">
+            <div className="drawer-side overflow-hidden md:inset-x-[50%] md:w-[50%] xl:inset-x-[80%] xl:w-[20%]">
+              <div className="menu flex min-h-full min-w-full flex-col justify-start gap-4 overflow-hidden bg-white p-0 text-base text-base-content shadow-inner [&>li]:cursor-none">
+                <div className="flex flex-row items-center justify-end px-4 py-4 md:px-16">
                   <label
                     htmlFor="user-menu"
                     aria-label="close menu"
@@ -107,7 +107,7 @@ const Home = () => {
                     ></FontAwesomeIcon>
                   </label>
                 </div>
-                <div className='flex flex-col items-center justify-start gap-2'>
+                <div className="flex flex-col items-center justify-start gap-2">
                   <Image
                     src={logo}
                     width={64}
@@ -116,23 +116,28 @@ const Home = () => {
                   />
                   <span>{userMail}</span>
                 </div>
-                <div className='flex flex-col gap-4 px-8'>
+                <div className="flex flex-col gap-4 px-8">
                   <button
                     onClick={handleManageSubscriptionClick}
-                    className="border-[1px] rounded-lg border-slate-200 text-start hover:bg-slate-200 px-4 py-2"
+                    className="rounded-lg border-[1px] border-slate-200 px-4 py-2 text-start hover:bg-slate-200"
                   >
                     Manage My Subscription
                   </button>
                   <Link
                     href={`/reset-password?userMail=${userMail}`}
-                    className="border-[1px] rounded-lg border-slate-200 hover:bg-slate-200 px-4 py-2"
+                    className="rounded-lg border-[1px] border-slate-200 px-4 py-2 hover:bg-slate-200"
                   >
                     Reset Password
                   </Link>
                 </div>
-                <div className="absolute bottom-8 flex list-none flex-col gap-4 justify-end items-center self-center">
-                  <button className='btn btn-primary rounded-3xl py-1 px-8 text-white' onClick={() => signOutUser()}>Log Out</button>
-                  <span className='text-base font-bold'>Anytime, Anywhere</span>
+                <div className="absolute bottom-8 flex list-none flex-col items-center justify-end gap-4 self-center">
+                  <button
+                    className="btn btn-primary rounded-3xl px-8 py-1 text-white"
+                    onClick={() => signOutUser()}
+                  >
+                    Log Out
+                  </button>
+                  <span className="text-base font-bold">Anytime, Anywhere</span>
                   <div className="flex items-end">
                     <div className="flex items-end">
                       <Image

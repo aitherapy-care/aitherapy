@@ -1,8 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 
-import { doc, getDoc, setDoc } from 'firebase/firestore';
+import { doc, setDoc } from 'firebase/firestore';
+import { getFirestore } from 'firebase-admin/firestore';
 
-import { db } from '@lib/firebase';
+import { initAdmin } from '@lib/firebase';
 import AitStripe from '@lib/stripe';
 
 import type { CheckoutSessionMetadata } from '../types';
@@ -21,15 +22,15 @@ export async function POST(req: NextRequest, res: NextResponse) {
     const endpointSecret = process.env.STRIPE_WEBHOOK_SECRET!;
 
     // --- CONFIGURATION FOR TESTING ---
-    // const header = AitStripe.webhooks.generateTestHeaderString({
-    //   payload: body,
-    //   secret: endpointSecret,
-    // });
+    const header = AitStripe.webhooks.generateTestHeaderString({
+      payload: body,
+      secret: endpointSecret,
+    });
 
-    // event = AitStripe.webhooks.constructEvent(body, header, endpointSecret);
+    event = AitStripe.webhooks.constructEvent(body, header, endpointSecret);
     // --- END CONFIGURATION FOR TESTING ---
-    
-    event = AitStripe.webhooks.constructEvent(body, sig, endpointSecret);
+
+    // event = AitStripe.webhooks.constructEvent(body, sig, endpointSecret);
 
     switch (event.type) {
       case 'checkout.session.completed': {
@@ -38,63 +39,114 @@ export async function POST(req: NextRequest, res: NextResponse) {
         const customerEmail = checkoutSession.customer_details?.email || '';
         const { plan } = checkoutSession.metadata as CheckoutSessionMetadata;
 
-        const userRef = doc(db, 'users', customerEmail);
-        await setDoc(
-          userRef,
+        await initAdmin();
+        const adminDb = getFirestore();
+
+        const userSnapshot = await adminDb
+          .collection('users')
+          .doc(customerEmail)
+          .get();
+
+        if (!userSnapshot.exists || !userSnapshot.data()) {
+          break;
+        }
+
+        const userRef = userSnapshot.ref;
+
+        userRef.set(
           {
             subscriptionActive: true,
-            subscriptionEndDate: new Date(new Date().setMonth(
-              new Date().getMonth() + (plan === 'monthly' ? 1 : 12),
-            )),
+            subscriptionEndDate: new Date(
+              new Date().setMonth(
+                new Date().getMonth() + (plan === 'monthly' ? 1 : 12),
+              ),
+            ),
             subscriptionStartDate: new Date(),
+            freeTrial: true,
             plan,
           },
           { merge: true },
         );
+
         break;
       }
       case 'customer.subscription.updated': {
         const updatedSubscription = event.data.object;
-        console.log('updatedSubscription', updatedSubscription);
+        const isSubscriptionCanceled =
+          updatedSubscription.status === 'canceled';
         const planId = updatedSubscription.items.data[0].plan.id;
         let planName;
 
         if (environment === 'staging') {
-          planName = planId === process.env.STRIPE_TEST_MONTHLY_PRICE_ID ? 'monthly' : 'annual';
+          planName =
+            planId === process.env.STRIPE_TEST_MONTHLY_PRICE_ID
+              ? 'monthly'
+              : 'annual';
         } else {
-          planName = planId === process.env.STRIPE_MONTHLY_PRICE_ID ? 'monthly' : 'annual';
+          planName =
+            planId === process.env.STRIPE_MONTHLY_PRICE_ID
+              ? 'monthly'
+              : 'annual';
         }
 
         const customerId = updatedSubscription.customer as string;
 
         const customer = await AitStripe.customers.retrieve(customerId);
+
         if (customer.deleted) {
           break;
         }
-        
-        const customerEmail = customer.email || '';
-        const userRef = doc(db, 'users', customerEmail);
-        const userSnapshot = await getDoc(userRef);
 
-        if (!userSnapshot.exists()) {
+        const customerEmail = customer.email || '';
+        await initAdmin();
+        const adminDb = getFirestore();
+
+        const userSnapshot = await adminDb
+          .collection('users')
+          .doc(customerEmail)
+          .get();
+
+        if (!userSnapshot.exists || !userSnapshot.data()) {
           break;
         }
 
-        const userPlan = userSnapshot.data().plan;
-        const subscriptionEndDate: Date = userSnapshot.data().subscriptionEndDate;
-
-        if (userPlan !== planName) {
-          await setDoc(
-            userRef,
+        if (
+          isSubscriptionCanceled ||
+          updatedSubscription.cancel_at_period_end
+        ) {
+          userSnapshot.ref.set(
             {
-              subscriptionEndDate: new Date(new Date().setMonth(
-                subscriptionEndDate.getMonth() + (userPlan === 'monthly' ? 1 : 12),
-              )),
-              plan: planName,
+              subscriptionActive: false,
             },
             { merge: true },
           );
+          break;
         }
+
+        const userRef = userSnapshot.ref;
+        const {
+          plan: currentPlan,
+          subscriptionEndDate: currentSubscriptionEndDate,
+        } = userSnapshot.data() as { plan: string; subscriptionEndDate: Date };
+
+        const newEndDate =
+          currentPlan !== planName
+            ? new Date(
+                new Date().setMonth(
+                  new Date().getMonth() + (planName === 'monthly' ? 1 : 12),
+                ),
+              )
+            : currentSubscriptionEndDate;
+
+        userRef.set(
+          {
+            subscriptionEndDate: newEndDate,
+            freeTrial: false,
+            subscriptionStartDate: new Date(),
+            plan: planName,
+          },
+          { merge: true },
+        );
 
         break;
       }
@@ -106,11 +158,23 @@ export async function POST(req: NextRequest, res: NextResponse) {
         if (customer.deleted) {
           break;
         }
-        
+
         const customerEmail = customer.email || '';
-        const userRef = doc(db, 'users', customerEmail);
-        await setDoc(
-          userRef,
+        await initAdmin();
+        const adminDb = getFirestore();
+
+        const userSnapshot = await adminDb
+          .collection('users')
+          .doc(customerEmail)
+          .get();
+
+        if (!userSnapshot.exists || !userSnapshot.data()) {
+          break;
+        }
+
+        const userRef = userSnapshot.ref;
+
+        userRef.set(
           {
             subscriptionActive: false,
           },
@@ -122,10 +186,21 @@ export async function POST(req: NextRequest, res: NextResponse) {
       case 'customer.deleted': {
         const deletedCustomer = event.data.object;
         const customerEmail = deletedCustomer.email || '';
-        const userRef = doc(db, 'users', customerEmail);
+        await initAdmin();
+        const adminDb = getFirestore();
 
-        await setDoc(
-          userRef,
+        const userSnapshot = await adminDb
+          .collection('users')
+          .doc(customerEmail)
+          .get();
+
+        if (!userSnapshot.exists || !userSnapshot.data()) {
+          break;
+        }
+
+        const userRef = userSnapshot.ref;
+
+        userRef.set(
           {
             subscriptionActive: false,
           },

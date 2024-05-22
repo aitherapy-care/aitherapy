@@ -50,8 +50,8 @@ const UserReviews = () => {
       <article className="relative flex h-[27.5rem] w-full flex-1 flex-col items-start rounded-3xl bg-card px-6 pb-20 pt-10 lg:h-[32rem]">
         <Image src={blockquoteImage} alt="" />
         <blockquote className="mb-8 mt-9 text-base font-medium lg:text-xl">
-          aitherapy has been a lifeline for me. It gives me the privacy I need to
-          open up and find the support I crave in my life.”
+          aitherapy has been a lifeline for me. It gives me the privacy I need
+          to open up and find the support I crave in my life.”
         </blockquote>
         <div className="absolute bottom-10 flex items-center justify-start gap-4 lg:bottom-20">
           <Image
