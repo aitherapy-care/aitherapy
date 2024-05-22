@@ -8,7 +8,7 @@ import { useCookies } from 'next-client-cookies';
 
 import { faBars, faXmark } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { getIsUserSubscribed } from '@utils';
+// import { getIsUserSubscribed } from '@utils';
 import { motion } from 'framer-motion';
 
 import { onAuthStateChanged, signOutUser } from '@lib/firebase/auth';
@@ -35,13 +35,13 @@ const Home = () => {
 
       setUserMail(user.email);
 
-      const redirectIfNotSubscribed = async (userEmail: string) => {
-        const userSubscribed = await getIsUserSubscribed(userEmail);
-        !userSubscribed && router.push('/subscribe');
-        return;
-      };
+      // const redirectIfNotSubscribed = async (userEmail: string) => {
+      //   const userSubscribed = await getIsUserSubscribed(userEmail);
+      //   !userSubscribed && router.push('/subscribe');
+      //   return;
+      // };
 
-      redirectIfNotSubscribed(user.email);
+      // redirectIfNotSubscribed(user.email);
 
       setAuthPending(false);
     });
