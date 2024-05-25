@@ -1,6 +1,7 @@
 import {
   confirmPasswordReset,
   createUserWithEmailAndPassword,
+  fetchSignInMethodsForEmail,
   NextOrObserver,
   onAuthStateChanged as _onAuthStateChanged,
   sendPasswordResetEmail,
@@ -81,4 +82,9 @@ export async function confirmResetPassword(
   } catch (error) {
     console.error(`New password couldn't be set`, error);
   }
+}
+
+export async function fetchSignInMethods(email: string) {
+  console.log('auth', auth)
+  return fetchSignInMethodsForEmail(auth, email);
 }

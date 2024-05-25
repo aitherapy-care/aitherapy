@@ -3,12 +3,9 @@ import { useRef, useState } from 'react';
 
 import { useSearchParams } from 'next/navigation';
 
-import { collection, getDocs, query, where } from 'firebase/firestore';
-
 import TextInput, { TextInputHandle } from '@components/TextInput';
 
-import { db } from '@/app/lib/firebase';
-import { sendPasswordResetEmailTo } from '@/app/lib/firebase/auth';
+import { fetchSignInMethods,sendPasswordResetEmailTo } from '@/app/lib/firebase/auth';
 
 type ResetEmailState = 'pendingEmail' | 'emailSent';
 
@@ -34,14 +31,11 @@ const ResetPassword = () => {
 
     setIsSubmitButtonDisabled(true);
 
-    const usersRef = collection(db, 'users');
-    const q = query(
-      usersRef,
-      where('email', '==', emailRef.current?.getValue()),
-    );
-    const userQuerySnaphot = await getDocs(q);
+    const signinMethodsForEmail = await fetchSignInMethods(emailRef.current?.getValue() || '');
+    console.log('emailRef.current?.getValue()', emailRef.current?.getValue())
+    console.log('signinMethodsForEmail', signinMethodsForEmail)
 
-    if (!userQuerySnaphot.size) {
+    if (!signinMethodsForEmail.length) {
       emailRef.current?.setHasError(true);
       emailRef.current?.setErrorText(
         'A user could not be found with this email address',
