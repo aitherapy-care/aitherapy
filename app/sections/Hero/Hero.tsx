@@ -28,17 +28,16 @@ const Hero = () => {
   };
 
   return (
-    <main className="mt-[5rem] flex min-h-screen flex-col items-stretch gap-[5rem] px-4 py-global-y sm:mt-[6rem] sm:gap-[8.5rem] sm:px-global-x-sm lg:mt-[8rem] lg:px-global-x-lg xl:mt-[10rem] 2xl:px-global-x-xl">
+    <main className="mt-[5rem] flex min-h-screen flex-col items-stretch gap-[4rem] px-4 py-global-y sm:mt-[6rem] sm:gap-[8.5rem] sm:px-global-x-sm lg:mt-[8rem] lg:px-global-x-lg xl:mt-[10rem] 2xl:px-global-x-xl">
       <header className="flex flex-col items-center justify-center gap-8 sm:flex-row sm:justify-between">
         <div className="flex flex-col items-start justify-center">
           <h1 className="inline-block text-[1.25rem] font-bold md:text-[2rem] lg:text-[2.5rem]">
-            Mental Health Support at
-            <br /> Your Fingertips
+            AI Therapy for a Better You
           </h1>
           <p className="text-base leading-[4rem] md:text-[1.5rem]">
-            Create a free account today.
+            Start AI Therapy for free today!
           </p>
-          <form className="flex h-16 w-80 gap-3" onSubmit={handleCTASubmit}>
+          <form className="flex h-16 w-80 gap-3 items-center" onSubmit={handleCTASubmit}>
             <TextInput
               type="email"
               className="min-w-80"
@@ -71,11 +70,11 @@ const Hero = () => {
           <Image src={secureIcon} alt="" />
           <article>
             <header>
-              <h2 className="mb-[6px] text-base font-semibold leading-5 text-dark-text">
+              <h2 className="mb-[6px] text-base md:text-[1.25rem] font-semibold text-dark-text">
                 Private and Secure
               </h2>
             </header>
-            <p className="text-xs leading-6 text-light-text md:text-sm">
+            <p className="text-xs md:text-[0.875rem] leading-6 text-light-text">
               Keeping conversations private and safe is our top priority. We
               will never sell or share users&apos; data for advertising or
               marketing purposes.
@@ -86,11 +85,11 @@ const Hero = () => {
           <Image src={verifiedIcon} alt="" />
           <article>
             <header>
-              <h2 className="mb-[6px] text-base font-semibold leading-5 text-dark-text">
+              <h2 className="mb-[6px] text-base md:text-[1.25rem] font-semibold text-dark-text">
                 Clinically Validated
               </h2>
             </header>
-            <p className="text-xs leading-6 text-light-text md:text-sm">
+            <p className="text-xs md:text-[0.875rem] leading-6 text-light-text">
               aitherapy is designed based on the latest research available in
               the mental health field to provide users with the most effective
               solutions.
