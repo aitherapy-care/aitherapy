@@ -3,7 +3,7 @@ import Link from 'next/link';
 
 import logoLight from '@/public/aitherapy-logo-light.svg';
 import instagramIcon from '@/public/instagram-icon.svg';
-import twitterIcon from '@/public/twitter-icon.svg';
+import xIcon from '@/public/x-icon.svg';
 
 const Footer = () => {
   return (
@@ -22,9 +22,9 @@ const Footer = () => {
         <div className="flex w-full justify-between">
           <a
             className="text-base text-white no-underline md:text-[18px] md:leading-6"
-            href="mailto:info@aitherapy.com"
+            href="mailto:support@aitherapy.care"
           >
-            info@aitherapy.com
+            support@aitherapy.care
           </a>
           <div className="flex items-center gap-10 md:gap-20">
             <a href="https://www.instagram.com/aitherapy_/" target="_blank">
@@ -34,11 +34,11 @@ const Footer = () => {
                 className="h-5 w-5 md:h-6 md:w-6"
               />
             </a>
-            <a href="https://twitter.com/AITherapy_" target="_blank">
+            <a href="https://x.com/AITherapy_" target="_blank">
               <Image
-                src={twitterIcon}
+                src={xIcon}
                 alt=""
-                className="h-5 w-5 invert filter md:h-6 md:w-6"
+                className="h-5 w-5 md:h-6 md:w-6"
               />
             </a>
           </div>
@@ -57,14 +57,14 @@ const Footer = () => {
         <div className="flex items-center justify-center gap-2">
           <Link
             href="/privacy-policy"
-            aria-label="Visit aitherapy on Instagram"
+            aria-label="Privacy Policy"
             className="mr-5 text-xs text-white no-underline transition-all sm:text-sm md:mr-10 md:text-base md:leading-6 lg:hover:underline"
           >
             Privacy Policy
           </Link>
           <Link
             href="/terms-and-conditions"
-            aria-label="Visit aitherapy on LinkedIn"
+            aria-label="Terms and Conditions"
             className="text-xs text-white no-underline transition-all sm:text-sm md:text-base md:leading-6 lg:hover:underline"
           >
             Terms and Conditions

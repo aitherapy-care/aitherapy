@@ -22,6 +22,7 @@
     "next-client-cookies": "^1.1.0",
     "react": "^18",
     "react-dom": "^18",
+    "react-responsive-carousel": "^3.2.23",
     "stripe": "^14.21.0"
   },
   "devDependencies": {

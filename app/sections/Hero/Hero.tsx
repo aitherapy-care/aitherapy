@@ -28,7 +28,7 @@ const Hero = () => {
   };
 
   return (
-    <main className="mt-[5rem] flex min-h-screen flex-col items-stretch gap-[4rem] px-4 py-global-y sm:mt-[6rem] sm:gap-[8.5rem] sm:px-global-x-sm lg:mt-[8rem] lg:px-global-x-lg xl:mt-[10rem] 2xl:px-global-x-xl">
+    <main className="mt-[5rem] flex h-full lg:min-h-screen flex-col items-stretch gap-[4rem] px-4 py-global-y sm:mt-[6rem] sm:gap-[8.5rem] sm:px-global-x-sm lg:mt-[8rem] lg:px-global-x-lg xl:mt-[10rem] 2xl:px-global-x-xl">
       <header className="flex flex-col items-center justify-center gap-8 sm:flex-row sm:justify-between">
         <div className="flex flex-col items-start justify-center">
           <h1 className="inline-block text-[1.25rem] font-bold md:text-[2rem] lg:text-[2.5rem]">
