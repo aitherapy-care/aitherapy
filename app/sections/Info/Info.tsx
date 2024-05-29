@@ -33,7 +33,7 @@ const Info = () => {
             </div>
           </li>
         </ul>
-        <Link href='/signup' className="btn btn-wide bg-white font-semibold text-primary hover:-translate-y-1 hover:bg-white lg:ml-11 mb-12">
+        <Link href='/signup' className="btn btn-lg bg-white font-semibold text-lg text-primary hover:-translate-y-1 hover:bg-white lg:ml-11 mb-12">
           Start AI Therapy for Free!
         </Link>
       </div>

@@ -27,7 +27,7 @@ const Footer = () => {
             support@aitherapy.care
           </a>
           <div className="flex items-center gap-10 md:gap-20">
-            <a href="https://www.instagram.com/aitherapy_/" target="_blank">
+            <a href="https://www.instagram.com/aitherapy.care/" target="_blank">
               <Image
                 src={instagramIcon}
                 alt=""
