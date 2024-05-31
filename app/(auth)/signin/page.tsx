@@ -69,9 +69,9 @@ const Signin = () => {
     <>
       <div className="flex flex-col items-start">
         {redirectFrom === 'reset-password' && (
-          <div className="flex gap-2 mb-8">
+          <div className="mb-8 flex gap-2">
             <Image src={greenCheckmark} alt="" />
-            <span className="text-base self-center">
+            <span className="self-center text-base">
               Your password has <br className="hidden lg:block" /> successfully
               changed
             </span>

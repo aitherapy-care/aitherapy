@@ -85,6 +85,6 @@ export async function confirmResetPassword(
 }
 
 export async function fetchSignInMethods(email: string) {
-  console.log('auth', auth)
+  console.log('auth', auth);
   return fetchSignInMethodsForEmail(auth, email);
 }

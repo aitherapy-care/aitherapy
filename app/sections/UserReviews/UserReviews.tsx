@@ -1,4 +1,4 @@
-"use client";
+'use client';
 
 import { Autoplay, Navigation } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
@@ -29,7 +29,15 @@ const UserReviews = () => {
 
   return (
     <section className="relative my-[2rem] flex flex-row items-center gap-[2.5rem] px-4 sm:px-global-x-sm lg:my-[5rem] lg:px-global-x-lg xl:gap-[4.5rem] 2xl:px-global-x-xl">
-      <Swiper modules={[Autoplay, Navigation]} autoplay={{ delay: 4000 }} speed={1000} loop slidesPerView={isLargeScreen ? 3 : 1} spaceBetween={30} className="">
+      <Swiper
+        modules={[Autoplay, Navigation]}
+        autoplay={{ delay: 4000 }}
+        speed={1000}
+        loop
+        slidesPerView={isLargeScreen ? 3 : 1}
+        spaceBetween={30}
+        className=""
+      >
         {reviews}
       </Swiper>
     </section>

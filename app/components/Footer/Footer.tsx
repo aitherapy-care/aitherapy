@@ -35,11 +35,7 @@ const Footer = () => {
               />
             </a>
             <a href="https://x.com/AITherapy_" target="_blank">
-              <Image
-                src={xIcon}
-                alt=""
-                className="h-5 w-5 md:h-6 md:w-6"
-              />
+              <Image src={xIcon} alt="" className="h-5 w-5 md:h-6 md:w-6" />
             </a>
           </div>
         </div>

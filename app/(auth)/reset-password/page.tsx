@@ -5,7 +5,10 @@ import { useSearchParams } from 'next/navigation';
 
 import TextInput, { TextInputHandle } from '@components/TextInput';
 
-import { fetchSignInMethods, sendPasswordResetEmailTo } from '@/app/lib/firebase/auth';
+import {
+  fetchSignInMethods,
+  sendPasswordResetEmailTo,
+} from '@/app/lib/firebase/auth';
 
 type ResetEmailState = 'pendingEmail' | 'emailSent';
 
@@ -31,7 +34,9 @@ const ResetPassword = () => {
 
     setIsSubmitButtonDisabled(true);
 
-    const signinMethodsForEmail = await fetchSignInMethods(emailRef.current?.getValue() || '');
+    const signinMethodsForEmail = await fetchSignInMethods(
+      emailRef.current?.getValue() || '',
+    );
 
     if (!signinMethodsForEmail.length) {
       emailRef.current?.setHasError(true);

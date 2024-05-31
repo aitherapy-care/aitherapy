@@ -8,7 +8,7 @@ const Info = () => {
   return (
     <section className="relative flex h-full flex-col items-center bg-primary px-4 py-2 pb-[600px] sm:px-global-x-sm sm:pb-[600px] lg:my-[5rem] lg:h-[30rem] lg:flex-row lg:gap-[5rem] lg:py-8 2xl:px-global-x-xl">
       <div className="flex flex-col items-center gap-12 pt-8 md:py-24 lg:items-start">
-        <ul className="timeline timeline-vertical px-8 lg:px-0 text-white [&>li]:mb-1 [&>li]:flex">
+        <ul className="timeline timeline-vertical px-8 text-white lg:px-0 [&>li]:mb-1 [&>li]:flex">
           <li>
             <div className="timeline-middle mr-5">
               <span className="inline-block h-4 w-4 rounded-lg border-2 border-white"></span>
@@ -33,7 +33,10 @@ const Info = () => {
             </div>
           </li>
         </ul>
-        <Link href='/signup' className="btn btn-lg bg-white font-semibold text-lg text-primary hover:-translate-y-1 hover:bg-white lg:ml-11 mb-12">
+        <Link
+          href="/signup"
+          className="btn btn-lg mb-12 bg-white text-lg font-semibold text-primary hover:-translate-y-1 hover:bg-white lg:ml-11"
+        >
           Start AI Therapy for Free!
         </Link>
       </div>

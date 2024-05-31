@@ -7,7 +7,7 @@ import logo from '@/public/aitherapy-logo.svg';
 
 type TopbarProps = {
   boxShadow?: string;
-}
+};
 
 const Topbar = ({ boxShadow }: TopbarProps) => {
   return (
