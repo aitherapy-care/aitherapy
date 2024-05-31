@@ -5,7 +5,7 @@ import Drawer from '../Drawer';
 import HamburgerMenu from '../HamburgerMenu';
 import logo from '@/public/aitherapy-logo.svg';
 
-interface TopbarProps {
+type TopbarProps = {
   boxShadow?: string;
 }
 

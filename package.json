@@ -22,8 +22,8 @@
     "next-client-cookies": "^1.1.0",
     "react": "^18",
     "react-dom": "^18",
-    "react-responsive-carousel": "^3.2.23",
-    "stripe": "^14.21.0"
+    "stripe": "^14.21.0",
+    "swiper": "^11.1.4"
   },
   "devDependencies": {
     "@tailwindcss/typography": "^0.5.10",
