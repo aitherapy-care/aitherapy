@@ -9,12 +9,12 @@ const Hero = () => (
   <main className="mt-[5rem] flex h-full flex-col items-stretch gap-[3rem] px-4 py-global-y sm:mt-[4rem] sm:gap-[8.5rem] sm:px-global-x-sm lg:mt-[5rem] lg:min-h-screen lg:px-global-x-lg xl:mt-[8rem] 2xl:px-global-x-xl">
     <header className="flex flex-col items-center justify-center gap-8 sm:flex-row sm:justify-between">
       <div className="flex flex-col items-start justify-center">
-        <h1 className="inline-block text-[1.25rem] font-bold md:text-[2rem] lg:text-[2.5rem]">
+        <h1 className="inline-block text-[1.25rem] font-bold md:text-[2rem] lg:text-[2.25rem] xl:text-[2.5rem]">
           AI Therapy for a Better You
         </h1>
-        <p className="my-8 text-base leading-[2.5rem] md:max-w-[65%] md:text-[1.25rem] md:leading-[2.5rem] xl:text-[1.5rem] xl:leading-[4rem]">
-          Unlike traditional therapy, AI therapy offers you the convenience of
-          accessing help anytime, anywhere, without long wait times or high
+        <p className="my-8 text-base leading-[2.5rem] md:max-w-[80%] lg:max-w-full md:text-[1.25rem] md:leading-[2.5rem] xl:text-[1.5rem] xl:leading-[4rem]">
+          Unlike traditional therapy, AI therapy offers you<br className='hidden xl:block' /> the convenience of
+          accessing help anytime, anywhere,<br className='hidden lg:block' /> without long wait times or high
           costs.
         </p>
         <Link
