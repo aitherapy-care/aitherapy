@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 import aitherapyLogo from '@/public/aitherapy-logo.svg';
-import phoneImage from '@/public/auth-phone.svg';
+import phoneImage from '@/public/auth-phone.png';
 
 export default function AuthLayout({
   children,
