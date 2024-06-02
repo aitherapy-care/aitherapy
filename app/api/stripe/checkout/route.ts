@@ -5,10 +5,10 @@ import AitStripe from '@lib/stripe';
 import type { CheckoutSessionCreateParams, PlanDetails } from '../types';
 
 export async function GET() {
-  const signinUrl = `${process.env.NEXT_PUBLIC_APP_URL}/signin`;
+  const loginUrl = `${process.env.NEXT_PUBLIC_APP_URL}/login`;
 
   const headers: HeadersInit = {
-    Location: signinUrl,
+    Location: loginUrl,
   };
 
   return new Response(null, {

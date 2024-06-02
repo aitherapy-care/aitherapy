@@ -27,7 +27,7 @@ const Topbar = ({ boxShadow }: TopbarProps) => {
       </Link>
       <div className="hidden items-center justify-end gap-4 md:flex">
         <Link
-          href="/signin"
+          href="/login"
           className="btn btn-outline btn-primary h-12 w-[10.5rem] rounded-lg border-[1px] px-[2.3425rem] py-[0.875rem] font-bold hover:!text-white"
         >
           Login

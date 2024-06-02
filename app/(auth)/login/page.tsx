@@ -15,7 +15,7 @@ import TextInput, { TextInputHandle } from '@components/TextInput';
 
 import greenCheckmark from '@/public/green-checkmark.svg';
 
-const Signin = () => {
+const Login = () => {
   const emailRef = useRef<TextInputHandle>(null);
   const passwordRef = useRef<TextInputHandle>(null);
 
@@ -117,4 +117,4 @@ const Signin = () => {
   );
 };
 
-export default Signin;
+export default Login;

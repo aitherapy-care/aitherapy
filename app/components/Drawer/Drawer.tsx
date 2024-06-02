@@ -37,7 +37,7 @@ const Drawer = () => {
           </li>
           <li>
             <Link
-              href="/signin"
+              href="/login"
               className="border-[1px] border-slate-200 hover:bg-slate-200"
             >
               Login

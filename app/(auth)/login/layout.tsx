@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   description: 'Get mental health to feel better!',
 };
 
-export default function SigninLayout({
+export default function LoginLayout({
   children,
 }: {
   children: React.ReactNode;

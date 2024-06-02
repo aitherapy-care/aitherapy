@@ -57,7 +57,7 @@ const SetNewPassword = () => {
       setPasswordResetState('resetSuccess');
       setPending(false);
 
-      router.push('/signin?redirect_from=reset-password');
+      router.push('/login?redirect_from=reset-password');
     } catch (error) {
       console.error('Error setting new password', error);
       setPending(false);

@@ -23,7 +23,7 @@ const Subscribe = () => {
 
   useEffect(() => {
     if (!cookies.get('ait_authenticated')) {
-      router.push('/signin');
+      router.push('/login');
       return;
     }
 
