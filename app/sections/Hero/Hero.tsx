@@ -17,7 +17,10 @@ const Hero = () => (
           accessing help anytime, anywhere, without long wait times or high
           costs.
         </p>
-        <Link className="btn btn-primary self-center text-sm mb-8 sm:mb-0 sm:text-lg sm:btn-lg sm:self-start font-semibold !text-white hover:-translate-y-1 hover:bg-primary hover:text-white" href="/signup">
+        <Link
+          className="btn btn-primary mb-8 self-center text-sm font-semibold !text-white sm:btn-lg hover:-translate-y-1 hover:bg-primary hover:text-white sm:mb-0 sm:self-start sm:text-lg"
+          href="/signup"
+        >
           Start AI Therapy For Free!
         </Link>
       </div>
