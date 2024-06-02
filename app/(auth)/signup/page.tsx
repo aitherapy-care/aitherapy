@@ -92,6 +92,7 @@ const Signup = () => {
           .
         </p>
       </form>
+      <span className='self-center text-lg mt-8'>Already have an account? <Link href="/login" className="text-primary hover:underline">Log in</Link></span>
     </>
   );
 };
