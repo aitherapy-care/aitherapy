@@ -113,6 +113,7 @@ const Login = () => {
           Forgot Password
         </Link>
       </form>
+      <span className='self-center text-lg mt-8'>Don&apos;t have an account? <Link href="/signup" className="text-primary hover:underline">Sign up</Link></span>
     </>
   );
 };
