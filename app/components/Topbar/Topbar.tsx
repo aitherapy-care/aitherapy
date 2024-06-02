@@ -30,7 +30,7 @@ const Topbar = ({ boxShadow }: TopbarProps) => {
           href="/login"
           className="btn btn-outline btn-primary h-12 w-[10.5rem] rounded-lg border-[1px] px-[2.3425rem] py-[0.875rem] font-bold hover:!text-white"
         >
-          Login
+          Log In
         </Link>
         <Link
           href="/signup"

@@ -75,7 +75,7 @@ const Signup = () => {
           required
         />
         <button
-          className="btn btn-primary mb-5 text-white"
+          className="btn btn-primary mb-3 text-white"
           aria-label="Sign Up"
         >
           Sign Up

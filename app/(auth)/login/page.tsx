@@ -100,18 +100,20 @@ const Login = () => {
           required
         />
         <button
-          className="btn btn-primary text-white"
+          className="btn btn-primary text-white mb-3"
           aria-label="Sign Up"
           type="submit"
         >
           Log In
         </button>
-        <Link
-          href="/reset-password"
-          className="text-[12px] leading-normal text-gray-link underline"
-        >
-          Forgot Password
-        </Link>
+        <p>
+          <Link
+            href="/reset-password"
+            className="text-[12px] leading-normal text-gray-link underline"
+          >
+            Forgot Password
+          </Link>
+        </p>
       </form>
       <span className='self-center text-lg mt-8'>Don&apos;t have an account? <Link href="/signup" className="text-primary hover:underline">Sign up</Link></span>
     </>
