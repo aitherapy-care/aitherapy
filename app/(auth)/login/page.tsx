@@ -78,7 +78,7 @@ const Login = () => {
           </div>
         )}
         <h1 className="text-xl font-medium leading-normal md:text-[1.5rem]">
-          Sign In
+          Log In
         </h1>
         <h2 className="text-[14px] leading-6 -tracking-[0.28px] text-light-text">
           Welcome back.
@@ -104,7 +104,7 @@ const Login = () => {
           aria-label="Sign Up"
           type="submit"
         >
-          Sign In
+          Log In
         </button>
         <Link
           href="/reset-password"
