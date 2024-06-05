@@ -30,7 +30,7 @@ export async function signUpUserWithEmailAndPassword(
       lastLogin: Date.now(),
     });
   } catch (error) {
-    console.error('Error creating user with email and password', error);
+    throw error;
   }
 }
 
@@ -49,7 +49,7 @@ export async function signInUserWithEmailAndPassword(
       { merge: true },
     );
   } catch (error) {
-    console.error('Error signing in with email and password', error);
+    throw error;
   }
 }
 
@@ -85,6 +85,5 @@ export async function confirmResetPassword(
 }
 
 export async function fetchSignInMethods(email: string) {
-  console.log('auth', auth);
   return fetchSignInMethodsForEmail(auth, email);
 }

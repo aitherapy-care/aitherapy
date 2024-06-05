@@ -15,6 +15,8 @@ import TextInput, { TextInputHandle } from '@components/TextInput';
 
 import greenCheckmark from '@/public/green-checkmark.svg';
 
+type LoginError = 'user-not-found' | 'wrong-password';
+
 const Login = () => {
   const emailRef = useRef<TextInputHandle>(null);
   const passwordRef = useRef<TextInputHandle>(null);
@@ -48,12 +50,8 @@ const Login = () => {
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
-    const emailValue = emailRef.current?.getValue();
-    const passwordValue = passwordRef.current?.getValue();
-
-    if (!emailValue || !passwordValue) {
-      return;
-    }
+    const emailValue = emailRef.current?.getValue() || '';
+    const passwordValue = passwordRef.current?.getValue() || '';
 
     const isEmailValid = emailRef.current?.checkValidity();
     const isPasswordValid = passwordRef.current?.checkValidity();
@@ -62,7 +60,22 @@ const Login = () => {
       return;
     }
 
-    signInUserWithEmailAndPassword(emailValue, passwordValue);
+    signInUserWithEmailAndPassword(emailValue, passwordValue).catch(
+      (error) => {
+        const errorValue = `${error.message}`.split('auth/')[1].replace(').', '') as LoginError;
+
+        if (
+          errorValue === 'user-not-found' ||
+          errorValue === 'wrong-password'
+        ) {
+          emailRef.current?.setHasError(true);
+          passwordRef.current?.setHasError(true);
+          passwordRef.current?.setErrorText(
+            'Username or password is incorrect',
+          );
+        }
+      },
+    );
   };
 
   return (
@@ -100,7 +113,7 @@ const Login = () => {
           required
         />
         <button
-          className="btn btn-primary text-white mb-3"
+          className="btn btn-primary mb-3 text-white"
           aria-label="Sign Up"
           type="submit"
         >
@@ -115,7 +128,12 @@ const Login = () => {
           </Link>
         </p>
       </form>
-      <span className='self-center text-lg mt-8'>Don&apos;t have an account? <Link href="/signup" className="text-primary hover:underline">Sign up</Link></span>
+      <span className="mt-8 self-center text-lg">
+        Don&apos;t have an account?{' '}
+        <Link href="/signup" className="text-primary hover:underline">
+          Sign up
+        </Link>
+      </span>
     </>
   );
 };

@@ -11,6 +11,8 @@ import {
 
 import TextInput, { TextInputHandle } from '@components/TextInput';
 
+type SignupError = 'email-already-in-use';
+
 const Signup = () => {
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -31,12 +33,8 @@ const Signup = () => {
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
-    const emailValue = emailRef.current?.getValue();
-    const passwordValue = passwordRef.current?.getValue();
-
-    if (!emailValue || !passwordValue) {
-      return;
-    }
+    const emailValue = emailRef.current?.getValue() || '';
+    const passwordValue = passwordRef.current?.getValue() || '';
 
     const isEmailValid = emailRef.current?.checkValidity();
     const isPasswordValid = passwordRef.current?.checkValidity();
@@ -45,7 +43,14 @@ const Signup = () => {
       return;
     }
 
-    signUpUserWithEmailAndPassword(emailValue, passwordValue);
+    signUpUserWithEmailAndPassword(emailValue, passwordValue).catch(error => {
+      const errorValue = `${error.message}`.split('auth/')[1].replace(').', '') as SignupError;
+
+      if (errorValue === 'email-already-in-use') {
+        emailRef.current?.setHasError(true);
+        emailRef.current?.setErrorText('This email is already in use');
+      }
+    });
   };
 
   return (
