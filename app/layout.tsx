@@ -20,6 +20,31 @@ const poppins = Poppins({
 export const metadata: Metadata = {
   title: 'aitherapy',
   description: 'Transform your mental health journey with AI-powered therapy for free! Access help anytime, anywhere with no long wait times or high costs. Limited time offer!',
+  openGraph: {
+    title: 'aitherapy',
+    description: 'Transform your mental health journey with AI-powered therapy for free! Access help anytime, anywhere with no long wait times or high costs. Limited time offer!',
+    type: 'website',
+    url: 'https://aitherapy.care',
+    siteName: 'aitherapy',
+    images: [
+      {
+        url: 'https://aitherapy.care/aitherapy-logo.svg',
+        alt: 'aitherapy',
+      },
+    ]
+  },
+  twitter: {
+    title: 'aitherapy',
+    description: 'Transform your mental health journey with AI-powered therapy for free! Access help anytime, anywhere with no long wait times or high costs. Limited time offer!',
+    card: 'summary',
+    creator: '@aitherapycare',
+    images: [
+      {
+        url: 'https://aitherapy.care/aitherapy-logo.svg',
+        alt: 'aitherapy',
+      },
+    ]
+  }
 };
 
 export default function RootLayout({
@@ -53,6 +78,7 @@ export default function RootLayout({
           <meta name="msapplication-TileColor" content="#da532c" />
           <meta name="theme-color" content="#ffffff" />
           <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+          <meta
         </Head>
         <Script src="https://www.googletagmanager.com/gtag/js?id=G-K77S6ZNEBK" />
         <Script id="google-analytics">
