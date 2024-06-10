@@ -17,6 +17,9 @@ const poppins = Poppins({
   variable: '--font-poppins',
 });
 
+const environment = process.env.ENVIRONMENT;
+const siteUrl = environment === 'staging' ? 'https://staging.aitherapy.care' : 'https://aitherapy.care';
+
 export const metadata: Metadata = {
   title: 'aitherapy',
   description: 'Transform your mental health journey with AI-powered therapy for free! Access help anytime, anywhere with no long wait times or high costs. Limited time offer!',
@@ -24,11 +27,11 @@ export const metadata: Metadata = {
     title: 'aitherapy',
     description: 'Transform your mental health journey with AI-powered therapy for free! Access help anytime, anywhere with no long wait times or high costs. Limited time offer!',
     type: 'website',
-    url: 'https://aitherapy.care',
+    url: siteUrl,
     siteName: 'aitherapy',
     images: [
       {
-        url: 'https://aitherapy.care/aitherapy-logo.svg',
+        url: `${siteUrl}/ait-logo-big.png`,
         alt: 'aitherapy',
       },
     ]
@@ -38,9 +41,10 @@ export const metadata: Metadata = {
     description: 'Transform your mental health journey with AI-powered therapy for free! Access help anytime, anywhere with no long wait times or high costs. Limited time offer!',
     card: 'summary',
     creator: '@aitherapycare',
+    site: '@aitherapycare',
     images: [
       {
-        url: 'https://aitherapy.care/aitherapy-logo.svg',
+        url: `${siteUrl}/ait-logo-big.png`,
         alt: 'aitherapy',
       },
     ]
