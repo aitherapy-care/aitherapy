@@ -78,7 +78,6 @@ export default function RootLayout({
           <meta name="msapplication-TileColor" content="#da532c" />
           <meta name="theme-color" content="#ffffff" />
           <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
-          <meta
         </Head>
         <Script src="https://www.googletagmanager.com/gtag/js?id=G-K77S6ZNEBK" />
         <Script id="google-analytics">
