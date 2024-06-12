@@ -63,13 +63,13 @@ export default function RootLayout({
           <meta property="og:type" content="website" />
           <meta property="og:title" content="aitherapy" />
           <meta property="og:description" content="Transform your mental health journey with AI-powered therapy for free! Access help anytime, anywhere with no long wait times or high costs. Limited time offer!" />
-          <meta property="og:image" content={`${siteUrl}/ait-logo-big.png`} />
+          <meta property="og:image" content="https://ait-general.s3.eu-north-1.amazonaws.com/ait-logo-big.png" />
           <meta name="twitter:card" content="summary_large_image" />
           <meta property="twitter:domain" content="staging.aitherapy.care" />
           <meta property="twitter:url" content={siteUrl} />
           <meta name="twitter:title" content="aitherapy" />
           <meta name="twitter:description" content="Transform your mental health journey with AI-powered therapy for free! Access help anytime, anywhere with no long wait times or high costs. Limited time offer!" />
-          <meta name="twitter:image" content={`${siteUrl}/ait-logo-big.png`} />
+          <meta name="twitter:image" content="https://ait-general.s3.eu-north-1.amazonaws.com/ait-logo-big.png" />
         </Head>
         <Script src="https://www.googletagmanager.com/gtag/js?id=G-K77S6ZNEBK" />
         <Script id="google-analytics">
