@@ -13,9 +13,10 @@ import avatarOne from '@/public/avatar-1.png';
 import avatarTwo from '@/public/avatar-2.png';
 import avatarThree from '@/public/avatar-3.png';
 import avatarFour from '@/public/avatar-4.png';
+import avatarFive from '@/public/avatar-5.png';
 
 const UserReviews = () => {
-  const avatars = [avatarOne, avatarTwo, avatarThree, avatarFour];
+  const avatars = [avatarOne, avatarTwo, avatarThree, avatarFour, avatarFive];
 
   const screenSize = useScreenSize();
 
