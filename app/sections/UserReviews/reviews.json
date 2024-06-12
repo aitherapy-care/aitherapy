@@ -1,22 +1,27 @@
 [
   {
+    "name": "Dawn D.",
+    "quote": "Omg, so much better than other services I have tried. Super helpful. Very responsive and validating",
+    "id": "1"
+  },
+  {
+    "name": "Aziza C.",
+    "quote": "Deeply grateful for aitherapy's accessible and supportive sessions, which have significantly uplifted my mental well-being. Thank you so much!",
+    "id": "2"
+  },
+  {
     "name": "Tom P.",
     "quote": "Finding aithreapy has been a\n game-changer for me. It actually listens and offers valuable insights, making me feel understood and supported like never before.",
-    "id": "1"
+    "id": "3"
   },
   {
     "name": "Elizabeth M.",
     "quote": "As someone who felt hesitant about traditional therapy, aitherapy has been a revelation for me.",
-    "id": "2"
+    "id": "4"
   },
   {
     "name": "Nick G.",
     "quote": "aitherapy has been a lifeline for me. It gives me the privacy I need to open up and find the support I crave in my life.",
-    "id": "3"
-  },
-  {
-    "name": "Eve T.",
-    "quote": "I had doubts but I am grateful to have found aitherapy. Its like a reliable companion on my journey to better mental well-being.",
-    "id": "4"
+    "id": "5"
   }
 ]
