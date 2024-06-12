@@ -23,32 +23,6 @@ const siteUrl = environment === 'staging' ? 'https://staging.aitherapy.care' : '
 export const metadata: Metadata = {
   title: 'aitherapy',
   description: 'Transform your mental health journey with AI-powered therapy for free! Access help anytime, anywhere with no long wait times or high costs. Limited time offer!',
-  openGraph: {
-    title: 'aitherapy',
-    description: 'Transform your mental health journey with AI-powered therapy for free! Access help anytime, anywhere with no long wait times or high costs. Limited time offer!',
-    type: 'website',
-    url: siteUrl,
-    siteName: 'aitherapy',
-    images: [
-      {
-        url: `${siteUrl}/ait-logo-big.png`,
-        alt: 'aitherapy',
-      },
-    ]
-  },
-  twitter: {
-    title: 'aitherapy',
-    description: 'Transform your mental health journey with AI-powered therapy for free! Access help anytime, anywhere with no long wait times or high costs. Limited time offer!',
-    card: 'summary',
-    creator: '@aitherapycare',
-    site: '@aitherapycare',
-    images: [
-      {
-        url: `${siteUrl}/ait-logo-big.png`,
-        alt: 'aitherapy',
-      },
-    ]
-  }
 };
 
 export default function RootLayout({
@@ -82,6 +56,20 @@ export default function RootLayout({
           <meta name="msapplication-TileColor" content="#da532c" />
           <meta name="theme-color" content="#ffffff" />
           <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+          <title>aitherapy</title>
+          <meta name="description" content="Transform your mental health journey with AI-powered therapy for free! Access help anytime, anywhere with no long wait times or high costs. Limited time offer!" />
+          { /* Open Graph and Twitter tags */ }
+          <meta property="og:url" content={siteUrl} />
+          <meta property="og:type" content="website" />
+          <meta property="og:title" content="aitherapy" />
+          <meta property="og:description" content="Transform your mental health journey with AI-powered therapy for free! Access help anytime, anywhere with no long wait times or high costs. Limited time offer!" />
+          <meta property="og:image" content={`${siteUrl}/ait-logo-big.png`} />
+          <meta name="twitter:card" content="summary_large_image" />
+          <meta property="twitter:domain" content="staging.aitherapy.care" />
+          <meta property="twitter:url" content={siteUrl} />
+          <meta name="twitter:title" content="aitherapy" />
+          <meta name="twitter:description" content="Transform your mental health journey with AI-powered therapy for free! Access help anytime, anywhere with no long wait times or high costs. Limited time offer!" />
+          <meta name="twitter:image" content={`${siteUrl}/ait-logo-big.png`} />
         </Head>
         <Script src="https://www.googletagmanager.com/gtag/js?id=G-K77S6ZNEBK" />
         <Script id="google-analytics">
