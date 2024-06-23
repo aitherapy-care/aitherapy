@@ -11,7 +11,7 @@ const Drawer = () => {
     <>
       <div className="drawer-content"></div>
       <div className="drawer-side">
-        <ul className="menu flex min-h-full min-w-full flex-col justify-start gap-4 overflow-hidden bg-white px-4 pt-8 text-base text-base-content shadow-inner">
+        <ul className="menu flex min-h-full min-w-full flex-col justify-start gap-4 overflow-hidden bg-white px-4 pt-4 text-base text-base-content shadow-inner">
           <li className="mb-8 flex list-none flex-row items-start justify-between">
             <span className="inline-flex flex-1 flex-row items-center justify-start gap-2 p-0 sm:gap-4">
               <Image

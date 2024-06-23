@@ -106,7 +106,7 @@ const Home = () => {
                     <label
                       htmlFor="user-menu"
                       aria-label="close menu"
-                      className="drawer-overlay p-0 pt-2"
+                      className="drawer-overlay p-0 pt-4"
                     >
                       <FontAwesomeIcon
                         className="swap-on text-2xl text-primary hover:cursor-pointer sm:text-3xl"
