@@ -18,19 +18,24 @@ const poppins = Poppins({
 });
 
 const environment = process.env.ENVIRONMENT;
-const siteUrl = environment === 'staging' ? 'https://staging.aitherapy.care' : 'https://aitherapy.care';
+const siteUrl =
+  environment === 'staging'
+    ? 'https://staging.aitherapy.care'
+    : 'https://aitherapy.care';
 
 export const metadata: Metadata = {
   title: 'aitherapy',
-  description: 'Transform your mental health journey with AI-powered therapy for free! Access help anytime, anywhere with no long wait times or high costs. Limited time offer!',
+  description:
+    'Transform your mental health journey with AI-powered therapy for free! Access help anytime, anywhere with no long wait times or high costs. Limited time offer!',
   openGraph: {
     title: 'aitherapy',
-    description: 'Transform your mental health journey with AI-powered therapy for free! Access help anytime, anywhere with no long wait times or high costs. Limited time offer!',
+    description:
+      'Transform your mental health journey with AI-powered therapy for free! Access help anytime, anywhere with no long wait times or high costs. Limited time offer!',
     url: siteUrl,
     siteName: 'aitherapy',
     images: [
       {
-        url: "https://ait-general.s3.eu-north-1.amazonaws.com/ait-logo-big.png",
+        url: 'https://ait-general.s3.eu-north-1.amazonaws.com/ait-logo-big.png',
         width: 1024,
         height: 820,
       },
@@ -41,11 +46,12 @@ export const metadata: Metadata = {
   twitter: {
     title: 'aitherapy',
     card: 'summary_large_image',
-    description: 'Transform your mental health journey with AI-powered therapy for free! Access help anytime, anywhere with no long wait times or high costs. Limited time offer!',
+    description:
+      'Transform your mental health journey with AI-powered therapy for free! Access help anytime, anywhere with no long wait times or high costs. Limited time offer!',
     creator: '@aitherapy',
     images: [
       {
-        url: "https://ait-general.s3.eu-north-1.amazonaws.com/ait-logo-big.png",
+        url: 'https://ait-general.s3.eu-north-1.amazonaws.com/ait-logo-big.png',
         width: 1024,
         height: 820,
       },
@@ -83,9 +89,15 @@ export default function RootLayout({
           <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5" />
           <meta name="msapplication-TileColor" content="#da532c" />
           <meta name="theme-color" content="#ffffff" />
-          <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+          <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1, maximum-scale=1"
+          />
           <title>aitherapy</title>
-          <meta name="description" content="Transform your mental health journey with AI-powered therapy for free! Access help anytime, anywhere with no long wait times or high costs. Limited time offer!" />
+          <meta
+            name="description"
+            content="Transform your mental health journey with AI-powered therapy for free! Access help anytime, anywhere with no long wait times or high costs. Limited time offer!"
+          />
         </Head>
         <Script src="https://www.googletagmanager.com/gtag/js?id=G-K77S6ZNEBK" />
         <Script id="google-analytics">

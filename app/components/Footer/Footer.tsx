@@ -3,8 +3,8 @@ import Link from 'next/link';
 
 import logoLight from '@/public/aitherapy-logo-light.svg';
 import instagramIcon from '@/public/instagram-icon.svg';
-import xIcon from '@/public/x-icon.svg';
 import tiktokIcon from '@/public/tiktok-icon.svg';
+import xIcon from '@/public/x-icon.svg';
 
 const Footer = () => {
   return (
@@ -39,7 +39,11 @@ const Footer = () => {
               <Image src={xIcon} alt="" className="h-5 w-5 md:h-6 md:w-6" />
             </a>
             <a href="https://www.tiktok.com/@aitherapy.care" target="_blank">
-              <Image src={tiktokIcon} alt="" className="h-5 w-5 md:h-6 md:w-6" />
+              <Image
+                src={tiktokIcon}
+                alt=""
+                className="h-5 w-5 md:h-6 md:w-6"
+              />
             </a>
           </div>
         </div>

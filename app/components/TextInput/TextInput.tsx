@@ -59,7 +59,7 @@ const TextInput = forwardRef<TextInputHandle, TextInputProps>(
         return false;
       }
 
-      if (type === 'email' && !(new RegExp(emailPattern).test(inputValue))) {
+      if (type === 'email' && !new RegExp(emailPattern).test(inputValue)) {
         setHasError(true);
         setErrorText(`${name} is not valid`);
         return false;

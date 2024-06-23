@@ -60,22 +60,17 @@ const Login = () => {
       return;
     }
 
-    signInUserWithEmailAndPassword(emailValue, passwordValue).catch(
-      (error) => {
-        const errorValue = `${error.message}`.split('auth/')[1].replace(').', '') as LoginError;
+    signInUserWithEmailAndPassword(emailValue, passwordValue).catch(error => {
+      const errorValue = `${error.message}`
+        .split('auth/')[1]
+        .replace(').', '') as LoginError;
 
-        if (
-          errorValue === 'user-not-found' ||
-          errorValue === 'wrong-password'
-        ) {
-          emailRef.current?.setHasError(true);
-          passwordRef.current?.setHasError(true);
-          passwordRef.current?.setErrorText(
-            'Username or password is incorrect',
-          );
-        }
-      },
-    );
+      if (errorValue === 'user-not-found' || errorValue === 'wrong-password') {
+        emailRef.current?.setHasError(true);
+        passwordRef.current?.setHasError(true);
+        passwordRef.current?.setErrorText('Username or password is incorrect');
+      }
+    });
   };
 
   return (

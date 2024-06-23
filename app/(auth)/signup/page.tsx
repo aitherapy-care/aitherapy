@@ -44,7 +44,9 @@ const Signup = () => {
     }
 
     signUpUserWithEmailAndPassword(emailValue, passwordValue).catch(error => {
-      const errorValue = `${error.message}`.split('auth/')[1].replace(').', '') as SignupError;
+      const errorValue = `${error.message}`
+        .split('auth/')[1]
+        .replace(').', '') as SignupError;
 
       if (errorValue === 'email-already-in-use') {
         emailRef.current?.setHasError(true);
@@ -97,7 +99,12 @@ const Signup = () => {
           .
         </p>
       </form>
-      <span className='self-center text-lg mt-8'>Already have an account? <Link href="/login" className="text-primary hover:underline">Log in</Link></span>
+      <span className="mt-8 self-center text-lg">
+        Already have an account?{' '}
+        <Link href="/login" className="text-primary hover:underline">
+          Log in
+        </Link>
+      </span>
     </>
   );
 };
