@@ -36,7 +36,7 @@ const Hero = () => {
           <p className="my-8 text-sm leading-[2.5rem] md:text-base lg:max-w-full xl:text-[1.5rem] xl:leading-[4rem]">
             Accessible, Affordable, and Available Anytime
           </p>
-          <form className="flex h-16 gap-3" onSubmit={handleCTASubmit}>
+          <form className="flex h-16 gap-3 w-[clamp(20rem,50%,50rem)]" onSubmit={handleCTASubmit}>
             <TextInput
               type="email"
               required
