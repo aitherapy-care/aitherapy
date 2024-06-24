@@ -24,6 +24,7 @@ const siteUrl =
     : 'https://aitherapy.care';
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: 'AI Therapy with aitherapy | Affordable and Accessible AI Therapist',
   description:
     'Discover the benefits of AI therapy with aitherapy. Our AI-powered therapist offers affordable, accessible, and personalized mental health support. Try free AI therapy today.',

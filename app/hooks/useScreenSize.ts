@@ -2,10 +2,15 @@
 
 import { useEffect, useState } from 'react';
 
+type WindowSize = {
+  width: number;
+  height: number;
+};
+
 const useScreenSize = () => {
-  const [screenSize, setScreenSize] = useState({
-    width: window.innerWidth,
-    height: window.innerHeight,
+  const [screenSize, setScreenSize] = useState<WindowSize>({
+    width: 0,
+    height: 0,
   });
 
   useEffect(() => {
@@ -15,6 +20,8 @@ const useScreenSize = () => {
         height: window.innerHeight,
       });
     };
+
+    handleResize();
 
     window.addEventListener('resize', handleResize);
 

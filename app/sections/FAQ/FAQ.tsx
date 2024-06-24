@@ -19,7 +19,10 @@ const FAQ = () => {
         <Accordion.Item value="data-safety" className="group mb-8 bg-white">
           <Accordion.Header className="mb-8">
             <Accordion.Trigger className="group flex w-full justify-between">
-              <h3 className="text-lg font-semibold lg:text-xl">
+              <h3
+                className="text-lg font-semibold lg:text-xl"
+                id="data-secure-header"
+              >
                 Is my data safe?
               </h3>
               <Image
@@ -34,7 +37,10 @@ const FAQ = () => {
               ></FontAwesomeIcon>
             </Accordion.Trigger>
           </Accordion.Header>
-          <Accordion.Content className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8">
+          <Accordion.Content
+            id="data-secure-content"
+            className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8"
+          >
             At aitherapy, we prioritize your data&apos;s security. Utilizing
             advanced encryption, adhering to strict data protection laws like
             GDPR, and maintaining a ready incident response plan, we ensure your
@@ -48,7 +54,10 @@ const FAQ = () => {
         <Accordion.Item value="aitherapy-help" className="group mb-8 bg-white">
           <Accordion.Header className="mb-8">
             <Accordion.Trigger className="group flex w-full justify-between">
-              <h3 className="text-lg font-semibold lg:text-xl">
+              <h3
+                className="text-lg font-semibold lg:text-xl"
+                id="aitherapy-help-header"
+              >
                 How can aitherapy help me?
               </h3>
               <Image
@@ -63,7 +72,10 @@ const FAQ = () => {
               ></FontAwesomeIcon>
             </Accordion.Trigger>
           </Accordion.Header>
-          <Accordion.Content className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8">
+          <Accordion.Content
+            id="aitherapy-help-content"
+            className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8"
+          >
             aitherapy is here to offer a safe space where you can talk about
             your feelings without judgement. Think aitherapy as a listening ear,
             ready to understand and support you. While its not a replacement for
