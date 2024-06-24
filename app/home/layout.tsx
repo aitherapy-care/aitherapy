@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'aitherapy',
-  description: 'Welcome home!',
+  title: 'AI Therapy with aitherapy | Affordable and Accessible AI Therapist',
+  description:
+    'Discover the benefits of AI therapy with aitherapy. Our AI-powered therapist offers affordable, accessible, and personalized mental health support. Try free AI therapy today.',
 };
 
 export default function HomeLayout({

@@ -24,13 +24,13 @@ const siteUrl =
     : 'https://aitherapy.care';
 
 export const metadata: Metadata = {
-  title: 'aitherapy',
+  title: 'AI Therapy with aitherapy | Affordable and Accessible AI Therapist',
   description:
-    'Transform your mental health journey with AI-powered therapy for free! Access help anytime, anywhere with no long wait times or high costs. Limited time offer!',
+    'Discover the benefits of AI therapy with aitherapy. Our AI-powered therapist offers affordable, accessible, and personalized mental health support. Try free AI therapy today.',
   openGraph: {
-    title: 'aitherapy',
+    title: 'AI Therapy with aitherapy | Affordable and Accessible AI Therapist',
     description:
-      'Transform your mental health journey with AI-powered therapy for free! Access help anytime, anywhere with no long wait times or high costs. Limited time offer!',
+      'Discover the benefits of AI therapy with aitherapy. Our AI-powered therapist offers affordable, accessible, and personalized mental health support. Try free AI therapy today.',
     url: siteUrl,
     siteName: 'aitherapy',
     images: [
@@ -44,10 +44,10 @@ export const metadata: Metadata = {
     type: 'website',
   },
   twitter: {
-    title: 'aitherapy',
+    title: 'AI Therapy with aitherapy | Affordable and Accessible AI Therapist',
     card: 'summary_large_image',
     description:
-      'Transform your mental health journey with AI-powered therapy for free! Access help anytime, anywhere with no long wait times or high costs. Limited time offer!',
+      'Discover the benefits of AI therapy with aitherapy. Our AI-powered therapist offers affordable, accessible, and personalized mental health support. Try free AI therapy today.',
     creator: '@aitherapy',
     images: [
       {
