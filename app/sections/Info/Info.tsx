@@ -42,7 +42,7 @@ const Info = () => {
       </div>
       <Image
         src={phoneImage}
-        alt="aitherapy communicating with a user on their phone"
+        alt="AI therapy session with a virtual therapist"
         className="absolute bottom-0 lg:left-[55vw] lg:top-auto"
         sizes="(max-width: 1024px) 100vw, (max-width: 1280px) 55vw, (min-width: 1281px) 100vw"
         quality={100}

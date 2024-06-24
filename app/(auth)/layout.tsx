@@ -15,7 +15,7 @@ export default function AuthLayout({
         <Image
           priority
           src={phoneImage}
-          alt="aitherapy communicating with a user on their phone"
+          alt="AI therapy session with a virtual therapist"
           className="h-[60%] w-auto lg:h-[80%]"
           sizes="100vw"
           quality={100}
