@@ -1,12 +1,15 @@
 import { useRef } from 'react';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
 import { faArrowRightLong } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
+import { AIT_HELP_HEADER_ID, DATA_SECURE_HEADER_ID, TOPBAR_OFFSET } from './Hero.config';
 import TextInput, { TextInputHandle } from '@/app/components/TextInput';
+import useScrollToElementWithOffset from '@/app/hooks/useScrollToElementWithOffset';
 import heroImage from '@/public/hero-image.svg';
 import secureIcon from '@/public/secure.svg';
 import verifiedIcon from '@/public/verified.svg';
@@ -15,6 +18,8 @@ const Hero = () => {
   const inputRef = useRef<TextInputHandle>(null);
 
   const router = useRouter();
+
+  const scrollToElement = useScrollToElementWithOffset();
 
   const handleCTASubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -26,6 +31,14 @@ const Hero = () => {
     router.push(`/signup?email=${inputRef.current?.getValue()}`);
   };
 
+  const handleInternalLinkClick = (
+    event: React.MouseEvent<HTMLAnchorElement>,
+    href: string,
+  ) => {
+    event.preventDefault();
+    scrollToElement(href, TOPBAR_OFFSET);
+  };
+
   return (
     <main className="mt-[6rem] flex h-full flex-col items-stretch gap-[3rem] px-4 py-global-y sm:mt-[4rem] sm:gap-[8.5rem] sm:px-global-x-sm md:mt-[6rem] lg:min-h-screen lg:px-global-x-lg xl:mt-[8rem] 2xl:px-global-x-xl">
       <header className="flex flex-col items-center justify-center gap-8 sm:flex-row sm:justify-between">
@@ -33,10 +46,13 @@ const Hero = () => {
           <h1 className="inline-block text-[1.25rem] font-bold md:text-[2rem] lg:text-[2.25rem] xl:text-[2.5rem]">
             AI Therapy for a Better You
           </h1>
-          <p className="my-8 text-sm leading-[2.5rem] md:text-base lg:max-w-full xl:text-[1.5rem] xl:leading-[4rem]">
+          <p className="my-4 text-sm leading-[2.5rem] md:text-base lg:my-8 lg:max-w-full xl:text-[1.5rem] xl:leading-[4rem]">
             Accessible, Affordable, and Available Anytime
           </p>
-          <form className="flex h-16 gap-3 w-[clamp(20rem,50%,50rem)]" onSubmit={handleCTASubmit}>
+          <form
+            className="flex h-16 w-[clamp(20rem,50%,50rem)] gap-3"
+            onSubmit={handleCTASubmit}
+          >
             <TextInput
               type="email"
               required
@@ -72,10 +88,19 @@ const Hero = () => {
                 Private and Secure
               </h2>
             </header>
-            <p className="text-xs leading-6 text-light-text md:text-[0.875rem]">
+            <p className="text-xs text-balance leading-6 text-light-text md:text-[0.875rem]">
               Keeping conversations private and safe is our top priority. We
               will never sell or share users&apos; data for advertising or
-              marketing purposes.
+              marketing purposes.{' '}
+              <Link
+                className="text-primary"
+                href={DATA_SECURE_HEADER_ID}
+                onClick={event =>
+                  handleInternalLinkClick(event, DATA_SECURE_HEADER_ID)
+                }
+              >
+                Learn more about our data privacy policy
+              </Link>
             </p>
           </article>
         </div>
@@ -87,10 +112,19 @@ const Hero = () => {
                 Clinically Validated
               </h2>
             </header>
-            <p className="text-xs leading-6 text-light-text md:text-[0.875rem]">
+            <p className="text-xs text-balance leading-6 text-light-text md:text-[0.875rem]">
               aitherapy is designed based on the latest research available in
               the mental health field to provide users with the most effective
-              solutions.
+              solutions.{' '}
+              <Link
+                className="text-primary"
+                href={AIT_HELP_HEADER_ID}
+                onClick={event =>
+                  handleInternalLinkClick(event, AIT_HELP_HEADER_ID)
+                }
+              >
+                Learn more about how aitherapy can help you
+              </Link>
             </p>
           </article>
         </div>

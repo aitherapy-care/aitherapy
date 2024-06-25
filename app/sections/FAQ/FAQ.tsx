@@ -1,3 +1,5 @@
+'use client';
+
 import Image from 'next/image';
 
 import { faMinus } from '@fortawesome/free-solid-svg-icons/faMinus';
@@ -15,6 +17,7 @@ const FAQ = () => {
       <Accordion.Root
         type="multiple"
         className="relative mt-16 w-full lg:mt-[13.5rem]"
+        defaultValue={['data-safety', 'aitherapy-help']}
       >
         <Accordion.Item value="data-safety" className="group mb-8 bg-white">
           <Accordion.Header className="mb-8">
