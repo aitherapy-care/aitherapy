@@ -9,10 +9,12 @@ import { useCookies } from 'next-client-cookies';
 import {
   onAuthStateChanged,
   signInUserWithEmailAndPassword,
+  signInWithGoogle,
 } from '@lib/firebase/auth';
 
 import TextInput, { TextInputHandle } from '@components/TextInput';
 
+import GoogleAuthButton from '@/app/components/GoogleAuthButton';
 import greenCheckmark from '@/public/green-checkmark.svg';
 
 type LoginError = 'user-not-found' | 'wrong-password';
@@ -92,6 +94,7 @@ const Login = () => {
           Welcome back.
         </h2>
       </div>
+      <GoogleAuthButton />
       <form className="flex w-80 flex-col gap-3" onSubmit={handleSubmit}>
         <TextInput
           ref={emailRef}
@@ -108,7 +111,7 @@ const Login = () => {
           required
         />
         <button
-          className="btn btn-primary mb-3 text-white"
+          className="btn btn-primary mb-3 text-white text-base"
           aria-label="Sign Up"
           type="submit"
         >

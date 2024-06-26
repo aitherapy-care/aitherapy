@@ -13,6 +13,7 @@ import useScrollToElementWithOffset from '@/app/hooks/useScrollToElementWithOffs
 import heroImage from '@/public/hero-image.svg';
 import secureIcon from '@/public/secure.svg';
 import verifiedIcon from '@/public/verified.svg';
+import GoogleAuthButton from '@/app/components/GoogleAuthButton';
 
 const Hero = () => {
   const inputRef = useRef<TextInputHandle>(null);
@@ -50,7 +51,7 @@ const Hero = () => {
             Accessible, Affordable, and Available Anytime
           </p>
           <form
-            className="flex h-16 w-[clamp(20rem,50%,50rem)] gap-3"
+            className="flex h-16 w-[clamp(20rem,66%,50rem)] gap-3"
             onSubmit={handleCTASubmit}
           >
             <TextInput
@@ -70,6 +71,7 @@ const Hero = () => {
                 icon={faArrowRightLong}
               ></FontAwesomeIcon>
             </button>
+            <GoogleAuthButton type='small' />
           </form>
         </div>
         <Image

@@ -10,6 +10,7 @@ import {
 } from '@lib/firebase/auth';
 
 import TextInput, { TextInputHandle } from '@components/TextInput';
+import GoogleAuthButton from '@/app/components/GoogleAuthButton';
 
 type SignupError = 'email-already-in-use';
 
@@ -65,6 +66,7 @@ const Signup = () => {
           Start your journey today.
         </h2>
       </div>
+      <GoogleAuthButton />
       <form className="flex w-80 flex-col gap-3" onSubmit={handleSubmit}>
         <TextInput
           ref={emailRef}
@@ -82,7 +84,7 @@ const Signup = () => {
           required
         />
         <button
-          className="btn btn-primary mb-3 text-white"
+          className="btn btn-primary mb-3 text-white text-base"
           aria-label="Sign Up"
         >
           Sign Up
