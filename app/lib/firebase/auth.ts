@@ -2,15 +2,17 @@ import {
   confirmPasswordReset,
   createUserWithEmailAndPassword,
   fetchSignInMethodsForEmail,
+  GoogleAuthProvider,
   NextOrObserver,
   onAuthStateChanged as _onAuthStateChanged,
   sendPasswordResetEmail,
   signInWithEmailAndPassword,
+  signInWithPopup,
   signOut,
   User,
   verifyPasswordResetCode,
 } from 'firebase/auth';
-import { doc, setDoc } from 'firebase/firestore';
+import { doc, getDoc, setDoc } from 'firebase/firestore';
 
 import { auth, db } from './firebase';
 
@@ -24,10 +26,12 @@ export async function signUpUserWithEmailAndPassword(
 ) {
   try {
     await createUserWithEmailAndPassword(auth, email, password);
-    await setDoc(doc(db, 'users', email), {
+    const userRef = doc(db, 'users', email);
+    await setDoc(userRef, {
       email,
       signupDate: Date.now(),
       lastLogin: Date.now(),
+      signupMethod: 'emailAndPassword',
     });
   } catch (error) {
     throw error;
@@ -86,4 +90,42 @@ export async function confirmResetPassword(
 
 export async function fetchSignInMethods(email: string) {
   return fetchSignInMethodsForEmail(auth, email);
+}
+
+export async function signInWithGoogle() {
+  const provider = new GoogleAuthProvider();
+
+  try {
+    const googleSigninResult = await signInWithPopup(auth, provider);
+
+    const {
+      user: { email },
+    } = googleSigninResult;
+
+    if (!email) return;
+
+    const userRef = doc(db, 'users', email);
+    const userSnapshot = await getDoc(userRef);
+
+    if (!userSnapshot.exists()) {
+      setDoc(userRef, {
+        email,
+        signupDate: Date.now(),
+        lastLogin: Date.now(),
+        signupMethod: 'google',
+      });
+
+      return;
+    }
+
+    setDoc(
+      userRef,
+      {
+        lastLogin: Date.now(),
+      },
+      { merge: true },
+    );
+  } catch (error) {
+    throw error;
+  }
 }
