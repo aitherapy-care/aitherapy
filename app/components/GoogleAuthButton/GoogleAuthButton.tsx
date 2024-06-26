@@ -20,11 +20,15 @@ const GoogleAuthButton = ({ type = 'wide' }: GoogleAuthButtonProps) => {
 
   return (
     <button
-      className={`btn btn-circle btn-primary ${type === 'wide' ? 'w-80' : 'btn-md px-0'} justify-evenly px-8 text-white text-base`}
+      className={`btn btn-circle btn-primary ${type === 'wide' ? 'w-80' : 'btn-md px-0'} justify-evenly px-8 text-base text-white`}
       onClick={handleAuthWithGoogle}
-      type='button'
+      type="button"
     >
-      <Image src={googleIcon} alt="" className={`${type === 'small' && 'max-w-full'}`} />
+      <Image
+        src={googleIcon}
+        alt=""
+        className={`${type === 'small' && 'max-w-full'}`}
+      />
       {type === 'wide' && 'Continue with Google'}
     </button>
   );

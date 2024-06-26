@@ -9,7 +9,6 @@ import { useCookies } from 'next-client-cookies';
 import {
   onAuthStateChanged,
   signInUserWithEmailAndPassword,
-  signInWithGoogle,
 } from '@lib/firebase/auth';
 
 import TextInput, { TextInputHandle } from '@components/TextInput';
@@ -111,7 +110,7 @@ const Login = () => {
           required
         />
         <button
-          className="btn btn-primary mb-3 text-white text-base"
+          className="btn btn-primary mb-3 text-base text-white"
           aria-label="Sign Up"
           type="submit"
         >

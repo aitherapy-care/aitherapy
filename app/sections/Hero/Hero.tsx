@@ -7,13 +7,17 @@ import { useRouter } from 'next/navigation';
 import { faArrowRightLong } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
-import { AIT_HELP_HEADER_ID, DATA_SECURE_HEADER_ID, TOPBAR_OFFSET } from './Hero.config';
+import {
+  AIT_HELP_HEADER_ID,
+  DATA_SECURE_HEADER_ID,
+  TOPBAR_OFFSET,
+} from './Hero.config';
+import GoogleAuthButton from '@/app/components/GoogleAuthButton';
 import TextInput, { TextInputHandle } from '@/app/components/TextInput';
 import useScrollToElementWithOffset from '@/app/hooks/useScrollToElementWithOffset';
 import heroImage from '@/public/hero-image.svg';
 import secureIcon from '@/public/secure.svg';
 import verifiedIcon from '@/public/verified.svg';
-import GoogleAuthButton from '@/app/components/GoogleAuthButton';
 
 const Hero = () => {
   const inputRef = useRef<TextInputHandle>(null);
@@ -71,7 +75,7 @@ const Hero = () => {
                 icon={faArrowRightLong}
               ></FontAwesomeIcon>
             </button>
-            <GoogleAuthButton type='small' />
+            <GoogleAuthButton type="small" />
           </form>
         </div>
         <Image
@@ -90,7 +94,7 @@ const Hero = () => {
                 Private and Secure
               </h2>
             </header>
-            <p className="text-xs text-balance leading-6 text-light-text md:text-[0.875rem]">
+            <p className="text-balance text-xs leading-6 text-light-text md:text-[0.875rem]">
               Keeping conversations private and safe is our top priority. We
               will never sell or share users&apos; data for advertising or
               marketing purposes.{' '}
@@ -114,7 +118,7 @@ const Hero = () => {
                 Clinically Validated
               </h2>
             </header>
-            <p className="text-xs text-balance leading-6 text-light-text md:text-[0.875rem]">
+            <p className="text-balance text-xs leading-6 text-light-text md:text-[0.875rem]">
               aitherapy is designed based on the latest research available in
               the mental health field to provide users with the most effective
               solutions.{' '}
