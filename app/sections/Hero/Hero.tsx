@@ -105,7 +105,7 @@ const Hero = () => {
                   handleInternalLinkClick(event, DATA_SECURE_HEADER_ID)
                 }
               >
-                Learn more about our data privacy policy
+                Learn more about our data privacy policy.
               </Link>
             </p>
           </article>
@@ -129,7 +129,7 @@ const Hero = () => {
                   handleInternalLinkClick(event, AIT_HELP_HEADER_ID)
                 }
               >
-                Learn more about how aitherapy can help you
+                Learn more about how aitherapy can help you.
               </Link>
             </p>
           </article>
