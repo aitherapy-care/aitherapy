@@ -38,10 +38,23 @@ const ResetPassword = () => {
       emailRef.current?.getValue() || '',
     );
 
+    console.log('signinMethodsForEmail', signinMethodsForEmail);
+
     if (!signinMethodsForEmail.length) {
       emailRef.current?.setHasError(true);
       emailRef.current?.setErrorText(
         'A user could not be found with this email address',
+      );
+      setIsSubmitButtonDisabled(false);
+      return;
+    }
+
+    const userHasPasswordAuth = signinMethodsForEmail.includes('password');
+
+    if (!userHasPasswordAuth) {
+      emailRef.current?.setHasError(true);
+      emailRef.current?.setErrorText(
+        'Password not required for your account. Please use Google to sign in.',
       );
       setIsSubmitButtonDisabled(false);
       return;

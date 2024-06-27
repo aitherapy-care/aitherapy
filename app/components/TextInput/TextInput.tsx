@@ -97,7 +97,7 @@ const TextInput = forwardRef<TextInputHandle, TextInputProps>(
     };
 
     const errorElement = hasError && (
-      <p className="mt-2 text-sm text-red-500">{errorText}</p>
+      <p className="mt-2 max-w-xs text-sm text-red-500">{errorText}</p>
     );
 
     return (

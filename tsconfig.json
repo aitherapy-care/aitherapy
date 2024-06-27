@@ -19,6 +19,7 @@
       }
     ],
     "paths": {
+      "*": ["./app/types/*.d.ts"],
       "@/*": ["./*"],
       "@actions/*": ["./app/actions/*"],
       "@aitherapy/types": ["./app/lib/types.ts"],
