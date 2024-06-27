@@ -1,5 +1,5 @@
 'use client';
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useReducer, useState } from 'react';
 
 import Image from 'next/image';
 import Link from 'next/link';
@@ -16,24 +16,82 @@ import { onAuthStateChanged, signOutUser } from '@lib/firebase/auth';
 import logo from '@/public/aitherapy-logo.svg';
 import welcomeBg from '@/public/welcome-bg.svg';
 
+type UserState = {
+  providerId: AuthProvider;
+  email: string;
+};
+
+enum UserActionKind {
+  SET_EMAIL = 'SET_EMAIL',
+  SET_AUTH_PROVIDER = 'SET_AUTH_PROVIDER',
+}
+
+type UserAction = {
+  type: UserActionKind;
+  payload: string | AuthProvider;
+};
+
+const userReducer = (state: UserState, action: UserAction) => {
+  const { type, payload } = action;
+  switch (type) {
+    case UserActionKind.SET_EMAIL:
+      return {
+        ...state,
+        email: payload,
+      };
+    case UserActionKind.SET_AUTH_PROVIDER:
+      return {
+        ...state,
+        providerId: payload as AuthProvider,
+      };
+    default:
+      return state;
+  }
+};
+
+const initialUser: UserState = {
+  email: '',
+  providerId: '',
+};
+
 const Home = () => {
   const [authPending, setAuthPending] = useState(true);
-  const [userMail, setUserMail] = useState('');
+  const [userState, dispatchUserData] = useReducer(userReducer, initialUser);
 
   const router = useRouter();
 
   const cookies = useCookies();
 
+  const goBackToLandingPage = useCallback(() => {
+    router.push('/');
+  }, [router]);
+
   // const stripeCustomerPortalRoute = '/api/stripe/manage-subscription';
 
   useEffect(() => {
     onAuthStateChanged(user => {
-      if (!user || !user.email) {
-        router.push('/');
+      if (!user) {
+        goBackToLandingPage();
         return;
       }
 
-      setUserMail(user.email);
+      const { email, providerData } = user;
+      const providerId = providerData[0].providerId as AuthProvider;
+
+      if (!email || !providerId) {
+        goBackToLandingPage();
+        return;
+      }
+
+      dispatchUserData({
+        type: UserActionKind.SET_EMAIL,
+        payload: email,
+      });
+
+      dispatchUserData({
+        type: UserActionKind.SET_AUTH_PROVIDER,
+        payload: providerId,
+      });
 
       // const redirectIfNotSubscribed = async (userEmail: string) => {
       //   const userSubscribed = await getIsUserSubscribed(userEmail);
@@ -41,11 +99,11 @@ const Home = () => {
       //   return;
       // };
 
-      // redirectIfNotSubscribed(user.email);
+      // redirectIfNotSubscribed(email);
 
       setAuthPending(false);
     });
-  }, [cookies, router]);
+  }, [cookies, goBackToLandingPage, router]);
 
   // const handleManageSubscriptionClick = async () => {
   //   const portalResponse = await fetch(stripeCustomerPortalRoute, {
@@ -53,7 +111,7 @@ const Home = () => {
   //     headers: {
   //       'Content-Type': 'application/json',
   //     },
-  //     body: JSON.stringify({ email: userMail }),
+  //     body: JSON.stringify({ email: userState.email }),
   //   });
 
   //   const body = await portalResponse.json();
@@ -121,7 +179,7 @@ const Home = () => {
                       alt="aitherapy logo"
                       className="inline-block"
                     />
-                    <span>{userMail}</span>
+                    <span>{userState.email}</span>
                   </div>
                   <div className="flex flex-col gap-4 px-8">
                     {/* <button
@@ -130,12 +188,14 @@ const Home = () => {
                   >
                     Manage My Subscription
                   </button> */}
-                    <Link
-                      href={`/reset-password?userMail=${userMail}`}
-                      className="rounded-lg border-[1px] border-slate-200 px-4 py-2 hover:bg-slate-200"
-                    >
-                      Reset Password
-                    </Link>
+                    {userState.providerId === 'password' && (
+                      <Link
+                        href={`/reset-password?userMail=${userState.email}`}
+                        className="rounded-lg border-[1px] border-slate-200 px-4 py-2 hover:bg-slate-200"
+                      >
+                        Reset Password
+                      </Link>
+                    )}
                   </div>
                   <div className="absolute bottom-8 flex list-none flex-col items-center justify-end gap-4 self-center">
                     <button
