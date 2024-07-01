@@ -12,7 +12,13 @@ import {
   User,
   verifyPasswordResetCode,
 } from 'firebase/auth';
-import { doc, getDoc, setDoc } from 'firebase/firestore';
+import {
+  arrayUnion,
+  doc,
+  getDoc,
+  serverTimestamp,
+  setDoc,
+} from 'firebase/firestore';
 
 import { auth, db } from './firebase';
 
@@ -29,9 +35,9 @@ export async function signUpUserWithEmailAndPassword(
     const userRef = doc(db, 'users', email);
     await setDoc(userRef, {
       email,
-      signupDate: Date.now(),
-      lastLogin: Date.now(),
-      signupMethod: 'emailAndPassword',
+      signupDate: serverTimestamp(),
+      lastLogin: serverTimestamp(),
+      signupMethods: ['emailAndPassword'],
     });
   } catch (error) {
     throw error;
@@ -110,9 +116,9 @@ export async function signInWithGoogle() {
     if (!userSnapshot.exists()) {
       setDoc(userRef, {
         email,
-        signupDate: Date.now(),
-        lastLogin: Date.now(),
-        signupMethod: 'google',
+        signupDate: serverTimestamp(),
+        lastLogin: serverTimestamp(),
+        signupMethods: ['google'],
       });
 
       return;
@@ -121,7 +127,8 @@ export async function signInWithGoogle() {
     setDoc(
       userRef,
       {
-        lastLogin: Date.now(),
+        lastLogin: serverTimestamp(),
+        signupMethods: arrayUnion('google'),
       },
       { merge: true },
     );
