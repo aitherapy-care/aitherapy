@@ -22,27 +22,23 @@ type UserState = {
 };
 
 enum UserActionKind {
-  SET_EMAIL = 'SET_EMAIL',
-  SET_AUTH_PROVIDER = 'SET_AUTH_PROVIDER',
+  SET_USER = 'SET_USER',
 }
 
 type UserAction = {
   type: UserActionKind;
-  payload: string | AuthProvider;
+  payload: UserState;
 };
 
 const userReducer = (state: UserState, action: UserAction) => {
   const { type, payload } = action;
   switch (type) {
-    case UserActionKind.SET_EMAIL:
+    case UserActionKind.SET_USER:
+      const { email, providerId } = payload;
       return {
         ...state,
-        email: payload,
-      };
-    case UserActionKind.SET_AUTH_PROVIDER:
-      return {
-        ...state,
-        providerId: payload as AuthProvider,
+        email,
+        providerId,
       };
     default:
       return state;
@@ -76,6 +72,7 @@ const Home = () => {
       }
 
       const { email, providerData } = user;
+      console.log('providerData', providerData)
       const providerId = providerData[0].providerId as AuthProvider;
 
       if (!email || !providerId) {
@@ -83,14 +80,14 @@ const Home = () => {
         return;
       }
 
-      dispatchUserData({
-        type: UserActionKind.SET_EMAIL,
-        payload: email,
-      });
+      const newUserData: UserState = {
+        email,
+        providerId,
+      };
 
       dispatchUserData({
-        type: UserActionKind.SET_AUTH_PROVIDER,
-        payload: providerId,
+        type: UserActionKind.SET_USER,
+        payload: newUserData,
       });
 
       // const redirectIfNotSubscribed = async (userEmail: string) => {
