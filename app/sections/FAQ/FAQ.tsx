@@ -16,7 +16,7 @@ const FAQ = () => {
       </h2>
       <Accordion.Root
         type="multiple"
-        className="relative mt-16 w-full lg:mt-[13.5rem]"
+        className="relative mt-8 w-full lg:mt-[6rem]"
         defaultValue={['data-safety', 'aitherapy-help']}
       >
         <Accordion.Item value="data-safety" className="group mb-8 bg-white">
