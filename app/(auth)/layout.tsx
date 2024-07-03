@@ -10,7 +10,7 @@ export default function AuthLayout({
   children: React.ReactNode;
 }) {
   return (
-    <section className="flex h-screen w-screen items-start justify-center py-[120px] md:items-center md:py-0">
+    <section className="flex h-screen w-screen items-start justify-center py-16 md:items-center md:py-0">
       <div className="hidden h-full flex-1 items-center justify-center rounded-r-[20px] bg-primary bg-auth-decoration bg-auto bg-center bg-repeat md:flex">
         <Image
           priority

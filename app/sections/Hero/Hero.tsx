@@ -45,7 +45,7 @@ const Hero = () => {
   };
 
   return (
-    <main className="mt-[2rem] flex flex-col items-stretch gap-[3rem] px-4 py-global-y sm:mt-[4rem] sm:gap-[8.5rem] sm:px-global-x-sm md:mt-[6rem] md:min-h-[85vh] lg:min-h-screen lg:pb-0 lg:px-global-x-lg xl:mt-[8rem] 2xl:px-global-x-xl">
+    <main className="mt-[2rem] flex flex-col items-stretch gap-[3rem] px-4 py-global-y sm:mt-[4rem] sm:gap-[8.5rem] sm:px-global-x-sm md:mt-[6rem] md:min-h-[85vh] lg:min-h-screen lg:px-global-x-lg lg:pb-0 xl:mt-[8rem] 2xl:px-global-x-xl">
       <header className="flex flex-col items-center justify-center gap-8 sm:flex-row sm:justify-between">
         <div className="flex flex-col items-start justify-center">
           <h1 className="inline-block text-[1.25rem] font-bold md:text-[2rem] lg:text-[2.25rem] xl:text-[2.5rem]">
@@ -54,29 +54,31 @@ const Hero = () => {
           <p className="my-4 text-sm leading-[2.5rem] md:text-base lg:my-8 lg:max-w-full xl:text-[1.5rem] xl:leading-[4rem]">
             Accessible, Affordable, and Available Anytime
           </p>
-          <form
-            className="flex h-16 w-[clamp(20rem,75%,50rem)] gap-3"
-            onSubmit={handleCTASubmit}
-          >
-            <TextInput
-              type="email"
-              required
-              placeholder="Your Email Address"
-              name="Email address"
-              ref={inputRef}
-            />
-            <button
-              className="btn btn-circle btn-outline btn-primary btn-md"
-              aria-label="Sign Up"
-              type="submit"
-            >
-              <FontAwesomeIcon
-                className="text-lg md:text-xl"
-                icon={faArrowRightLong}
-              ></FontAwesomeIcon>
-            </button>
-            <GoogleAuthButton type="small" />
-          </form>
+          <div className="flex w-[clamp(20rem,75%,50rem)] flex-col gap-4">
+            <form className="flex w-full gap-3" onSubmit={handleCTASubmit}>
+              <TextInput
+                type="email"
+                required
+                placeholder="Your Email Address"
+                name="Email address"
+                ref={inputRef}
+              />
+              <button
+                className="btn btn-circle btn-outline btn-primary btn-md"
+                aria-label="Sign Up"
+                type="submit"
+              >
+                <FontAwesomeIcon
+                  className="text-lg md:text-xl"
+                  icon={faArrowRightLong}
+                ></FontAwesomeIcon>
+              </button>
+            </form>
+            <div className="divider max-w-80 before:h-[1px] before:bg-[rgba(0,0,0,0.3)] after:h-[1px] after:bg-[rgba(0,0,0,0.3)]">
+              or
+            </div>
+            <GoogleAuthButton />
+          </div>
         </div>
         <Image
           src={heroImage}

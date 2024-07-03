@@ -94,6 +94,9 @@ const Login = () => {
         </h2>
       </div>
       <GoogleAuthButton />
+      <div className="divider max-w-80 my-1 before:h-[1px] before:bg-[rgba(0,0,0,0.3)] after:h-[1px] after:bg-[rgba(0,0,0,0.3)]">
+        or
+      </div>
       <form className="flex w-80 flex-col gap-3" onSubmit={handleSubmit}>
         <TextInput
           ref={emailRef}
