@@ -72,7 +72,7 @@ const Home = () => {
       }
 
       const { email, providerData } = user;
-      console.log('providerData', providerData)
+      console.log('providerData', providerData);
       const providerId = providerData[0].providerId as AuthProvider;
 
       if (!email || !providerId) {

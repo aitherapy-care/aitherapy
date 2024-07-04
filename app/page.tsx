@@ -1,57 +1,24 @@
-'use client';
-import { useEffect } from 'react';
+import { cookies } from 'next/headers';
+import { getTokens } from 'next-firebase-auth-edge';
 
-import { useRouter } from 'next/navigation';
-import { useCookies } from 'next-client-cookies';
+import { clientConfig, serverConfig } from '@lib/firebase/config';
 
-import { onAuthStateChanged } from '@lib/firebase/auth';
-import { getIsUserSubscribed } from '@lib/utils';
+import Home from './Home';
+import LandingPage from './LandingPage';
 
-import Footer from './components/Footer';
-import Topbar from './components/Topbar';
-import useShadowOnScroll from './hooks/useShadowOnScroll';
-import FAQ from './sections/FAQ';
-import Hero from './sections/Hero';
-import Info from './sections/Info';
-import UserReviews from './sections/UserReviews';
+const Root = async () => {
+  const tokens = await getTokens(cookies(), {
+    apiKey: clientConfig.apiKey,
+    cookieName: serverConfig.cookieName,
+    cookieSignatureKeys: serverConfig.cookieSignatureKeys,
+    serviceAccount: serverConfig.serviceAccount,
+  });
 
-const LandingPage = () => {
-  const router = useRouter();
+  if (!tokens) {
+    return <LandingPage />;
+  }
 
-  const cookies = useCookies();
-
-  useEffect(() => {
-    onAuthStateChanged(user => {
-      if (!user || !user.email) {
-        return;
-      }
-
-      cookies.set('ait_authenticated', user.uid, {
-        sameSite: 'Lax',
-        secure: true,
-      });
-      cookies.set('ait_user_email', user.email!, {
-        sameSite: 'Lax',
-        secure: true,
-      });
-
-      router.push('/home');
-    });
-  }, [cookies, router]);
-
-  const { onScrollHandler, boxShadow } = useShadowOnScroll('bottom');
-
-  // TODO: onScrollHandler not working
-  return (
-    <div className="max-w-screen scroll-smooth" onScroll={onScrollHandler}>
-      <Topbar boxShadow={boxShadow} />
-      <Hero />
-      <Info />
-      <UserReviews />
-      <FAQ />
-      <Footer />
-    </div>
-  );
+  return <Home />;
 };
 
-export default LandingPage;
+export default Root;
