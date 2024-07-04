@@ -31,6 +31,9 @@ yarn-error.log*
 # env file for prod
 .env.prod
 
+# env file for staging
+.env.staging
+
 # vercel
 .vercel
 
