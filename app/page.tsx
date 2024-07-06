@@ -1,5 +1,5 @@
 import { cookies } from 'next/headers';
-import { getFirebaseAuth,getTokens } from 'next-firebase-auth-edge';
+import { getFirebaseAuth, getTokens } from 'next-firebase-auth-edge';
 import { UserRecord } from 'next-firebase-auth-edge/lib/auth/user-record';
 
 import { clientConfig, serverConfig } from '@lib/firebase/config';

@@ -6,7 +6,7 @@ import phoneImage from '@/public/info-phone.png';
 
 const Info = () => {
   return (
-    <section className="relative flex h-[calc(12rem+600px)] flex-col items-center bg-primary px-4 min-[380px]:h-[calc(18rem+600px)] min-[450px]:h-[calc(20rem+600px)] sm:px-global-x-sm md:h-[calc(24rem+600px)] md:mb-[5rem] lg:h-[28rem] lg:flex-row lg:gap-[5rem] xl:h-[30rem] 2xl:px-global-x-xl">
+    <section className="relative flex h-[calc(12rem+600px)] flex-col items-center bg-primary px-4 min-[380px]:h-[calc(18rem+600px)] min-[450px]:h-[calc(20rem+600px)] sm:px-global-x-sm md:mb-[5rem] md:h-[calc(24rem+600px)] lg:h-[28rem] lg:flex-row lg:gap-[5rem] xl:h-[30rem] 2xl:px-global-x-xl">
       <div className="flex flex-col items-center gap-12 pt-8 md:py-24 lg:items-start">
         <ul className="timeline timeline-vertical px-8 text-white lg:px-0 [&>li]:mb-1 [&>li]:flex">
           <li>
