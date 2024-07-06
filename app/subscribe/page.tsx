@@ -1,10 +1,7 @@
 'use client';
-import React, { useEffect } from 'react';
-
 import Image from 'next/image';
-// import { useRouter } from 'next/navigation';
-import { useCookies } from 'next-client-cookies';
 
+// import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
 
 import logo from '@/public/aitherapy-logo.svg';
@@ -13,11 +10,8 @@ import subscribeBg from '@/public/welcome-bg.svg';
 const Subscribe = () => {
   // const router = useRouter();
 
-  const cookies = useCookies();
-
   const stripeCheckoutDomain = '/api/stripe/checkout';
-
-  const userEmail = cookies.get('ait_user_email') || '';
+  const userEmail = 'test@test.com';
 
   // useEffect(() => {
   //   if (!cookies.get('ait_authenticated')) {
