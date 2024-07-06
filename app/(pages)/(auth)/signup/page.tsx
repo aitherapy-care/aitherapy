@@ -1,13 +1,12 @@
 'use client';
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
 
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 
-import {
-  onAuthStateChanged,
-  signUpUserWithEmailAndPassword,
-} from '@lib/firebase/auth';
+import { loginUserWithIdToken } from '@utils';
+
+import { signUpUserWithEmailAndPassword } from '@lib/firebase/auth';
 
 import TextInput, { TextInputHandle } from '@components/TextInput';
 
@@ -24,15 +23,7 @@ const Signup = () => {
   const emailRef = useRef<TextInputHandle>(null);
   const passwordRef = useRef<TextInputHandle>(null);
 
-  useEffect(() => {
-    onAuthStateChanged(user => {
-      if (user) {
-        router.push('/home');
-      }
-    });
-  }, [router]);
-
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
     const emailValue = emailRef.current?.getValue() || '';
@@ -45,7 +36,17 @@ const Signup = () => {
       return;
     }
 
-    signUpUserWithEmailAndPassword(emailValue, passwordValue).catch(error => {
+    try {
+      const idToken = await signUpUserWithEmailAndPassword(
+        emailValue,
+        passwordValue,
+      );
+
+      await loginUserWithIdToken(idToken || '');
+
+      router.push('/');
+      router.refresh();
+    } catch (error: any) {
       const errorValue = `${error.message}`
         .split('auth/')[1]
         .replace(').', '') as SignupError;
@@ -54,7 +55,7 @@ const Signup = () => {
         emailRef.current?.setHasError(true);
         emailRef.current?.setErrorText('This email is already in use');
       }
-    });
+    }
   };
 
   return (

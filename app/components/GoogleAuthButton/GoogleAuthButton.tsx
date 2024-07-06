@@ -1,6 +1,9 @@
 import { useCallback } from 'react';
 
 import Image from 'next/image';
+import { usePathname, useRouter } from 'next/navigation';
+
+import { loginUserWithIdToken } from '@utils';
 
 import { signInWithGoogle } from '@/app/lib/firebase/auth';
 import googleIcon from '@/public/auth/google-icon.svg';
@@ -10,13 +13,26 @@ type GoogleAuthButtonProps = {
 };
 
 const GoogleAuthButton = ({ type = 'wide' }: GoogleAuthButtonProps) => {
+  const router = useRouter();
+  const pathname = usePathname();
+
   const handleAuthWithGoogle = useCallback(async () => {
     try {
-      await signInWithGoogle();
+      const idToken = await signInWithGoogle();
+
+      await loginUserWithIdToken(idToken || '');
+
+      if (pathname === '/login' || pathname === '/signup') {
+        router.push('/');
+        router.refresh();
+        return;
+      }
+
+      router.refresh();
     } catch (error) {
       console.error(error);
     }
-  }, []);
+  }, [pathname, router]);
 
   return (
     <button

@@ -1,14 +1,18 @@
-import { doc, getDoc } from 'firebase/firestore';
+import { signOut } from 'firebase/auth';
 
-import { db } from '@lib/firebase';
+import { auth } from './firebase';
 
-export const getIsUserSubscribed = async (userMail: string) => {
-  const userRef = doc(db, 'users', userMail);
-  const userSnapshot = await getDoc(userRef);
+export const loginUserWithIdToken = async (idToken: string) => {
+  if (!idToken) return;
 
-  if (!userSnapshot.exists()) {
-    return false;
-  }
+  await fetch('/api/login', {
+    headers: {
+      Authorization: `Bearer ${idToken}`,
+    },
+  });
+};
 
-  return userSnapshot.data().subscriptionActive;
+export const signoutUser = async () => {
+  await signOut(auth);
+  await fetch('/api/logout');
 };

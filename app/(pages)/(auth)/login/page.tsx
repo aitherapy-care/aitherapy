@@ -1,15 +1,13 @@
 'use client';
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
 
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { useCookies } from 'next-client-cookies';
 
-import {
-  onAuthStateChanged,
-  signInUserWithEmailAndPassword,
-} from '@lib/firebase/auth';
+import { loginUserWithIdToken } from '@utils';
+
+import { signInUserWithEmailAndPassword } from '@lib/firebase/auth';
 
 import TextInput, { TextInputHandle } from '@components/TextInput';
 
@@ -27,28 +25,7 @@ const Login = () => {
 
   const redirectFrom = searchParams.get('redirect_from') || '';
 
-  const cookies = useCookies();
-
-  useEffect(() => {
-    onAuthStateChanged(user => {
-      if (!user || !user.email) {
-        return;
-      }
-
-      cookies.set('ait_authenticated', user.uid, {
-        sameSite: 'Lax',
-        secure: true,
-      });
-      cookies.set('ait_user_email', user.email!, {
-        sameSite: 'Lax',
-        secure: true,
-      });
-
-      router.push('/home');
-    });
-  }, [cookies, router]);
-
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
     const emailValue = emailRef.current?.getValue() || '';
@@ -61,7 +38,17 @@ const Login = () => {
       return;
     }
 
-    signInUserWithEmailAndPassword(emailValue, passwordValue).catch(error => {
+    try {
+      const idToken = await signInUserWithEmailAndPassword(
+        emailValue,
+        passwordValue,
+      );
+
+      await loginUserWithIdToken(idToken || '');
+
+      router.push('/');
+      router.refresh();
+    } catch (error: any) {
       const errorValue = `${error.message}`
         .split('auth/')[1]
         .replace(').', '') as LoginError;
@@ -71,7 +58,8 @@ const Login = () => {
         passwordRef.current?.setHasError(true);
         passwordRef.current?.setErrorText('Username or password is incorrect');
       }
-    });
+    } finally {
+    }
   };
 
   return (
@@ -94,7 +82,7 @@ const Login = () => {
         </h2>
       </div>
       <GoogleAuthButton />
-      <div className="divider max-w-80 my-1 before:h-[1px] before:bg-[rgba(0,0,0,0.3)] after:h-[1px] after:bg-[rgba(0,0,0,0.3)]">
+      <div className="divider my-1 max-w-80 before:h-[1px] before:bg-[rgba(0,0,0,0.3)] after:h-[1px] after:bg-[rgba(0,0,0,0.3)]">
         or
       </div>
       <form className="flex w-80 flex-col gap-3" onSubmit={handleSubmit}>

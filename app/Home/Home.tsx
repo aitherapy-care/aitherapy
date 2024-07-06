@@ -8,10 +8,11 @@ import { useCookies } from 'next-client-cookies';
 
 import { faBars, faXmark } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { signoutUser } from '@utils';
 // import { getIsUserSubscribed } from '@utils';
 import { motion } from 'framer-motion';
 
-import { onAuthStateChanged, signOutUser } from '@lib/firebase/auth';
+import { onAuthStateChanged } from '@lib/firebase/auth';
 
 import logo from '@/public/aitherapy-logo.svg';
 import welcomeBg from '@/public/welcome-bg.svg';
@@ -56,8 +57,6 @@ const Home = () => {
 
   const router = useRouter();
 
-  const cookies = useCookies();
-
   const goBackToLandingPage = useCallback(() => {
     router.push('/');
   }, [router]);
@@ -72,7 +71,6 @@ const Home = () => {
       }
 
       const { email, providerData } = user;
-      console.log('providerData', providerData);
       const providerId = providerData[0].providerId as AuthProvider;
 
       if (!email || !providerId) {
@@ -100,7 +98,7 @@ const Home = () => {
 
       setAuthPending(false);
     });
-  }, [cookies, goBackToLandingPage, router]);
+  }, [goBackToLandingPage, router]);
 
   // const handleManageSubscriptionClick = async () => {
   //   const portalResponse = await fetch(stripeCustomerPortalRoute, {
@@ -116,6 +114,11 @@ const Home = () => {
 
   //   window.location.href = portalUrl;
   // }
+
+  const handleSignoutClick = async () => {
+    await signoutUser();
+    router.refresh();
+  };
 
   if (authPending) {
     return (
@@ -197,7 +200,7 @@ const Home = () => {
                   <div className="absolute bottom-8 flex list-none flex-col items-center justify-end gap-4 self-center">
                     <button
                       className="btn btn-primary rounded-3xl px-8 py-1 text-white"
-                      onClick={() => signOutUser()}
+                      onClick={handleSignoutClick}
                     >
                       Log Out
                     </button>

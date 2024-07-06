@@ -1,5 +1,5 @@
 import { cookies } from 'next/headers';
-import { getTokens } from 'next-firebase-auth-edge';
+import { getFirebaseAuth,getTokens } from 'next-firebase-auth-edge';
 
 import { clientConfig, serverConfig } from '@lib/firebase/config';
 
@@ -17,6 +17,13 @@ const Root = async () => {
   if (!tokens) {
     return <LandingPage />;
   }
+
+  const { getUser } = await getFirebaseAuth({
+    apiKey: clientConfig.apiKey,
+    serviceAccount: serverConfig.serviceAccount,
+  });
+
+  const user = await getUser(tokens.decodedToken.uid);
 
   return <Home />;
 };

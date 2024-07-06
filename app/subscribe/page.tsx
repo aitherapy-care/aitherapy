@@ -2,18 +2,16 @@
 import React, { useEffect } from 'react';
 
 import Image from 'next/image';
-import { useRouter } from 'next/navigation';
+// import { useRouter } from 'next/navigation';
 import { useCookies } from 'next-client-cookies';
 
 import { motion } from 'framer-motion';
-
-import { getIsUserSubscribed } from '@lib/utils';
 
 import logo from '@/public/aitherapy-logo.svg';
 import subscribeBg from '@/public/welcome-bg.svg';
 
 const Subscribe = () => {
-  const router = useRouter();
+  // const router = useRouter();
 
   const cookies = useCookies();
 
@@ -21,20 +19,20 @@ const Subscribe = () => {
 
   const userEmail = cookies.get('ait_user_email') || '';
 
-  useEffect(() => {
-    if (!cookies.get('ait_authenticated')) {
-      router.push('/login');
-      return;
-    }
+  // useEffect(() => {
+  //   if (!cookies.get('ait_authenticated')) {
+  //     router.push('/login');
+  //     return;
+  //   }
 
-    const redirectIfSubscribed = async (userEmail: string) => {
-      const userSubscribed = await getIsUserSubscribed(userEmail);
-      userSubscribed && router.push('/home');
-      return;
-    };
+  //   const redirectIfSubscribed = async (userEmail: string) => {
+  //     const userSubscribed = await getIsUserSubscribed(userEmail);
+  //     userSubscribed && router.push('/home');
+  //     return;
+  //   };
 
-    redirectIfSubscribed(userEmail);
-  }, [cookies, router, userEmail]);
+  //   redirectIfSubscribed(userEmail);
+  // }, [cookies, router, userEmail]);
 
   return (
     <main className="min-h-full w-screen lg:overflow-hidden">

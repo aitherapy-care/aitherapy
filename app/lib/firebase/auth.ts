@@ -31,14 +31,23 @@ export async function signUpUserWithEmailAndPassword(
   password: string,
 ) {
   try {
-    await createUserWithEmailAndPassword(auth, email, password);
+    const credentials = await createUserWithEmailAndPassword(
+      auth,
+      email,
+      password,
+    );
+    const idToken = await credentials.user.getIdToken();
+
     const userRef = doc(db, 'users', email);
+
     await setDoc(userRef, {
       email,
       signupDate: serverTimestamp(),
       lastLogin: serverTimestamp(),
       signupMethods: ['emailAndPassword'],
     });
+
+    return idToken;
   } catch (error) {
     throw error;
   }
@@ -49,25 +58,21 @@ export async function signInUserWithEmailAndPassword(
   password: string,
 ) {
   try {
-    await signInWithEmailAndPassword(auth, email, password);
+    const credentials = await signInWithEmailAndPassword(auth, email, password);
+    const idToken = await credentials.user.getIdToken();
+
     const userRef = doc(db, 'users', email);
-    setDoc(
+    await setDoc(
       userRef,
       {
         lastLogin: Date.now(),
       },
       { merge: true },
     );
+
+    return idToken;
   } catch (error) {
     throw error;
-  }
-}
-
-export async function signOutUser() {
-  try {
-    await signOut(auth);
-  } catch (error) {
-    console.error('Error signing out', error);
   }
 }
 
@@ -108,23 +113,25 @@ export async function signInWithGoogle() {
       user: { email },
     } = googleSigninResult;
 
-    if (!email) return;
+    const idToken = await auth.currentUser?.getIdToken();
+
+    if (!email || !idToken) return;
 
     const userRef = doc(db, 'users', email);
     const userSnapshot = await getDoc(userRef);
 
     if (!userSnapshot.exists()) {
-      setDoc(userRef, {
+      await setDoc(userRef, {
         email,
         signupDate: serverTimestamp(),
         lastLogin: serverTimestamp(),
         signupMethods: ['google'],
       });
 
-      return;
+      return idToken;
     }
 
-    setDoc(
+    await setDoc(
       userRef,
       {
         lastLogin: serverTimestamp(),
@@ -132,6 +139,8 @@ export async function signInWithGoogle() {
       },
       { merge: true },
     );
+
+    return idToken;
   } catch (error) {
     throw error;
   }
