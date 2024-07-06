@@ -1,104 +1,28 @@
 'use client';
-import React, { useCallback, useEffect, useReducer, useState } from 'react';
-
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useCookies } from 'next-client-cookies';
+import { UserRecord } from 'next-firebase-auth-edge/lib/auth/user-record';
 
 import { faBars, faXmark } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { signoutUser } from '@utils';
-// import { getIsUserSubscribed } from '@utils';
 import { motion } from 'framer-motion';
-
-import { onAuthStateChanged } from '@lib/firebase/auth';
 
 import logo from '@/public/aitherapy-logo.svg';
 import welcomeBg from '@/public/welcome-bg.svg';
 
-type UserState = {
-  providerId: AuthProvider;
-  email: string;
+type HomeProps = {
+  user: UserRecord;
 };
 
-enum UserActionKind {
-  SET_USER = 'SET_USER',
-}
-
-type UserAction = {
-  type: UserActionKind;
-  payload: UserState;
-};
-
-const userReducer = (state: UserState, action: UserAction) => {
-  const { type, payload } = action;
-  switch (type) {
-    case UserActionKind.SET_USER:
-      const { email, providerId } = payload;
-      return {
-        ...state,
-        email,
-        providerId,
-      };
-    default:
-      return state;
-  }
-};
-
-const initialUser: UserState = {
-  email: '',
-  providerId: '',
-};
-
-const Home = () => {
-  const [authPending, setAuthPending] = useState(true);
-  const [userState, dispatchUserData] = useReducer(userReducer, initialUser);
+const Home = ({ user }: HomeProps) => {
+  const { email, providerData } = user;
+  const providerId = providerData[0].providerId as AuthProvider;
 
   const router = useRouter();
 
-  const goBackToLandingPage = useCallback(() => {
-    router.push('/');
-  }, [router]);
-
   // const stripeCustomerPortalRoute = '/api/stripe/manage-subscription';
-
-  useEffect(() => {
-    onAuthStateChanged(user => {
-      if (!user) {
-        goBackToLandingPage();
-        return;
-      }
-
-      const { email, providerData } = user;
-      const providerId = providerData[0].providerId as AuthProvider;
-
-      if (!email || !providerId) {
-        goBackToLandingPage();
-        return;
-      }
-
-      const newUserData: UserState = {
-        email,
-        providerId,
-      };
-
-      dispatchUserData({
-        type: UserActionKind.SET_USER,
-        payload: newUserData,
-      });
-
-      // const redirectIfNotSubscribed = async (userEmail: string) => {
-      //   const userSubscribed = await getIsUserSubscribed(userEmail);
-      //   !userSubscribed && router.push('/subscribe');
-      //   return;
-      // };
-
-      // redirectIfNotSubscribed(email);
-
-      setAuthPending(false);
-    });
-  }, [goBackToLandingPage, router]);
 
   // const handleManageSubscriptionClick = async () => {
   //   const portalResponse = await fetch(stripeCustomerPortalRoute, {
@@ -106,7 +30,7 @@ const Home = () => {
   //     headers: {
   //       'Content-Type': 'application/json',
   //     },
-  //     body: JSON.stringify({ email: userState.email }),
+  //     body: JSON.stringify({ email: email }),
   //   });
 
   //   const body = await portalResponse.json();
@@ -119,14 +43,6 @@ const Home = () => {
     await signoutUser();
     router.refresh();
   };
-
-  if (authPending) {
-    return (
-      <div className="grid h-screen w-screen place-items-center overflow-hidden">
-        <span className="loading loading-spinner loading-lg text-primary"></span>
-      </div>
-    );
-  }
 
   return (
     <main className="h-screen w-screen overflow-hidden bg-light-base">
@@ -179,7 +95,7 @@ const Home = () => {
                       alt="aitherapy logo"
                       className="inline-block"
                     />
-                    <span>{userState.email}</span>
+                    <span>{email}</span>
                   </div>
                   <div className="flex flex-col gap-4 px-8">
                     {/* <button
@@ -188,9 +104,9 @@ const Home = () => {
                   >
                     Manage My Subscription
                   </button> */}
-                    {userState.providerId === 'password' && (
+                    {providerId === 'password' && (
                       <Link
-                        href={`/reset-password?userMail=${userState.email}`}
+                        href={`/reset-password?userMail=${email}`}
                         className="rounded-lg border-[1px] border-slate-200 px-4 py-2 hover:bg-slate-200"
                       >
                         Reset Password

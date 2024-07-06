@@ -1,5 +1,6 @@
 import { cookies } from 'next/headers';
 import { getFirebaseAuth,getTokens } from 'next-firebase-auth-edge';
+import { UserRecord } from 'next-firebase-auth-edge/lib/auth/user-record';
 
 import { clientConfig, serverConfig } from '@lib/firebase/config';
 
@@ -25,7 +26,11 @@ const Root = async () => {
 
   const user = await getUser(tokens.decodedToken.uid);
 
-  return <Home />;
+  if (!user) {
+    return <LandingPage />;
+  }
+
+  return <Home user={user.toJSON() as UserRecord} />;
 };
 
 export default Root;
