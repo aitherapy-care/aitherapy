@@ -2,7 +2,7 @@ import { cookies } from 'next/headers';
 import { getFirebaseAuth, getTokens } from 'next-firebase-auth-edge';
 import { UserRecord } from 'next-firebase-auth-edge/lib/auth/user-record';
 
-import { clientConfig, serverConfig } from '@lib/firebase/config';
+import { clientConfig, serverConfig } from '@lib/firebase';
 
 import Home from './Home';
 import LandingPage from './LandingPage';

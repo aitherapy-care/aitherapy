@@ -5,7 +5,7 @@ import {
   redirectToLogin,
 } from 'next-firebase-auth-edge';
 
-import { clientConfig, serverConfig } from '@lib/firebase/config';
+import { clientConfig, serverConfig } from '@lib/firebase';
 
 const PUBLIC_PATHS = ['/login', '/signup'];
 

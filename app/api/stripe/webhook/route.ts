@@ -7,7 +7,7 @@ import AitStripe from '@lib/stripe';
 
 import type { CheckoutSessionMetadata } from '../types';
 
-const environment = process.env.ENVIRONMENT;
+const environment: Environment = process.env.ENVIRONMENT as Environment;
 
 export async function POST(req: NextRequest, res: NextResponse) {
   try {
