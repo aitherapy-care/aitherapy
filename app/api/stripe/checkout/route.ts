@@ -2,14 +2,9 @@ import { NextRequest } from 'next/server';
 
 import AitStripe from '@lib/stripe';
 
-import {
-  getCheckoutSessionCreateParams,
-  getPlanDetailsFromRequest,
-} from './helpers';
+import { loginUrl } from './config';
 
-const loginUrl = `${process.env.NEXT_PUBLIC_APP_URL}/login`;
-const successUrl = `${process.env.NEXT_PUBLIC_APP_URL}`;
-const returnUrl = `${process.env.NEXT_PUBLIC_APP_URL}/subscribe`;
+import { getCheckoutSessionCreateParamsFromRequest } from './helpers';
 
 export async function GET() {
   const headers: HeadersInit = {
@@ -24,15 +19,7 @@ export async function GET() {
 
 export async function POST(req: NextRequest) {
   try {
-    const { email: customerEmail = '', plan = '' } =
-      await getPlanDetailsFromRequest(req);
-
-    const checkoutParams = await getCheckoutSessionCreateParams({
-      plan,
-      customerEmail,
-      successUrl,
-      returnUrl,
-    });
+    const checkoutParams = await getCheckoutSessionCreateParamsFromRequest(req);
 
     const checkoutSession =
       await AitStripe.checkout.sessions.create(checkoutParams);

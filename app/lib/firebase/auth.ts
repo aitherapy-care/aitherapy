@@ -3,28 +3,37 @@ import {
   createUserWithEmailAndPassword,
   fetchSignInMethodsForEmail,
   GoogleAuthProvider,
-  NextOrObserver,
-  onAuthStateChanged as _onAuthStateChanged,
   sendPasswordResetEmail,
   signInWithEmailAndPassword,
   signInWithPopup,
-  signOut,
-  User,
   verifyPasswordResetCode,
 } from 'firebase/auth';
 import {
   arrayUnion,
   doc,
+  DocumentReference,
   getDoc,
   serverTimestamp,
   setDoc,
+  SetOptions,
 } from 'firebase/firestore';
 
 import { auth, db } from './firebase';
+import type { FirebaseUser } from './types';
 
-export function onAuthStateChanged(cb: NextOrObserver<User>) {
-  return _onAuthStateChanged(auth, cb);
-}
+export const getUserDocumentReferenceByEmail = (
+  email: string,
+): DocumentReference<FirebaseUser> => {
+  return doc(db, `users`, email) as DocumentReference<FirebaseUser>;
+};
+
+export const setUserDocument = (
+  ref: DocumentReference<FirebaseUser>,
+  data: Partial<FirebaseUser>,
+  options?: SetOptions,
+) => {
+  return setDoc(ref, data, options || {});
+};
 
 export async function signUpUserWithEmailAndPassword(
   email: string,
@@ -38,7 +47,7 @@ export async function signUpUserWithEmailAndPassword(
     );
     const idToken = await credentials.user.getIdToken();
 
-    const userRef = doc(db, 'users', email);
+    const userRef = doc(db, 'users', email) as DocumentReference<Partial<FirebaseUser>>;
 
     await setDoc(userRef, {
       email,

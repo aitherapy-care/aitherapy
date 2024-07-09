@@ -1,20 +1,22 @@
 import { NextRequest, NextResponse } from 'next/server';
 
 import { doc, getDoc, setDoc } from 'firebase/firestore';
+import type { Stripe } from 'stripe';
 
 import { db } from '@lib/firebase';
 import AitStripe from '@lib/stripe';
 
-import type { CheckoutSessionMetadata } from '../types';
+import type { CheckoutSession, CheckoutSessionMetadata } from '../../../lib/stripe/types';
+import { handleCheckoutSessionCompleted } from './helpers';
 
-const environment: Environment = process.env.ENVIRONMENT as Environment;
+const environment = process.env.ENVIRONMENT as Environment;
 
 export async function POST(req: NextRequest, res: NextResponse) {
   try {
     const headers = req.headers;
     const sig = headers.get('stripe-signature') || '';
 
-    let event;
+    let event: Stripe.Event;
 
     const bufferString = await req.text();
     const body = bufferString;
@@ -33,26 +35,9 @@ export async function POST(req: NextRequest, res: NextResponse) {
 
     switch (event.type) {
       case 'checkout.session.completed': {
-        const checkoutSession = event.data.object;
-
-        const customerEmail = checkoutSession.customer_details?.email || '';
-        const { plan } = checkoutSession.metadata as CheckoutSessionMetadata;
-
-        const userRef = doc(db, 'users', customerEmail);
-        await setDoc(
-          userRef,
-          {
-            subscriptionActive: true,
-            subscriptionEndDate: new Date(
-              new Date().setMonth(
-                new Date().getMonth() + (plan === 'monthly' ? 1 : 12),
-              ),
-            ),
-            subscriptionStartDate: new Date(),
-            plan,
-          },
-          { merge: true },
-        );
+        const checkoutSession = event.data.object as CheckoutSession;
+        await handleCheckoutSessionCompleted(checkoutSession);
+        
         break;
       }
       case 'customer.subscription.updated': {

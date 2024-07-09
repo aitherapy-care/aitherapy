@@ -1,12 +1,12 @@
 import { NextRequest } from 'next/server';
 
-import { CheckoutSessionCreateParams, Plan, PlanDetails } from '../types';
+import { returnUrl, successUrl } from './config';
+
+import { CheckoutSessionCreateParams, Plan, PlanDetails } from '../../../lib/stripe/types';
 import AitStripe, { trialPeriodDays } from '@/app/lib/stripe';
 
-const environment: Environment = process.env.ENVIRONMENT as Environment;
-
-const getPriceId = (plan: Plan | '') => {
-  if (!plan.length) return '';
+const getPriceId = (plan: Plan) => {
+  const environment = process.env.ENVIRONMENT as Environment;
 
   if (environment === 'staging' || environment === 'development') {
     return plan === 'monthly'
@@ -31,6 +31,7 @@ const getCustomerId = async (customerEmail: string) => {
   return customerId;
 };
 
+// base checkout parameters - same for all customers
 const baseCheckoutParams: Partial<CheckoutSessionCreateParams> = {
   mode: 'subscription',
   allow_promotion_codes: true,
@@ -38,31 +39,25 @@ const baseCheckoutParams: Partial<CheckoutSessionCreateParams> = {
     trial_period_days: trialPeriodDays,
   },
   payment_method_collection: 'always',
-};
-
-type CheckoutSessionInfo = {
-  plan: Plan | '';
-  customerEmail: string;
-  successUrl: string;
-  returnUrl: string;
-};
-
-type SpecializedCheckoutSessionInfo = {
-  priceId: string;
-  customerId: string;
-} & CheckoutSessionInfo;
-
-const generateSpecializedCheckoutParams = ({
-  customerEmail,
-  plan,
-  successUrl,
-  priceId,
-  customerId,
-  returnUrl,
-}: SpecializedCheckoutSessionInfo): CheckoutSessionCreateParams => ({
-  ...baseCheckoutParams,
   success_url: successUrl,
   cancel_url: returnUrl,
+};
+
+// personalized checkout sesion parameters - may vary for each customer
+type PersonalizedCheckoutSessionInfo = {
+  customerId: string;
+  customerEmail: string;
+  plan: Plan;
+  priceId: string;
+};
+
+const generatePersonalizedCheckoutParams = ({
+  customerEmail,
+  plan,
+  priceId,
+  customerId,
+}: PersonalizedCheckoutSessionInfo): CheckoutSessionCreateParams => ({
+  ...baseCheckoutParams,
   line_items: [
     {
       price: priceId,
@@ -77,20 +72,7 @@ const generateSpecializedCheckoutParams = ({
     : { customer_email: customerEmail }),
 });
 
-export const getCheckoutSessionCreateParams = async (
-  checkoutSessionInfo: CheckoutSessionInfo,
-): Promise<CheckoutSessionCreateParams> => {
-  const priceId = getPriceId(checkoutSessionInfo.plan);
-  const customerId = await getCustomerId(checkoutSessionInfo.customerEmail);
-
-  return generateSpecializedCheckoutParams({
-    priceId,
-    customerId,
-    ...checkoutSessionInfo,
-  });
-};
-
-export const getPlanDetailsFromRequest = async (
+const getPlanDetailsFromRequest = async (
   req: NextRequest,
 ): Promise<PlanDetails> => {
   const bufferString = await req.text();
@@ -98,5 +80,22 @@ export const getPlanDetailsFromRequest = async (
   // Parse the string as form data
   const formData = new URLSearchParams(bufferString);
 
-  return Object.fromEntries(formData.entries());
+  return Object.fromEntries(formData.entries()) as PlanDetails;
+};
+
+export const getCheckoutSessionCreateParamsFromRequest = async (
+  req: NextRequest,
+): Promise<CheckoutSessionCreateParams> => {
+  const { email: customerEmail = '', plan } =
+    await getPlanDetailsFromRequest(req);
+
+  const priceId = getPriceId(plan);
+  const customerId = await getCustomerId(customerEmail);
+
+  return generatePersonalizedCheckoutParams({
+    priceId,
+    customerId,
+    customerEmail,
+    plan,
+  });
 };

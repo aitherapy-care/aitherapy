@@ -1,6 +1,6 @@
 import Stripe from 'stripe';
 
-const environment: Environment = process.env.ENVIRONMENT as Environment;
+const environment = process.env.ENVIRONMENT as Environment;
 const stripeKey =
   environment === 'staging' || environment === 'development'
     ? process.env.STRIPE_TEST_SECRET_KEY!
