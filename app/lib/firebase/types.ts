@@ -11,6 +11,6 @@ export interface FirebaseUser {
   subscriptionStartDate: Date;
   plan: Plan;
   signupDate: FieldValue;
-  lastLogin: FieldValue;
+  lastLogin: FieldValue | Date;
   signupMethods: SignupMethod[] | FieldValue;
 }

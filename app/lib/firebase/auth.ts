@@ -12,6 +12,7 @@ import {
   arrayUnion,
   doc,
   DocumentReference,
+  DocumentSnapshot,
   getDoc,
   serverTimestamp,
   setDoc,
@@ -23,17 +24,19 @@ import type { FirebaseUser } from './types';
 
 export const getUserDocumentReferenceByEmail = (
   email: string,
-): DocumentReference<FirebaseUser> => {
-  return doc(db, `users`, email) as DocumentReference<FirebaseUser>;
-};
+): DocumentReference<FirebaseUser> =>
+  doc(db, `users`, email) as DocumentReference<FirebaseUser>;
+
+export const getUserDocumentByEmail = (
+  email: string,
+): Promise<DocumentSnapshot<FirebaseUser>> =>
+  getDoc(getUserDocumentReferenceByEmail(email));
 
 export const setUserDocument = (
-  ref: DocumentReference<FirebaseUser>,
+  email: string,
   data: Partial<FirebaseUser>,
   options?: SetOptions,
-) => {
-  return setDoc(ref, data, options || {});
-};
+) => setDoc(getUserDocumentReferenceByEmail(email), data, options || {});
 
 export async function signUpUserWithEmailAndPassword(
   email: string,
@@ -47,9 +50,7 @@ export async function signUpUserWithEmailAndPassword(
     );
     const idToken = await credentials.user.getIdToken();
 
-    const userRef = doc(db, 'users', email) as DocumentReference<Partial<FirebaseUser>>;
-
-    await setDoc(userRef, {
+    await setUserDocument(email, {
       email,
       signupDate: serverTimestamp(),
       lastLogin: serverTimestamp(),
@@ -70,11 +71,10 @@ export async function signInUserWithEmailAndPassword(
     const credentials = await signInWithEmailAndPassword(auth, email, password);
     const idToken = await credentials.user.getIdToken();
 
-    const userRef = doc(db, 'users', email);
-    await setDoc(
-      userRef,
+    await setUserDocument(
+      email,
       {
-        lastLogin: Date.now(),
+        lastLogin: new Date(),
       },
       { merge: true },
     );
@@ -126,11 +126,10 @@ export async function signInWithGoogle() {
 
     if (!email || !idToken) return;
 
-    const userRef = doc(db, 'users', email);
-    const userSnapshot = await getDoc(userRef);
+    const userSnapshot = await getUserDocumentByEmail(email);
 
     if (!userSnapshot.exists()) {
-      await setDoc(userRef, {
+      await setUserDocument(email, {
         email,
         signupDate: serverTimestamp(),
         lastLogin: serverTimestamp(),
@@ -140,8 +139,8 @@ export async function signInWithGoogle() {
       return idToken;
     }
 
-    await setDoc(
-      userRef,
+    await setUserDocument(
+      email,
       {
         lastLogin: serverTimestamp(),
         signupMethods: arrayUnion('google'),

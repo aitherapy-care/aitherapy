@@ -1,23 +1,10 @@
 import { NextRequest } from 'next/server';
 
+import { CheckoutSessionCreateParams, Plan, PlanDetails } from '@lib/stripe';
+import AitStripe, { trialPeriodDays } from '@lib/stripe';
+import { getPriceId } from '@lib/utils';
+
 import { returnUrl, successUrl } from './config';
-
-import { CheckoutSessionCreateParams, Plan, PlanDetails } from '../../../lib/stripe/types';
-import AitStripe, { trialPeriodDays } from '@/app/lib/stripe';
-
-const getPriceId = (plan: Plan) => {
-  const environment = process.env.ENVIRONMENT as Environment;
-
-  if (environment === 'staging' || environment === 'development') {
-    return plan === 'monthly'
-      ? process.env.STRIPE_TEST_MONTHLY_PRICE_ID!
-      : process.env.STRIPE_TEST_ANNUAL_PRICE_ID!;
-  }
-
-  return plan === 'monthly'
-    ? process.env.STRIPE_MONTHLY_PRICE_ID!
-    : process.env.STRIPE_ANNUAL_PRICE_ID!;
-};
 
 const getCustomerId = async (customerEmail: string) => {
   // Check if user exists in Stripe by email.
