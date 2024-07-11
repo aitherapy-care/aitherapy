@@ -1,13 +1,46 @@
+import type { NextRequest } from 'next/server';
+
 import type { Stripe } from 'stripe';
 
 import { getUserDocumentByEmail, setUserDocument } from '@lib/firebase/auth';
 import type { CheckoutSession } from '@lib/stripe';
-import AitStripe from '@lib/stripe';
+import AitStripe, { EventHandler } from '@lib/stripe';
 import { getPlanFromId } from '@lib/utils';
 
-export const handleCheckoutSessionCompleted = async (
-  checkoutSession: CheckoutSession,
-): Promise<void> => {
+export const getStripeEventFromRequest = async (
+  req: NextRequest,
+): Promise<Stripe.Event> => {
+  let event: Stripe.Event;
+
+  try {
+    const headers = req.headers;
+    const sig = headers.get('stripe-signature') || '';
+
+    const bufferString = await req.text();
+    const body = bufferString;
+    const endpointSecret = process.env.STRIPE_WEBHOOK_SECRET!;
+
+    // --- CONFIGURATION FOR TESTING ---
+    // const header = AitStripe.webhooks.generateTestHeaderString({
+    //   payload: body,
+    //   secret: endpointSecret,
+    // });
+
+    // event = AitStripe.webhooks.constructEvent(body, header, endpointSecret);
+    // --- END CONFIGURATION FOR TESTING ---
+
+    event = AitStripe.webhooks.constructEvent(body, sig, endpointSecret);
+  } catch (error) {
+    console.error(error);
+    throw error;
+  }
+
+  return event;
+};
+
+export const handleCheckoutSessionCompleted: EventHandler<
+  CheckoutSession
+> = async (checkoutSession: CheckoutSession): Promise<void> => {
   const customerEmail = checkoutSession.customer_details?.email || '';
   const { plan } = checkoutSession.metadata;
 

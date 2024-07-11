@@ -4,6 +4,7 @@ import type {
   CheckoutSession,
   CheckoutSessionCreateParams,
   CheckoutSessionMetadata,
+  EventHandler,
   Plan,
   PlanDetails,
 } from './types';
@@ -14,6 +15,7 @@ export type {
   CheckoutSession,
   CheckoutSessionCreateParams,
   CheckoutSessionMetadata,
+  EventHandler,
   Plan,
   PlanDetails,
 };

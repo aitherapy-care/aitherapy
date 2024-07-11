@@ -25,3 +25,12 @@ export type CheckoutSessionCreateParams = Omit<
 export type BillingPortalDetails = {
   email: string;
 };
+
+type HandledEventTypeData =
+  | Stripe.Customer
+  | Stripe.Subscription
+  | CheckoutSession;
+
+export type EventHandler<TData extends HandledEventTypeData> = (
+  eventData: TData,
+) => Promise<void>;
