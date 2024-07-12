@@ -1,32 +1,14 @@
 'use client';
 import Image from 'next/image';
 
-// import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
 
 import logo from '@/public/aitherapy-logo.svg';
 import subscribeBg from '@/public/welcome-bg.svg';
 
 const Subscribe = () => {
-  // const router = useRouter();
-
   const stripeCheckoutDomain = '/api/stripe/checkout';
   const userEmail = 'test@test.com';
-
-  // useEffect(() => {
-  //   if (!cookies.get('ait_authenticated')) {
-  //     router.push('/login');
-  //     return;
-  //   }
-
-  //   const redirectIfSubscribed = async (userEmail: string) => {
-  //     const userSubscribed = await getIsUserSubscribed(userEmail);
-  //     userSubscribed && router.push('/home');
-  //     return;
-  //   };
-
-  //   redirectIfSubscribed(userEmail);
-  // }, [cookies, router, userEmail]);
 
   return (
     <main className="min-h-full w-screen lg:overflow-hidden">

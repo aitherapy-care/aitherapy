@@ -1,1 +1,1 @@
-export const trialPeriodDays = 30;
+export const trialPeriodDays = 7;

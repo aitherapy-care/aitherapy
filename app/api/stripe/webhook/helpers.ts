@@ -60,9 +60,9 @@ export const handleCheckoutSessionCompleted: EventHandler<
   );
 };
 
-export const handleCustomerSubscriptionUpdated = async (
-  updatedSubscription: Stripe.Subscription,
-): Promise<void> => {
+export const handleCustomerSubscriptionUpdated: EventHandler<
+  Stripe.Subscription
+> = async (updatedSubscription: Stripe.Subscription): Promise<void> => {
   const planId = updatedSubscription.items.data[0].plan.id;
   const plan = getPlanFromId(planId);
 
@@ -98,9 +98,9 @@ export const handleCustomerSubscriptionUpdated = async (
   }
 };
 
-export const handleCustomerSubscriptionDeleted = async (
-  deletedSubscription: Stripe.Subscription,
-): Promise<void> => {
+export const handleCustomerSubscriptionDeleted: EventHandler<
+  Stripe.Subscription
+> = async (deletedSubscription: Stripe.Subscription): Promise<void> => {
   const customerId = deletedSubscription.customer as string;
   const customer = await AitStripe.customers.retrieve(customerId);
 
@@ -118,7 +118,7 @@ export const handleCustomerSubscriptionDeleted = async (
   );
 };
 
-export const handleCustomerDeleted = async (
+export const handleCustomerDeleted: EventHandler<Stripe.Customer> = async (
   deletedCustomer: Stripe.Customer,
 ): Promise<void> => {
   const customerEmail = deletedCustomer.email || '';
