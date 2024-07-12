@@ -22,7 +22,7 @@ export default function AuthLayout({
         />
       </div>
       <div className="flex w-full flex-1 items-center justify-center md:w-[55vw] xl:flex-grow-[2]">
-        <div className="flex flex-col gap-6">
+        <div className="flex flex-col gap-3 lg:gap-6">
           <Link className="flex items-center justify-start gap-4" href="/">
             <Image
               priority
