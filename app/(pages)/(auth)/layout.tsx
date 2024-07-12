@@ -10,7 +10,7 @@ export default function AuthLayout({
   children: React.ReactNode;
 }) {
   return (
-    <section className="flex h-screen w-screen items-start justify-center py-16 md:items-center md:py-0">
+    <section className="flex h-screen w-screen items-start justify-center py-4 md:items-center md:py-0">
       <div className="hidden h-full flex-1 items-center justify-center rounded-r-[20px] bg-primary bg-auth-decoration bg-auto bg-center bg-repeat md:flex">
         <Image
           priority
@@ -21,7 +21,7 @@ export default function AuthLayout({
           quality={100}
         />
       </div>
-      <div className="flex w-full flex-1 items-center justify-center md:w-[55vw] xl:flex-grow-[2]">
+      <div className="flex w-full max-h-full overflow-y-auto flex-1 items-center justify-center md:w-[55vw] xl:flex-grow-[2]">
         <div className="flex flex-col gap-3 lg:gap-6">
           <Link className="flex items-center justify-start gap-4" href="/">
             <Image
