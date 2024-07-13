@@ -1,4 +1,5 @@
 import type { NextRequest } from 'next/server';
+import { getFirebaseAuth } from 'next-firebase-auth-edge';
 
 import type { Stripe } from 'stripe';
 
@@ -12,6 +13,18 @@ import AitStripe, { EventHandler } from '@lib/stripe';
 import { getPlanFromId } from '@lib/utils';
 
 import { stripeWebhooksIPs } from './config';
+
+import { clientConfig, serverConfig } from '@/app/lib/firebase';
+import { CustomUserClaims } from '@/app/lib/firebase/types';
+
+const setCustomUserClaims = async (userId: string, userClaims: CustomUserClaims): Promise<void> => {
+  const { setCustomUserClaims } = getFirebaseAuth({
+    apiKey: clientConfig.apiKey,
+    serviceAccount: serverConfig.serviceAccount,
+  });
+
+  return setCustomUserClaims(userId,userClaims);
+}
 
 export const getStripeEventFromRequest = async (
   req: NextRequest,
@@ -58,6 +71,8 @@ export const handleCheckoutSessionCompleted: EventHandler<
   if (!user) {
     throw new Error('User not found with email: ' + customerEmail);
   }
+
+  await setCustomUserClaims(user.uid, { isSubscriber: true });
 
   await setUserDocument(
     user.uid,
@@ -135,6 +150,8 @@ export const handleCustomerSubscriptionDeleted: EventHandler<
   if (!user) {
     throw new Error('User not found with email: ' + customerEmail);
   }
+
+  await setCustomUserClaims(user.uid, { isSubscriber: false });
 
   await setUserDocument(
     user.uid,

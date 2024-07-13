@@ -20,7 +20,7 @@ const Root = async () => {
     return <LandingPage />;
   }
 
-  const { getUser } = await getFirebaseAuth({
+  const { getUser } = getFirebaseAuth({
     apiKey: clientConfig.apiKey,
     serviceAccount: serverConfig.serviceAccount,
   });

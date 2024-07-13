@@ -21,3 +21,7 @@ export interface FirebaseAdminAppParams {
   storageBucket: string;
   privateKey: string;
 }
+
+export interface CustomUserClaims {
+  isSubscriber: boolean;
+}
