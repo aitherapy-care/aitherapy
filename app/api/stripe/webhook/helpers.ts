@@ -7,15 +7,20 @@ import type { CheckoutSession } from '@lib/stripe';
 import AitStripe, { EventHandler } from '@lib/stripe';
 import { getPlanFromId } from '@lib/utils';
 
+import { stripeWebhooksIPs } from './config';
+
 export const getStripeEventFromRequest = async (
   req: NextRequest,
 ): Promise<Stripe.Event> => {
   let event: Stripe.Event;
 
   try {
+    if (!stripeWebhooksIPs.includes(req.ip || '')) {
+      throw new Error('IP is not allowed to send Stripe webhook notifications');
+    }
+
     const headers = req.headers;
     const sig = headers.get('stripe-signature') || '';
-
     const bufferString = await req.text();
     const body = bufferString;
     const endpointSecret = process.env.STRIPE_WEBHOOK_SECRET!;
