@@ -1,6 +1,6 @@
 import { signOut } from 'firebase/auth';
 
-import { auth } from './firebase';
+import { auth } from './firebase/auth';
 import { Plan } from './stripe';
 
 const environment = process.env.ENVIRONMENT as Environment;

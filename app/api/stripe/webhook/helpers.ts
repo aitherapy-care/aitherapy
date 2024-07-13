@@ -2,7 +2,7 @@ import type { NextRequest } from 'next/server';
 
 import type { Stripe } from 'stripe';
 
-import { getUserDocumentByEmail, setUserDocument } from '@lib/firebase/auth';
+import { getUserDocumentByUserId, setUserDocument } from '@lib/firebase/firestore';
 import type { CheckoutSession } from '@lib/stripe';
 import AitStripe, { EventHandler } from '@lib/stripe';
 import { getPlanFromId } from '@lib/utils';
@@ -79,7 +79,7 @@ export const handleCustomerSubscriptionUpdated: EventHandler<
   }
 
   const customerEmail = customer.email || '';
-  const userSnapshot = await getUserDocumentByEmail(customerEmail);
+  const userSnapshot = await getUserDocumentByUserId(customerEmail);
 
   if (!userSnapshot.exists()) {
     return;

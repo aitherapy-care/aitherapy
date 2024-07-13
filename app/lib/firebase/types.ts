@@ -5,7 +5,7 @@ import type { Plan } from '@/app/lib/stripe';
 type SignupMethod = 'emailAndPassword' | 'google';
 
 export interface FirebaseUser {
-  email: string;
+  email: string | FieldValue;
   subscriptionActive: boolean;
   subscriptionEndDate: Date;
   subscriptionStartDate: Date;
