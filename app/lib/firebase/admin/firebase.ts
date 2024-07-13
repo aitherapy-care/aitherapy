@@ -1,7 +1,7 @@
 import admin from 'firebase-admin';
 
 import 'server-only';
-import type { FirebaseAdminAppParams } from './types';
+import type { FirebaseAdminAppParams } from '../types';
 
 function formatPrivateKey(key: string) {
   return key.replace(/\\n/g, '\n');

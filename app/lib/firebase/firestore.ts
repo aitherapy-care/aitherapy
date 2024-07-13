@@ -1,11 +1,9 @@
 import { getFirestore } from 'firebase/firestore';
 import {
-  arrayUnion,
   doc,
   DocumentReference,
   DocumentSnapshot,
   getDoc,
-  serverTimestamp,
   setDoc,
   SetOptions,
 } from 'firebase/firestore';

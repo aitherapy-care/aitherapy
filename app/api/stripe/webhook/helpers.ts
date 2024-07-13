@@ -2,7 +2,11 @@ import type { NextRequest } from 'next/server';
 
 import type { Stripe } from 'stripe';
 
-import { getUserDocumentByUserId, setUserDocument } from '@lib/firebase/firestore';
+import { getUserByEmail } from '@lib/firebase/admin/auth';
+import {
+  getUserDocumentByUserId,
+  setUserDocument,
+} from '@lib/firebase/firestore';
 import type { CheckoutSession } from '@lib/stripe';
 import AitStripe, { EventHandler } from '@lib/stripe';
 import { getPlanFromId } from '@lib/utils';
@@ -49,8 +53,14 @@ export const handleCheckoutSessionCompleted: EventHandler<
   const customerEmail = checkoutSession.customer_details?.email || '';
   const { plan } = checkoutSession.metadata;
 
+  const user = await getUserByEmail(customerEmail);
+
+  if (!user) {
+    throw new Error('User not found with email: ' + customerEmail);
+  }
+
   await setUserDocument(
-    customerEmail,
+    user.uid,
     {
       subscriptionActive: true,
       subscriptionEndDate: new Date(
@@ -79,7 +89,13 @@ export const handleCustomerSubscriptionUpdated: EventHandler<
   }
 
   const customerEmail = customer.email || '';
-  const userSnapshot = await getUserDocumentByUserId(customerEmail);
+  const user = await getUserByEmail(customerEmail);
+
+  if (!user) {
+    throw new Error('User not found with email: ' + customerEmail);
+  }
+
+  const userSnapshot = await getUserDocumentByUserId(user.uid);
 
   if (!userSnapshot.exists()) {
     return;
@@ -89,7 +105,7 @@ export const handleCustomerSubscriptionUpdated: EventHandler<
 
   if (userPlan !== plan) {
     await setUserDocument(
-      customerEmail,
+      user.uid,
       {
         subscriptionEndDate: new Date(
           new Date().setMonth(
@@ -114,8 +130,14 @@ export const handleCustomerSubscriptionDeleted: EventHandler<
   }
 
   const customerEmail = customer.email || '';
+  const user = await getUserByEmail(customerEmail);
+
+  if (!user) {
+    throw new Error('User not found with email: ' + customerEmail);
+  }
+
   await setUserDocument(
-    customerEmail,
+    user.uid,
     {
       subscriptionActive: false,
     },
@@ -128,8 +150,14 @@ export const handleCustomerDeleted: EventHandler<Stripe.Customer> = async (
 ): Promise<void> => {
   const customerEmail = deletedCustomer.email || '';
 
+  const user = await getUserByEmail(customerEmail);
+
+  if (!user) {
+    throw new Error('User not found with email: ' + customerEmail);
+  }
+
   await setUserDocument(
-    customerEmail,
+    user.uid,
     {
       subscriptionActive: false,
     },
