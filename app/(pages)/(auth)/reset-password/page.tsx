@@ -38,8 +38,6 @@ const ResetPassword = () => {
       emailRef.current?.getValue() || '',
     );
 
-    console.log('signinMethodsForEmail', signinMethodsForEmail);
-
     if (!signinMethodsForEmail.length) {
       emailRef.current?.setHasError(true);
       emailRef.current?.setErrorText(

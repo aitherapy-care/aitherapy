@@ -34,7 +34,7 @@ const Root = async () => {
   }
 
   if (!user.customClaims?.isSubscriber) {
-    return <Subscribe />;
+    return <Subscribe userEmail={user.email as string} />;
   }
 
   return <Home user={user.toJSON() as UserRecord} />;

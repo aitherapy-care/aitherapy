@@ -23,7 +23,7 @@ const setCustomUserClaims = async (userId: string, userClaims: CustomUserClaims)
     serviceAccount: serverConfig.serviceAccount,
   });
 
-  return setCustomUserClaims(userId,userClaims);
+  return setCustomUserClaims(userId, userClaims);
 }
 
 export const getStripeEventFromRequest = async (

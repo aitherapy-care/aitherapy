@@ -8,9 +8,12 @@ import WelcomeAnimation from '@components/WelcomeAnimation';
 import logo from '@/public/aitherapy-logo.svg';
 import subscribeBg from '@/public/welcome-bg.svg';
 
-const Subscribe = () => {
+type SubscribeProps = {
+  userEmail: string;
+};
+
+const Subscribe = ({ userEmail }: SubscribeProps) => {
   const stripeCheckoutDomain = '/api/stripe/checkout';
-  const userEmail = 'test@test.com';
 
   return (
     <>
@@ -27,7 +30,7 @@ const Subscribe = () => {
             className="flex items-center gap-2"
             initial={{ opacity: 0, scale: 0.5 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 4.5,duration: 0.5 }}
+            transition={{ delay: 4.5, duration: 0.5 }}
           >
             <Image src={logo} width={24} height={24} alt="aitherapy logo" />
             <span className="text-2xl font-bold md:text-3xl">
@@ -40,7 +43,7 @@ const Subscribe = () => {
               className="text-center text-2xl font-bold sm:leading-10 md:text-[2rem] md:leading-[4.5rem]"
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
+              transition={{ delay: 4.5, duration: 0.5 }}
             >
               Get Mental Health Support
             </motion.span>
@@ -48,7 +51,7 @@ const Subscribe = () => {
               className="text-center text-sm font-bold leading-10 md:text-[1.5rem] md:leading-[5.5rem]"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.5 }}
+              transition={{ duration: 0.5, delay: 5 }}
             >
               Anytime, Anywhere
             </motion.p>
@@ -60,7 +63,7 @@ const Subscribe = () => {
               method="POST"
               initial={{ opacity: 0, y: 100 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.75 }}
+              transition={{ duration: 0.5, delay: 5.25 }}
             >
               <input type="hidden" name="email" value={userEmail} />
               <input type="hidden" name="plan" value="monthly" />
@@ -97,7 +100,7 @@ const Subscribe = () => {
               method="POST"
               initial={{ opacity: 0, y: 100 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 1.05 }}
+              transition={{ duration: 0.5, delay: 5.55 }}
             >
               <input type="hidden" name="email" value={userEmail} />
               <input type="hidden" name="plan" value="annual" />
