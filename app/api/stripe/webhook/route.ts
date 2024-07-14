@@ -15,6 +15,7 @@ import {
 
 const eventHandlerMap: Partial<Record<Stripe.Event.Type, EventHandler<any>>> = {
   'checkout.session.completed': handleCheckoutSessionCompleted,
+  'checkout.session.async_payment_succeeded': handleCheckoutSessionCompleted,
   'customer.subscription.updated': handleCustomerSubscriptionUpdated,
   'customer.subscription.deleted': handleCustomerSubscriptionDeleted,
   'customer.deleted': handleCustomerDeleted,
