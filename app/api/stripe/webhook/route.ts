@@ -1,163 +1,54 @@
 import { NextRequest, NextResponse } from 'next/server';
 
-import { doc, getDoc, setDoc } from 'firebase/firestore';
+import { Stripe } from 'stripe';
 
-import { db } from '@lib/firebase';
-import AitStripe from '@lib/stripe';
+import { getProcessedStripeEvent, setProcessedStripeEvent } from '@lib/firebase/admin/firestore';
+import type { EventHandler } from '@lib/stripe';
 
-import type { CheckoutSessionMetadata } from '../types';
+import {
+  getStripeEventFromRequest,
+  handleCheckoutSessionCompleted,
+  handleCustomerDeleted,
+  handleCustomerSubscriptionDeleted,
+  handleCustomerSubscriptionUpdated,
+} from './helpers';
 
-const environment = process.env.ENVIRONMENT;
+const eventHandlerMap: Partial<Record<Stripe.Event.Type, EventHandler<any>>> = {
+  'checkout.session.completed': handleCheckoutSessionCompleted,
+  'customer.subscription.updated': handleCustomerSubscriptionUpdated,
+  'customer.subscription.deleted': handleCustomerSubscriptionDeleted,
+  'customer.deleted': handleCustomerDeleted,
+};
 
 export async function POST(req: NextRequest, res: NextResponse) {
   try {
-    const headers = req.headers;
-    const sig = headers.get('stripe-signature') || '';
+    const event = await getStripeEventFromRequest(req);
 
-    let event;
+    const processedEvent = await getProcessedStripeEvent(event.id);
 
-    const bufferString = await req.text();
-    const body = bufferString;
-    const endpointSecret = process.env.STRIPE_WEBHOOK_SECRET!;
+    if (processedEvent.exists) {
+      return new Response(null, { status: 200 });
+    }
 
-    // --- CONFIGURATION FOR TESTING ---
-    // const header = AitStripe.webhooks.generateTestHeaderString({
-    //   payload: body,
-    //   secret: endpointSecret,
-    // });
+    setProcessedStripeEvent(event.id);
 
-    // event = AitStripe.webhooks.constructEvent(body, header, endpointSecret);
-    // --- END CONFIGURATION FOR TESTING ---
+    if (!('customer' in event.data.object)) {
+      throw new Error('Customer is not present in the event object');
+    }
 
-    event = AitStripe.webhooks.constructEvent(body, sig, endpointSecret);
-
-    switch (event.type) {
-      case 'checkout.session.completed': {
-        const checkoutSession = event.data.object;
-
-        const customerEmail = checkoutSession.customer_details?.email || '';
-        const { plan } = checkoutSession.metadata as CheckoutSessionMetadata;
-
-        const userRef = doc(db, 'users', customerEmail);
-        await setDoc(
-          userRef,
-          {
-            subscriptionActive: true,
-            subscriptionEndDate: new Date(
-              new Date().setMonth(
-                new Date().getMonth() + (plan === 'monthly' ? 1 : 12),
-              ),
-            ),
-            subscriptionStartDate: new Date(),
-            plan,
-          },
-          { merge: true },
-        );
-        break;
-      }
-      case 'customer.subscription.updated': {
-        const updatedSubscription = event.data.object;
-        console.log('updatedSubscription', updatedSubscription);
-        const planId = updatedSubscription.items.data[0].plan.id;
-        let planName;
-
-        if (environment === 'staging') {
-          planName =
-            planId === process.env.STRIPE_TEST_MONTHLY_PRICE_ID
-              ? 'monthly'
-              : 'annual';
-        } else {
-          planName =
-            planId === process.env.STRIPE_MONTHLY_PRICE_ID
-              ? 'monthly'
-              : 'annual';
-        }
-
-        const customerId = updatedSubscription.customer as string;
-
-        const customer = await AitStripe.customers.retrieve(customerId);
-        if (customer.deleted) {
-          break;
-        }
-
-        const customerEmail = customer.email || '';
-        const userRef = doc(db, 'users', customerEmail);
-        const userSnapshot = await getDoc(userRef);
-
-        if (!userSnapshot.exists()) {
-          break;
-        }
-
-        const userPlan = userSnapshot.data().plan;
-        const subscriptionEndDate: Date =
-          userSnapshot.data().subscriptionEndDate;
-
-        if (userPlan !== planName) {
-          await setDoc(
-            userRef,
-            {
-              subscriptionEndDate: new Date(
-                new Date().setMonth(
-                  subscriptionEndDate.getMonth() +
-                    (userPlan === 'monthly' ? 1 : 12),
-                ),
-              ),
-              plan: planName,
-            },
-            { merge: true },
-          );
-        }
-
-        break;
-      }
-      case 'customer.subscription.deleted': {
-        const deletedSubscription = event.data.object;
-        const customerId = deletedSubscription.customer as string;
-
-        const customer = await AitStripe.customers.retrieve(customerId);
-        if (customer.deleted) {
-          break;
-        }
-
-        const customerEmail = customer.email || '';
-        const userRef = doc(db, 'users', customerEmail);
-        await setDoc(
-          userRef,
-          {
-            subscriptionActive: false,
-          },
-          { merge: true },
-        );
-
-        break;
-      }
-      case 'customer.deleted': {
-        const deletedCustomer = event.data.object;
-        const customerEmail = deletedCustomer.email || '';
-        const userRef = doc(db, 'users', customerEmail);
-
-        await setDoc(
-          userRef,
-          {
-            subscriptionActive: false,
-          },
-          { merge: true },
-        );
-
-        break;
-      }
-      default: {
-        console.log(`Unhandled event type ${event.type}`);
-        break;
-      }
+    if (event.type in eventHandlerMap && eventHandlerMap[event.type]) {
+      const handler = eventHandlerMap[event.type] as EventHandler<any>;
+      handler(event.data.object);
+    } else {
+      console.log(`Unhandled event type ${event.type}`);
     }
 
     return new Response(null, {
       status: 200,
-      headers,
+      headers: req.headers,
     });
   } catch (error) {
-    console.log(error);
+    console.error(error);
     return new Response(null, { status: 500 });
   }
 }

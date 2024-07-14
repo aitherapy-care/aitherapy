@@ -58,7 +58,6 @@ const Login = () => {
         passwordRef.current?.setHasError(true);
         passwordRef.current?.setErrorText('Username or password is incorrect');
       }
-    } finally {
     }
   };
 

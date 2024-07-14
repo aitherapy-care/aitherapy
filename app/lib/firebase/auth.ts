@@ -2,45 +2,35 @@ import {
   confirmPasswordReset,
   createUserWithEmailAndPassword,
   fetchSignInMethodsForEmail,
+  getAuth,
   GoogleAuthProvider,
-  NextOrObserver,
-  onAuthStateChanged as _onAuthStateChanged,
   sendPasswordResetEmail,
   signInWithEmailAndPassword,
   signInWithPopup,
-  signOut,
-  User,
   verifyPasswordResetCode,
 } from 'firebase/auth';
-import {
-  arrayUnion,
-  doc,
-  getDoc,
-  serverTimestamp,
-  setDoc,
-} from 'firebase/firestore';
+import { arrayUnion, serverTimestamp } from 'firebase/firestore';
 
-import { auth, db } from './firebase';
+import { firebaseApp } from './firebase';
+import { getUserDocumentByUserId, setUserDocument } from './firestore';
 
-export function onAuthStateChanged(cb: NextOrObserver<User>) {
-  return _onAuthStateChanged(auth, cb);
-}
+export const auth = getAuth(firebaseApp);
 
 export async function signUpUserWithEmailAndPassword(
   email: string,
   password: string,
 ) {
   try {
-    const credentials = await createUserWithEmailAndPassword(
+    const { user } = await createUserWithEmailAndPassword(
       auth,
       email,
       password,
     );
-    const idToken = await credentials.user.getIdToken();
 
-    const userRef = doc(db, 'users', email);
+    const { uid, getIdToken } = user;
+    const idToken = await getIdToken();
 
-    await setDoc(userRef, {
+    await setUserDocument(uid, {
       email,
       signupDate: serverTimestamp(),
       lastLogin: serverTimestamp(),
@@ -58,14 +48,14 @@ export async function signInUserWithEmailAndPassword(
   password: string,
 ) {
   try {
-    const credentials = await signInWithEmailAndPassword(auth, email, password);
-    const idToken = await credentials.user.getIdToken();
+    const { user } = await signInWithEmailAndPassword(auth, email, password);
+    const { uid, getIdToken } = user;
+    const idToken = await getIdToken();
 
-    const userRef = doc(db, 'users', email);
-    await setDoc(
-      userRef,
+    await setUserDocument(
+      uid,
       {
-        lastLogin: Date.now(),
+        lastLogin: new Date(),
       },
       { merge: true },
     );
@@ -110,18 +100,17 @@ export async function signInWithGoogle() {
     const googleSigninResult = await signInWithPopup(auth, provider);
 
     const {
-      user: { email },
+      user: { email, uid },
     } = googleSigninResult;
 
     const idToken = await auth.currentUser?.getIdToken();
 
     if (!email || !idToken) return;
 
-    const userRef = doc(db, 'users', email);
-    const userSnapshot = await getDoc(userRef);
+    const userSnapshot = await getUserDocumentByUserId(uid);
 
     if (!userSnapshot.exists()) {
-      await setDoc(userRef, {
+      await setUserDocument(uid, {
         email,
         signupDate: serverTimestamp(),
         lastLogin: serverTimestamp(),
@@ -131,11 +120,14 @@ export async function signInWithGoogle() {
       return idToken;
     }
 
-    await setDoc(
-      userRef,
+    await setUserDocument(
+      uid,
       {
         lastLogin: serverTimestamp(),
         signupMethods: arrayUnion('google'),
+        ...(email !== userSnapshot.data().email
+          ? { email: arrayUnion(email) }
+          : {}),
       },
       { merge: true },
     );

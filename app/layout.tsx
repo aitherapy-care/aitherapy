@@ -16,7 +16,7 @@ const poppins = Poppins({
   variable: '--font-poppins',
 });
 
-const environment = process.env.ENVIRONMENT;
+const environment = process.env.ENVIRONMENT as Environment;
 const siteUrl =
   environment === 'staging'
     ? 'https://staging.aitherapy.care'

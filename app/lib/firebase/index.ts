@@ -1,1 +1,2 @@
-export { auth, db, firebaseApp, firebaseConfig } from './firebase';
+export { clientConfig, serverConfig } from './config';
+export { firebaseApp } from './firebase';
