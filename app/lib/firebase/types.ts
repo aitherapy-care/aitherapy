@@ -25,3 +25,7 @@ export interface FirebaseAdminAppParams {
 export interface CustomUserClaims {
   isSubscriber: boolean;
 }
+
+export interface FirebaseStripeEvent {
+  processedAt: FieldValue | Date;
+}

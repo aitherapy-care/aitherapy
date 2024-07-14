@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 
 import { Stripe } from 'stripe';
 
+import { getProcessedStripeEvent, setProcessedStripeEvent } from '@lib/firebase/admin/firestore';
 import type { EventHandler } from '@lib/stripe';
 
 import {
@@ -23,13 +24,21 @@ export async function POST(req: NextRequest, res: NextResponse) {
   try {
     const event = await getStripeEventFromRequest(req);
 
+    const processedEvent = await getProcessedStripeEvent(event.id);
+
+    if (processedEvent.exists) {
+      return new Response(null, { status: 200 });
+    }
+
+    setProcessedStripeEvent(event.id);
+
     if (!('customer' in event.data.object)) {
       throw new Error('Customer is not present in the event object');
     }
 
     if (event.type in eventHandlerMap && eventHandlerMap[event.type]) {
       const handler = eventHandlerMap[event.type] as EventHandler<any>;
-      await handler(event.data.object);
+      handler(event.data.object);
     } else {
       console.log(`Unhandled event type ${event.type}`);
     }
