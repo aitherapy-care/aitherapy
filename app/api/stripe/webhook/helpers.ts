@@ -63,6 +63,10 @@ export const getStripeEventFromRequest = async (
 export const handleCheckoutSessionCompleted: EventHandler<
   CheckoutSession
 > = async (checkoutSession: CheckoutSession): Promise<void> => {
+  if (checkoutSession.payment_status === 'unpaid') {
+    return;
+  }
+
   const customerEmail = checkoutSession.customer_details?.email || '';
   const { plan } = checkoutSession.metadata;
 

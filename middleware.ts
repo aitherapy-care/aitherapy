@@ -27,6 +27,9 @@ export async function middleware(request: NextRequest) {
         return redirectToHome(request);
       }
 
+      // Refresh credentials here depending on a condition
+      // https://next-firebase-auth-edge-docs.vercel.app/docs/usage/refresh-credentials#refreshcredentials
+
       return NextResponse.next({
         request: {
           headers,
