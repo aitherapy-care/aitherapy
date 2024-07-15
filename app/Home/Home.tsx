@@ -142,7 +142,7 @@ const Home = ({ user }: HomeProps) => {
           </div>
         </div>
       </header>
-      <WelcomeAnimation />
+      <WelcomeAnimation removeBackground />
       <iframe
         src="https://interfaces.zapier.com/embed/chatbot/clt0gjjo0001713fn6tjm5og1"
         allow="clipboard-write *"

@@ -28,4 +28,5 @@ export interface CustomUserClaims {
 
 export interface FirebaseStripeEvent {
   processedAt: FieldValue | Date;
+  stripeCustomerId: string;
 }

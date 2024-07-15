@@ -31,11 +31,11 @@ export async function POST(req: NextRequest, res: NextResponse) {
       return new Response(null, { status: 200 });
     }
 
-    setProcessedStripeEvent(event.id);
-
     if (!('customer' in event.data.object)) {
       throw new Error('Customer is not present in the event object');
     }
+
+    setProcessedStripeEvent(event.id, event.data.object.customer as string);
 
     if (event.type in eventHandlerMap && eventHandlerMap[event.type]) {
       const handler = eventHandlerMap[event.type] as EventHandler<any>;

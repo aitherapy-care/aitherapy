@@ -21,14 +21,16 @@ export async function signUpUserWithEmailAndPassword(
   password: string,
 ) {
   try {
-    const { user } = await createUserWithEmailAndPassword(
+    await createUserWithEmailAndPassword(
       auth,
       email,
       password,
     );
 
-    const { uid, getIdToken } = user;
-    const idToken = await getIdToken();
+    if (!auth.currentUser) return;
+
+    const { uid } = auth.currentUser;
+    const idToken = await auth.currentUser?.getIdToken();
 
     await setUserDocument(uid, {
       email,
@@ -48,9 +50,12 @@ export async function signInUserWithEmailAndPassword(
   password: string,
 ) {
   try {
-    const { user } = await signInWithEmailAndPassword(auth, email, password);
-    const { uid, getIdToken } = user;
-    const idToken = await getIdToken();
+    await signInWithEmailAndPassword(auth, email, password);
+
+    if (!auth.currentUser) return;
+
+    const { uid } = auth.currentUser;
+    const idToken = await auth.currentUser?.getIdToken();
 
     await setUserDocument(
       uid,
