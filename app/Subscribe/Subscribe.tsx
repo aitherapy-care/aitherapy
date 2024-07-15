@@ -23,7 +23,7 @@ const Header = () => (
 );
 
 const PlanDescription = () => (
-  <div className="hidden flex-col gap-2 lg:flex">
+  <div className="hidden flex-col gap-2 md:flex">
     <span className="text-center font-semibold">
       Money-Back Guarantee:
       <br />
@@ -65,7 +65,7 @@ const Subscribe = ({ userEmail }: SubscribeProps) => {
               Anytime, Anywhere
             </motion.p>
           </div>
-          <div className="flex flex-col items-end justify-center gap-12 md:flex-row">
+          <div className="flex flex-col items-end justify-center gap-12 py-4 md:flex-row">
             <motion.form
               className="flex flex-col gap-4 rounded-3xl border-2 border-black bg-white px-4 py-6 lg:gap-8 lg:px-8 lg:py-12"
               action={stripeCheckoutDomain}
@@ -135,6 +135,15 @@ const Subscribe = ({ userEmail }: SubscribeProps) => {
                 <PlanDescription />
               </div>
             </motion.form>
+            <div className="flex flex-col gap-2 md:hidden">
+              <span className="text-center font-semibold">
+                Money-Back Guarantee:
+                <br />
+                You can request a refund at any time
+                <br />
+                during your subscription.
+              </span>
+            </div>
           </div>
         </motion.div>
       </main>
