@@ -21,6 +21,7 @@ export const getProcessedStripeEvent = async (
 
 export const setProcessedStripeEvent = async (
   eventId: string,
+  stripeCustomerId: string,
 ): Promise<void> => {
   await initAdmin();
   const firestore = getFirestore();
@@ -31,6 +32,7 @@ export const setProcessedStripeEvent = async (
   eventReference.set(
     {
       processedAt: new Date(),
+      stripeCustomerId,
     },
     { merge: true },
   );
