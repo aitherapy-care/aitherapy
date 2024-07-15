@@ -18,12 +18,12 @@ import { clientConfig, serverConfig } from '@/app/lib/firebase';
 import { CustomUserClaims } from '@/app/lib/firebase/types';
 
 const setCustomUserClaims = async (userId: string, userClaims: CustomUserClaims): Promise<void> => {
-  const { setCustomUserClaims } = getFirebaseAuth({
+  const { setCustomUserClaims: setCustomUserClaimsEdge } = getFirebaseAuth({
     apiKey: clientConfig.apiKey,
     serviceAccount: serverConfig.serviceAccount,
   });
 
-  return setCustomUserClaims(userId, userClaims);
+  return setCustomUserClaimsEdge(userId, userClaims);
 }
 
 export const getStripeEventFromRequest = async (
