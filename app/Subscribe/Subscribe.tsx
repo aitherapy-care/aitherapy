@@ -6,7 +6,21 @@ import { motion } from 'framer-motion';
 import WelcomeAnimation from '@components/WelcomeAnimation';
 
 import logo from '@/public/aitherapy-logo.svg';
-import subscribeBg from '@/public/welcome-bg.svg';
+
+const Header = () => (
+  <motion.header
+    className="flex items-center gap-2"
+    initial={{ opacity: 0, scale: 0.5 }}
+    animate={{ opacity: 1, scale: 1 }}
+    transition={{ delay: 4.5, duration: 0.5 }}
+  >
+    <Image src={logo} width={24} height={24} alt="aitherapy logo" />
+    <span className="text-2xl font-bold md:text-3xl">
+      <span className="text-primary">ai</span>
+      <span>therapy</span>
+    </span>
+  </motion.header>
+);
 
 type SubscribeProps = {
   userEmail: string;
@@ -18,26 +32,9 @@ const Subscribe = ({ userEmail }: SubscribeProps) => {
   return (
     <>
       <WelcomeAnimation />
-      <main className="min-h-full w-screen lg:overflow-hidden">
-        <Image
-          src={subscribeBg}
-          fill
-          alt="background image"
-          className="-z-10 object-cover object-center"
-        />
-        <motion.div className="absolute left-0 top-0 flex h-screen w-screen flex-col items-center justify-start gap-8 pt-12 md:justify-center md:pb-global-x-xl md:pt-global-x-sm lg:gap-12 lg:pt-global-x-xl">
-          <motion.header
-            className="flex items-center gap-2"
-            initial={{ opacity: 0, scale: 0.5 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 4.5, duration: 0.5 }}
-          >
-            <Image src={logo} width={24} height={24} alt="aitherapy logo" />
-            <span className="text-2xl font-bold md:text-3xl">
-              <span className="text-primary">ai</span>
-              <span>therapy</span>
-            </span>
-          </motion.header>
+      <main className="relative h-screen min-h-full w-screen overflow-auto">
+        <motion.div className="flex h-full w-screen flex-col items-center justify-start gap-8 py-8 md:py-12 lg:gap-12 xl:justify-center">
+          <Header />
           <div>
             <motion.span
               className="text-center text-2xl font-bold sm:leading-10 md:text-[2rem] md:leading-[4.5rem]"
@@ -48,7 +45,7 @@ const Subscribe = ({ userEmail }: SubscribeProps) => {
               Get Mental Health Support
             </motion.span>
             <motion.p
-              className="text-center text-sm font-bold leading-10 md:text-[1.5rem] md:leading-[5.5rem]"
+              className="text-center text-sm font-bold leading-10 md:text-[1.5rem] md:leading-[3.5rem]"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 5 }}
@@ -61,7 +58,7 @@ const Subscribe = ({ userEmail }: SubscribeProps) => {
               className="flex flex-col gap-4 rounded-3xl border-2 border-black bg-white px-4 py-6 lg:gap-8 lg:px-8 lg:py-12"
               action={stripeCheckoutDomain}
               method="POST"
-              initial={{ opacity: 0, y: 100 }}
+              initial={{ opacity: 0, y: 50 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 5.25 }}
             >
@@ -98,7 +95,7 @@ const Subscribe = ({ userEmail }: SubscribeProps) => {
               className="relative rounded-3xl border-2 border-primary bg-white"
               action={stripeCheckoutDomain}
               method="POST"
-              initial={{ opacity: 0, y: 100 }}
+              initial={{ opacity: 0, y: 50 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 5.55 }}
             >
@@ -107,7 +104,7 @@ const Subscribe = ({ userEmail }: SubscribeProps) => {
               <div className="absolute -top-1 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border-[1px] border-black bg-white px-6 text-sm font-bold lg:top-0 lg:text-base">
                 BEST VALUE
               </div>
-              <div className="w-full rounded-t-[20px] bg-primary py-3 text-center text-xl font-bold text-white lg:py-4 lg:text-3xl">
+              <div className="w-full rounded-t-[18px] bg-primary py-3 text-center text-xl font-bold text-white lg:py-4 lg:text-3xl">
                 SAVE 46%
               </div>
               <div className="flex flex-col gap-4 px-4 py-6 lg:gap-8 lg:px-8 lg:py-12">
