@@ -12,7 +12,7 @@ import TextInput, { TextInputHandle } from '@components/TextInput';
 
 import GoogleAuthButton from '@/app/components/GoogleAuthButton';
 
-type SignupError = 'email-already-in-use';
+type SignupError = 'email-already-in-use' | 'email-already-exists';
 
 const Signup = () => {
   const searchParams = useSearchParams();
@@ -36,12 +36,17 @@ const Signup = () => {
         body: JSON.stringify({ email }),
       });
 
-      const { signinToken: token } = await signupResponse.json();
+      const { signinToken: token, message } = await signupResponse.json();
+
+      if (message) {
+        throw new Error(message.code);
+      }
+
       const idToken = await signInUserWithCustomToken(token);
 
       return idToken;
     } catch (error) {
-      console.error(error);
+      throw error;
     }
   }, []);
 
@@ -67,7 +72,7 @@ const Signup = () => {
         .split('auth/')[1]
         .replace(').', '') as SignupError;
 
-      if (errorValue === 'email-already-in-use') {
+      if (errorValue === 'email-already-in-use' || errorValue === 'email-already-exists') {
         emailRef.current?.setHasError(true);
         emailRef.current?.setErrorText('This email is already in use');
       }
