@@ -1,12 +1,12 @@
 'use client';
-import { useRef } from 'react';
+import { useCallback, useRef } from 'react';
 
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 
 import { loginUserWithIdToken } from '@utils';
 
-import { signUpUserWithEmailAndPassword } from '@lib/firebase/auth';
+import { signInUserWithCustomToken } from '@lib/firebase/auth';
 
 import TextInput, { TextInputHandle } from '@components/TextInput';
 
@@ -18,30 +18,46 @@ const Signup = () => {
   const searchParams = useSearchParams();
   const router = useRouter();
 
+  const signupWithEmailRoute = '/api/auth/signup-with-email';
+
   const email = searchParams.get('email') || '';
 
   const emailRef = useRef<TextInputHandle>(null);
-  const passwordRef = useRef<TextInputHandle>(null);
+
+  const getIdTokenFromEmailSignup = useCallback(async (email: string) => {
+    if (!email) return;
+
+    try {
+      const signupResponse = await fetch(signupWithEmailRoute, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ email }),
+      });
+
+      const { signinToken: token } = await signupResponse.json();
+      const idToken = await signInUserWithCustomToken(token);
+
+      return idToken;
+    } catch (error) {
+      console.error(error);
+    }
+  }, []);
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
     const emailValue = emailRef.current?.getValue() || '';
-    const passwordValue = passwordRef.current?.getValue() || '';
 
     const isEmailValid = emailRef.current?.checkValidity();
-    const isPasswordValid = passwordRef.current?.checkValidity();
 
-    if (!isEmailValid || !isPasswordValid) {
+    if (!isEmailValid) {
       return;
     }
 
     try {
-      const idToken = await signUpUserWithEmailAndPassword(
-        emailValue,
-        passwordValue,
-      );
-
+      const idToken = await getIdTokenFromEmailSignup(emailValue);
       await loginUserWithIdToken(idToken || '');
 
       router.push('/');

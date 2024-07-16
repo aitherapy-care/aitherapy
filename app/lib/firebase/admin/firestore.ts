@@ -2,9 +2,10 @@ import {
   DocumentReference,
   DocumentSnapshot,
   getFirestore,
+  SetOptions,
 } from 'firebase-admin/firestore';
 
-import { FirebaseStripeEvent } from '../types';
+import { FirebaseStripeEvent, FirebaseUser } from '../types';
 import { initAdmin } from './firebase';
 
 export const getProcessedStripeEvent = async (
@@ -36,4 +37,18 @@ export const setProcessedStripeEvent = async (
     },
     { merge: true },
   );
+};
+
+export const setUserDocumentFromAdmin = async (
+  userId: string,
+  data: Partial<FirebaseUser>,
+  options?: SetOptions,
+): Promise<void> => {
+  await initAdmin();
+  const firestore = getFirestore();
+  const userReference = firestore
+    .collection('users')
+    .doc(userId) as DocumentReference<FirebaseUser>;
+    
+  userReference.set(data, options || {});
 };
