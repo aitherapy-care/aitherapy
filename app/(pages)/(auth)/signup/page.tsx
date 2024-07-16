@@ -72,20 +72,13 @@ const Signup = () => {
       <div className="divider my-1 max-w-80 before:h-[1px] before:bg-[rgba(0,0,0,0.3)] after:h-[1px] after:bg-[rgba(0,0,0,0.3)]">
         or
       </div>
-      <form className="flex w-80 flex-col gap-3" onSubmit={handleSubmit}>
+      <form className="flex w-80 flex-col gap-6" onSubmit={handleSubmit}>
         <TextInput
           ref={emailRef}
           placeholder="Your Email Address"
           name="Email address"
           value={email}
           type="email"
-          required
-        />
-        <TextInput
-          ref={passwordRef}
-          placeholder="Password"
-          name="Password"
-          type="password"
           required
         />
         <button
