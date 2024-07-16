@@ -36,10 +36,10 @@ const Signup = () => {
         body: JSON.stringify({ email }),
       });
 
-      const { signinToken: token, message } = await signupResponse.json();
+      const { signinToken: token, error } = await signupResponse.json();
 
-      if (message) {
-        throw new Error(message.code);
+      if (error) {
+        throw new Error(error.code);
       }
 
       const idToken = await signInUserWithCustomToken(token);
