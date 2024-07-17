@@ -7,15 +7,12 @@ export async function POST(req: NextRequest) {
     const body = await req.json();
     const token = await createUserWithEmail(body.email);
 
-    return NextResponse.json({ signinToken: token });
+    return new NextResponse(JSON.stringify({ signinToken: token }));
   } catch (error) {
-    return NextResponse.json(
-      {
-        error,
-      },
-      {
-        status: 409,
-      },
-    );
+    return new NextResponse(JSON.stringify({
+      error,
+    }), {
+      status: 409,
+    });
   }
 }
