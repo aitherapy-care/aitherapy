@@ -2,8 +2,8 @@ import { NextRequest } from 'next/server';
 
 import Stripe from 'stripe';
 
-import { BillingPortalDetails } from '../../../lib/stripe/types';
-import AitStripe from '@/app/lib/stripe';
+import AitStripe from '@lib/stripe';
+import { BillingPortalDetails } from '@lib/stripe/types';
 
 const returnUrl = `${process.env.NEXT_PUBLIC_APP_URL}/home`;
 
