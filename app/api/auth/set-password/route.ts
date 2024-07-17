@@ -8,8 +8,6 @@ export async function POST(req: NextRequest) {
     const { userId, password } = body;
     const token = await setUserPassword(userId, password);
 
-    console.log('token in route', token)
-
     return new NextResponse(JSON.stringify({ signinToken: token }));
   } catch (error) {
     return new NextResponse(JSON.stringify({
