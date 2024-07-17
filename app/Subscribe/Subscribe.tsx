@@ -22,6 +22,18 @@ const Header = () => (
   </motion.header>
 );
 
+const PlanDescription = () => (
+  <div className="hidden flex-col gap-2 md:flex">
+    <span className="text-center font-semibold">
+      Money-Back Guarantee:
+      <br />
+      You can request a refund at any time
+      <br />
+      during your subscription.
+    </span>
+  </div>
+);
+
 type SubscribeProps = {
   userEmail: string;
 };
@@ -53,7 +65,7 @@ const Subscribe = ({ userEmail }: SubscribeProps) => {
               Anytime, Anywhere
             </motion.p>
           </div>
-          <div className="flex flex-col items-end justify-center gap-12 md:flex-row">
+          <div className="flex flex-col items-end justify-center gap-12 py-4 md:flex-row">
             <motion.form
               className="flex flex-col gap-4 rounded-3xl border-2 border-black bg-white px-4 py-6 lg:gap-8 lg:px-8 lg:py-12"
               action={stripeCheckoutDomain}
@@ -69,7 +81,7 @@ const Subscribe = ({ userEmail }: SubscribeProps) => {
                   Monthly
                 </span>
                 <span className="text-center text-base line-through lg:text-lg">
-                  $30/month
+                  $39/month
                 </span>
                 <span className="text-center text-xl font-bold lg:text-2xl">
                   $27/month
@@ -81,15 +93,7 @@ const Subscribe = ({ userEmail }: SubscribeProps) => {
               >
                 Start Free Trial
               </motion.button>
-              <div className="hidden flex-col gap-2 lg:flex">
-                <span className="text-center font-semibold">
-                  Join our growing community
-                  <br />
-                  and reach mental health support.
-                  <br />
-                  Anytime, Anywhere.
-                </span>
-              </div>
+              <PlanDescription />
             </motion.form>
             <motion.form
               className="relative rounded-3xl border-2 border-primary bg-white"
@@ -113,13 +117,13 @@ const Subscribe = ({ userEmail }: SubscribeProps) => {
                     Annual
                   </span>
                   <span className="text-center text-base line-through lg:text-lg">
-                    $22/month
+                    $27/month
                   </span>
                   <span className="text-center text-xl font-bold lg:text-2xl">
-                    $16.42/mo
+                    $15/mo
                   </span>
                   <span className="text-center text-base lg:text-lg">
-                    ($197 billed annually)
+                    ($180 billed annually)
                   </span>
                 </div>
                 <motion.button
@@ -128,17 +132,18 @@ const Subscribe = ({ userEmail }: SubscribeProps) => {
                 >
                   Start Free Trial
                 </motion.button>
-                <div className="hidden flex-col gap-2 lg:flex">
-                  <span className="text-center font-semibold">
-                    Join our growing community
-                    <br />
-                    and reach mental health support.
-                    <br />
-                    Anytime, Anywhere.
-                  </span>
-                </div>
+                <PlanDescription />
               </div>
             </motion.form>
+            <div className="flex flex-col gap-2 md:hidden">
+              <span className="text-center font-semibold">
+                Money-Back Guarantee:
+                <br />
+                You can request a refund at any time
+                <br />
+                during your subscription.
+              </span>
+            </div>
           </div>
         </motion.div>
       </main>

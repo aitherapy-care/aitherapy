@@ -1,47 +1,68 @@
 'use client';
-import { useRef } from 'react';
+import { useCallback, useRef } from 'react';
 
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 
 import { loginUserWithIdToken } from '@utils';
 
-import { signUpUserWithEmailAndPassword } from '@lib/firebase/auth';
+import { signInUserWithCustomToken } from '@lib/firebase/auth';
 
 import TextInput, { TextInputHandle } from '@components/TextInput';
 
 import GoogleAuthButton from '@/app/components/GoogleAuthButton';
 
-type SignupError = 'email-already-in-use';
+type SignupError = 'email-already-in-use' | 'email-already-exists';
 
 const Signup = () => {
   const searchParams = useSearchParams();
   const router = useRouter();
 
+  const signupWithEmailRoute = '/api/auth/signup-with-email';
+
   const email = searchParams.get('email') || '';
 
   const emailRef = useRef<TextInputHandle>(null);
-  const passwordRef = useRef<TextInputHandle>(null);
+
+  const getIdTokenFromEmailSignup = useCallback(async (email: string) => {
+    if (!email) return;
+
+    try {
+      const signupResponse = await fetch(signupWithEmailRoute, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ email }),
+      });
+
+      const { signinToken: token, error } = await signupResponse.json();
+
+      if (error) {
+        throw new Error(error.code);
+      }
+
+      const idToken = await signInUserWithCustomToken(token);
+
+      return idToken;
+    } catch (error) {
+      throw error;
+    }
+  }, []);
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
     const emailValue = emailRef.current?.getValue() || '';
-    const passwordValue = passwordRef.current?.getValue() || '';
 
     const isEmailValid = emailRef.current?.checkValidity();
-    const isPasswordValid = passwordRef.current?.checkValidity();
 
-    if (!isEmailValid || !isPasswordValid) {
+    if (!isEmailValid) {
       return;
     }
 
     try {
-      const idToken = await signUpUserWithEmailAndPassword(
-        emailValue,
-        passwordValue,
-      );
-
+      const idToken = await getIdTokenFromEmailSignup(emailValue);
       await loginUserWithIdToken(idToken || '');
 
       router.push('/');
@@ -51,7 +72,7 @@ const Signup = () => {
         .split('auth/')[1]
         .replace(').', '') as SignupError;
 
-      if (errorValue === 'email-already-in-use') {
+      if (errorValue === 'email-already-in-use' || errorValue === 'email-already-exists') {
         emailRef.current?.setHasError(true);
         emailRef.current?.setErrorText('This email is already in use');
       }
@@ -72,20 +93,13 @@ const Signup = () => {
       <div className="divider my-1 max-w-80 before:h-[1px] before:bg-[rgba(0,0,0,0.3)] after:h-[1px] after:bg-[rgba(0,0,0,0.3)]">
         or
       </div>
-      <form className="flex w-80 flex-col gap-3" onSubmit={handleSubmit}>
+      <form className="flex w-80 flex-col gap-6" onSubmit={handleSubmit}>
         <TextInput
           ref={emailRef}
           placeholder="Your Email Address"
           name="Email address"
           value={email}
           type="email"
-          required
-        />
-        <TextInput
-          ref={passwordRef}
-          placeholder="Password"
-          name="Password"
-          type="password"
           required
         />
         <button

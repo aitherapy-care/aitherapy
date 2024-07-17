@@ -10,7 +10,7 @@ export interface FirebaseUser {
   subscriptionEndDate: Date;
   subscriptionStartDate: Date;
   plan: Plan;
-  signupDate: FieldValue;
+  signupDate: FieldValue | Date;
   lastLogin: FieldValue | Date;
   signupMethods: SignupMethod[] | FieldValue;
 }
@@ -24,6 +24,8 @@ export interface FirebaseAdminAppParams {
 
 export interface CustomUserClaims {
   isSubscriber: boolean;
+  isPasswordSet: boolean;
+  authProviders: AuthProvider[];
 }
 
 export interface FirebaseStripeEvent {

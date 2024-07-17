@@ -5,6 +5,7 @@ import {
   getAuth,
   GoogleAuthProvider,
   sendPasswordResetEmail,
+  signInWithCustomToken,
   signInWithEmailAndPassword,
   signInWithPopup,
   verifyPasswordResetCode,
@@ -38,6 +39,29 @@ export async function signUpUserWithEmailAndPassword(
       lastLogin: serverTimestamp(),
       signupMethods: ['emailAndPassword'],
     });
+
+    return idToken;
+  } catch (error) {
+    throw error;
+  }
+}
+
+export async function signInUserWithCustomToken(customToken: string) {
+  try {
+    await signInWithCustomToken(auth, customToken);
+
+    if (!auth.currentUser) return;
+
+    const { uid } = auth.currentUser;
+    const idToken = await auth.currentUser?.getIdToken();
+
+    await setUserDocument(
+      uid,
+      {
+        lastLogin: new Date(),
+      },
+      { merge: true },
+    );
 
     return idToken;
   } catch (error) {
