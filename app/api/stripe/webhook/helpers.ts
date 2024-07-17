@@ -15,14 +15,33 @@ import { getPlanFromId } from '@lib/utils';
 import { clientConfig, serverConfig } from '@/app/lib/firebase';
 import { CustomUserClaims } from '@/app/lib/firebase/types';
 
-const setCustomUserClaims = async (userId: string, userClaims: CustomUserClaims): Promise<void> => {
-  const { setCustomUserClaims: setCustomUserClaimsEdge } = getFirebaseAuth({
-    apiKey: clientConfig.apiKey,
-    serviceAccount: serverConfig.serviceAccount,
+const setCustomUserClaims = async (
+  userId: string,
+  userClaims: Partial<CustomUserClaims>,
+  merge: boolean = false,
+): Promise<void> => {
+  const { setCustomUserClaims: setCustomUserClaimsEdge, getUser } =
+    getFirebaseAuth({
+      apiKey: clientConfig.apiKey,
+      serviceAccount: serverConfig.serviceAccount,
+    });
+
+  if (!merge) {
+    return setCustomUserClaimsEdge(userId, userClaims);
+  }
+
+  const user = await getUser(userId);
+
+  console.log('new claims from setCustomUserClaims in webhook', {
+    ...user?.customClaims,
+    ...userClaims,
   });
 
-  return setCustomUserClaimsEdge(userId, userClaims);
-}
+  return setCustomUserClaimsEdge(userId, {
+    ...user?.customClaims,
+    ...userClaims,
+  });
+};
 
 export const getStripeEventFromRequest = async (
   req: NextRequest,
@@ -70,7 +89,7 @@ export const handleCheckoutSessionCompleted: EventHandler<
     throw new Error('User not found with email: ' + customerEmail);
   }
 
-  await setCustomUserClaims(user.uid, { isSubscriber: true });
+  await setCustomUserClaims(user.uid, { isSubscriber: true }, true);
 
   await setUserDocument(
     user.uid,

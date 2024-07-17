@@ -24,6 +24,8 @@ export interface FirebaseAdminAppParams {
 
 export interface CustomUserClaims {
   isSubscriber: boolean;
+  isPasswordSet: boolean;
+  authProviders: AuthProvider[];
 }
 
 export interface FirebaseStripeEvent {
