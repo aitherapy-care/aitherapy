@@ -107,14 +107,14 @@ const SetNewPassword = () => {
           <form className="flex flex-col gap-3" onSubmit={handleSetNewPassword}>
             <TextInput
               ref={passwordRef}
-              placeholder="Password"
+              placeholder="New Password"
               name="Password"
               type="password"
               required
             />
             <TextInput
               ref={passwordAgainRef}
-              placeholder="New Password"
+              placeholder="New Password Again"
               name="Password Again"
               type="password"
               mustBeSameWith={passwordRef}

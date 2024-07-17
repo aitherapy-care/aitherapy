@@ -1,5 +1,5 @@
 'use client';
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 
 import Image from 'next/image';
 import Link from 'next/link';
@@ -9,6 +9,7 @@ import { loginUserWithIdToken } from '@utils';
 
 import { signInUserWithEmailAndPassword } from '@lib/firebase/auth';
 
+import Spinner from '@components/Spinner';
 import TextInput, { TextInputHandle } from '@components/TextInput';
 
 import GoogleAuthButton from '@/app/components/GoogleAuthButton';
@@ -17,6 +18,8 @@ import greenCheckmark from '@/public/green-checkmark.svg';
 type LoginError = 'user-not-found' | 'wrong-password';
 
 const Login = () => {
+  const [isPending, setIsPending] = useState(false);
+
   const emailRef = useRef<TextInputHandle>(null);
   const passwordRef = useRef<TextInputHandle>(null);
 
@@ -38,6 +41,8 @@ const Login = () => {
       return;
     }
 
+    setIsPending(true);
+
     try {
       const idToken = await signInUserWithEmailAndPassword(
         emailValue,
@@ -45,6 +50,8 @@ const Login = () => {
       );
 
       await loginUserWithIdToken(idToken || '');
+
+      setIsPending(false);
 
       router.push('/');
       router.refresh();
@@ -58,8 +65,14 @@ const Login = () => {
         passwordRef.current?.setHasError(true);
         passwordRef.current?.setErrorText('Username or password is incorrect');
       }
+
+      setIsPending(false);
     }
   };
+
+  if (isPending) {
+    return <Spinner />;
+  }
 
   return (
     <>

@@ -29,6 +29,7 @@
       "@components/*": ["./app/components/*"],
       "@hooks/*": ["./app/hooks/*"],
       "@lib/*": ["./app/lib/*"],
+      "@pages/*": ["./app/(pages)/*"],
       "@store": ["./app/store/index.ts"],
       "@utils": ["./app/lib/utils.ts"]
     }

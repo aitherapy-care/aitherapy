@@ -1,5 +1,5 @@
 'use client';
-import { useCallback, useRef } from 'react';
+import { useCallback, useRef, useState } from 'react';
 
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -8,6 +8,7 @@ import { loginUserWithIdToken } from '@utils';
 
 import { signInUserWithCustomToken } from '@lib/firebase/auth';
 
+import Spinner from '@components/Spinner';
 import TextInput, { TextInputHandle } from '@components/TextInput';
 
 import GoogleAuthButton from '@/app/components/GoogleAuthButton';
@@ -15,14 +16,14 @@ import GoogleAuthButton from '@/app/components/GoogleAuthButton';
 type SignupError = 'email-already-in-use' | 'email-already-exists';
 
 const Signup = () => {
+  const [isPending, setIsPending] = useState(false);
+  const emailRef = useRef<TextInputHandle>(null);
+  const signupWithEmailRoute = '/api/auth/signup-with-email';
+
   const searchParams = useSearchParams();
   const router = useRouter();
 
-  const signupWithEmailRoute = '/api/auth/signup-with-email';
-
   const email = searchParams.get('email') || '';
-
-  const emailRef = useRef<TextInputHandle>(null);
 
   const getIdTokenFromEmailSignup = useCallback(async (email: string) => {
     if (!email) return;
@@ -61,9 +62,13 @@ const Signup = () => {
       return;
     }
 
+    setIsPending(true);
+
     try {
       const idToken = await getIdTokenFromEmailSignup(emailValue);
       await loginUserWithIdToken(idToken || '');
+
+      setIsPending(false);
 
       router.push('/');
       router.refresh();
@@ -72,12 +77,21 @@ const Signup = () => {
         .split('auth/')[1]
         .replace(').', '') as SignupError;
 
-      if (errorValue === 'email-already-in-use' || errorValue === 'email-already-exists') {
+      if (
+        errorValue === 'email-already-in-use' ||
+        errorValue === 'email-already-exists'
+      ) {
         emailRef.current?.setHasError(true);
         emailRef.current?.setErrorText('This email is already in use');
       }
+
+      setIsPending(false);
     }
   };
+
+  if (isPending) {
+    return <Spinner />;
+  }
 
   return (
     <>

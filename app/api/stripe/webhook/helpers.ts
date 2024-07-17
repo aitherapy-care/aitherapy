@@ -32,11 +32,6 @@ const setCustomUserClaims = async (
 
   const user = await getUser(userId);
 
-  console.log('new claims from setCustomUserClaims in webhook', {
-    ...user?.customClaims,
-    ...userClaims,
-  });
-
   return setCustomUserClaimsEdge(userId, {
     ...user?.customClaims,
     ...userClaims,

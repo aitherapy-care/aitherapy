@@ -25,16 +25,6 @@ export const setCustomUserClaimsFromAdmin = async (
 
   const user = await adminAuth.getUser(userId);
 
-  console.log(
-    'authProviders in setCustomUserClaimsFromAdmin',
-    Array.from(
-      new Set([
-        ...(user.customClaims?.authProviders || []),
-        ...(claims.authProviders || []),
-      ]),
-    ),
-  );
-
   await adminAuth.setCustomUserClaims(userId, {
     ...user.customClaims,
     ...claims,
@@ -80,11 +70,16 @@ export const createUserWithEmail = async (email: string): Promise<string> => {
 export const setUserPassword = async (
   userId: string,
   password: string,
-): Promise<void> => {
+): Promise<string> => {
   await initAdmin();
   const adminAuth = getAuth();
 
   await adminAuth.updateUser(userId, {
     password,
   });
+
+  await setCustomUserClaimsFromAdmin(userId, { isPasswordSet: true }, true);
+
+  const token = await adminAuth.createCustomToken(userId);
+  return token;
 };
