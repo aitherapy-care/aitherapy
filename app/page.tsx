@@ -29,8 +29,6 @@ const Root = async () => {
 
   const user = await getUser(tokens.decodedToken.uid);
 
-  console.log('user.customClaims', user?.customClaims);
-
   if (!user || !user.email) {
     return <LandingPage />;
   }
@@ -43,15 +41,13 @@ const Root = async () => {
 
   const authProviders = customClaims?.authProviders;
 
-  console.log('authProviders', customClaims.authProviders)
-
   const shouldSetPassword =
     !authProviders?.includes('google.com') &&
     authProviders?.includes('password') &&
     !user.customClaims?.isPasswordSet;
 
   if (shouldSetPassword) {
-    return <SetPassword email={user.email} />;
+    return <SetPassword email={user.email} userId={user.uid} />;
   }
 
   return <Home user={user.toJSON() as UserRecord} />;
