@@ -22,22 +22,22 @@ const Home = ({ user }: HomeProps) => {
 
   const router = useRouter();
 
-  // const stripeCustomerPortalRoute = '/api/stripe/manage-subscription';
+  const stripeCustomerPortalRoute = '/api/stripe/manage-subscription';
 
-  // const handleManageSubscriptionClick = async () => {
-  //   const portalResponse = await fetch(stripeCustomerPortalRoute, {
-  //     method: 'POST',
-  //     headers: {
-  //       'Content-Type': 'application/json',
-  //     },
-  //     body: JSON.stringify({ email: email }),
-  //   });
+  const handleManageSubscriptionClick = async () => {
+    const portalResponse = await fetch(stripeCustomerPortalRoute, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ email: email }),
+    });
 
-  //   const body = await portalResponse.json();
-  //   const portalUrl = body.portalUrl;
+    const body = await portalResponse.json();
+    const portalUrl = body.portalUrl;
 
-  //   window.location.href = portalUrl;
-  // }
+    window.location.href = portalUrl;
+  };
 
   const handleSignoutClick = async () => {
     await signoutUser();
@@ -98,12 +98,12 @@ const Home = ({ user }: HomeProps) => {
                     <span>{email}</span>
                   </div>
                   <div className="flex flex-col gap-4 px-8">
-                    {/* <button
-                    onClick={handleManageSubscriptionClick}
-                    className="border-[1px] rounded-lg border-slate-200 text-start hover:bg-slate-200 px-4 py-2"
-                  >
-                    Manage My Subscription
-                  </button> */}
+                    <button
+                      onClick={handleManageSubscriptionClick}
+                      className="rounded-lg border-[1px] border-slate-200 px-4 py-2 text-start hover:bg-slate-200"
+                    >
+                      Manage My Subscription
+                    </button>
                     {providerId === 'password' && (
                       <Link
                         href={`/reset-password?userMail=${email}`}
