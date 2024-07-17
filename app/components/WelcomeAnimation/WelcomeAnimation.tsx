@@ -9,18 +9,22 @@ type WelcomeAnimationProps = {
   removeBackground?: boolean;
 };
 
-const WelcomeAnimation = ({ removeBackground = false }: WelcomeAnimationProps) => (
+const WelcomeAnimation = ({
+  removeBackground = false,
+}: WelcomeAnimationProps) => (
   <motion.div
-    className={`absolute left-0 top-0 ${removeBackground ? 'z-50' : '-z-50'} flex min-h-full h-full w-screen flex-col items-center justify-center bg-white lg:max-h-screen`}
-    animate={ removeBackground && { opacity: 0, transitionEnd: { display: 'none' } }}
-    transition={ removeBackground ? { delay: 4, duration: 1.5 } : {} }
+    className={`absolute left-0 top-0 ${removeBackground ? 'z-50' : '-z-50'} flex h-full min-h-full w-screen flex-col items-center justify-center bg-white lg:max-h-screen`}
+    animate={
+      removeBackground && { opacity: 0, transitionEnd: { display: 'none' } }
+    }
+    transition={removeBackground ? { delay: 4, duration: 1.5 } : {}}
   >
     <Image
       src={welcomeBg}
       fill
       alt="welcome background image"
-      className='object-cover object-center'
-      />
+      className="object-cover object-center"
+    />
     <motion.span
       className="text-2xl font-bold sm:leading-10 md:text-[2rem] md:leading-[5.5rem]"
       initial={{ opacity: 0, y: -50 }}

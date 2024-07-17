@@ -49,6 +49,6 @@ export const setUserDocumentFromAdmin = async (
   const userReference = firestore
     .collection('users')
     .doc(userId) as DocumentReference<FirebaseUser>;
-    
+
   userReference.set(data, options || {});
 };

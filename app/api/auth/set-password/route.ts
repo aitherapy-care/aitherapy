@@ -10,10 +10,13 @@ export async function POST(req: NextRequest) {
 
     return new NextResponse(JSON.stringify({ signinToken: token }));
   } catch (error) {
-    return new NextResponse(JSON.stringify({
-      error,
-    }), {
-      status: 409,
-    });
+    return new NextResponse(
+      JSON.stringify({
+        error,
+      }),
+      {
+        status: 409,
+      },
+    );
   }
 }

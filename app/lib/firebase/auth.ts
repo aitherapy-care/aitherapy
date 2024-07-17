@@ -22,11 +22,7 @@ export async function signUpUserWithEmailAndPassword(
   password: string,
 ) {
   try {
-    await createUserWithEmailAndPassword(
-      auth,
-      email,
-      password,
-    );
+    await createUserWithEmailAndPassword(auth, email, password);
 
     if (!auth.currentUser) return;
 

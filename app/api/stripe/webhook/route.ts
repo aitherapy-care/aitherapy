@@ -2,7 +2,10 @@ import { NextRequest, NextResponse } from 'next/server';
 
 import { Stripe } from 'stripe';
 
-import { getProcessedStripeEvent, setProcessedStripeEvent } from '@lib/firebase/admin/firestore';
+import {
+  getProcessedStripeEvent,
+  setProcessedStripeEvent,
+} from '@lib/firebase/admin/firestore';
 import type { EventHandler } from '@lib/stripe';
 
 import {
