@@ -31,7 +31,7 @@ const Root = async () => {
 
   console.log('user.customClaims', user?.customClaims);
 
-  if (!user) {
+  if (!user || !user.email) {
     return <LandingPage />;
   }
 
@@ -51,7 +51,7 @@ const Root = async () => {
     !user.customClaims?.isPasswordSet;
 
   if (shouldSetPassword) {
-    return <SetPassword />;
+    return <SetPassword email={user.email} />;
   }
 
   return <Home user={user.toJSON() as UserRecord} />;
