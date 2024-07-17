@@ -5,14 +5,11 @@ import { useRouter } from 'next/navigation';
 
 import { AuthLayout } from '@pages/(auth)';
 
+import { signInUserWithEmailAndPassword } from '@lib/firebase/auth';
+import { loginUserWithIdToken } from '@lib/utils';
+
 import Spinner from '@components/Spinner';
 import TextInput, { TextInputHandle } from '@components/TextInput';
-
-import {
-  signInUserWithEmailAndPassword,
-  signUpUserWithEmailAndPassword,
-} from '../lib/firebase/auth';
-import { loginUserWithIdToken } from '../lib/utils';
 
 type SetPasswordProps = {
   userId: string;

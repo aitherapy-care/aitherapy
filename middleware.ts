@@ -7,12 +7,7 @@ import {
 
 import { clientConfig, serverConfig } from '@lib/firebase';
 
-const PUBLIC_PATHS = [
-  '/login',
-  '/signup',
-  '/api/auth/set-password',
-  '/api/auth/signup-with-email',
-];
+const PUBLIC_PATHS = ['/login', '/signup'];
 
 const commonOptions = {
   apiKey: clientConfig.apiKey,
@@ -61,12 +56,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: [
-    '/',
-    '/((?!_next|api|.*\\.).*)',
-    '/api/login',
-    '/api/logout',
-    '/api/auth/set-password',
-    '/api/auth/signup-with-email',
-  ],
+  matcher: ['/', '/((?!_next|api|.*\\.).*)', '/api/login', '/api/logout'],
 };
