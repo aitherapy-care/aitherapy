@@ -109,7 +109,7 @@ const Subscribe = ({ userEmail }: SubscribeProps) => {
                 BEST VALUE
               </div>
               <div className="w-full rounded-t-[18px] bg-primary py-3 text-center text-xl font-bold text-white lg:py-4 lg:text-3xl">
-                SAVE 46%
+                SAVE 45%
               </div>
               <div className="flex flex-col gap-4 px-4 py-6 lg:gap-8 lg:px-8 lg:py-12">
                 <div className="flex flex-col gap-1">
@@ -135,7 +135,12 @@ const Subscribe = ({ userEmail }: SubscribeProps) => {
                 <PlanDescription />
               </div>
             </motion.form>
-            <div className="flex flex-col gap-2 md:hidden">
+            <motion.div
+              className="flex flex-col gap-2 md:hidden"
+              initial={{ opacity: 0, y: 50 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 5.85 }}
+            >
               <span className="text-center font-semibold">
                 Money-Back Guarantee:
                 <br />
@@ -143,7 +148,7 @@ const Subscribe = ({ userEmail }: SubscribeProps) => {
                 <br />
                 during your subscription.
               </span>
-            </div>
+            </motion.div>
           </div>
         </motion.div>
       </main>

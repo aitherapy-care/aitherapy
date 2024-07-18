@@ -41,19 +41,22 @@ DO NOT DISREGARD, AVOID, OR DELAY IN OBTAINING IN-PERSON CARE FROM YOUR DOCTOR O
 <h2>12. Account Suspension and Termination</h2>
 <p>aitherapy reserves the right to temporarily suspend or permanently terminate user accounts without prior notice if it determines that users have violated these Terms and Conditions or any applicable law.</p>
 
-<h2>13. Software Updates</h2>
+<h2>13. Membership and Money-Back Guarantee</h2>
+<p>Subscribers may request a refund at any time during their subscription period if they are dissatisfied with our services. Refunds will be prorated based on the unused portion of the subscription period at the time of the request. To initiate a refund, please contact our support team with your account details and the reason for the request. Refunds are processed promptly and issued to the original payment method. This guarantee applies only to subscription fees. aitherapy reserves the right to modify this policy at any time.</p>
+
+<h2>14. Software Updates</h2>
 <p>aitherapy may perform updates and changes from time to time to enhance user experience and increase the security of the software. Users are encouraged to use the most current version of aitherapy. Updates may be performed automatically or with user consent.</p>
 
-<h2>14. Usage Restrictions</h2>
+<h2>15. Usage Restrictions</h2>
 <p>Users may not use the software for illegal purposes or engage in behavior that could disrupt or restrict others' use. This includes hacking the software, spreading viruses, or malware.</p>
 
-<h2>15. Trademarks</h2>
+<h2>16. Trademarks</h2>
 <p>The aitherapy name, logo, and other marks within the software are the property of their respective owners, and no rights, licenses, or permissions are granted in relation to these documents.</p>
 
-<h2>16. Termination</h2>
+<h2>17. Termination</h2>
 <p>Users may terminate their use of the aitherapy software at any time for any reason. aitherapy reserves the right to terminate user accounts if they violate these Terms and Conditions.</p>
 
-<h2>17. Contact Us</h2>
+<h2>18. Contact Us</h2>
 <p>If you have any questions about these Terms and Conditions, please contact us.</p>
 `;
 

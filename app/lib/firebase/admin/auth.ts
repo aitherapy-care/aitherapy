@@ -62,7 +62,7 @@ export const createUserWithEmail = async (email: string): Promise<string> => {
     const token = await adminAuth.createCustomToken(user.uid);
     return token;
   } catch (error) {
-    console.log('error', error);
+    console.error('error', error);
     throw new Error(error as string);
   }
 };

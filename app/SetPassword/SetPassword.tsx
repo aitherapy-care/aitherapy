@@ -19,6 +19,7 @@ type SetPasswordProps = {
 const SetPassword = ({ userId, email }: SetPasswordProps) => {
   const [isPending, setIsPending] = useState(false);
 
+  const nameRef = useRef<TextInputHandle>(null);
   const passwordRef = useRef<TextInputHandle>(null);
   const passwordAgainRef = useRef<TextInputHandle>(null);
 
@@ -27,6 +28,7 @@ const SetPassword = ({ userId, email }: SetPasswordProps) => {
   const setPasswordRoute = '/api/auth/set-password';
 
   const getIdTokenAfterSettingPassword = async (
+    name: string,
     userId: string,
     password: string,
   ) => {
@@ -39,6 +41,7 @@ const SetPassword = ({ userId, email }: SetPasswordProps) => {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
+          name,
           userId,
           password,
         }),
@@ -62,14 +65,16 @@ const SetPassword = ({ userId, email }: SetPasswordProps) => {
   ) => {
     event.preventDefault();
 
+    const isNameValid = nameRef.current?.checkValidity();
     const isPasswordValid = passwordRef.current?.checkValidity();
     const isPasswordAgainValid = passwordAgainRef.current?.checkValidity();
 
-    if (!isPasswordValid || !isPasswordAgainValid) {
+    if (!isPasswordValid || !isPasswordAgainValid || !isNameValid) {
       return;
     }
 
     if (
+      !nameRef.current?.getValue() ||
       !passwordRef.current?.getValue() ||
       !passwordAgainRef.current?.getValue()
     ) {
@@ -80,6 +85,7 @@ const SetPassword = ({ userId, email }: SetPasswordProps) => {
 
     try {
       const idToken = await getIdTokenAfterSettingPassword(
+        nameRef.current.getValue(),
         userId,
         passwordRef.current.getValue(),
       );
@@ -104,13 +110,20 @@ const SetPassword = ({ userId, email }: SetPasswordProps) => {
         <>
           <div className="flex flex-col items-start">
             <h1 className="text-xl font-medium leading-normal md:text-[1.5rem]">
-              Set Your Password
+              Complete Your Account
             </h1>
             <h2 className="max-w-[20rem] text-[14px] leading-6 -tracking-[0.28px] text-light-text lg:max-w-none">
-              Please enter your new password.
+              Please enter your name and password.
             </h2>
           </div>
-          <form className="flex flex-col gap-3" onSubmit={handleSetNewPassword}>
+          <form className="flex flex-col gap-4" onSubmit={handleSetNewPassword}>
+            <TextInput
+              ref={nameRef}
+              placeholder="Your Name"
+              name="Name"
+              type="text"
+              required
+            />
             <TextInput
               ref={passwordRef}
               placeholder="Password"
@@ -128,10 +141,10 @@ const SetPassword = ({ userId, email }: SetPasswordProps) => {
             />
             <button
               className="btn btn-primary max-w-[20rem] text-white"
-              aria-label="Set your password"
+              aria-label="Complete Your Account"
               type="submit"
             >
-              Set Your Password
+              Complete Your Account
             </button>
           </form>
         </>

@@ -5,7 +5,7 @@ import Stripe from 'stripe';
 import AitStripe from '@lib/stripe';
 import { BillingPortalDetails } from '@lib/stripe/types';
 
-const returnUrl = `${process.env.NEXT_PUBLIC_APP_URL}/home`;
+import { returnUrl } from '../checkout/config';
 
 const getBillingDetailsFromRequest = async (
   req: NextRequest,

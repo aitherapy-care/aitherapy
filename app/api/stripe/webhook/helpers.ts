@@ -3,39 +3,43 @@ import { getFirebaseAuth } from 'next-firebase-auth-edge';
 
 import type { Stripe } from 'stripe';
 
+import { clientConfig, serverConfig } from '@lib/firebase';
 import { getUserByEmail } from '@lib/firebase/admin/auth';
 import {
   getUserDocumentByUserId,
   setUserDocument,
 } from '@lib/firebase/firestore';
+import { CustomUserClaims } from '@lib/firebase/types';
 import type { CheckoutSession } from '@lib/stripe';
 import AitStripe, { EventHandler } from '@lib/stripe';
 import { getPlanFromId } from '@lib/utils';
-
-import { clientConfig, serverConfig } from '@/app/lib/firebase';
-import { CustomUserClaims } from '@/app/lib/firebase/types';
 
 const setCustomUserClaims = async (
   userId: string,
   userClaims: Partial<CustomUserClaims>,
   merge: boolean = false,
 ): Promise<void> => {
-  const { setCustomUserClaims: setCustomUserClaimsEdge, getUser } =
-    getFirebaseAuth({
-      apiKey: clientConfig.apiKey,
-      serviceAccount: serverConfig.serviceAccount,
+  try {
+    const { setCustomUserClaims: setCustomUserClaimsEdge, getUser } =
+      getFirebaseAuth({
+        apiKey: clientConfig.apiKey,
+        serviceAccount: serverConfig.serviceAccount,
+      });
+
+    if (!merge) {
+      return setCustomUserClaimsEdge(userId, userClaims);
+    }
+
+    const user = await getUser(userId);
+
+    await setCustomUserClaimsEdge(userId, {
+      ...user?.customClaims,
+      ...userClaims,
     });
-
-  if (!merge) {
-    return setCustomUserClaimsEdge(userId, userClaims);
+  } catch (error) {
+    console.error('error', error);
+    throw error;
   }
-
-  const user = await getUser(userId);
-
-  return setCustomUserClaimsEdge(userId, {
-    ...user?.customClaims,
-    ...userClaims,
-  });
 };
 
 export const getStripeEventFromRequest = async (
@@ -157,13 +161,14 @@ export const handleCustomerSubscriptionDeleted: EventHandler<
   }
 
   const customerEmail = customer.email || '';
+
   const user = await getUserByEmail(customerEmail);
 
   if (!user) {
     throw new Error('User not found with email: ' + customerEmail);
   }
 
-  await setCustomUserClaims(user.uid, { isSubscriber: false });
+  await setCustomUserClaims(user.uid, { isSubscriber: false }, true);
 
   await setUserDocument(
     user.uid,
