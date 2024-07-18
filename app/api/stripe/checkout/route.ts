@@ -35,7 +35,7 @@ export async function POST(req: NextRequest) {
       headers: headers,
     });
   } catch (error) {
-    console.log(error);
+    console.error(error);
     return new Response(null, { status: 500 });
   }
 }
