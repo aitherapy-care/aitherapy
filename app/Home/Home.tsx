@@ -56,12 +56,6 @@ const Home = ({ user }: HomeProps) => {
             </span>
           </div>
           <div className="flex items-center justify-center gap-8">
-            <div className="rounded-full border-[1px] border-gray-light bg-light-base px-4 py-2 text-sm font-semibold md:px-8 md:text-lg">
-              Free{' '}
-              <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-                Beta
-              </span>
-            </div>
             <div>
               <input type="checkbox" className="drawer-toggle" id="user-menu" />
               <label
@@ -80,7 +74,7 @@ const Home = ({ user }: HomeProps) => {
                     <label
                       htmlFor="user-menu"
                       aria-label="close menu"
-                      className="drawer-overlay p-0 pt-4"
+                      className="drawer-overlay p-0 pt-2"
                     >
                       <FontAwesomeIcon
                         className="swap-on text-2xl text-primary hover:cursor-pointer sm:text-3xl"
