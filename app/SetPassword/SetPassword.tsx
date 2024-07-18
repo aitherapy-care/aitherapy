@@ -110,13 +110,13 @@ const SetPassword = ({ userId, email }: SetPasswordProps) => {
         <>
           <div className="flex flex-col items-start">
             <h1 className="text-xl font-medium leading-normal md:text-[1.5rem]">
-              Set Your Password
+              Complete Your Account
             </h1>
             <h2 className="max-w-[20rem] text-[14px] leading-6 -tracking-[0.28px] text-light-text lg:max-w-none">
-              Please enter your new password.
+              Please enter your name and password.
             </h2>
           </div>
-          <form className="flex flex-col gap-3" onSubmit={handleSetNewPassword}>
+          <form className="flex flex-col gap-4" onSubmit={handleSetNewPassword}>
             <TextInput
               ref={nameRef}
               placeholder="Your Name"
@@ -141,10 +141,10 @@ const SetPassword = ({ userId, email }: SetPasswordProps) => {
             />
             <button
               className="btn btn-primary max-w-[20rem] text-white"
-              aria-label="Set your password"
+              aria-label="Complete Your Account"
               type="submit"
             >
-              Set Your Password
+              Complete Your Account
             </button>
           </form>
         </>
