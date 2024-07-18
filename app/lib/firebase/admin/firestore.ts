@@ -42,7 +42,7 @@ export const setProcessedStripeEvent = async (
 export const setUserDocumentFromAdmin = async (
   userId: string,
   data: Partial<FirebaseUser>,
-  options?: SetOptions,
+  options: SetOptions = { merge: true },
 ): Promise<void> => {
   await initAdmin();
   const firestore = getFirestore();
