@@ -108,7 +108,7 @@ const TextInput = forwardRef<TextInputHandle, TextInputProps>(
           placeholder={placeholder}
           className={`input input-bordered input-primary min-h-8 w-full max-w-xs bg-input-bg text-base focus:outline-none md:h-12 md:leading-6 ${
             hasError ? 'input-error' : ''
-          }`}
+          } lg:min-w-80`}
           value={inputValue}
           onChange={handleChange}
         />
