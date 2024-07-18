@@ -19,6 +19,7 @@ type SetPasswordProps = {
 const SetPassword = ({ userId, email }: SetPasswordProps) => {
   const [isPending, setIsPending] = useState(false);
 
+  const nameRef = useRef<TextInputHandle>(null);
   const passwordRef = useRef<TextInputHandle>(null);
   const passwordAgainRef = useRef<TextInputHandle>(null);
 
@@ -27,6 +28,7 @@ const SetPassword = ({ userId, email }: SetPasswordProps) => {
   const setPasswordRoute = '/api/auth/set-password';
 
   const getIdTokenAfterSettingPassword = async (
+    name: string,
     userId: string,
     password: string,
   ) => {
@@ -39,6 +41,7 @@ const SetPassword = ({ userId, email }: SetPasswordProps) => {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
+          name,
           userId,
           password,
         }),
@@ -62,14 +65,16 @@ const SetPassword = ({ userId, email }: SetPasswordProps) => {
   ) => {
     event.preventDefault();
 
+    const isNameValid = nameRef.current?.checkValidity();
     const isPasswordValid = passwordRef.current?.checkValidity();
     const isPasswordAgainValid = passwordAgainRef.current?.checkValidity();
 
-    if (!isPasswordValid || !isPasswordAgainValid) {
+    if (!isPasswordValid || !isPasswordAgainValid || !isNameValid) {
       return;
     }
 
     if (
+      !nameRef.current?.getValue() ||
       !passwordRef.current?.getValue() ||
       !passwordAgainRef.current?.getValue()
     ) {
@@ -80,6 +85,7 @@ const SetPassword = ({ userId, email }: SetPasswordProps) => {
 
     try {
       const idToken = await getIdTokenAfterSettingPassword(
+        nameRef.current.getValue(),
         userId,
         passwordRef.current.getValue(),
       );
@@ -111,6 +117,13 @@ const SetPassword = ({ userId, email }: SetPasswordProps) => {
             </h2>
           </div>
           <form className="flex flex-col gap-3" onSubmit={handleSetNewPassword}>
+            <TextInput
+              ref={nameRef}
+              placeholder="Your Name"
+              name="Name"
+              type="text"
+              required
+            />
             <TextInput
               ref={passwordRef}
               placeholder="Password"
