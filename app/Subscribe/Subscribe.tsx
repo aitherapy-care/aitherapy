@@ -135,7 +135,12 @@ const Subscribe = ({ userEmail }: SubscribeProps) => {
                 <PlanDescription />
               </div>
             </motion.form>
-            <div className="flex flex-col gap-2 md:hidden">
+            <motion.div
+              className="flex flex-col gap-2 md:hidden"
+              initial={{ opacity: 0, y: 50 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 5.85 }}
+            >
               <span className="text-center font-semibold">
                 Money-Back Guarantee:
                 <br />
@@ -143,7 +148,7 @@ const Subscribe = ({ userEmail }: SubscribeProps) => {
                 <br />
                 during your subscription.
               </span>
-            </div>
+            </motion.div>
           </div>
         </motion.div>
       </main>
