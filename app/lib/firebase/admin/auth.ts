@@ -4,7 +4,9 @@ import { CustomUserClaims } from '../types';
 import { initAdmin } from './firebase';
 import { setUserDocumentFromAdmin } from './firestore';
 
-export const getUserByEmailFromAdmin = async (email: string): Promise<UserRecord> => {
+export const getUserByEmailFromAdmin = async (
+  email: string,
+): Promise<UserRecord> => {
   await initAdmin();
   const adminAuth = getAuth();
 
@@ -27,19 +29,26 @@ export const setCustomUserClaimsFromAdmin = async (
   claims: Partial<CustomUserClaims>,
   merge: boolean = false,
 ) => {
-  await initAdmin();
-  const adminAuth = getAuth();
+  try {
+    await initAdmin();
+    const adminAuth = getAuth();
 
-  if (!merge) {
-    return adminAuth.setCustomUserClaims(userId, claims);
+    if (!merge) {
+      return adminAuth.setCustomUserClaims(userId, claims);
+    }
+
+    const user = await adminAuth.getUser(userId);
+
+    await adminAuth.setCustomUserClaims(userId, {
+      ...user.customClaims,
+      ...claims,
+    });
+
+    console.log('custom user claims successfully set');
+  } catch (error) {
+    console.log('error setting custom user claims', error);
+    throw error;
   }
-
-  const user = await adminAuth.getUser(userId);
-
-  await adminAuth.setCustomUserClaims(userId, {
-    ...user.customClaims,
-    ...claims,
-  });
 };
 
 export const createUserWithEmail = async (email: string): Promise<string> => {
