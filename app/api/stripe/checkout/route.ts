@@ -26,6 +26,8 @@ export async function POST(req: NextRequest) {
 
     const checkoutUrl = checkoutSession.url!;
 
+    console.log('checkout started @ url', checkoutUrl);
+
     const headers: HeadersInit = {
       Location: checkoutUrl as string,
     };

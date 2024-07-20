@@ -27,6 +27,7 @@ const eventHandlerMap: Partial<Record<Stripe.Event.Type, EventHandler<any>>> = {
 export async function POST(req: NextRequest, res: NextResponse) {
   try {
     const event = await getStripeEventFromRequest(req);
+    console.log('event received', event);
 
     const processedEvent = await getProcessedStripeEvent(event.id);
 
