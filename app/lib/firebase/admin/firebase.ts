@@ -35,5 +35,7 @@ export async function initAdmin() {
     privateKey: process.env.FIREBASE_ADMIN_PRIVATE_KEY as string,
   };
 
+  console.log('firebase admin initialized');
+
   return createFirebaseAdminApp(params);
 }

@@ -45,7 +45,7 @@ const Root = async () => {
     !authProviders?.includes('google.com') &&
     authProviders?.includes('password') &&
     !user.customClaims?.isPasswordSet;
-
+  
   if (shouldSetPassword) {
     return <SetPassword email={user.email} userId={user.uid} />;
   }

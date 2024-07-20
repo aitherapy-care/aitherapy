@@ -48,7 +48,9 @@ export const getStripeEventFromRequest = async (
 export const handleCheckoutSessionCompleted: EventHandler<
   CheckoutSession
 > = async (checkoutSession: CheckoutSession): Promise<void> => {
+  console.log('handling checkout session completed event');
   if (checkoutSession.payment_status === 'unpaid') {
+    console.log('checkout session is unpaid');
     return;
   }
 
@@ -56,6 +58,8 @@ export const handleCheckoutSessionCompleted: EventHandler<
   const { plan } = checkoutSession.metadata;
 
   const user = await getUserByEmailFromAdmin(customerEmail);
+
+  console.log('user received from firebase admin', user);
 
   if (!user) {
     throw new Error('User not found with email: ' + customerEmail);
