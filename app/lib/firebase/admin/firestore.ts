@@ -52,3 +52,15 @@ export const setUserDocumentFromAdmin = async (
 
   userReference.set(data, options || {});
 };
+
+export const getUserDocumentByUserIdFromAdmin = async (
+  userId: string,
+): Promise<DocumentSnapshot<FirebaseUser>> => {
+  await initAdmin();
+  const firestore = getFirestore();
+  const userReference = firestore
+    .collection('users')
+    .doc(userId) as DocumentReference<FirebaseUser>;
+
+  return userReference.get();
+};

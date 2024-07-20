@@ -1,46 +1,19 @@
 import type { NextRequest } from 'next/server';
-import { getFirebaseAuth } from 'next-firebase-auth-edge';
 
 import type { Stripe } from 'stripe';
 
-import { clientConfig, serverConfig } from '@lib/firebase';
-import { getUserByEmail } from '@lib/firebase/admin/auth';
 import {
-  getUserDocumentByUserId,
-  setUserDocument,
-} from '@lib/firebase/firestore';
-import { CustomUserClaims } from '@lib/firebase/types';
+  getUserByEmailFromAdmin,
+  setCustomUserClaimsFromAdmin,
+} from '@lib/firebase/admin/auth';
+import {
+  getUserDocumentByUserIdFromAdmin,
+  setUserDocumentFromAdmin,
+} from '@lib/firebase/admin/firestore';
+import { FirebaseUser } from '@lib/firebase/types';
 import type { CheckoutSession } from '@lib/stripe';
 import AitStripe, { EventHandler } from '@lib/stripe';
 import { getPlanFromId } from '@lib/utils';
-
-const setCustomUserClaims = async (
-  userId: string,
-  userClaims: Partial<CustomUserClaims>,
-  merge: boolean = false,
-): Promise<void> => {
-  try {
-    const { setCustomUserClaims: setCustomUserClaimsEdge, getUser } =
-      getFirebaseAuth({
-        apiKey: clientConfig.apiKey,
-        serviceAccount: serverConfig.serviceAccount,
-      });
-
-    if (!merge) {
-      return setCustomUserClaimsEdge(userId, userClaims);
-    }
-
-    const user = await getUser(userId);
-
-    await setCustomUserClaimsEdge(userId, {
-      ...user?.customClaims,
-      ...userClaims,
-    });
-  } catch (error) {
-    console.error('error', error);
-    throw error;
-  }
-};
 
 export const getStripeEventFromRequest = async (
   req: NextRequest,
@@ -55,12 +28,12 @@ export const getStripeEventFromRequest = async (
     const endpointSecret = process.env.STRIPE_WEBHOOK_SECRET!;
 
     // --- CONFIGURATION FOR TESTING ---
-    // const header = AitStripe.webhooks.generateTestHeaderString({
-    //   payload: body,
-    //   secret: endpointSecret,
-    // });
+    /*     const header = AitStripe.webhooks.generateTestHeaderString({
+      payload: body,
+      secret: endpointSecret,
+    });
 
-    // event = AitStripe.webhooks.constructEvent(body, header, endpointSecret);
+    event = AitStripe.webhooks.constructEvent(body, header, endpointSecret); */
     // --- END CONFIGURATION FOR TESTING ---
 
     event = AitStripe.webhooks.constructEvent(body, sig, endpointSecret);
@@ -82,15 +55,15 @@ export const handleCheckoutSessionCompleted: EventHandler<
   const customerEmail = checkoutSession.customer_details?.email || '';
   const { plan } = checkoutSession.metadata;
 
-  const user = await getUserByEmail(customerEmail);
+  const user = await getUserByEmailFromAdmin(customerEmail);
 
   if (!user) {
     throw new Error('User not found with email: ' + customerEmail);
   }
 
-  await setCustomUserClaims(user.uid, { isSubscriber: true }, true);
+  await setCustomUserClaimsFromAdmin(user.uid, { isSubscriber: true }, true);
 
-  await setUserDocument(
+  await setUserDocumentFromAdmin(
     user.uid,
     {
       subscriptionActive: true,
@@ -120,22 +93,23 @@ export const handleCustomerSubscriptionUpdated: EventHandler<
   }
 
   const customerEmail = customer.email || '';
-  const user = await getUserByEmail(customerEmail);
+  const user = await getUserByEmailFromAdmin(customerEmail);
 
   if (!user) {
     throw new Error('User not found with email: ' + customerEmail);
   }
 
-  const userSnapshot = await getUserDocumentByUserId(user.uid);
+  const userSnapshot = await getUserDocumentByUserIdFromAdmin(user.uid);
 
-  if (!userSnapshot.exists()) {
+  if (!userSnapshot.exists || !userSnapshot.data()) {
     return;
   }
 
-  const { plan: userPlan, subscriptionEndDate } = userSnapshot.data();
+  const { plan: userPlan, subscriptionEndDate } =
+    userSnapshot.data() as FirebaseUser;
 
   if (userPlan !== plan) {
-    await setUserDocument(
+    await setUserDocumentFromAdmin(
       user.uid,
       {
         subscriptionEndDate: new Date(
@@ -162,15 +136,15 @@ export const handleCustomerSubscriptionDeleted: EventHandler<
 
   const customerEmail = customer.email || '';
 
-  const user = await getUserByEmail(customerEmail);
+  const user = await getUserByEmailFromAdmin(customerEmail);
 
   if (!user) {
     throw new Error('User not found with email: ' + customerEmail);
   }
 
-  await setCustomUserClaims(user.uid, { isSubscriber: false }, true);
+  await setCustomUserClaimsFromAdmin(user.uid, { isSubscriber: false }, true);
 
-  await setUserDocument(
+  await setUserDocumentFromAdmin(
     user.uid,
     {
       subscriptionActive: false,
@@ -184,13 +158,13 @@ export const handleCustomerDeleted: EventHandler<Stripe.Customer> = async (
 ): Promise<void> => {
   const customerEmail = deletedCustomer.email || '';
 
-  const user = await getUserByEmail(customerEmail);
+  const user = await getUserByEmailFromAdmin(customerEmail);
 
   if (!user) {
     throw new Error('User not found with email: ' + customerEmail);
   }
 
-  await setUserDocument(
+  await setUserDocumentFromAdmin(
     user.uid,
     {
       subscriptionActive: false,
