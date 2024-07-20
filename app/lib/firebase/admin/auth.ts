@@ -4,11 +4,22 @@ import { CustomUserClaims } from '../types';
 import { initAdmin } from './firebase';
 import { setUserDocumentFromAdmin } from './firestore';
 
-export const getUserByEmail = async (email: string): Promise<UserRecord> => {
+export const getUserByEmailFromAdmin = async (email: string): Promise<UserRecord> => {
   await initAdmin();
   const adminAuth = getAuth();
 
-  return adminAuth.getUserByEmail(email);
+  try {
+    const user = await adminAuth.getUserByEmail(email);
+
+    if (!user) {
+      throw new Error('User not found with email: ' + email);
+    }
+
+    return user;
+  } catch (error) {
+    console.error('error', error);
+    throw error;
+  }
 };
 
 export const setCustomUserClaimsFromAdmin = async (
@@ -28,12 +39,6 @@ export const setCustomUserClaimsFromAdmin = async (
   await adminAuth.setCustomUserClaims(userId, {
     ...user.customClaims,
     ...claims,
-    authProviders: Array.from(
-      new Set([
-        ...(user.customClaims?.authProviders || []),
-        ...(claims.authProviders || []),
-      ]),
-    ),
   });
 };
 

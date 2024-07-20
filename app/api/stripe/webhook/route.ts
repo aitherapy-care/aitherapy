@@ -40,12 +40,13 @@ export async function POST(req: NextRequest, res: NextResponse) {
 
     setProcessedStripeEvent(event.id, event.data.object.customer as string);
 
-    if (event.type in eventHandlerMap && eventHandlerMap[event.type]) {
-      const handler = eventHandlerMap[event.type] as EventHandler<any>;
-      handler(event.data.object);
-    } else {
+    if (!(event.type in eventHandlerMap) || !eventHandlerMap[event.type]) {
       console.log(`Unhandled event type ${event.type}`);
+      return new Response(null, { status: 200 });
     }
+
+    const handler = eventHandlerMap[event.type] as EventHandler<any>;
+    handler(event.data.object);
 
     return new Response(null, {
       status: 200,
