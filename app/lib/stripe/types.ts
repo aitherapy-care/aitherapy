@@ -7,12 +7,8 @@ export type PlanDetails = {
   plan: Plan;
 };
 
-export type CheckoutSessionMetadata = Stripe.Metadata & {
+type CheckoutSessionMetadata = Stripe.Metadata & {
   plan?: Plan;
-};
-
-export type CheckoutSession = Omit<Stripe.Checkout.Session, 'metadata'> & {
-  metadata: CheckoutSessionMetadata;
 };
 
 export type CheckoutSessionCreateParams = Omit<
@@ -21,16 +17,3 @@ export type CheckoutSessionCreateParams = Omit<
 > & {
   metadata: CheckoutSessionMetadata;
 };
-
-export type BillingPortalDetails = {
-  email: string;
-};
-
-type HandledEventTypeData =
-  | Stripe.Customer
-  | Stripe.Subscription
-  | CheckoutSession;
-
-export type EventHandler<TData extends HandledEventTypeData> = (
-  eventData: TData,
-) => Promise<void>;

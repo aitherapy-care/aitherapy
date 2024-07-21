@@ -1,6 +1,5 @@
 import {
   confirmPasswordReset,
-  createUserWithEmailAndPassword,
   fetchSignInMethodsForEmail,
   getAuth,
   GoogleAuthProvider,
@@ -16,31 +15,6 @@ import { firebaseApp } from './firebase';
 import { getUserDocumentByUserId, setUserDocument } from './firestore';
 
 export const auth = getAuth(firebaseApp);
-
-export async function signUpUserWithEmailAndPassword(
-  email: string,
-  password: string,
-) {
-  try {
-    await createUserWithEmailAndPassword(auth, email, password);
-
-    if (!auth.currentUser) return;
-
-    const { uid } = auth.currentUser;
-    const idToken = await auth.currentUser?.getIdToken();
-
-    await setUserDocument(uid, {
-      email,
-      signupDate: serverTimestamp(),
-      lastLogin: serverTimestamp(),
-      signupMethods: ['emailAndPassword'],
-    });
-
-    return idToken;
-  } catch (error) {
-    throw error;
-  }
-}
 
 export async function signInUserWithCustomToken(customToken: string) {
   try {
