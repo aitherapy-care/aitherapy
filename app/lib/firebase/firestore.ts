@@ -11,9 +11,9 @@ import {
 import { firebaseApp } from './firebase';
 import type { FirebaseUser } from './types';
 
-export const db = getFirestore(firebaseApp);
+const db = getFirestore(firebaseApp);
 
-export const getUserDocumentReferenceByUserId = (
+const getUserDocumentReferenceByUserId = (
   uid: string,
 ): DocumentReference<FirebaseUser> =>
   doc(db, `users`, uid) as DocumentReference<FirebaseUser>;

@@ -1,30 +1,10 @@
-import { getAuth, UserRecord } from 'firebase-admin/auth';
+import { getAuth } from 'firebase-admin/auth';
 
 import { CustomUserClaims } from '../types';
 import { initAdmin } from './firebase';
 import { setUserDocumentFromAdmin } from './firestore';
 
-export const getUserByEmailFromAdmin = async (
-  email: string,
-): Promise<UserRecord> => {
-  await initAdmin();
-  const adminAuth = getAuth();
-
-  try {
-    const user = await adminAuth.getUserByEmail(email);
-
-    if (!user) {
-      throw new Error('User not found with email: ' + email);
-    }
-
-    return user;
-  } catch (error) {
-    console.error('error', error);
-    throw error;
-  }
-};
-
-export const setCustomUserClaimsFromAdmin = async (
+const setCustomUserClaimsFromAdmin = async (
   userId: string,
   claims: Partial<CustomUserClaims>,
   merge: boolean = false,

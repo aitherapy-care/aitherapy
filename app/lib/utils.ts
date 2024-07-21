@@ -31,15 +31,3 @@ export const getPriceId = (plan: Plan) => {
     ? process.env.STRIPE_MONTHLY_PRICE_ID!
     : process.env.STRIPE_ANNUAL_PRICE_ID!;
 };
-
-export const getPlanFromId = (planId: string) => {
-  if (environment === 'staging' || environment === 'development') {
-    return planId === process.env.STRIPE_TEST_MONTHLY_PRICE_ID
-      ? 'monthly'
-      : 'annual';
-  } else {
-    return planId === process.env.STRIPE_MONTHLY_PRICE_ID
-      ? 'monthly'
-      : 'annual';
-  }
-};
