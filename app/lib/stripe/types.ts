@@ -17,3 +17,7 @@ export type CheckoutSessionCreateParams = Omit<
 > & {
   metadata: CheckoutSessionMetadata;
 };
+
+export type BillingPortalDetails = {
+  email: string;
+};
