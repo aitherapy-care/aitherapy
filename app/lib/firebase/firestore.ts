@@ -26,5 +26,5 @@ export const getUserDocumentByUserId = (
 export const setUserDocument = (
   uid: string,
   data: Partial<FirebaseUser>,
-  options?: SetOptions,
-) => setDoc(getUserDocumentReferenceByUserId(uid), data, options || {});
+  options: SetOptions = { merge: true },
+) => setDoc(getUserDocumentReferenceByUserId(uid), data, options);

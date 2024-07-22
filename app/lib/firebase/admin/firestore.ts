@@ -18,5 +18,5 @@ export const setUserDocumentFromAdmin = async (
     .collection('users')
     .doc(userId) as DocumentReference<FirebaseUser>;
 
-  userReference.set(data, options || {});
+  userReference.set(data, options);
 };

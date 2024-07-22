@@ -7,7 +7,7 @@ type SignupMethod = 'emailAndPassword' | 'google';
 export interface FirebaseUser {
   email: string | FieldValue;
   name: string;
-  subscriptionActive: boolean;
+  isSubscriptionActive: boolean;
   subscriptionEndDate: Date;
   subscriptionStartDate: Date;
   plan: Plan;

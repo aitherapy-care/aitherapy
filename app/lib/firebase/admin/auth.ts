@@ -7,7 +7,7 @@ import { setUserDocumentFromAdmin } from './firestore';
 const setCustomUserClaimsFromAdmin = async (
   userId: string,
   claims: Partial<CustomUserClaims>,
-  merge: boolean = false,
+  merge: boolean = true,
 ) => {
   console.log('setting custom user claims in firebase admin');
   try {
@@ -49,11 +49,10 @@ export const createUserWithEmail = async (email: string): Promise<string> => {
       signupMethods: ['emailAndPassword'],
     });
 
-    await setCustomUserClaimsFromAdmin(
-      user.uid,
-      { isPasswordSet: false, authProviders: ['password'] },
-      true,
-    );
+    await setCustomUserClaimsFromAdmin(user.uid, {
+      isPasswordSet: false,
+      authProviders: ['password'],
+    });
 
     const token = await adminAuth.createCustomToken(user.uid);
     return token;
@@ -74,7 +73,7 @@ export const setUserPassword = async (
     password,
   });
 
-  await setCustomUserClaimsFromAdmin(userId, { isPasswordSet: true }, true);
+  await setCustomUserClaimsFromAdmin(userId, { isPasswordSet: true });
 
   const token = await adminAuth.createCustomToken(userId);
   return token;
