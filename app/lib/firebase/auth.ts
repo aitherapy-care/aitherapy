@@ -112,6 +112,7 @@ export async function signInWithGoogle() {
     }
 
     await setUserDocument(uid, {
+      email,
       lastLogin: serverTimestamp(),
       signupMethods: arrayUnion('google'),
       ...(email !== userSnapshot.data().email
