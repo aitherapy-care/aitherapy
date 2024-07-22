@@ -24,7 +24,7 @@ const Header = () => (
 
 const PlanDescription = () => (
   <div className="hidden flex-col gap-2 md:flex">
-    <span className="text-center font-semibold">
+    <span className="text-center font-semibold lg:text-lg">
       Money-Back Guarantee:
       <br />
       You can request a refund at any time
@@ -45,11 +45,11 @@ const Subscribe = ({ userEmail }: SubscribeProps) => {
     <>
       <WelcomeAnimation />
       <main className="relative h-screen min-h-full w-screen overflow-auto">
-        <motion.div className="flex h-full w-screen flex-col items-center justify-start gap-8 py-8 md:py-12 lg:gap-12 xl:justify-center">
+        <motion.div className="flex min-h-full w-screen flex-col items-center justify-start gap-2 py-8 md:py-12 lg:gap-8 lg:py-4 xl:justify-center">
           <Header />
           <div>
             <motion.span
-              className="text-center text-2xl font-bold sm:leading-10 md:text-[2rem] md:leading-[4.5rem]"
+              className="text-center text-2xl font-bold sm:leading-10 md:text-[2rem] md:leading-[4.5rem] lg:text-4xl"
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 4.5, duration: 0.5 }}
@@ -57,7 +57,7 @@ const Subscribe = ({ userEmail }: SubscribeProps) => {
               Get Mental Health Support
             </motion.span>
             <motion.p
-              className="text-center text-sm font-bold leading-10 md:text-[1.5rem] md:leading-[3.5rem]"
+              className="text-center text-lg font-bold leading-10 md:text-[1.5rem] md:leading-[3.5rem] lg:text-3xl lg:mt-4"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 5 }}
@@ -76,19 +76,19 @@ const Subscribe = ({ userEmail }: SubscribeProps) => {
             >
               <input type="hidden" name="email" value={userEmail} />
               <input type="hidden" name="plan" value="monthly" />
-              <div className="flex flex-col gap-1">
-                <span className="text-center text-lg font-bold lg:text-xl">
+              <div className="flex flex-col gap-4">
+                <span className="text-center text-xl font-bold lg:text-4xl">
                   Monthly
                 </span>
-                <span className="text-center text-base line-through lg:text-lg">
+                <span className="text-center text-lg line-through lg:text-2xl">
                   $39/month
                 </span>
-                <span className="text-center text-xl font-bold lg:text-2xl">
+                <span className="text-center text-2xl font-bold lg:text-5xl">
                   $27/month
                 </span>
               </div>
               <motion.button
-                className="btn rounded-2xl bg-black px-16 text-base text-white hover:bg-slate-800 lg:text-lg"
+                className="btn rounded-2xl bg-black px-16 text-2xl py-1 h-full text-white hover:bg-slate-800 lg:text-3xl lg:h-full lg:py-4"
                 type="submit"
               >
                 Start Free Trial
@@ -105,29 +105,29 @@ const Subscribe = ({ userEmail }: SubscribeProps) => {
             >
               <input type="hidden" name="email" value={userEmail} />
               <input type="hidden" name="plan" value="annual" />
-              <div className="absolute -top-1 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border-[1px] border-black bg-white px-6 text-sm font-bold lg:top-0 lg:text-base">
+              <div className="absolute -top-1 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border-[1px] border-black bg-white px-4 text-lg font-bold lg:top-0 lg:text-2xl">
                 BEST VALUE
               </div>
-              <div className="w-full rounded-t-[18px] bg-primary py-3 text-center text-xl font-bold text-white lg:py-4 lg:text-3xl">
+              <div className="min-w-full rounded-t-[18px] bg-primary pt-4 pb-2 text-center text-xl font-bold text-white lg:pt-8 lg:pb-4 lg:text-4xl">
                 SAVE 45%
               </div>
               <div className="flex flex-col gap-4 px-4 py-6 lg:gap-8 lg:px-8 lg:py-12">
-                <div className="flex flex-col gap-1">
-                  <span className="base:text-xl text-center text-lg font-bold">
+                <div className="flex flex-col gap-4">
+                  <span className="base:text-xl text-center text-xl font-bold lg:text-4xl">
                     Annual
                   </span>
-                  <span className="text-center text-base line-through lg:text-lg">
+                  <span className="text-center text-lg line-through lg:text-2xl">
                     $27/month
                   </span>
-                  <span className="text-center text-xl font-bold lg:text-2xl">
+                  <span className="text-center text-2xl font-bold lg:text-5xl">
                     $15/mo
                   </span>
-                  <span className="text-center text-base lg:text-lg">
+                  <span className="text-center text-base lg:text-xl">
                     ($180 billed annually)
                   </span>
                 </div>
                 <motion.button
-                  className="btn btn-primary rounded-2xl px-16 text-base text-white lg:text-lg"
+                  className="btn btn-primary rounded-2xl px-16 text-2xl py-1 h-full text-white lg:text-3xl lg:h-full lg:py-4"
                   type="submit"
                 >
                   Start Free Trial
