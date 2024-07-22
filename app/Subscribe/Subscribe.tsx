@@ -65,7 +65,7 @@ const Subscribe = ({ userEmail }: SubscribeProps) => {
               Anytime, Anywhere
             </motion.p>
           </div>
-          <div className="flex flex-col items-end justify-center gap-12 py-4 md:flex-row">
+          <div className="flex flex-col items-center lg:items-end justify-center gap-12 py-4 md:flex-row">
             <motion.form
               className="flex flex-col gap-4 rounded-3xl border-2 border-black bg-white px-4 py-6 lg:gap-8 lg:px-8 lg:py-12"
               action={stripeCheckoutDomain}
@@ -76,7 +76,7 @@ const Subscribe = ({ userEmail }: SubscribeProps) => {
             >
               <input type="hidden" name="email" value={userEmail} />
               <input type="hidden" name="plan" value="monthly" />
-              <div className="flex flex-col gap-4">
+              <div className="flex flex-col gap-2 lg:gap-4">
                 <span className="text-center text-xl font-bold lg:text-4xl">
                   Monthly
                 </span>
@@ -88,7 +88,7 @@ const Subscribe = ({ userEmail }: SubscribeProps) => {
                 </span>
               </div>
               <motion.button
-                className="btn rounded-2xl bg-black px-16 text-2xl py-1 h-full text-white hover:bg-slate-800 lg:text-3xl lg:h-full lg:py-4"
+                className="btn rounded-2xl bg-black px-16 text-2xl py-3 h-full text-white hover:bg-slate-800 lg:text-3xl lg:h-full lg:py-4"
                 type="submit"
               >
                 Start Free Trial
@@ -112,7 +112,7 @@ const Subscribe = ({ userEmail }: SubscribeProps) => {
                 SAVE 45%
               </div>
               <div className="flex flex-col gap-4 px-4 py-6 lg:gap-8 lg:px-8 lg:py-12">
-                <div className="flex flex-col gap-4">
+                <div className="flex flex-col gap-2 lg:gap-4">
                   <span className="base:text-xl text-center text-xl font-bold lg:text-4xl">
                     Annual
                   </span>
@@ -127,7 +127,7 @@ const Subscribe = ({ userEmail }: SubscribeProps) => {
                   </span>
                 </div>
                 <motion.button
-                  className="btn btn-primary rounded-2xl px-16 text-2xl py-1 h-full text-white lg:text-3xl lg:h-full lg:py-4"
+                  className="btn btn-primary rounded-2xl px-16 text-2xl py-3 h-full text-white lg:text-3xl lg:h-full lg:py-4"
                   type="submit"
                 >
                   Start Free Trial
@@ -136,7 +136,7 @@ const Subscribe = ({ userEmail }: SubscribeProps) => {
               </div>
             </motion.form>
             <motion.div
-              className="flex flex-col gap-2 md:hidden"
+              className="flex flex-col gap-2 text-center md:hidden"
               initial={{ opacity: 0, y: 50 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 5.85 }}
