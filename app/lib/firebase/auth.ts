@@ -25,13 +25,9 @@ export async function signInUserWithCustomToken(customToken: string) {
     const { uid } = auth.currentUser;
     const idToken = await auth.currentUser?.getIdToken();
 
-    await setUserDocument(
-      uid,
-      {
-        lastLogin: new Date(),
-      },
-      { merge: true },
-    );
+    await setUserDocument(uid, {
+      lastLogin: new Date(),
+    });
 
     return idToken;
   } catch (error) {
@@ -51,13 +47,9 @@ export async function signInUserWithEmailAndPassword(
     const { uid } = auth.currentUser;
     const idToken = await auth.currentUser?.getIdToken();
 
-    await setUserDocument(
-      uid,
-      {
-        lastLogin: new Date(),
-      },
-      { merge: true },
-    );
+    await setUserDocument(uid, {
+      lastLogin: new Date(),
+    });
 
     return idToken;
   } catch (error) {
@@ -119,17 +111,14 @@ export async function signInWithGoogle() {
       return idToken;
     }
 
-    await setUserDocument(
-      uid,
-      {
-        lastLogin: serverTimestamp(),
-        signupMethods: arrayUnion('google'),
-        ...(email !== userSnapshot.data().email
-          ? { email: arrayUnion(email) }
-          : {}),
-      },
-      { merge: true },
-    );
+    await setUserDocument(uid, {
+      email,
+      lastLogin: serverTimestamp(),
+      signupMethods: arrayUnion('google'),
+      ...(email !== userSnapshot.data().email
+        ? { email: arrayUnion(email) }
+        : {}),
+    });
 
     return idToken;
   } catch (error) {
