@@ -92,8 +92,6 @@ const SetPassword = ({ userId, email }: SetPasswordProps) => {
 
       await loginUserWithIdToken(idToken || '');
 
-      setIsPending(false);
-
       router.push('/');
       router.refresh();
     } catch (error) {

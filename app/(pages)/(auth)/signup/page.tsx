@@ -68,8 +68,6 @@ const Signup = () => {
       const idToken = await getIdTokenFromEmailSignup(emailValue);
       await loginUserWithIdToken(idToken || '');
 
-      setIsPending(false);
-
       router.push('/');
       router.refresh();
     } catch (error: any) {

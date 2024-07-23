@@ -51,8 +51,6 @@ const Login = () => {
 
       await loginUserWithIdToken(idToken || '');
 
-      setIsPending(false);
-
       router.push('/');
       router.refresh();
     } catch (error: any) {
