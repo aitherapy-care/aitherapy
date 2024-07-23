@@ -1,25 +1,32 @@
+'use client';
+import { useLayoutEffect } from 'react';
+
 import Image from 'next/image';
 import Link from 'next/link';
 
 import { faXmark } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
+import useScreenSize from '@/app/hooks/useScreenSize';
 import aitherapyLogo from '@/public/aitherapy-logo.svg';
 
 const Drawer = () => {
+  const screenSize = useScreenSize();
+
+  const isLargeScreen = screenSize.width >= 768;
+
+  if (isLargeScreen) {
+    return null;
+  }
+
   return (
     <>
-      <div className="drawer-content"></div>
       <div className="drawer-side">
-        <ul className="menu flex min-h-full min-w-full flex-col justify-start gap-4 overflow-hidden bg-white px-4 pt-4 text-base text-base-content shadow-inner">
-          <li className="mb-8 flex list-none flex-row items-start justify-between">
-            <span className="inline-flex flex-1 flex-row items-center justify-start gap-2 p-0 sm:gap-4">
-              <Image
-                src={aitherapyLogo}
-                alt="aitherapy logo"
-                className="inline-block"
-              />
-              <span className="text-2xl font-bold sm:text-[2rem] sm:leading-[5.5rem]">
+        <ul className="menu flex min-h-full min-w-full flex-col justify-start gap-4 overflow-hidden bg-white p-4 text-base text-base-content shadow-inner sm:px-global-x-sm">
+          <li className="mb-8 flex list-none flex-row items-center justify-between p-0">
+            <span className="flex flex-1 items-center justify-start gap-2 p-0 sm:gap-4">
+              <Image src={aitherapyLogo} alt="aitherapy logo" />
+              <span className="p-0 text-2xl font-bold">
                 <span className="text-primary">ai</span>
                 <span>therapy</span>
               </span>
@@ -27,7 +34,7 @@ const Drawer = () => {
             <label
               htmlFor="sidebar"
               aria-label="close sidebar"
-              className="drawer-overlay p-0 pt-2"
+              className="drawer-overlay p-0"
             >
               <FontAwesomeIcon
                 className="swap-on text-2xl text-primary hover:cursor-pointer sm:text-3xl"

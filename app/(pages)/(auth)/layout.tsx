@@ -21,7 +21,7 @@ export default function AuthLayout({
           quality={100}
         />
       </div>
-      <div className="flex w-full max-h-full overflow-y-auto flex-1 items-start justify-center lg:items-center md:w-[55vw] xl:flex-grow-[2]">
+      <div className="flex max-h-full w-full flex-1 items-start justify-center overflow-y-auto md:w-[55vw] lg:items-center xl:flex-grow-[2]">
         <div className="flex flex-col gap-3 lg:gap-6">
           <Link className="flex items-center justify-start gap-4" href="/">
             <Image

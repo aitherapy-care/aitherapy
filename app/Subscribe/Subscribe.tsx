@@ -57,7 +57,7 @@ const Subscribe = ({ userEmail }: SubscribeProps) => {
               Get Mental Health Support
             </motion.span>
             <motion.p
-              className="text-center text-lg font-bold leading-10 md:text-[1.5rem] md:leading-[3.5rem] lg:text-3xl lg:mt-4"
+              className="text-center text-lg font-bold leading-10 md:text-[1.5rem] md:leading-[3.5rem] lg:mt-4 lg:text-3xl"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 5 }}
@@ -65,7 +65,7 @@ const Subscribe = ({ userEmail }: SubscribeProps) => {
               Anytime, Anywhere
             </motion.p>
           </div>
-          <div className="flex flex-col items-center lg:items-end justify-center gap-12 py-4 md:flex-row">
+          <div className="flex flex-col items-center justify-center gap-12 py-4 md:flex-row lg:items-end">
             <motion.form
               className="flex flex-col gap-4 rounded-3xl border-2 border-black bg-white px-4 py-6 lg:gap-8 lg:px-8 lg:py-12"
               action={stripeCheckoutDomain}
@@ -88,7 +88,7 @@ const Subscribe = ({ userEmail }: SubscribeProps) => {
                 </span>
               </div>
               <motion.button
-                className="btn rounded-2xl bg-black px-16 text-2xl py-3 h-full text-white hover:bg-slate-800 lg:text-3xl lg:h-full lg:py-4"
+                className="btn h-full rounded-2xl bg-black px-16 py-3 text-2xl text-white hover:bg-slate-800 lg:h-full lg:py-4 lg:text-3xl"
                 type="submit"
               >
                 Start Free Trial
@@ -108,7 +108,7 @@ const Subscribe = ({ userEmail }: SubscribeProps) => {
               <div className="absolute -top-1 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border-[1px] border-black bg-white px-4 text-lg font-bold lg:top-0 lg:text-2xl">
                 BEST VALUE
               </div>
-              <div className="min-w-full rounded-t-[18px] bg-primary pt-4 pb-2 text-center text-xl font-bold text-white lg:pt-8 lg:pb-4 lg:text-4xl">
+              <div className="min-w-full rounded-t-[18px] bg-primary pb-2 pt-4 text-center text-xl font-bold text-white lg:pb-4 lg:pt-8 lg:text-4xl">
                 SAVE 45%
               </div>
               <div className="flex flex-col gap-4 px-4 py-6 lg:gap-8 lg:px-8 lg:py-12">
@@ -127,7 +127,7 @@ const Subscribe = ({ userEmail }: SubscribeProps) => {
                   </span>
                 </div>
                 <motion.button
-                  className="btn btn-primary rounded-2xl px-16 text-2xl py-3 h-full text-white lg:text-3xl lg:h-full lg:py-4"
+                  className="btn btn-primary h-full rounded-2xl px-16 py-3 text-2xl text-white lg:h-full lg:py-4 lg:text-3xl"
                   type="submit"
                 >
                   Start Free Trial

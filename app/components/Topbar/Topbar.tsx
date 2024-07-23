@@ -12,7 +12,7 @@ type TopbarProps = {
 const Topbar = ({ boxShadow }: TopbarProps) => {
   return (
     <header
-      className="drawer drawer-end fixed top-0 z-10 flex w-screen items-center justify-between bg-white p-4 sm:px-global-x-sm lg:px-global-x-lg 2xl:px-global-x-xl"
+      className="max-w-screen drawer drawer-end fixed top-0 z-10 flex w-screen items-center justify-between bg-white p-4 sm:px-global-x-sm lg:px-global-x-lg 2xl:px-global-x-xl"
       style={{ boxShadow }}
     >
       <Link
@@ -20,7 +20,7 @@ const Topbar = ({ boxShadow }: TopbarProps) => {
         href="/"
       >
         <Image src={logo} alt="aitherapy logo" />
-        <span className="text-2xl font-bold sm:leading-10 md:text-[2rem] md:leading-[5.5rem]">
+        <span className="text-2xl font-bold md:text-[2rem] md:leading-[5.5rem]">
           <span className="text-primary">ai</span>
           <span>therapy</span>
         </span>
