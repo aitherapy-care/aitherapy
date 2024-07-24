@@ -21,7 +21,12 @@ const getCustomerId = async (customerEmail: string) => {
 // base checkout parameters - same for all customers
 const baseCheckoutParams: Partial<CheckoutSessionCreateParams> = {
   mode: 'subscription',
-  allow_promotion_codes: true,
+  // allow_promotion_codes: true,
+  discounts: [
+    {
+      promotion_code: process.env.STRIPE_COUPON_EARLYBIRD,
+    },
+  ],
   subscription_data: {
     trial_period_days: trialPeriodDays,
   },

@@ -45,9 +45,9 @@ const Subscribe = ({ userEmail }: SubscribeProps) => {
     <>
       <WelcomeAnimation />
       <main className="relative h-screen min-h-full w-screen overflow-auto">
-        <motion.div className="flex min-h-full w-screen flex-col items-center justify-start gap-2 py-8 md:py-12 lg:gap-8 lg:py-4 xl:justify-center">
+        <motion.div className="flex min-h-full w-screen flex-col items-center justify-start gap-2 py-8 md:py-12 lg:gap-4 xl:justify-center">
           <Header />
-          <div>
+          <article>
             <motion.span
               className="text-center text-2xl font-bold sm:leading-10 md:text-[2rem] md:leading-[4.5rem] lg:text-4xl"
               initial={{ opacity: 0, y: -20 }}
@@ -60,19 +60,27 @@ const Subscribe = ({ userEmail }: SubscribeProps) => {
               className="text-center text-lg font-bold leading-10 md:text-[1.5rem] md:leading-[3.5rem] lg:mt-4 lg:text-3xl"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 5 }}
+              transition={{ duration: 0.5, delay: 4.8 }}
             >
               Anytime, Anywhere
             </motion.p>
-          </div>
-          <div className="flex flex-col items-center justify-center gap-12 py-4 md:flex-row lg:items-end">
+            <motion.p
+              className="text-center text-lg leading-10 md:text-[1.5rem] md:leading-[3.5rem] lg:mt-4 lg:text-3xl"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 5.1 }}
+            >
+              Get 90% Discount for a Limited Time!
+            </motion.p>
+          </article>
+          <article className="flex flex-col items-center justify-center gap-12 py-4 md:flex-row lg:items-end">
             <motion.form
-              className="flex flex-col gap-4 rounded-3xl border-2 border-black bg-white px-4 py-6 lg:gap-8 lg:px-8 lg:py-12"
+              className="flex flex-col gap-4 rounded-3xl border-2 border-black bg-white px-4 py-6 lg:gap-8 lg:px-8 lg:py-8"
               action={stripeCheckoutDomain}
               method="POST"
               initial={{ opacity: 0, y: 50 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 5.25 }}
+              transition={{ duration: 0.5, delay: 5.4 }}
             >
               <input type="hidden" name="email" value={userEmail} />
               <input type="hidden" name="plan" value="monthly" />
@@ -81,10 +89,10 @@ const Subscribe = ({ userEmail }: SubscribeProps) => {
                   Monthly
                 </span>
                 <span className="text-center text-lg line-through lg:text-2xl">
-                  $39/month
+                  $27/month
                 </span>
                 <span className="text-center text-2xl font-bold lg:text-5xl">
-                  $27/month
+                  $2.7/month
                 </span>
               </div>
               <motion.button
@@ -101,7 +109,7 @@ const Subscribe = ({ userEmail }: SubscribeProps) => {
               method="POST"
               initial={{ opacity: 0, y: 50 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 5.55 }}
+              transition={{ duration: 0.5, delay: 5.7 }}
             >
               <input type="hidden" name="email" value={userEmail} />
               <input type="hidden" name="plan" value="annual" />
@@ -111,7 +119,7 @@ const Subscribe = ({ userEmail }: SubscribeProps) => {
               <div className="min-w-full rounded-t-[18px] bg-primary pb-2 pt-4 text-center text-xl font-bold text-white lg:pb-4 lg:pt-8 lg:text-4xl">
                 SAVE 45%
               </div>
-              <div className="flex flex-col gap-4 px-4 py-6 lg:gap-8 lg:px-8 lg:py-12">
+              <div className="flex flex-col gap-4 px-4 py-6 lg:gap-8 lg:px-8 lg:py-8">
                 <div className="flex flex-col gap-2 lg:gap-4">
                   <span className="base:text-xl text-center text-xl font-bold lg:text-4xl">
                     Annual
@@ -120,10 +128,10 @@ const Subscribe = ({ userEmail }: SubscribeProps) => {
                     $27/month
                   </span>
                   <span className="text-center text-2xl font-bold lg:text-5xl">
-                    $15/mo
+                    $1.5/mo
                   </span>
                   <span className="text-center text-base lg:text-xl">
-                    ($180 billed annually)
+                    ($18 billed annually)
                   </span>
                 </div>
                 <motion.button
@@ -139,7 +147,7 @@ const Subscribe = ({ userEmail }: SubscribeProps) => {
               className="flex flex-col gap-2 text-center md:hidden"
               initial={{ opacity: 0, y: 50 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 5.85 }}
+              transition={{ duration: 0.5, delay: 6 }}
             >
               <span className="text-center font-semibold">
                 Money-Back Guarantee:
@@ -149,7 +157,7 @@ const Subscribe = ({ userEmail }: SubscribeProps) => {
                 during your subscription.
               </span>
             </motion.div>
-          </div>
+          </article>
         </motion.div>
       </main>
     </>
