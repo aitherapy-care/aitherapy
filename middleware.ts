@@ -17,40 +17,77 @@ const commonOptions = {
   serviceAccount: serverConfig.serviceAccount,
 };
 
+const setCSPHeadersToResponse = (response: NextResponse) => {
+  const nonce = Buffer.from(crypto.randomUUID()).toString('base64');
+
+  const cspHeader = `
+    default-src 'self' aitherapy.care *.aitherapy.care;
+    script-src 'self' 'nonce-${nonce}' 'strict-dynamic';
+    style-src 'self' 'nonce-${nonce}';
+    img-src *;
+    object-src 'none';
+    base-uri 'self';
+    form-action 'self';
+    frame-ancestors 'none';
+    upgrade-insecure-requests;
+`;
+  // Replace newline characters and spaces
+  const contentSecurityPolicyHeaderValue = cspHeader
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+
+  const responseHeaders = new Headers(response.headers);
+
+  responseHeaders.set('x-nonce', nonce);
+  responseHeaders.set(
+    'Content-Security-Policy',
+    contentSecurityPolicyHeaderValue,
+  );
+
+  const newResponse = NextResponse.next({
+    request: {
+      headers: responseHeaders,
+    },
+  });
+
+  return newResponse;
+};
+
 export async function middleware(request: NextRequest) {
   return authMiddleware(request, {
     loginPath: '/api/login',
     logoutPath: '/api/logout',
     ...commonOptions,
     handleValidToken: async (_tokens, headers) => {
+      let response = NextResponse.next();
+
       if (PUBLIC_PATHS.includes(request.nextUrl.pathname)) {
-        return redirectToHome(request);
+        response = redirectToHome(request);
       }
 
-      return NextResponse.next({
-        request: {
-          headers,
-        },
-      });
+      return setCSPHeadersToResponse(response);
     },
     handleInvalidToken: async reason => {
       console.info('Missing or malformed credentials', { reason });
+      let response = NextResponse.next();
       if (PUBLIC_PATHS.includes(request.nextUrl.pathname)) {
-        return redirectToLogin(request, {
+        response = redirectToLogin(request, {
           path: '/login',
           publicPaths: PUBLIC_PATHS,
         });
       }
 
-      return NextResponse.next();
+      return setCSPHeadersToResponse(response);
     },
     handleError: async error => {
       console.error('Unhandled authentication error', { error });
 
-      return redirectToLogin(request, {
-        path: '/login',
-        publicPaths: PUBLIC_PATHS,
-      });
+      return setCSPHeadersToResponse(
+        redirectToLogin(request, {
+          path: '/login',
+          publicPaths: PUBLIC_PATHS,
+        }),
+      );
     },
   });
 }
