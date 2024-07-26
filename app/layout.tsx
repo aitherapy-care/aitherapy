@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Poppins } from 'next/font/google';
 import Head from 'next/head';
+import { headers } from 'next/headers';
 import Script from 'next/script';
 
 import { config } from '@fortawesome/fontawesome-svg-core';
@@ -64,6 +65,8 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const nonce = headers().get('x-nonce') || '';
+
   return (
     <html lang="en" data-theme="aitherapy">
       <Head>
@@ -98,8 +101,11 @@ export default function RootLayout({
           content="Transform your mental health journey with AI-powered therapy for free! Access help anytime, anywhere with no long wait times or high costs. Limited time offer!"
         />
       </Head>
-      <Script src="https://www.googletagmanager.com/gtag/js?id=G-K77S6ZNEBK" />
-      <Script id="google-analytics">
+      <Script
+        src="https://www.googletagmanager.com/gtag/js?id=G-K77S6ZNEBK"
+        nonce={nonce}
+      />
+      <Script id="google-analytics" nonce={nonce}>
         {`
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}

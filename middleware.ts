@@ -21,36 +21,23 @@ const setCSPHeadersToResponse = (response: NextResponse) => {
   const nonce = Buffer.from(crypto.randomUUID()).toString('base64');
 
   const cspHeader = `
-    default-src 'self' aitherapy.care *.aitherapy.care;
-    script-src 'self' 'nonce-${nonce}' 'strict-dynamic';
-    style-src 'self' 'nonce-${nonce}';
-    img-src *;
-    object-src 'none';
-    base-uri 'self';
-    form-action 'self';
     frame-ancestors 'none';
-    upgrade-insecure-requests;
+    script-src 'self' 'nonce-${nonce}' 'unsafe-eval' 'strict-dynamic';
 `;
   // Replace newline characters and spaces
   const contentSecurityPolicyHeaderValue = cspHeader
     .replace(/\s{2,}/g, ' ')
     .trim();
 
-  const responseHeaders = new Headers(response.headers);
+  const newResponse = response.clone();
 
-  responseHeaders.set('x-nonce', nonce);
-  responseHeaders.set(
+  newResponse.headers.set('x-nonce', nonce);
+  newResponse.headers.set(
     'Content-Security-Policy',
     contentSecurityPolicyHeaderValue,
   );
 
-  const newResponse = NextResponse.next({
-    request: {
-      headers: responseHeaders,
-    },
-  });
-
-  return newResponse;
+  return newResponse as NextResponse;
 };
 
 export async function middleware(request: NextRequest) {
@@ -58,7 +45,7 @@ export async function middleware(request: NextRequest) {
     loginPath: '/api/login',
     logoutPath: '/api/logout',
     ...commonOptions,
-    handleValidToken: async (_tokens, headers) => {
+    handleValidToken: async () => {
       let response = NextResponse.next();
 
       if (PUBLIC_PATHS.includes(request.nextUrl.pathname)) {
