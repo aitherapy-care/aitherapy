@@ -14,14 +14,9 @@ mailchimp.setConfig({
 const removeUserFromPremiumUserEmailAudience = (email: string) => {
   const subscriberHash = md5(email.toLowerCase());
 
-  return mailchimp.lists.setListMember(
+  return mailchimp.lists.deleteListMember(
     mailchimpPremiumAudienceId,
     subscriberHash,
-    {
-      email_address: email,
-      status_if_new: 'unsubscribed',
-      status: 'unsubscribed',
-    },
   );
 };
 
