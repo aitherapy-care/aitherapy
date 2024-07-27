@@ -110,6 +110,8 @@ export async function signInWithGoogle() {
         signupMethods: ['google'],
       });
 
+      setUserToFreeUserEmailAudience(email);
+
       return idToken;
     }
 
@@ -121,8 +123,6 @@ export async function signInWithGoogle() {
         ? { email: arrayUnion(email) }
         : {}),
     });
-
-    setUserToFreeUserEmailAudience(email);
 
     return idToken;
   } catch (error) {
