@@ -1,10 +1,14 @@
 import { NextRequest } from 'next/server';
 
-import { CheckoutSessionCreateParams, Plan, PlanDetails } from '@lib/stripe';
+import type {
+  CheckoutSessionCreateParams,
+  Plan,
+  PlanDetails,
+} from '@lib/stripe';
 import AitStripe, { trialPeriodDays } from '@lib/stripe';
 import { getPriceId } from '@lib/utils';
 
-import { returnUrl, successUrl } from './config';
+import { currentPromotionCode, returnUrl, successUrl } from './config';
 
 const getCustomerId = async (customerEmail: string) => {
   // Check if user exists in Stripe by email.
@@ -18,15 +22,26 @@ const getCustomerId = async (customerEmail: string) => {
   return customerId;
 };
 
+const hasCustomerUsedPromotionCode = async (
+  customerId: string,
+  promotionCode: string,
+) => {
+  if (!customerId) return false;
+
+  const subscriptionsOfCustomer = await AitStripe.subscriptions.list({
+    customer: customerId,
+    status: 'all',
+    limit: 100,
+  });
+
+  return subscriptionsOfCustomer.data.some(subscription => {
+    return promotionCode === subscription.discount?.promotion_code;
+  });
+};
+
 // base checkout parameters - same for all customers
 const baseCheckoutParams: Partial<CheckoutSessionCreateParams> = {
   mode: 'subscription',
-  // allow_promotion_codes: true,
-  discounts: [
-    {
-      promotion_code: process.env.STRIPE_COUPON_EARLYBIRD,
-    },
-  ],
   subscription_data: {
     trial_period_days: trialPeriodDays,
   },
@@ -39,6 +54,7 @@ const baseCheckoutParams: Partial<CheckoutSessionCreateParams> = {
 type PersonalizedCheckoutSessionInfo = {
   customerId: string;
   customerEmail: string;
+  hasUsedPromotionCode: boolean;
   plan: Plan;
   priceId: string;
 };
@@ -48,6 +64,7 @@ const generatePersonalizedCheckoutParams = ({
   plan,
   priceId,
   customerId,
+  hasUsedPromotionCode,
 }: PersonalizedCheckoutSessionInfo): CheckoutSessionCreateParams => ({
   ...baseCheckoutParams,
   line_items: [
@@ -56,8 +73,20 @@ const generatePersonalizedCheckoutParams = ({
       quantity: 1,
     },
   ],
+  ...(hasUsedPromotionCode
+    ? { allow_promotion_codes: true }
+    : {
+        discounts: [
+          {
+            promotion_code: currentPromotionCode,
+          },
+        ],
+      }),
   metadata: {
     plan,
+    ...(hasUsedPromotionCode
+      ? { usedPromotionCode: currentPromotionCode }
+      : {}),
   },
   ...(customerId
     ? { customer: customerId }
@@ -83,11 +112,16 @@ export const getCheckoutSessionCreateParamsFromRequest = async (
 
   const priceId = getPriceId(plan);
   const customerId = await getCustomerId(customerEmail);
+  const hasUsedPromotionCode = await hasCustomerUsedPromotionCode(
+    customerId,
+    currentPromotionCode,
+  );
 
   return generatePersonalizedCheckoutParams({
     priceId,
     customerId,
     customerEmail,
     plan,
+    hasUsedPromotionCode,
   });
 };

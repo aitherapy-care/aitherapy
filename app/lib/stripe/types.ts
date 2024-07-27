@@ -9,6 +9,7 @@ export type PlanDetails = {
 
 type CheckoutSessionMetadata = Stripe.Metadata & {
   plan?: Plan;
+  usedPromotionCode?: string;
 };
 
 export type CheckoutSessionCreateParams = Omit<

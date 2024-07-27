@@ -21,6 +21,8 @@ export async function POST(req: NextRequest) {
   try {
     const checkoutParams = await getCheckoutSessionCreateParamsFromRequest(req);
 
+    console.log('checkoutParams', checkoutParams);
+
     const checkoutSession =
       await AitStripe.checkout.sessions.create(checkoutParams);
 
