@@ -11,8 +11,6 @@ import {
 } from 'firebase/auth';
 import { arrayUnion, serverTimestamp } from 'firebase/firestore';
 
-import { setUserToFreeUserEmailAudience } from '@lib/mailchimp';
-
 import { firebaseApp } from './firebase';
 import { getUserDocumentByUserId, setUserDocument } from './firestore';
 
@@ -109,8 +107,6 @@ export async function signInWithGoogle() {
         lastLogin: serverTimestamp(),
         signupMethods: ['google'],
       });
-
-      setUserToFreeUserEmailAudience(email);
 
       return idToken;
     }

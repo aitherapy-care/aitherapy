@@ -1,1 +1,0 @@
-export { setUserToFreeUserEmailAudience } from './mailchimp';
