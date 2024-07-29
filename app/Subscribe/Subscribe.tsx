@@ -70,7 +70,7 @@ const Subscribe = ({ userEmail }: SubscribeProps) => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 5.1 }}
             >
-              Get 90% Discount for a Limited Time!
+              Get 90% Discount! Ends August 5th!
             </motion.p>
           </article>
           <article className="flex flex-col items-center justify-center gap-12 py-4 md:flex-row lg:items-end">
