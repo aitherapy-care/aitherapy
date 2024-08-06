@@ -1,7 +1,6 @@
 'use client';
 import useShadowOnScroll from '@hooks/useShadowOnScroll';
 
-import Banner from '@components/Banner';
 import Footer from '@components/Footer';
 import Topbar from '@components/Topbar';
 
@@ -24,7 +23,6 @@ const LandingPage = () => {
         <FAQ />
         <Footer />
       </div>
-      <Banner />
     </>
   );
 };

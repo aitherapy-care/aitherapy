@@ -5,6 +5,14 @@ import { motion } from 'framer-motion';
 
 import WelcomeAnimation from '@components/WelcomeAnimation';
 
+import {
+  monthlyDiscountedPrice,
+  monthlyLegacyPrice,
+  percentageDiscount,
+  yearlyDiscountedPrice,
+  yearlyTotalPrice,
+} from './config';
+
 import logo from '@/public/aitherapy-logo.svg';
 
 const Header = () => (
@@ -64,14 +72,6 @@ const Subscribe = ({ userEmail }: SubscribeProps) => {
             >
               Anytime, Anywhere
             </motion.p>
-            <motion.p
-              className="text-center text-lg leading-10 md:text-[1.5rem] md:leading-[3.5rem] lg:mt-4 lg:text-3xl"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 5.1 }}
-            >
-              Get 90% Discount! Ends August 5th!
-            </motion.p>
           </article>
           <article className="flex flex-col items-center justify-center gap-12 py-4 md:flex-row lg:items-end">
             <motion.form
@@ -80,7 +80,7 @@ const Subscribe = ({ userEmail }: SubscribeProps) => {
               method="POST"
               initial={{ opacity: 0, y: 50 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 5.4 }}
+              transition={{ duration: 0.5, delay: 5.1 }}
             >
               <input type="hidden" name="email" value={userEmail} />
               <input type="hidden" name="plan" value="monthly" />
@@ -89,10 +89,10 @@ const Subscribe = ({ userEmail }: SubscribeProps) => {
                   Monthly
                 </span>
                 <span className="text-center text-lg line-through lg:text-2xl">
-                  $27/month
+                  ${monthlyLegacyPrice}/month
                 </span>
                 <span className="text-center text-2xl font-bold lg:text-5xl">
-                  $2.7/month
+                  ${monthlyDiscountedPrice}/month
                 </span>
               </div>
               <motion.button
@@ -109,7 +109,7 @@ const Subscribe = ({ userEmail }: SubscribeProps) => {
               method="POST"
               initial={{ opacity: 0, y: 50 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 5.7 }}
+              transition={{ duration: 0.5, delay: 5.4 }}
             >
               <input type="hidden" name="email" value={userEmail} />
               <input type="hidden" name="plan" value="annual" />
@@ -117,7 +117,7 @@ const Subscribe = ({ userEmail }: SubscribeProps) => {
                 BEST VALUE
               </div>
               <div className="min-w-full rounded-t-[18px] bg-primary pb-2 pt-4 text-center text-xl font-bold text-white lg:pb-4 lg:pt-8 lg:text-4xl">
-                SAVE 45%
+                SAVE {percentageDiscount}%
               </div>
               <div className="flex flex-col gap-4 px-4 py-6 lg:gap-8 lg:px-8 lg:py-8">
                 <div className="flex flex-col gap-2 lg:gap-4">
@@ -125,13 +125,13 @@ const Subscribe = ({ userEmail }: SubscribeProps) => {
                     Annual
                   </span>
                   <span className="text-center text-lg line-through lg:text-2xl">
-                    $27/month
+                    ${monthlyDiscountedPrice}/month
                   </span>
                   <span className="text-center text-2xl font-bold lg:text-5xl">
-                    $1.5/mo
+                    ${yearlyDiscountedPrice}/mo
                   </span>
                   <span className="text-center text-base lg:text-xl">
-                    ($18 billed annually)
+                    (${yearlyTotalPrice} billed annually)
                   </span>
                 </div>
                 <motion.button
