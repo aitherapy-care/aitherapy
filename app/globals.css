@@ -2,6 +2,13 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --primary: #3664FD;
+  --primary-light: #E6EFFF;
+  --secondary: #22C58B;
+  --aitherapy-chat-bg: #E6EBFF;
+}
+
 html,
 body {
   overflow-x: hidden !important;

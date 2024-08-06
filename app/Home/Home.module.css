@@ -1,0 +1,4 @@
+.customScrollbar {
+  scrollbar-color: var(--primary) var(--aitherapy-chat-bg);
+  scrollbar-width: thin;
+}
