@@ -6,8 +6,7 @@ import { motion } from 'framer-motion';
 import WelcomeAnimation from '@components/WelcomeAnimation';
 
 import {
-  monthlyDiscountedPrice,
-  monthlyLegacyPrice,
+  monthlyPrice,
   percentageDiscount,
   yearlyDiscountedPrice,
   yearlyTotalPrice,
@@ -88,11 +87,8 @@ const Subscribe = ({ userEmail }: SubscribeProps) => {
                 <span className="text-center text-xl font-bold lg:text-4xl">
                   Monthly
                 </span>
-                <span className="text-center text-lg line-through lg:text-2xl">
-                  ${monthlyLegacyPrice}/month
-                </span>
                 <span className="text-center text-2xl font-bold lg:text-5xl">
-                  ${monthlyDiscountedPrice}/month
+                  ${monthlyPrice}/month
                 </span>
               </div>
               <motion.button
@@ -125,7 +121,7 @@ const Subscribe = ({ userEmail }: SubscribeProps) => {
                     Annual
                   </span>
                   <span className="text-center text-lg line-through lg:text-2xl">
-                    ${monthlyDiscountedPrice}/month
+                    ${monthlyPrice}/month
                   </span>
                   <span className="text-center text-2xl font-bold lg:text-5xl">
                     ${yearlyDiscountedPrice}/mo
