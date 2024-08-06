@@ -9,7 +9,9 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { signoutUser } from '@utils';
 
 import WelcomeAnimation from '@components/WelcomeAnimation';
+import styles from './Home.module.css';
 
+import Chat from '../components/Chat';
 import logo from '@/public/aitherapy-logo.svg';
 
 type HomeProps = {
@@ -45,9 +47,9 @@ const Home = ({ user }: HomeProps) => {
   };
 
   return (
-    <main className="h-screen w-screen overflow-hidden bg-light-base">
-      <header className="drawer drawer-end fixed top-0 z-10 w-screen bg-white px-4 shadow-sm md:px-16">
-        <div className="flex flex-1 items-center justify-between py-6">
+    <main className="flex h-screen w-screen flex-col items-center justify-center gap-2 overflow-hidden bg-light-base pb-12">
+      <header className="grow-1 drawer drawer-end fixed top-0 z-10 w-screen bg-white px-4 shadow-sm md:px-16">
+        <div className="flex items-center justify-between py-6">
           <div className="flex items-center gap-2">
             <Image src={logo} width={24} height={24} alt="aitherapy logo" />
             <span className="text-sm font-bold md:text-xl">
@@ -137,11 +139,54 @@ const Home = ({ user }: HomeProps) => {
         </div>
       </header>
       <WelcomeAnimation removeBackground />
-      <iframe
-        src="https://interfaces.zapier.com/embed/chatbot/clt0gjjo0001713fn6tjm5og1"
-        allow="clipboard-write *"
-        className="mt-[10vh] h-svh w-screen lg:mt-[60vh]"
-      ></iframe>
+      <section className={`${styles.customScrollbar} mt-24 flex h-[75vh] p-6 flex-col gap-y-5 overflow-y-scroll overflow-x-hidden`}>
+        <Chat message="hi" sender="User" />
+        <Chat
+          message="hHello! It is nice to connect with you. Is there anything on your mind that you would like to talk about today?i"
+          sender="aitherapy"
+        />
+        <Chat message="lorem ipsum dolor sit amet" sender="User" />
+        <Chat
+          message="Hello! It is nice to connect with you. Is there anything on your mind that you would like to talk about today?"
+          sender="aitherapy"
+        />
+        <Chat message="hi" sender="User" />
+        <Chat
+          message="Hello! It is nice to connect with you. Is there anything on your mind that you would like to talk about today?"
+          sender="aitherapy"
+        />
+        <Chat message="hi" sender="User" />
+        <Chat
+          message="hHello! It is nice to connect with you. Is there anything on your mind that you would like to talk about today?i"
+          sender="aitherapy"
+        />
+        <Chat message="lorem ipsum dolor sit amet" sender="User" />
+        <Chat
+          message="Hello! It is nice to connect with you. Is there anything on your mind that you would like to talk about today?"
+          sender="aitherapy"
+        />
+        <Chat message="hi" sender="User" />
+        <Chat
+          message="Hello! It is nice to connect with you. Is there anything on your mind that you would like to talk about today?"
+          sender="aitherapy"
+        />
+        <Chat message="hi" sender="User" />
+        <Chat
+          message="hHello! It is nice to connect with you. Is there anything on your mind that you would like to talk about today?i"
+          sender="aitherapy"
+        />
+        <Chat message="lorem ipsum dolor sit amet" sender="User" />
+        <Chat
+          message="Hello! It is nice to connect with you. Is there anything on your mind that you would like to talk about today?"
+          sender="aitherapy"
+        />
+        <Chat message="hi" sender="User" />
+        <Chat
+          message="Hello! It is nice to connect with you. Is there anything on your mind that you would like to talk about today?"
+          sender="aitherapy"
+        />
+      </section>
+      <section className="w-full grow-[2] bg-blue-500"></section>
     </main>
   );
 };

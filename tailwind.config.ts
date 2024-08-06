@@ -16,7 +16,7 @@ const config: Config = {
         primary: '#3664FD',
         'primary-light': '#E6EFFF',
         secondary: '#22C58B',
-        'chat-border': '#A3C6FF',
+        'aitherapy-chat-bg': '#E6EBFF',
         'light-base': '#F4F6FC',
         'input-bg': '#4F80FB08',
         'infobox-bg': '#547BFD1A',
