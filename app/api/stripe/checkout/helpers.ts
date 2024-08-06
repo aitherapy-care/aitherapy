@@ -73,15 +73,7 @@ const generatePersonalizedCheckoutParams = ({
       quantity: 1,
     },
   ],
-  ...(hasUsedPromotionCode
-    ? { allow_promotion_codes: true }
-    : {
-        discounts: [
-          {
-            promotion_code: currentPromotionCode,
-          },
-        ],
-      }),
+  allow_promotion_codes: true,
   metadata: {
     plan,
     ...(hasUsedPromotionCode

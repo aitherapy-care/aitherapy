@@ -9,7 +9,6 @@ const setCustomUserClaimsFromAdmin = async (
   claims: Partial<CustomUserClaims>,
   merge: boolean = true,
 ) => {
-  console.log('setting custom user claims in firebase admin');
   try {
     await initAdmin();
     const adminAuth = getAuth();
@@ -19,16 +18,13 @@ const setCustomUserClaimsFromAdmin = async (
     }
 
     const user = await adminAuth.getUser(userId);
-    console.log('user retrieved from firebase admin auth', user);
 
     await adminAuth.setCustomUserClaims(userId, {
       ...user.customClaims,
       ...claims,
     });
 
-    console.log('custom user claims successfully set');
   } catch (error) {
-    console.log('error setting custom user claims', error);
     throw error;
   }
 };
