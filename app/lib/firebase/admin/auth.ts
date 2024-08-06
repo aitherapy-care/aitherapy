@@ -23,7 +23,6 @@ const setCustomUserClaimsFromAdmin = async (
       ...user.customClaims,
       ...claims,
     });
-
   } catch (error) {
     throw error;
   }

@@ -72,7 +72,7 @@ const Subscribe = ({ userEmail }: SubscribeProps) => {
               Anytime, Anywhere
             </motion.p>
           </article>
-          <article className="flex flex-col items-center justify-center gap-12 py-4 md:flex-row lg:items-end">
+          <article className="mt-4 flex flex-col items-center justify-center gap-12 py-4 md:flex-row lg:items-end">
             <motion.form
               className="flex flex-col gap-4 rounded-3xl border-2 border-black bg-white px-4 py-6 lg:gap-8 lg:px-8 lg:py-8"
               action={stripeCheckoutDomain}
