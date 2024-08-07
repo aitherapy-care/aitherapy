@@ -1,14 +1,15 @@
-type ChatProps = {
+import { PropsWithChildren } from 'react';
+
+type ChatProps = PropsWithChildren & {
   sender: 'User' | 'aitherapy';
-  message: string;
 };
 
-export default function Chat({ sender, message }: ChatProps) {
+export default function Chat({ sender, children }: ChatProps) {
   return (
     <section
-      className={`${sender === 'User' ? 'bg-white self-end' : 'bg-primary-light self-start'} rounded-lg px-4 py-3 w-fit max-w-[90%]`}
+      className={`${sender === 'User' ? 'self-end bg-white' : 'self-start bg-primary-light'} w-fit max-w-[90%] rounded-lg px-4 py-3`}
     >
-      <p className="break-words text-base">{message}</p>
+      <p className="break-words text-base">{children}</p>
     </section>
   );
 }

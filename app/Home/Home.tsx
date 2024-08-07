@@ -9,9 +9,9 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { signoutUser } from '@utils';
 
 import WelcomeAnimation from '@components/WelcomeAnimation';
-import styles from './Home.module.css';
 
 import Chat from '../components/Chat';
+import styles from './Home.module.css';
 import logo from '@/public/aitherapy-logo.svg';
 
 type HomeProps = {
@@ -139,52 +139,13 @@ const Home = ({ user }: HomeProps) => {
         </div>
       </header>
       <WelcomeAnimation removeBackground />
-      <section className={`${styles.customScrollbar} mt-24 flex h-[75vh] p-6 flex-col gap-y-5 overflow-y-scroll overflow-x-hidden`}>
-        <Chat message="hi" sender="User" />
-        <Chat
-          message="hHello! It is nice to connect with you. Is there anything on your mind that you would like to talk about today?i"
-          sender="aitherapy"
-        />
-        <Chat message="lorem ipsum dolor sit amet" sender="User" />
-        <Chat
-          message="Hello! It is nice to connect with you. Is there anything on your mind that you would like to talk about today?"
-          sender="aitherapy"
-        />
-        <Chat message="hi" sender="User" />
-        <Chat
-          message="Hello! It is nice to connect with you. Is there anything on your mind that you would like to talk about today?"
-          sender="aitherapy"
-        />
-        <Chat message="hi" sender="User" />
-        <Chat
-          message="hHello! It is nice to connect with you. Is there anything on your mind that you would like to talk about today?i"
-          sender="aitherapy"
-        />
-        <Chat message="lorem ipsum dolor sit amet" sender="User" />
-        <Chat
-          message="Hello! It is nice to connect with you. Is there anything on your mind that you would like to talk about today?"
-          sender="aitherapy"
-        />
-        <Chat message="hi" sender="User" />
-        <Chat
-          message="Hello! It is nice to connect with you. Is there anything on your mind that you would like to talk about today?"
-          sender="aitherapy"
-        />
-        <Chat message="hi" sender="User" />
-        <Chat
-          message="hHello! It is nice to connect with you. Is there anything on your mind that you would like to talk about today?i"
-          sender="aitherapy"
-        />
-        <Chat message="lorem ipsum dolor sit amet" sender="User" />
-        <Chat
-          message="Hello! It is nice to connect with you. Is there anything on your mind that you would like to talk about today?"
-          sender="aitherapy"
-        />
-        <Chat message="hi" sender="User" />
-        <Chat
-          message="Hello! It is nice to connect with you. Is there anything on your mind that you would like to talk about today?"
-          sender="aitherapy"
-        />
+      <section
+        className={`${styles.customScrollbar} mt-24 flex h-[75vh] flex-col justify-center gap-y-5 overflow-x-hidden overflow-y-auto px-8 py-4`}
+      >
+        <Chat sender="aitherapy">
+          Hello! It is nice to connect with you. Is there anything on your mind
+          that you would like to talk about today?
+        </Chat>
       </section>
       <section className="w-full grow-[2] bg-blue-500"></section>
     </main>

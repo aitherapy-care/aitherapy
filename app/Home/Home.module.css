@@ -1,4 +1,35 @@
-.customScrollbar {
-  scrollbar-color: var(--primary) var(--aitherapy-chat-bg);
-  scrollbar-width: thin;
+@supports (scrollbar-width: thin) {
+  .customScrollbar {
+    scrollbar-color: var(--primary) var(--aitherapy-chat-bg);
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scroll-snap-type: y mandatory;
+  }
+}
+
+@supports selector(::-webkit-scrollbar) {
+  .customScrollbar {
+    scroll-behavior: smooth;
+  }
+
+  .customScrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 12px;
+    color: red;
+  }
+
+  .customScrollbar::-webkit-scrollbar-track {
+    border-radius: 12px;
+    background: var(--aitherapy-chat-bg);
+  }
+
+  .customScrollbar::-webkit-scrollbar-thumb {
+    border-radius: 12px;
+    background: var(--primary);
+  }
+
+  .customScrollbar:hover {
+    --safari-fix: ;
+    --fix: ;
+  }
 }
