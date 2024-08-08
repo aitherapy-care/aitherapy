@@ -3,12 +3,9 @@ import { useEffect, useRef, useState } from 'react';
 
 import { useRouter, useSearchParams } from 'next/navigation';
 
-import TextInput, { TextInputHandle } from '@components/TextInput';
+import { confirmResetPassword, verifyResetPassword } from '@lib/firebase/auth';
 
-import {
-  confirmResetPassword,
-  verifyResetPassword,
-} from '@/app/lib/firebase/auth';
+import TextInput, { TextInputHandle } from '@components/TextInput';
 
 type PasswordResetState =
   | 'pendingEmail'

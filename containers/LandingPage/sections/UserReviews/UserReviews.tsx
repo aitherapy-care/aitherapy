@@ -8,7 +8,7 @@ import 'swiper/css/pagination';
 import 'swiper/css/navigation';
 import ReviewCard from './ReviewCard';
 import quotes from './reviews.json';
-import useScreenSize from '@/app/hooks/useScreenSize';
+import useScreenSize from '@/hooks/useScreenSize';
 import avatarOne from '@/public/avatar-1.png';
 import avatarTwo from '@/public/avatar-2.png';
 import avatarThree from '@/public/avatar-3.png';
