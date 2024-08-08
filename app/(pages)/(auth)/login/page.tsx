@@ -5,15 +5,14 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 
+import greenCheckmark from '@public/green-checkmark.svg';
 import { loginUserWithIdToken } from '@utils';
 
 import { signInUserWithEmailAndPassword } from '@lib/firebase/auth';
 
+import GoogleAuthButton from '@components/GoogleAuthButton';
 import Spinner from '@components/Spinner';
 import TextInput, { TextInputHandle } from '@components/TextInput';
-
-import GoogleAuthButton from '@/app/components/GoogleAuthButton';
-import greenCheckmark from '@/public/green-checkmark.svg';
 
 type LoginError = 'user-not-found' | 'wrong-password';
 

@@ -15,7 +15,9 @@ const Input = (props: InputProps) => {
   const messageAreaRef = useRef<HTMLTextAreaElement>(null);
 
   const addUserMessageToStore = useChatStore(state => state.addUserMessage);
-  const addPendingGptMessageToStore = useChatStore(state => state.addPendingGptMessage);
+  const addPendingGptMessageToStore = useChatStore(
+    state => state.addPendingGptMessage,
+  );
   const setGptMessageText = useChatStore(state => state.setGptMessageText);
 
   const handleInput = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
@@ -48,7 +50,7 @@ const Input = (props: InputProps) => {
     // Fix textarea size remaining the same after submit
     messageAreaRef.current.style.height = '64px';
     addPendingGptMessageToStore();
-    
+
     const gptResponse = await sendMessageToGPT(submitValue);
     setGptMessageText(gptResponse);
   };
@@ -66,14 +68,18 @@ const Input = (props: InputProps) => {
           onChange={handleInput}
           onKeyDown={handleKeydown}
           placeholder="Message aitherapy..."
-          className="textarea relative h-16 max-h-28 md:max-h-32 lg:max-h-48 w-full resize-none border-chat-border pr-16 lg:pr-20 text-sm lg:text-base !outline-0 focus:border-primary focus:outline-none focus:!outline-0"
+          className="border-chat-border textarea relative h-16 max-h-28 w-full resize-none pr-16 text-sm !outline-0 focus:border-primary focus:outline-none focus:!outline-0 md:max-h-32 lg:max-h-48 lg:pr-20 lg:text-base"
           {...props}
         ></textarea>
         <button
-          className="btn btn-circle btn-ghost absolute bottom-2 right-2 lg:right-6 pl-1 hover:bg-slate-100"
+          className="btn btn-circle btn-ghost absolute bottom-2 right-2 pl-1 hover:bg-slate-100 lg:right-6"
           type="submit"
         >
-          <Image src={sendIcon} className='w-[18px] h-[21px] md:w-6 md:h-[27px]' alt="Send your message to aitherapy" />
+          <Image
+            src={sendIcon}
+            className="h-[21px] w-[18px] md:h-[27px] md:w-6"
+            alt="Send your message to aitherapy"
+          />
         </button>
       </div>
     </form>

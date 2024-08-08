@@ -21,17 +21,18 @@
       }
     ],
     "paths": {
-      "*": ["./app/types/*.d.ts"],
       "@/*": ["./*"],
-      "@actions/*": ["./app/actions/*"],
-      "@aitherapy/types": ["./app/lib/types.ts"],
+      "@actions/*": ["./actions/*"],
+      "@aitherapy/types": ["./types/global.ts"],
       "@app/*": ["./app/*"],
-      "@components/*": ["./app/components/*"],
-      "@hooks/*": ["./app/hooks/*"],
-      "@lib/*": ["./app/lib/*"],
+      "@components/*": ["./components/*"],
+      "@containers/*": ["./containers/*"],
+      "@hooks/*": ["./hooks/*"],
+      "@lib/*": ["./lib/*"],
       "@pages/*": ["./app/(pages)/*"],
-      "@store": ["./app/store/index.ts"],
-      "@utils": ["./app/lib/utils.ts"]
+      "@public/*": ["./public/*"],
+      "@store": ["./store/index.ts"],
+      "@utils": ["./lib/utils.ts"]
     }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],

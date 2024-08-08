@@ -8,9 +8,9 @@ import { faBars, faXmark } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { signoutUser } from '@utils';
 
+import Chat from '@components/Chat';
 import WelcomeAnimation from '@components/WelcomeAnimation';
 
-import Chat from '../components/Chat';
 import styles from './Home.module.css';
 import logo from '@/public/aitherapy-logo.svg';
 
@@ -140,7 +140,7 @@ const Home = ({ user }: HomeProps) => {
       </header>
       <WelcomeAnimation removeBackground />
       <section
-        className={`${styles.customScrollbar} mt-24 flex h-[75vh] flex-col justify-center gap-y-5 overflow-x-hidden overflow-y-auto px-8 py-4`}
+        className={`${styles.customScrollbar} mt-24 flex h-[75vh] flex-col justify-center gap-y-5 overflow-y-auto overflow-x-hidden px-8 py-4`}
       >
         <Chat sender="aitherapy">
           Hello! It is nice to connect with you. Is there anything on your mind

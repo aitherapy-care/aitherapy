@@ -3,10 +3,10 @@
 @tailwind utilities;
 
 :root {
-  --primary: #3664FD;
-  --primary-light: #E6EFFF;
-  --secondary: #22C58B;
-  --aitherapy-chat-bg: #E6EBFF;
+  --primary: #3664fd;
+  --primary-light: #e6efff;
+  --secondary: #22c58b;
+  --aitherapy-chat-bg: #e6ebff;
 }
 
 html,

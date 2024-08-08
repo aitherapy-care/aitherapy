@@ -3,12 +3,12 @@ import { useRef, useState } from 'react';
 
 import { useSearchParams } from 'next/navigation';
 
-import TextInput, { TextInputHandle } from '@components/TextInput';
-
 import {
   fetchSignInMethods,
   sendPasswordResetEmailTo,
-} from '@/app/lib/firebase/auth';
+} from '@lib/firebase/auth';
+
+import TextInput, { TextInputHandle } from '@components/TextInput';
 
 type ResetEmailState = 'pendingEmail' | 'emailSent';
 

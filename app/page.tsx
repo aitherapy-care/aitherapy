@@ -2,13 +2,13 @@ import { cookies } from 'next/headers';
 import { getFirebaseAuth, getTokens } from 'next-firebase-auth-edge';
 import { UserRecord } from 'next-firebase-auth-edge/lib/auth/user-record';
 
-import { clientConfig, serverConfig } from '@lib/firebase';
+import Home from '@containers/Home';
+import LandingPage from '@containers/LandingPage';
+import SetPassword from '@containers/SetPassword';
+import Subscribe from '@containers/Subscribe';
 
-import Home from './Home';
-import LandingPage from './LandingPage';
-import { CustomUserClaims } from './lib/firebase/types';
-import SetPassword from './SetPassword';
-import Subscribe from './Subscribe';
+import { clientConfig, serverConfig } from '@lib/firebase';
+import { CustomUserClaims } from '@lib/firebase/types';
 
 const Root = async () => {
   const tokens = await getTokens(cookies(), {

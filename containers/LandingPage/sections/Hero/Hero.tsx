@@ -12,9 +12,9 @@ import {
   DATA_SECURE_HEADER_ID,
   TOPBAR_OFFSET,
 } from './Hero.config';
-import GoogleAuthButton from '@/app/components/GoogleAuthButton';
-import TextInput, { TextInputHandle } from '@/app/components/TextInput';
-import useScrollToElementWithOffset from '@/app/hooks/useScrollToElementWithOffset';
+import GoogleAuthButton from '@/components/GoogleAuthButton';
+import TextInput, { TextInputHandle } from '@/components/TextInput';
+import useScrollToElementWithOffset from '@/hooks/useScrollToElementWithOffset';
 import heroImage from '@/public/hero-image.svg';
 import secureIcon from '@/public/secure.svg';
 import verifiedIcon from '@/public/verified.svg';
