@@ -1,10 +1,10 @@
+'use client';
+
 import { useRef } from 'react';
 
 import Image from 'next/image';
 
 import useChatStore from '@store';
-
-import { sendMessageToGPT } from '@actions/gptActions';
 
 import sendIcon from '@/public/home/send-chat.svg';
 
@@ -18,7 +18,6 @@ const Input = (props: InputProps) => {
   const addPendingGptMessageToStore = useChatStore(
     state => state.addPendingGptMessage,
   );
-  const setGptMessageText = useChatStore(state => state.setGptMessageText);
 
   const handleInput = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
     event.currentTarget.style.height = '1px';
@@ -50,16 +49,13 @@ const Input = (props: InputProps) => {
     // Fix textarea size remaining the same after submit
     messageAreaRef.current.style.height = '64px';
     addPendingGptMessageToStore();
-
-    const gptResponse = await sendMessageToGPT(submitValue);
-    setGptMessageText(gptResponse);
   };
 
   return (
     <form
       ref={formRef}
       onSubmit={handleMessageSubmit}
-      className="w-[80vw] sm:w-[64vw]"
+      className="w-full"
     >
       <div className="relative h-full w-full">
         <textarea
