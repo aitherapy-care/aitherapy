@@ -25,13 +25,13 @@ const siteUrl =
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: 'AI Therapy with aitherapy | Affordable and Accessible AI Therapist',
+  title: 'Free AI Therapist | AI Therapy',
   description:
-    'Discover the benefits of AI therapy with aitherapy. Our AI-powered therapist offers affordable, accessible, and personalized mental health support. Try free AI therapy today.',
+    'Discover the benefits of AI Therapy with your free AI therapist. Talk with your AI therapist anytime, anywhere. Start Today for Free!',
   openGraph: {
-    title: 'AI Therapy with aitherapy | Affordable and Accessible AI Therapist',
+    title: 'Free AI Therapist | AI Therapy',
     description:
-      'Discover the benefits of AI therapy with aitherapy. Our AI-powered therapist offers affordable, accessible, and personalized mental health support. Try free AI therapy today.',
+      'Discover the benefits of AI Therapy with your free AI therapist. Talk with your AI therapist anytime, anywhere. Start Today for Free!',
     url: siteUrl,
     siteName: 'aitherapy',
     images: [
@@ -45,10 +45,10 @@ export const metadata: Metadata = {
     type: 'website',
   },
   twitter: {
-    title: 'AI Therapy with aitherapy | Affordable and Accessible AI Therapist',
+    title: 'Free AI Therapist | AI Therapy',
     card: 'summary_large_image',
     description:
-      'Discover the benefits of AI therapy with aitherapy. Our AI-powered therapist offers affordable, accessible, and personalized mental health support. Try free AI therapy today.',
+      'Discover the benefits of AI Therapy with your free AI therapist. Talk with your AI therapist anytime, anywhere. Start Today for Free!',
     creator: '@aitherapy',
     images: [
       {
