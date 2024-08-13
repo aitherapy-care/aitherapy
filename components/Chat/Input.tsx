@@ -15,9 +15,6 @@ const Input = (props: InputProps) => {
   const messageAreaRef = useRef<HTMLTextAreaElement>(null);
 
   const addUserMessageToStore = useChatStore(state => state.addUserMessage);
-  const addPendingGptMessageToStore = useChatStore(
-    state => state.addPendingGptMessage,
-  );
 
   const handleInput = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
     event.currentTarget.style.height = '1px';
@@ -48,7 +45,6 @@ const Input = (props: InputProps) => {
     messageAreaRef.current.value = '';
     // Fix textarea size remaining the same after submit
     messageAreaRef.current.style.height = '64px';
-    addPendingGptMessageToStore();
   };
 
   return (

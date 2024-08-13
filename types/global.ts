@@ -7,3 +7,5 @@ type Message = {
   sender: 'User' | 'aitherapy';
   isPending?: boolean;
 };
+
+type SocketEvents = 'user message' | 'ait message';
