@@ -3,6 +3,8 @@
 import { UserRecord } from 'next-firebase-auth-edge/lib/auth/user-record';
 
 import { getUserDBFieldFromAdmin } from '@lib/firebase/admin/firestore';
+import dbConnect from '@lib/mongoose/dbConnect';
+import Summary from '@lib/mongoose/models/Summary';
 
 import WelcomeAnimation from '@components/WelcomeAnimation';
 
@@ -18,6 +20,10 @@ const Home = async ({ user }: HomeProps) => {
     user.uid,
     'name',
   )) as string;
+
+  await dbConnect();
+  const userSummary = await Summary.findOne({ uid: user.uid }).exec();
+
   return (
     <main className="flex h-screen w-screen flex-col items-center justify-between overflow-hidden bg-light-base px-2 sm:px-6">
       <HomeHeader user={user} />
@@ -25,6 +31,7 @@ const Home = async ({ user }: HomeProps) => {
       <ChatView
         uid={user.uid}
         userName={user.displayName || userNameInFirestore}
+        userHistory={userSummary?.summary}
       />
     </main>
   );

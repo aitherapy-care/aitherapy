@@ -1,12 +1,10 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 
 import { useChat } from '@axflow/models/react';
 import { type MessageType } from '@axflow/models/shared';
 import { getInitialMessages } from '@utils';
-
-import useUserHistory from '@hooks/useUserHistory';
 
 import { ChatMessage, Input } from '@components/Chat';
 
@@ -15,14 +13,16 @@ import styles from './Home.module.css';
 type ChatViewProps = {
   uid: string;
   userName: string;
+  userHistory: string | null;
 };
 
-export default function ChatView({ uid, userName }: ChatViewProps) {
-  const [_, setInitialMessages] = useState<MessageType[]>([]);
-
+export default function ChatView({
+  uid,
+  userName,
+  userHistory,
+}: ChatViewProps) {
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const messageAreaRef = useRef<HTMLElement>(null);
-  const { data: userHistoryData } = useUserHistory(uid);
 
   const handleSetNewHistory = (message: MessageType) => {
     const setHistoryEndpoint = `/api/user/${uid}/set-history`;
@@ -30,15 +30,13 @@ export default function ChatView({ uid, userName }: ChatViewProps) {
       method: 'POST',
       body: JSON.stringify({
         message,
-        userName,
       }),
     });
   };
 
-  const onMessagesChange = (updatedMessages: MessageType[]) => {
+  const onMessagesChange = () => {
     if (!messageAreaRef.current) return;
 
-    // const lastMessageType = updatedMessages.at(-1)?.role;
     messageAreaRef.current.scrollTo(
       0,
       messageAreaRef.current.scrollHeight + 16,
@@ -55,7 +53,7 @@ export default function ChatView({ uid, userName }: ChatViewProps) {
     url: '/api/chat',
     initialMessages: getInitialMessages(
       userName,
-      userHistoryData?.userSummary.summary,
+      userHistory,
     ),
     onMessagesChange,
     onNewMessage,
@@ -90,10 +88,6 @@ export default function ChatView({ uid, userName }: ChatViewProps) {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-
-  useEffect(() => {
-    setInitialMessages(userHistoryData);
-  }, [userHistoryData]);
 
   return (
     <>

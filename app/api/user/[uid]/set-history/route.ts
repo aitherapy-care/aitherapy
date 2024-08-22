@@ -24,12 +24,14 @@ const systemPrompt = createMessage({
 export async function POST(req: NextRequest, { params }: Context) {
   await dbConnect();
   const { uid } = params;
-  const prevSummary = (await Summary.findOne({ uid })).get('summary');
+  const userSummaryDoc = await Summary.findOne({ uid });
+  const prevSummary = userSummaryDoc ? userSummaryDoc.get('summary') : null;
 
   const body = await req.json();
   const { message } = body;
 
-  if (message.content.length === 0) return new NextResponse(null, { status: 200 });
+  if (message.content.length === 0)
+    return new NextResponse(null, { status: 200 });
 
   const prevSummaryPrompt = prevSummary
     ? createMessage({
@@ -55,7 +57,7 @@ export async function POST(req: NextRequest, { params }: Context) {
   );
 
   const newSummary = gptResponse.choices[0].message.content;
-  
+
   await Summary.findOneAndUpdate(
     { uid },
     { uid, summary: newSummary },
