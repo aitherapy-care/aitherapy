@@ -5,8 +5,6 @@ import { auth } from './firebase/auth';
 import { Plan } from './stripe';
 import prompts from '@/systemMessages.json';
 
-const environment = process.env.ENVIRONMENT as Environment;
-
 export const loginUserWithIdToken = async (idToken: string) => {
   if (!idToken) return;
 
@@ -23,15 +21,9 @@ export const signoutUser = async () => {
 };
 
 export const getPriceId = (plan: Plan) => {
-  if (environment === 'staging' || environment === 'development') {
-    return plan === 'monthly'
-      ? process.env.STRIPE_TEST_MONTHLY_PRICE_ID!
-      : process.env.STRIPE_TEST_ANNUAL_PRICE_ID!;
-  }
+  if (plan === 'monthly') return process.env.STRIPE_MONTHLY_PRICE_ID!;
 
-  return plan === 'monthly'
-    ? process.env.STRIPE_MONTHLY_PRICE_ID!
-    : process.env.STRIPE_ANNUAL_PRICE_ID!;
+  return process.env.STRIPE_ANNUAL_PRICE_ID!
 };
 
 const addValuesToJSONString = (

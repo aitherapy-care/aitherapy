@@ -19,9 +19,9 @@ const poppins = Poppins({
 
 const environment = process.env.ENVIRONMENT as Environment;
 const siteUrl =
-  environment === 'staging'
-    ? 'https://staging.aitherapy.care'
-    : 'https://aitherapy.care';
+  environment === 'production'
+    ? 'https://aitherapy.care'
+    : 'https://staging.aitherapy.care';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
