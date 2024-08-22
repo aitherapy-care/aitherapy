@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 
 import { OpenAIChat } from '@axflow/models/openai/chat';
-import { createMessage, MessageType } from '@axflow/models/shared';
+import { createMessage } from '@axflow/models/shared';
 
 import dbConnect from '@lib/mongoose/dbConnect';
 import Summary from '@lib/mongoose/models/Summary';
