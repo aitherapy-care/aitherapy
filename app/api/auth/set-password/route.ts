@@ -3,8 +3,6 @@ import { NextRequest, NextResponse } from 'next/server';
 import { setUserPassword } from '@lib/firebase/admin/auth';
 import { setUserDocumentFromAdmin } from '@lib/firebase/admin/firestore';
 
-export const runtime = 'edge';
-
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();

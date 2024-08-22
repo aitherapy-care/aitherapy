@@ -1,3 +1,5 @@
+"use server";
+
 import { UserRecord } from 'next-firebase-auth-edge/lib/auth/user-record';
 
 import { getUserDBFieldFromAdmin } from '@lib/firebase/admin/firestore';

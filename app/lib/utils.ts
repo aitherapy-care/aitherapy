@@ -1,9 +1,9 @@
 import { createMessage } from '@axflow/models/shared';
 import { signOut } from 'firebase/auth';
 
-import prompts from '../systemMessages.json';
 import { auth } from './firebase/auth';
 import { Plan } from './stripe';
+import prompts from '@/systemMessages.json';
 
 const environment = process.env.ENVIRONMENT as Environment;
 
