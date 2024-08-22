@@ -4,9 +4,9 @@ import Link from 'next/link';
 
 import { faXmark } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import aitherapyLogo from '@public/aitherapy-logo.svg';
 
-import useScreenSize from '@/hooks/useScreenSize';
-import aitherapyLogo from '@/public/aitherapy-logo.svg';
+import useScreenSize from '@hooks/useScreenSize';
 
 const Drawer = () => {
   const screenSize = useScreenSize();

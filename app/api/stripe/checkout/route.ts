@@ -6,6 +6,8 @@ import { loginUrl } from './config';
 
 import { getCheckoutSessionCreateParamsFromRequest } from './helpers';
 
+export const runtime = 'edge';
+
 export async function GET() {
   const headers: HeadersInit = {
     Location: loginUrl,

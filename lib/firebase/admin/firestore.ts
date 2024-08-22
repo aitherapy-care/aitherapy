@@ -1,17 +1,18 @@
 import {
   DocumentReference,
+  DocumentSnapshot,
   getFirestore,
   SetOptions,
 } from 'firebase-admin/firestore';
 
-import { FirebaseUser } from '../types';
+import type { FirebaseUser } from '../types';
 import { initAdmin } from './firebase';
 
 export const setUserDocumentFromAdmin = async (
   userId: string,
   data: Partial<FirebaseUser>,
   options: SetOptions = { merge: true },
-): Promise<void> => {
+) => {
   await initAdmin();
   const firestore = getFirestore();
   const userReference = firestore
@@ -19,4 +20,28 @@ export const setUserDocumentFromAdmin = async (
     .doc(userId) as DocumentReference<FirebaseUser>;
 
   userReference.set(data, options);
+};
+
+const getUserDocumentFromAdmin = async (
+  userId: string,
+): Promise<DocumentSnapshot<FirebaseUser>> => {
+  await initAdmin();
+  const firestore = getFirestore();
+  const userReference = firestore
+    .collection('users')
+    .doc(userId) as DocumentReference<FirebaseUser>;
+
+  const userDocument = await userReference.get();
+
+  return userDocument;
+};
+
+export const getUserDBFieldFromAdmin = async (
+  userId: string,
+  fieldPath: keyof FirebaseUser,
+): Promise<Partial<FirebaseUser>> => {
+  const userDocument = await getUserDocumentFromAdmin(userId);
+  const retrievedData = userDocument.get(fieldPath);
+
+  return retrievedData;
 };

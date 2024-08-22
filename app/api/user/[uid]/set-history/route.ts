@@ -1,0 +1,66 @@
+import { NextRequest, NextResponse } from 'next/server';
+
+import { OpenAIChat } from '@axflow/models/openai/chat';
+import { createMessage, MessageType } from '@axflow/models/shared';
+
+import dbConnect from '@lib/mongoose/dbConnect';
+import Summary from '@lib/mongoose/models/Summary';
+
+import prompts from '@/systemMessages.json';
+
+type Params = {
+  uid: string;
+};
+
+type Context = {
+  params: Params;
+};
+
+const systemPrompt = createMessage({
+  role: 'system',
+  content: prompts.summaryPrompt,
+});
+
+export async function POST(req: NextRequest, { params }: Context) {
+  await dbConnect();
+  const { uid } = params;
+  const prevSummary = (await Summary.findOne({ uid })).get('summary');
+
+  const body = await req.json();
+  const { message } = body;
+
+  if (message.content.length === 0) return new NextResponse(null, { status: 200 });
+
+  const prevSummaryPrompt = prevSummary
+    ? createMessage({
+        role: 'system',
+        content: prevSummary,
+      })
+    : null;
+
+  let gptMessages = [systemPrompt];
+
+  prevSummaryPrompt && gptMessages.push(prevSummaryPrompt);
+
+  gptMessages.push(message);
+
+  const gptResponse = await OpenAIChat.run(
+    {
+      model: 'gpt-4o-mini',
+      messages: gptMessages,
+    },
+    {
+      apiKey: process.env.OPENAI_API_KEY!,
+    },
+  );
+
+  const newSummary = gptResponse.choices[0].message.content;
+  
+  await Summary.findOneAndUpdate(
+    { uid },
+    { uid, summary: newSummary },
+    { upsert: true },
+  ).exec();
+
+  return new NextResponse(null, { status: 200 });
+}
