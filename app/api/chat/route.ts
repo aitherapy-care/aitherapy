@@ -6,8 +6,6 @@ export const runtime = 'edge';
 export async function POST(request: Request) {
   const { messages } = await request.json();
 
-  console.log('messages', messages)
-
   const stream = await OpenAIChat.streamTokens(
     {
       model: 'gpt-4o-mini',

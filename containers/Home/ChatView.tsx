@@ -8,7 +8,7 @@ import { getInitialMessages } from '@utils';
 
 import useUserHistory from '@hooks/useUserHistory';
 
-import { Chat, Input } from '@components/Chat';
+import { ChatMessage, Input } from '@components/Chat';
 
 import styles from './Home.module.css';
 
@@ -80,7 +80,7 @@ export default function ChatView({ uid, userName }: ChatViewProps) {
 
   const mapMessagesToUI = (messagesToMap: MessageType[]) =>
     messagesToMap.map(({ content, id, role }) => (
-      <Chat content={content} role={role} key={id} />
+      <ChatMessage content={content} role={role} key={id} />
     ));
 
   useEffect(() => {
