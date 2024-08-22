@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest } from 'next/server';
 
 import dbConnect from '@lib/mongoose/dbConnect';
 import Summary from '@lib/mongoose/models/Summary';
@@ -14,8 +14,13 @@ type Context = {
 export async function GET(_req: NextRequest, { params }: Context) {
   const { uid } = params;
 
+  console.log('uid', uid)
+  console.log('here')
+
   await dbConnect();
   const userSummary = await Summary.findOne({ uid }).exec();
 
-  return new NextResponse(JSON.stringify({ userSummary }), { status: 200 });
+  console.log('userSummary', userSummary)
+
+  return new Response(JSON.stringify({ userSummary }), { status: 200 });
 }
