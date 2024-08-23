@@ -21,15 +21,13 @@ const Home = async ({ user }: HomeProps) => {
     'name',
   )) as string;
 
-  // const userSummaryData = await fetch(`${process.env.NEXT_PUBLIC_APP_URL}/api/user/${user.uid}/get-history`, { cache: 'force-cache' }).then(res => {
-  //   console.log('res', res)
-  //   return res.json();
-  // });
-  // console.log('userSummaryData', userSummaryData)
-
-  await dbConnect();
-  const userHistoryDoc = await Summary.findOne({ uid: user.uid }).exec();
-  const userHistory = userHistoryDoc?.get('summary');
+  const userSummaryData = await fetch(
+    `${process.env.NEXT_PUBLIC_APP_URL}/api/user/${user.uid}/get-history`,
+    { cache: 'force-cache' },
+  ).then(res => {
+    return res.json();
+  });
+  const userHistory = userSummaryData?.userSummary.summary;
 
   return (
     <main className="flex h-screen w-screen flex-col items-center justify-between overflow-hidden bg-light-base px-2 sm:px-6">

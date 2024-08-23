@@ -1,5 +1,10 @@
+import { ReadonlyRequestCookies } from 'next/dist/server/web/spec-extension/adapters/request-cookies';
+import { getFirebaseAuth, getTokens } from 'next-firebase-auth-edge';
+
 import { createMessage } from '@axflow/models/shared';
 import { signOut } from 'firebase/auth';
+
+import { clientConfig, serverConfig } from '@lib/firebase';
 
 import { auth } from './firebase/auth';
 import { Plan } from './stripe';
@@ -23,7 +28,7 @@ export const signoutUser = async () => {
 export const getPriceId = (plan: Plan) => {
   if (plan === 'monthly') return process.env.STRIPE_MONTHLY_PRICE_ID!;
 
-  return process.env.STRIPE_ANNUAL_PRICE_ID!
+  return process.env.STRIPE_ANNUAL_PRICE_ID!;
 };
 
 const addValuesToJSONString = (
@@ -41,15 +46,17 @@ export const getInitialMessages = (
 ) => {
   const systemMessage = createMessage({
     role: 'system',
-    content: addValuesToJSONString(prompts.initialPrompt, { history: history || "" }),
-    data: ["hidden"]
+    content: addValuesToJSONString(prompts.initialPrompt, {
+      history: history || '',
+    }),
+    data: ['hidden'],
   });
 
   const userNameMessage = userName
     ? createMessage({
         role: 'system',
         content: addValuesToJSONString(prompts.namePrompt, { name: userName }),
-        data: ["hidden"]
+        data: ['hidden'],
       })
     : null;
 
@@ -57,14 +64,14 @@ export const getInitialMessages = (
     ? createMessage({
         role: 'system',
         content: addValuesToJSONString(prompts.contextPrompt, { history }),
-        data: ["hidden"]
+        data: ['hidden'],
       })
     : null;
 
   const initialUserMessage = createMessage({
     role: 'system',
     content: prompts.greetingPrompt,
-    data: ["hidden"]
+    data: ['hidden'],
   });
 
   const initialMessages = [systemMessage];
@@ -76,4 +83,28 @@ export const getInitialMessages = (
   initialMessages.push(initialUserMessage);
 
   return initialMessages;
+};
+
+export const authorizeAccess = async (uid: string, cookies: ReadonlyRequestCookies) => {
+  const tokens = await getTokens(cookies, {
+    apiKey: clientConfig.apiKey,
+    cookieName: serverConfig.cookieName,
+    cookieSignatureKeys: serverConfig.cookieSignatureKeys,
+    serviceAccount: serverConfig.serviceAccount,
+  });
+
+  if (!tokens) {
+    throw new Error('Unauthenticated');
+  }
+
+  const { getUser } = getFirebaseAuth({
+    apiKey: clientConfig.apiKey,
+    serviceAccount: serverConfig.serviceAccount,
+  });
+
+  const user = await getUser(tokens.decodedToken.uid);
+
+  if (uid !== user?.uid) {
+    throw new Error('Unauthorized');
+  }
 };
