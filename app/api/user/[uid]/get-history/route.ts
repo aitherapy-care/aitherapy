@@ -1,10 +1,7 @@
-import { cookies } from 'next/headers';
 import { NextRequest } from 'next/server';
 
 import dbConnect from '@lib/mongoose/dbConnect';
 import Summary from '@lib/mongoose/models/Summary';
-
-import { authorizeAccess } from '@/app/lib/utils';
 
 type Params = {
   uid: string;
@@ -18,8 +15,6 @@ export async function GET(_req: NextRequest, { params }: Context) {
   const { uid } = params;
 
   try {
-    await authorizeAccess(uid, cookies());
-
     await dbConnect();
     const userHistoryDoc = await Summary.findOne({ uid }).exec();
     const userHistory = userHistoryDoc?.get('summary');
