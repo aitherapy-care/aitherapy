@@ -6,6 +6,7 @@ import { signOut } from 'firebase/auth';
 
 import { clientConfig, serverConfig } from '@lib/firebase';
 
+import { initAdmin } from './firebase/admin/firebase';
 import { auth } from './firebase/auth';
 import { Plan } from './stripe';
 import prompts from '@/systemMessages.json';
@@ -85,6 +86,7 @@ export const getInitialMessages = (
   return initialMessages;
 };
 
+// server function
 export const authorizeAccess = async (uid: string, cookies: ReadonlyRequestCookies) => {
   const tokens = await getTokens(cookies, {
     apiKey: clientConfig.apiKey,
@@ -102,6 +104,7 @@ export const authorizeAccess = async (uid: string, cookies: ReadonlyRequestCooki
     serviceAccount: serverConfig.serviceAccount,
   });
 
+  await initAdmin();
   const user = await getUser(tokens.decodedToken.uid);
 
   if (uid !== user?.uid) {
