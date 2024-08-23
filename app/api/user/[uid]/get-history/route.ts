@@ -16,6 +16,7 @@ type Context = {
 
 export async function GET(_req: NextRequest, { params }: Context) {
   const { uid } = params;
+  console.log('uid', uid)
 
   try {
     await authorizeAccess(uid, cookies());

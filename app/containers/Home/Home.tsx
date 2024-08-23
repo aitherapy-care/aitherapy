@@ -26,6 +26,7 @@ const Home = async ({ user }: HomeProps) => {
   ).then(res => {
     return res.json();
   });
+  console.log('user.uid', user.uid)
   console.log('userSummaryData', userSummaryData)
   const userHistory = userSummaryData?.userSummary?.summary;
 

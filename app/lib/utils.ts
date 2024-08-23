@@ -103,6 +103,7 @@ export const authorizeAccess = async (uid: string, cookies: ReadonlyRequestCooki
   });
 
   const user = await getUser(tokens.decodedToken.uid);
+  console.log('user.uid in util func', user?.uid)
 
   if (uid !== user?.uid) {
     throw new Error('Unauthorized');
