@@ -1,4 +1,3 @@
-import { cookies } from 'next/headers';
 import { NextRequest, NextResponse } from 'next/server';
 
 import { OpenAIChat } from '@axflow/models/openai/chat';
@@ -7,7 +6,6 @@ import { createMessage } from '@axflow/models/shared';
 import dbConnect from '@lib/mongoose/dbConnect';
 import Summary from '@lib/mongoose/models/Summary';
 
-import { authorizeAccess } from '@/app/lib/utils';
 import prompts from '@/systemMessages.json';
 
 type Params = {
@@ -27,8 +25,6 @@ export async function POST(req: NextRequest, { params }: Context) {
   const { uid } = params;
 
   try {
-    await authorizeAccess(uid, cookies());
-
     await dbConnect();
     const userSummaryDoc = await Summary.findOne({ uid });
     const prevSummary = userSummaryDoc ? userSummaryDoc.get('summary') : null;
