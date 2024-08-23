@@ -23,11 +23,11 @@ const Home = async ({ user }: HomeProps) => {
 
   const userSummaryData = await fetch(
     `${process.env.NEXT_PUBLIC_APP_URL}/api/user/${user.uid}/get-history`,
-    { cache: 'force-cache' },
   ).then(res => {
     return res.json();
   });
-  const userHistory = userSummaryData?.userSummary.summary;
+  console.log('userSummaryData', userSummaryData)
+  const userHistory = userSummaryData?.userSummary?.summary;
 
   return (
     <main className="flex h-[100svh] w-screen flex-col items-center justify-between overflow-hidden bg-light-base px-2 sm:px-6">
