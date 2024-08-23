@@ -3,8 +3,6 @@
 import { UserRecord } from 'next-firebase-auth-edge/lib/auth/user-record';
 
 import { getUserDBFieldFromAdmin } from '@lib/firebase/admin/firestore';
-import dbConnect from '@lib/mongoose/dbConnect';
-import Summary from '@lib/mongoose/models/Summary';
 
 import WelcomeAnimation from '@components/WelcomeAnimation';
 
@@ -26,7 +24,7 @@ const Home = async ({ user }: HomeProps) => {
   ).then(res => {
     return res.json();
   });
-  const userHistory = userSummaryData?.userSummary?.summary;
+  const userHistory = userSummaryData?.userHistory;
 
   return (
     <main className="flex h-[100svh] w-screen flex-col items-center justify-between overflow-hidden bg-light-base px-2 sm:px-6">
