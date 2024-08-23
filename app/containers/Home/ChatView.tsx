@@ -94,7 +94,7 @@ export default function ChatView({
       >
         {mapMessagesToUI(filteredMessages)}
       </section>
-      <section className="mb-12 h-[20vh] max-h-[20vh] w-full pt-1 sm:px-16 md:px-20 lg:w-[60vw] 3xl:w-[45vw]">
+      <section className="mb-6 h-[20vh] max-h-[20vh] w-full pt-1 sm:px-16 md:px-20 lg:w-[60vw] 3xl:w-[45vw]">
         <Input
           input={input}
           onChange={onChange}
