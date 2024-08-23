@@ -13,7 +13,7 @@ type Context = {
 
 export async function GET(_req: NextRequest, { params }: Context) {
   const { uid } = params;
-  console.log('uid', uid)
+  console.log('uid', uid);
 
   try {
     await dbConnect();
@@ -22,6 +22,6 @@ export async function GET(_req: NextRequest, { params }: Context) {
 
     return new Response(JSON.stringify({ userHistory }), { status: 200 });
   } catch (err: unknown) {
-    return new Response(JSON.stringify("Access denied"), { status: 401 });
+    return new Response(JSON.stringify('Access denied'), { status: 401 });
   }
 }

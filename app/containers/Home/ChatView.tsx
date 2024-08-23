@@ -51,10 +51,7 @@ export default function ChatView({
 
   const { input, messages, onChange, onSubmit, setInput } = useChat({
     url: '/api/chat',
-    initialMessages: getInitialMessages(
-      userName,
-      userHistory,
-    ),
+    initialMessages: getInitialMessages(userName, userHistory),
     onMessagesChange,
     onNewMessage,
   });

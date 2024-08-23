@@ -85,7 +85,10 @@ export const getInitialMessages = (
   return initialMessages;
 };
 
-export const authorizeAccess = async (uid: string, cookies: ReadonlyRequestCookies) => {
+export const authorizeAccess = async (
+  uid: string,
+  cookies: ReadonlyRequestCookies,
+) => {
   const tokens = await getTokens(cookies, {
     apiKey: clientConfig.apiKey,
     cookieName: serverConfig.cookieName,
@@ -103,7 +106,7 @@ export const authorizeAccess = async (uid: string, cookies: ReadonlyRequestCooki
   });
 
   const user = await getUser(tokens.decodedToken.uid);
-  console.log('user.uid in util func', user?.uid)
+  console.log('user.uid in util func', user?.uid);
 
   if (uid !== user?.uid) {
     throw new Error('Unauthorized');

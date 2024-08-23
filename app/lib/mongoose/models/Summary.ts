@@ -22,4 +22,5 @@ const SummarySchema = new Schema<UserChatSummary>({
   },
 });
 
-export default models.Summary || model<UserChatSummary>('Summary', SummarySchema);
+export default models.Summary ||
+  model<UserChatSummary>('Summary', SummarySchema);
