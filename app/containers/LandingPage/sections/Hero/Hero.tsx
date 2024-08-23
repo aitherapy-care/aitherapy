@@ -6,18 +6,20 @@ import { useRouter } from 'next/navigation';
 
 import { faArrowRightLong } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import heroImage from '@public/hero-image.svg';
+import secureIcon from '@public/secure.svg';
+import verifiedIcon from '@public/verified.svg';
+
+import useScrollToElementWithOffset from '@hooks/useScrollToElementWithOffset';
+
+import GoogleAuthButton from '@components/GoogleAuthButton';
+import TextInput, { TextInputHandle } from '@components/TextInput';
 
 import {
   AIT_HELP_HEADER_ID,
   DATA_SECURE_HEADER_ID,
   TOPBAR_OFFSET,
 } from './Hero.config';
-import GoogleAuthButton from '@/app/components/GoogleAuthButton';
-import TextInput, { TextInputHandle } from '@/app/components/TextInput';
-import useScrollToElementWithOffset from '@/app/hooks/useScrollToElementWithOffset';
-import heroImage from '@/public/hero-image.svg';
-import secureIcon from '@/public/secure.svg';
-import verifiedIcon from '@/public/verified.svg';
 
 const Hero = () => {
   const inputRef = useRef<TextInputHandle>(null);

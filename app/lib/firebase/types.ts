@@ -1,6 +1,6 @@
 import type { FieldValue } from 'firebase/firestore';
 
-import type { Plan } from '@/app/lib/stripe';
+import type { Plan } from '@lib/stripe';
 
 type SignupMethod = 'emailAndPassword' | 'google';
 

@@ -1,9 +1,14 @@
+import { ReadonlyRequestCookies } from 'next/dist/server/web/spec-extension/adapters/request-cookies';
+import { getFirebaseAuth, getTokens } from 'next-firebase-auth-edge';
+
+import { createMessage } from '@axflow/models/shared';
 import { signOut } from 'firebase/auth';
+
+import { clientConfig, serverConfig } from '@lib/firebase';
 
 import { auth } from './firebase/auth';
 import { Plan } from './stripe';
-
-const environment = process.env.ENVIRONMENT as Environment;
+import prompts from '@/systemMessages.json';
 
 export const loginUserWithIdToken = async (idToken: string) => {
   if (!idToken) return;
@@ -21,13 +26,89 @@ export const signoutUser = async () => {
 };
 
 export const getPriceId = (plan: Plan) => {
-  if (environment === 'staging' || environment === 'development') {
-    return plan === 'monthly'
-      ? process.env.STRIPE_TEST_MONTHLY_PRICE_ID!
-      : process.env.STRIPE_TEST_ANNUAL_PRICE_ID!;
+  if (plan === 'monthly') return process.env.STRIPE_MONTHLY_PRICE_ID!;
+
+  return process.env.STRIPE_ANNUAL_PRICE_ID!;
+};
+
+const addValuesToJSONString = (
+  jsonString: string,
+  valueObj: Record<string, string>,
+) => {
+  const matchingString = /{{\s?([^{}\s]*)\s?}}/g;
+
+  return jsonString.replace(matchingString, (_substring, key) => valueObj[key]);
+};
+
+export const getInitialMessages = (
+  userName: string | undefined,
+  history: string | null = null,
+) => {
+  const systemMessage = createMessage({
+    role: 'system',
+    content: addValuesToJSONString(prompts.initialPrompt, {
+      history: history || '',
+    }),
+    data: ['hidden'],
+  });
+
+  const userNameMessage = userName
+    ? createMessage({
+        role: 'system',
+        content: addValuesToJSONString(prompts.namePrompt, { name: userName }),
+        data: ['hidden'],
+      })
+    : null;
+
+  const historyMessage = history
+    ? createMessage({
+        role: 'system',
+        content: addValuesToJSONString(prompts.contextPrompt, { history }),
+        data: ['hidden'],
+      })
+    : null;
+
+  const initialUserMessage = createMessage({
+    role: 'system',
+    content: prompts.greetingPrompt,
+    data: ['hidden'],
+  });
+
+  const initialMessages = [systemMessage];
+
+  userNameMessage && initialMessages.push(userNameMessage);
+
+  historyMessage && initialMessages.push(historyMessage);
+
+  initialMessages.push(initialUserMessage);
+
+  return initialMessages;
+};
+
+export const authorizeAccess = async (
+  uid: string,
+  cookies: ReadonlyRequestCookies,
+) => {
+  const tokens = await getTokens(cookies, {
+    apiKey: clientConfig.apiKey,
+    cookieName: serverConfig.cookieName,
+    cookieSignatureKeys: serverConfig.cookieSignatureKeys,
+    serviceAccount: serverConfig.serviceAccount,
+  });
+
+  if (!tokens) {
+    throw new Error('Unauthenticated');
   }
 
-  return plan === 'monthly'
-    ? process.env.STRIPE_MONTHLY_PRICE_ID!
-    : process.env.STRIPE_ANNUAL_PRICE_ID!;
+  const { getUser } = getFirebaseAuth({
+    apiKey: clientConfig.apiKey,
+    serviceAccount: serverConfig.serviceAccount,
+  });
+
+  const user = await getUser(tokens.decodedToken.uid);
+  console.log('user.uid in util func', user?.uid);
+
+  if (uid !== user?.uid) {
+    throw new Error('Unauthorized');
+  }
 };

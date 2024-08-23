@@ -4,6 +4,8 @@ import AitStripe from '@lib/stripe';
 
 import { getBillingPortalSessionCreateParamsFromRequest } from './helpers';
 
+export const runtime = 'edge';
+
 export async function GET() {
   const loginUrl = `${process.env.NEXT_PUBLIC_APP_URL}/login`;
 

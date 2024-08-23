@@ -3,10 +3,10 @@ import { useCallback } from 'react';
 import Image from 'next/image';
 import { usePathname, useRouter } from 'next/navigation';
 
+import googleIcon from '@public/auth/google-icon.svg';
 import { loginUserWithIdToken } from '@utils';
 
-import { signInWithGoogle } from '@/app/lib/firebase/auth';
-import googleIcon from '@/public/auth/google-icon.svg';
+import { signInWithGoogle } from '@lib/firebase/auth';
 
 type GoogleAuthButtonProps = {
   type?: 'small' | 'wide';

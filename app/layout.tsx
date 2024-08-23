@@ -19,9 +19,9 @@ const poppins = Poppins({
 
 const environment = process.env.ENVIRONMENT as Environment;
 const siteUrl =
-  environment === 'staging'
-    ? 'https://staging.aitherapy.care'
-    : 'https://aitherapy.care';
+  environment === 'production'
+    ? 'https://aitherapy.care'
+    : 'https://staging.aitherapy.care';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -34,13 +34,6 @@ export const metadata: Metadata = {
       'Discover the benefits of AI Therapy with your free AI therapist. Talk with your AI therapist anytime, anywhere. Start Today for Free!',
     url: siteUrl,
     siteName: 'aitherapy',
-    images: [
-      {
-        url: 'https://ait-general.s3.eu-north-1.amazonaws.com/ait-logo-big.png',
-        width: 1024,
-        height: 820,
-      },
-    ],
     locale: 'en-US',
     type: 'website',
   },
@@ -50,13 +43,6 @@ export const metadata: Metadata = {
     description:
       'Discover the benefits of AI Therapy with your free AI therapist. Talk with your AI therapist anytime, anywhere. Start Today for Free!',
     creator: '@aitherapy',
-    images: [
-      {
-        url: 'https://ait-general.s3.eu-north-1.amazonaws.com/ait-logo-big.png',
-        width: 1024,
-        height: 820,
-      },
-    ],
   },
 };
 
@@ -71,26 +57,24 @@ export default function RootLayout({
     <html lang="en" data-theme="aitherapy">
       <Head>
         <link
-          rel="apple-touch-icon"
-          sizes="180x180"
-          href="/apple-touch-icon.png"
-        />
-        <link
           rel="icon"
           type="image/png"
           sizes="32x32"
-          href="/favicon-32x32.png"
+          href="../public/metadata/favicon-32x32.png"
         />
         <link
           rel="icon"
           type="image/png"
           sizes="16x16"
-          href="/favicon-16x16.png"
+          href="../public/metadata/favicon-16x16.png"
         />
-        <link rel="manifest" href="/site.webmanifest" />
-        <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5" />
+        <link
+          rel="mask-icon"
+          href="../public/metadata/safari-pinned-tab.svg"
+          color="#5bbad5"
+        />
         <meta name="msapplication-TileColor" content="#da532c" />
-        <meta name="theme-color" content="#ffffff" />
+        <meta name="theme-color" content="#3664FD" />
         <meta
           name="viewport"
           content="width=device-width, initial-scale=1, maximum-scale=1"

@@ -1,19 +1,20 @@
 'use client';
 
+import avatarOne from '@public/avatar-1.png';
+import avatarTwo from '@public/avatar-2.png';
+import avatarThree from '@public/avatar-3.png';
+import avatarFour from '@public/avatar-4.png';
+import avatarFive from '@public/avatar-5.png';
 import { Autoplay, Navigation } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
+
+import useScreenSize from '@hooks/useScreenSize';
 
 import 'swiper/css';
 import 'swiper/css/pagination';
 import 'swiper/css/navigation';
 import ReviewCard from './ReviewCard';
 import quotes from './reviews.json';
-import useScreenSize from '@/app/hooks/useScreenSize';
-import avatarOne from '@/public/avatar-1.png';
-import avatarTwo from '@/public/avatar-2.png';
-import avatarThree from '@/public/avatar-3.png';
-import avatarFour from '@/public/avatar-4.png';
-import avatarFive from '@/public/avatar-5.png';
 
 const UserReviews = () => {
   const avatars = [avatarOne, avatarTwo, avatarThree, avatarFour, avatarFive];

@@ -4,11 +4,15 @@ const config: Config = {
   content: [
     './pages/**/*.{js,ts,jsx,tsx,mdx}',
     './components/**/*.{js,ts,jsx,tsx,mdx}',
+    './containers/**/*.{js,ts,jsx,tsx,mdx}',
     './app/**/*.{js,ts,jsx,tsx,mdx}',
     './sections/**/*.{js,ts,jsx,tsx,mdx}',
   ],
   theme: {
     extend: {
+      screens: {
+        '3xl': '1920px',
+      },
       fontFamily: {
         sans: ['var(--font-poppins)'],
       },
@@ -16,7 +20,7 @@ const config: Config = {
         primary: '#3664FD',
         'primary-light': '#E6EFFF',
         secondary: '#22C58B',
-        'chat-border': '#A3C6FF',
+        'aitherapy-chat-bg': '#E6EBFF',
         'light-base': '#F4F6FC',
         'input-bg': '#4F80FB08',
         'infobox-bg': '#547BFD1A',

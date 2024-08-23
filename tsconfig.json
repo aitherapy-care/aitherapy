@@ -21,16 +21,15 @@
       }
     ],
     "paths": {
-      "*": ["./app/types/*.d.ts"],
       "@/*": ["./*"],
-      "@actions/*": ["./app/actions/*"],
-      "@aitherapy/types": ["./app/lib/types.ts"],
+      "@aitherapy/types": ["./app/types/global.ts"],
       "@app/*": ["./app/*"],
       "@components/*": ["./app/components/*"],
+      "@containers/*": ["./app/containers/*"],
       "@hooks/*": ["./app/hooks/*"],
       "@lib/*": ["./app/lib/*"],
       "@pages/*": ["./app/(pages)/*"],
-      "@store": ["./app/store/index.ts"],
+      "@public/*": ["./public/*"],
       "@utils": ["./app/lib/utils.ts"]
     }
   },
