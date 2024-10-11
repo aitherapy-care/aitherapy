@@ -17,7 +17,7 @@ type HomeHeaderProps = {
 
 export default function HomeHeader({ user }: HomeHeaderProps) {
   const { email, providerData } = user;
-  const providerId = providerData[0].providerId as AuthProvider;
+  const providerId = providerData[0]?.providerId as AuthProvider;
 
   const router = useRouter();
 
@@ -65,7 +65,7 @@ export default function HomeHeader({ user }: HomeHeaderProps) {
               ></FontAwesomeIcon>
             </label>
             <div className="drawer-content"></div>
-            <div className="drawer-side overflow-hidden md:inset-x-[50%] md:w-[50%] xl:inset-x-[80%] xl:w-[20%]">
+            <div className="drawer-side overflow-hidden md:inset-x-[50%] md:w-[50%] xl:inset-x-[70%] xl:w-[30%] 2xl:inset-x-[80%] 2xl:w-[20%]">
               <div className="menu flex min-h-full min-w-full flex-col justify-start gap-4 overflow-hidden bg-white p-0 text-base text-base-content shadow-inner [&>li]:cursor-none">
                 <div className="flex flex-row items-center justify-end px-4 py-4 md:px-16">
                   <label
