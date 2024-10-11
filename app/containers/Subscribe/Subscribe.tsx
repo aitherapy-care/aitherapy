@@ -105,7 +105,7 @@ const Subscribe = ({
           {header}
         </motion.span>
         <motion.p
-          className="text-center text-balance mt-4 !text-lg font-bold leading-10 md:text-[1.5rem] md:leading-[3.5rem] lg:mt-4 lg:text-3xl"
+          className="text-center text-balance mt-4 !text-lg font-bold leading-10 md:!text-[1.5rem] md:!leading-[3.5rem] lg:mt-4 lg:!text-3xl"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.8 + addDelay }}
