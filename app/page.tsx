@@ -40,6 +40,11 @@ export default async function Root() {
     return <LandingPage />;
   }
 
+  // for legacy users without a set password for their accounts
+  if (!user.providerData[0]) {
+    return <SetPassword userId={user.uid} email={user.email} />;
+  }
+
   const customClaims = user.customClaims as Partial<CustomUserClaims>;
 
   const statsApiRoute = `${process.env.NEXT_PUBLIC_APP_URL}/api/user/${user.uid}/get-stats`;
