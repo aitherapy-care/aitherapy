@@ -1,8 +1,9 @@
 import Image from 'next/image';
 
+import { motion } from 'framer-motion';
+
 import aitherapyLogo from '@public/aitherapy-logo.svg';
 import starImage from '@public/star.svg';
-import { motion } from 'framer-motion';
 
 const FreemiumOverlay = () => (
   <motion.div

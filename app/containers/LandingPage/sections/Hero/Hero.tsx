@@ -6,14 +6,15 @@ import { useRouter } from 'next/navigation';
 
 import { faArrowRightLong } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import heroImage from '@public/hero-image.svg';
-import secureIcon from '@public/secure.svg';
-import verifiedIcon from '@public/verified.svg';
 
 import useScrollToElementWithOffset from '@hooks/useScrollToElementWithOffset';
 
 import GoogleAuthButton from '@components/GoogleAuthButton';
 import TextInput, { TextInputHandle } from '@components/TextInput';
+
+import heroImage from '@public/hero-image.svg';
+import secureIcon from '@public/secure.svg';
+import verifiedIcon from '@public/verified.svg';
 
 import {
   AIT_HELP_HEADER_ID,

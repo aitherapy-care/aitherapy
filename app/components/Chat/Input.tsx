@@ -4,10 +4,10 @@ import { forwardRef, useEffect, useRef, useState } from 'react';
 
 import Image from 'next/image';
 
+import useScreenSize from '@hooks/useScreenSize';
+
 import sendIcon from '@public/home/send-chat.svg';
 import sendIconDisabled from '@public/home/send-chat-disabled.svg';
-
-import useScreenSize from '@hooks/useScreenSize';
 
 type InputProps = {
   onSubmit: (e: React.FormEvent<HTMLFormElement>) => void;
