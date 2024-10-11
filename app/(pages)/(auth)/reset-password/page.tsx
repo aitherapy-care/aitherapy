@@ -12,7 +12,7 @@ import TextInput, { TextInputHandle } from '@components/TextInput';
 
 type ResetEmailState = 'pendingEmail' | 'emailSent';
 
-const ResetPassword = () => {
+export default function ResetPassword() {
   const [resetEmailState, setResetEmailState] =
     useState<ResetEmailState>('pendingEmail');
   const [isSubmitButtonDisabled, setIsSubmitButtonDisabled] = useState(false);
@@ -122,6 +122,4 @@ const ResetPassword = () => {
       {body}
     </>
   );
-};
-
-export default ResetPassword;
+}

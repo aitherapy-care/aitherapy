@@ -1,12 +1,10 @@
 import { privacyPolicy } from '../config';
 
-const PrivacyPolicy = () => {
+export default function PrivacyPolicy() {
   return (
     <main className="prose mt-[5rem] w-full max-w-full px-4 py-global-y lg:prose-lg xl:prose-xl sm:mt-[6rem] sm:gap-[4rem] sm:px-global-x-sm lg:mt-[8rem] lg:px-global-x-lg xl:mt-[10rem] 2xl:px-global-x-xl">
       <h1>Privacy Policy</h1>
       <div dangerouslySetInnerHTML={{ __html: privacyPolicy }} />
     </main>
   );
-};
-
-export default PrivacyPolicy;
+}

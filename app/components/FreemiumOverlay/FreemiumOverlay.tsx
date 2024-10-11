@@ -22,13 +22,17 @@ const FreemiumOverlay = () => (
     <p className="text-2xl">
       Improve your mental health just in 7 days for free
     </p>
-    <article className="flex flex-col gap-4 items-center justify-center rounded-3xl bg-gray-light p-4">
+    <article className="flex flex-col items-center justify-center gap-4 rounded-3xl bg-gray-light p-4">
       <div className="flex items-center gap-2">
         {[1, 2, 3, 4, 5].map(num => (
           <Image src={starImage} width={24} alt="star" key={`star-${num}`} />
         ))}
       </div>
-      <p className='text-center'>“Omg, so much better than other services I have tried.<br/>Super helpful. Very responsive and validating”</p>
+      <p className="text-center">
+        “Omg, so much better than other services I have tried.
+        <br />
+        Super helpful. Very responsive and validating”
+      </p>
     </article>
   </motion.div>
 );
