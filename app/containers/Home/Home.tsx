@@ -2,8 +2,11 @@
 import { useEffect, useRef, useState } from 'react';
 
 import { useSearchParams } from 'next/navigation';
-
 import { UserRecord } from 'next-firebase-auth-edge/lib/auth/user-record';
+
+import Loading from '@app/loading';
+
+import { getUserDocumentByUserId } from '@lib/firebase/firestore';
 
 import { useUserStore } from '@providers/userStoreProvider';
 
@@ -12,11 +15,9 @@ import Subscribe from '@containers/Subscribe';
 import WelcomeAnimation from '@components/WelcomeAnimation';
 
 import { MAX_ALLOWED_FREE_MESSAGE_COUNT } from '@config/freemium';
-import { getUserDocumentByUserId } from '@lib/firebase/firestore';
 
 import ChatView from './ChatView';
 import HomeHeader from './HomeHeader';
-import Loading from '@app/loading';
 
 type HomeProps = {
   user: UserRecord;
