@@ -11,9 +11,10 @@ import HomeHeader from './HomeHeader';
 
 type HomeProps = {
   user: UserRecord;
+  isUserSubscriber: boolean;
 };
 
-const Home = async ({ user }: HomeProps) => {
+const Home = async ({ user, isUserSubscriber }: HomeProps) => {
   const userNameInFirestore = (await getUserDBFieldFromAdmin(
     user.uid,
     'name',
@@ -21,9 +22,7 @@ const Home = async ({ user }: HomeProps) => {
 
   const userSummaryData = await fetch(
     `${process.env.NEXT_PUBLIC_APP_URL}/api/user/${user.uid}/get-history`,
-  ).then(res => {
-    return res.json();
-  });
+  ).then(res => res.json());
   const userHistory = userSummaryData?.userHistory;
 
   return (
@@ -34,6 +33,7 @@ const Home = async ({ user }: HomeProps) => {
         uid={user.uid}
         userName={user.displayName || userNameInFirestore}
         userHistory={userHistory}
+        isUserSubscriber={isUserSubscriber}
       />
     </main>
   );

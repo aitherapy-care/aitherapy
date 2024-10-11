@@ -10,7 +10,9 @@ import Subscribe from '@containers/Subscribe';
 import { clientConfig, serverConfig } from '@lib/firebase';
 import { CustomUserClaims } from '@lib/firebase/types';
 
-const Root = async () => {
+import { MAX_ALLOWED_FREE_MESSAGE_COUNT } from './config/freemium';
+
+export default async function Root() {
   const tokens = await getTokens(cookies(), {
     apiKey: clientConfig.apiKey,
     cookieName: serverConfig.cookieName,
@@ -35,9 +37,16 @@ const Root = async () => {
 
   const customClaims = user.customClaims as Partial<CustomUserClaims>;
 
-  if (!customClaims?.isSubscriber) {
-    return <Subscribe userEmail={user.email as string} />;
-  }
+  const statsApiRoute = `${process.env.NEXT_PUBLIC_APP_URL}/api/user/${user.uid}/get-stats`;
+  const stats = await fetch(statsApiRoute).then(res => res.json());
+  console.log('stats', stats);
+
+  // if (
+  //   !customClaims?.isSubscriber &&
+  //   stats.lastDayMessages >= MAX_ALLOWED_FREE_MESSAGE_COUNT
+  // ) {
+  //   return <Subscribe userEmail={user.email as string} />;
+  // }
 
   const authProviders = customClaims?.authProviders;
 
@@ -50,7 +59,5 @@ const Root = async () => {
     return <SetPassword email={user.email} userId={user.uid} />;
   }
 
-  return <Home user={user.toJSON() as UserRecord} />;
-};
-
-export default Root;
+  return <Home user={user.toJSON() as UserRecord} isUserSubscriber={!!(customClaims?.isSubscriber)} />;
+}
