@@ -48,15 +48,17 @@ export default async function Root() {
   const customClaims = user.customClaims as Partial<CustomUserClaims>;
 
   const statsApiRoute = `${process.env.NEXT_PUBLIC_APP_URL}/api/user/${user.uid}/get-stats`;
-  const stats = (await fetch(statsApiRoute).then(res =>
-    res.json(),
-  )) as UserStats;
+  const stats = (await fetch(statsApiRoute)
+    .then(res => res.json())
+    .catch(console.log)) as UserStats;
 
   if (
     !customClaims?.isSubscriber &&
-    stats.lastDayMessages >= MAX_ALLOWED_FREE_MESSAGE_COUNT
+    stats?.lastDayMessages >= MAX_ALLOWED_FREE_MESSAGE_COUNT
   ) {
-    return <Subscribe userEmail={user.email as string} usedAllFreeMessagesBefore />;
+    return (
+      <Subscribe userEmail={user.email as string} usedAllFreeMessagesBefore />
+    );
   }
 
   const userNameInFirestore = (await getUserDBFieldFromAdmin(
@@ -70,7 +72,7 @@ export default async function Root() {
   const userHistory = userSummaryData?.userHistory;
 
   return (
-    <UserStoreProvider messageCount={stats.lastDayMessages}>
+    <UserStoreProvider messageCount={stats?.lastDayMessages || 0}>
       <Home
         user={user.toJSON() as UserRecord}
         isUserSubscriber={!!customClaims?.isSubscriber}
