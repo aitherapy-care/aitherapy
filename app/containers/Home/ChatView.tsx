@@ -1,37 +1,48 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import { useChat } from '@axflow/models/react';
 import { type MessageType } from '@axflow/models/shared';
 import { getInitialMessages } from '@utils';
 
 import { ChatMessage, Input } from '@components/Chat';
+import FreemiumOverlay from '@components/FreemiumOverlay';
 
 import styles from './Home.module.css';
+import { MAX_ALLOWED_FREE_MESSAGE_COUNT } from '@/app/config/freemium';
 
 type ChatViewProps = {
   uid: string;
   userName: string;
   userHistory: string | null;
+  isUserSubscriber: boolean;
 };
 
 export default function ChatView({
   uid,
   userName,
   userHistory,
+  isUserSubscriber
 }: ChatViewProps) {
+  const [requireSubscription, setRequireSubscription] = useState(false);
+
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const messageAreaRef = useRef<HTMLElement>(null);
 
-  const handleSetNewHistory = (message: MessageType) => {
+  const handleSetNewHistory = async (message: MessageType) => {
     const setHistoryEndpoint = `/api/user/${uid}/set-history`;
-    fetch(setHistoryEndpoint, {
+    await fetch(setHistoryEndpoint, {
       method: 'POST',
       body: JSON.stringify({
         message,
       }),
     });
+
+    const statsApiRoute = `${process.env.NEXT_PUBLIC_APP_URL}/api/user/${uid}/get-stats`;
+    const stats = await fetch(statsApiRoute).then(res => res.json());
+    const needsSubscription = stats.lastDayMessages === MAX_ALLOWED_FREE_MESSAGE_COUNT && !isUserSubscriber;
+    setRequireSubscription(needsSubscription);
   };
 
   const onMessagesChange = () => {
@@ -88,6 +99,7 @@ export default function ChatView({
 
   return (
     <>
+      {<FreemiumOverlay />}
       <section
         className={`${styles.customScrollbar} mt-[68px] flex h-full w-full flex-col gap-y-5 overflow-y-auto overflow-x-hidden px-4 py-4 sm:mt-[72px] sm:px-16 md:mt-[76px] md:px-20 lg:w-[70vw] 3xl:w-[55vw] [&>*:first-child]:mt-auto`}
         ref={messageAreaRef}
@@ -97,6 +109,7 @@ export default function ChatView({
       <section className="mb-6 h-[20vh] max-h-[20vh] w-full pt-1 sm:px-16 md:px-20 lg:w-[60vw] 3xl:w-[45vw]">
         <Input
           input={input}
+          isDisabled={requireSubscription}
           onChange={onChange}
           onSubmit={handleSubmit}
           ref={inputRef}

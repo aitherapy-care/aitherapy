@@ -112,3 +112,13 @@ export const authorizeAccess = async (
     throw new Error('Unauthorized');
   }
 };
+
+export const getCurrentDateInUTC = (): RawDateString => {
+  const date = new Date(Date.now());
+
+  const day = date.getUTCDate().toString() as DD;
+  const month = `${date.getUTCMonth() + 1}` as MM;
+  const year = date.getUTCFullYear().toString() as YYYY;
+
+  return `${day}-${month}-${year}`;
+};

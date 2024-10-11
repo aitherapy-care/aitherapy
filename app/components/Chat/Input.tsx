@@ -18,10 +18,11 @@ type InputProps = {
       | string,
   ) => void;
   input: string;
+  isDisabled: boolean;
 };
 
 const Input = forwardRef<HTMLTextAreaElement, InputProps>(
-  ({ onChange, onSubmit, input }, ref) => {
+  ({ onChange, onSubmit, input, isDisabled }, ref) => {
     const [isButtonDisabled, setIsButtonDisabled] = useState(true);
 
     const formRef = useRef<HTMLFormElement>(null);
@@ -31,8 +32,8 @@ const Input = forwardRef<HTMLTextAreaElement, InputProps>(
     const isLargeScreen = screenSize.width >= 768;
 
     useEffect(() => {
-      setIsButtonDisabled(input.trim().length === 0);
-    }, [input]);
+      setIsButtonDisabled(input.trim().length === 0 || isDisabled);
+    }, [input, isDisabled]);
 
     const handleInput = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
       onChange(event);
@@ -42,11 +43,17 @@ const Input = forwardRef<HTMLTextAreaElement, InputProps>(
     };
 
     const handleKeydown = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
-      if (event.key === 'Enter' && !event.shiftKey && !isButtonDisabled) {
-        event.preventDefault();
+      if (
+        event.shiftKey ||
+        isButtonDisabled ||
+        isDisabled ||
+        !(event.key === 'Enter')
+      )
+        return;
 
-        formRef.current?.requestSubmit();
-      }
+      event.preventDefault();
+
+      formRef.current?.requestSubmit();
     };
 
     return (
@@ -54,6 +61,7 @@ const Input = forwardRef<HTMLTextAreaElement, InputProps>(
         <div className="relative h-full w-full ">
           <textarea
             ref={ref}
+            disabled={isDisabled}
             name="message"
             value={input}
             onChange={handleInput}

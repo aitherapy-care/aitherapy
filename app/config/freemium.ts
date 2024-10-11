@@ -1,0 +1,1 @@
+export const MAX_ALLOWED_FREE_MESSAGE_COUNT = 5;
