@@ -38,6 +38,13 @@ export default function ChatView({
     });
   };
 
+  const updateUserStats = async () => {
+    const updateStatsEndpoint = `/api/user/${uid}/update-stats`;
+    await fetch(updateStatsEndpoint, {
+      method: 'POST',
+    });
+  };
+
   const onMessagesChange = () => {
     if (!messageAreaRef.current) return;
 
@@ -52,6 +59,7 @@ export default function ChatView({
 
     if (message.role === 'assistant') {
       receiveAitMessage();
+      updateUserStats();
       return;
     }
 
