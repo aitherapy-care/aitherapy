@@ -79,14 +79,14 @@ export default function HomeHeader({ user }: HomeHeaderProps) {
                     ></FontAwesomeIcon>
                   </label>
                 </div>
-                <div className="flex flex-col items-center justify-start gap-2">
+                <div className="flex flex-col items-center relative px-8 justify-start gap-2">
                   <Image
                     src={logo}
                     width={64}
                     alt="aitherapy logo"
                     className="inline-block"
                   />
-                  <span>{email}</span>
+                  <p className='break-all whitespace-normal'>{email}</p>
                 </div>
                 <div className="flex flex-col gap-4 px-8">
                   <button
