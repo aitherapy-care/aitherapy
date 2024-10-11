@@ -14,7 +14,7 @@ import TextInput, { TextInputHandle } from '@components/TextInput';
 
 type SignupError = 'email-already-in-use' | 'email-already-exists';
 
-const Signup = () => {
+export default function Signup() {
   const [isPending, setIsPending] = useState(false);
   const emailRef = useRef<TextInputHandle>(null);
   const passwordRef = useRef<TextInputHandle>(null);
@@ -126,6 +126,4 @@ const Signup = () => {
       </span>
     </>
   );
-};
-
-export default Signup;
+}

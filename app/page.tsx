@@ -2,15 +2,20 @@ import { cookies } from 'next/headers';
 import { getFirebaseAuth, getTokens } from 'next-firebase-auth-edge';
 import { UserRecord } from 'next-firebase-auth-edge/lib/auth/user-record';
 
+import { UserStats, UserSummary } from '@ait-types/user';
+
+import { clientConfig, serverConfig } from '@lib/firebase';
+import { getUserDBFieldFromAdmin } from '@lib/firebase/admin/firestore';
+import { CustomUserClaims } from '@lib/firebase/types';
+
+import { UserStoreProvider } from '@providers/userStoreProvider';
+
 import Home from '@containers/Home';
 import LandingPage from '@containers/LandingPage';
 import SetPassword from '@containers/SetPassword';
 import Subscribe from '@containers/Subscribe';
 
-import { clientConfig, serverConfig } from '@lib/firebase';
-import { CustomUserClaims } from '@lib/firebase/types';
-
-import { MAX_ALLOWED_FREE_MESSAGE_COUNT } from './config/freemium';
+import { MAX_ALLOWED_FREE_MESSAGE_COUNT } from '@config/freemium';
 
 export default async function Root() {
   const tokens = await getTokens(cookies(), {
@@ -38,15 +43,35 @@ export default async function Root() {
   const customClaims = user.customClaims as Partial<CustomUserClaims>;
 
   const statsApiRoute = `${process.env.NEXT_PUBLIC_APP_URL}/api/user/${user.uid}/get-stats`;
-  const stats = await fetch(statsApiRoute).then(res => res.json());
-  console.log('stats', stats);
+  const stats = (await fetch(statsApiRoute).then(res =>
+    res.json(),
+  )) as UserStats;
 
   if (
     !customClaims?.isSubscriber &&
     stats.lastDayMessages >= MAX_ALLOWED_FREE_MESSAGE_COUNT
   ) {
-    return <Subscribe userEmail={user.email as string} />;
+    return <Subscribe userEmail={user.email as string} usedAllFreeMessagesBefore />;
   }
 
-  return <Home user={user.toJSON() as UserRecord} isUserSubscriber={!!(customClaims?.isSubscriber)} />;
+  const userNameInFirestore = (await getUserDBFieldFromAdmin(
+    user.uid,
+    'name',
+  )) as string;
+
+  const userSummaryData = (await fetch(
+    `${process.env.NEXT_PUBLIC_APP_URL}/api/user/${user.uid}/get-history`,
+  ).then(res => res.json())) as UserSummary;
+  const userHistory = userSummaryData?.userHistory;
+
+  return (
+    <UserStoreProvider messageCount={stats.lastDayMessages}>
+      <Home
+        user={user.toJSON() as UserRecord}
+        isUserSubscriber={!!customClaims?.isSubscriber}
+        recordedUserName={userNameInFirestore}
+        userHistory={userHistory}
+      />
+    </UserStoreProvider>
+  );
 }

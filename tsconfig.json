@@ -22,14 +22,18 @@
     ],
     "paths": {
       "@/*": ["./*"],
+      "@ait-types/*": ["./app/types/*"],
       "@aitherapy/types": ["./app/types/global.ts"],
       "@app/*": ["./app/*"],
       "@components/*": ["./app/components/*"],
+      "@config/*": ["./app/config/*"],
       "@containers/*": ["./app/containers/*"],
       "@hooks/*": ["./app/hooks/*"],
       "@lib/*": ["./app/lib/*"],
       "@pages/*": ["./app/(pages)/*"],
+      "@providers/*": ["./app/providers/*"],
       "@public/*": ["./public/*"],
+      "@store/*": ["./app/store/*"],
       "@utils": ["./app/lib/utils.ts"]
     }
   },

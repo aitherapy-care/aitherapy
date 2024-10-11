@@ -40,9 +40,7 @@ export async function POST(req: NextRequest, { params }: Context) {
     const prevUsageToday = userUsageDoc
       ? userUsageDoc.get('lastDayMessages')
       : 0;
-    const prevUsageTotal = userUsageDoc
-      ? userUsageDoc.get('totalMessages')
-      : 0;
+    const prevUsageTotal = userUsageDoc ? userUsageDoc.get('totalMessages') : 0;
 
     const body = await req.json();
     const { message } = body;

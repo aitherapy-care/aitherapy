@@ -16,7 +16,7 @@ import TextInput, { TextInputHandle } from '@components/TextInput';
 
 type LoginError = 'user-not-found' | 'wrong-password';
 
-const Login = () => {
+export default function Login() {
   const [isPending, setIsPending] = useState(false);
 
   const emailRef = useRef<TextInputHandle>(null);
@@ -133,6 +133,4 @@ const Login = () => {
       </span>
     </>
   );
-};
-
-export default Login;
+}

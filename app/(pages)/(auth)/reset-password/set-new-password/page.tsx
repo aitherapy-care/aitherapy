@@ -13,7 +13,7 @@ type PasswordResetState =
   | 'resetSuccess'
   | 'invalidCode';
 
-const SetNewPassword = () => {
+export default function SetNewPassword() {
   const [passwordResetState, setPasswordResetState] =
     useState<PasswordResetState>('pendingEmail');
   const [pending, setPending] = useState(false);
@@ -152,6 +152,4 @@ const SetNewPassword = () => {
     default:
       break;
   }
-};
-
-export default SetNewPassword;
+}

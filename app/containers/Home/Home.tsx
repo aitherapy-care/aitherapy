@@ -1,46 +1,55 @@
-'use server';
+'use client';
 
 import { UserRecord } from 'next-firebase-auth-edge/lib/auth/user-record';
 
-import { getUserDBFieldFromAdmin } from '@lib/firebase/admin/firestore';
+import { useUserStore } from '@providers/userStoreProvider';
+
+import Subscribe from '@containers/Subscribe';
 
 import WelcomeAnimation from '@components/WelcomeAnimation';
+
+import { MAX_ALLOWED_FREE_MESSAGE_COUNT } from '@config/freemium';
 
 import ChatView from './ChatView';
 import HomeHeader from './HomeHeader';
 
 type HomeProps = {
   user: UserRecord;
+  recordedUserName: string;
   isUserSubscriber: boolean;
+  userHistory: string;
 };
 
-const Home = async ({ user, isUserSubscriber }: HomeProps) => {
-  const userNameInFirestore = (await getUserDBFieldFromAdmin(
-    user.uid,
-    'name',
-  )) as string;
+const Home = ({
+  user,
+  isUserSubscriber,
+  userHistory,
+  recordedUserName,
+}: HomeProps) => {
+  const todaysMessagesInStore = useUserStore(state => state.todaysMessages);
 
-  const userSummaryData = await fetch(
-    `${process.env.NEXT_PUBLIC_APP_URL}/api/user/${user.uid}/get-history`,
-  ).then(res => res.json());
-  const userHistory = userSummaryData?.userHistory;
-
-  const statsApiRoute = `${process.env.NEXT_PUBLIC_APP_URL}/api/user/${user.uid}/get-stats`;
-  const stats = await fetch(statsApiRoute).then(res => res.json());
+  const subscriptionRequired =
+    todaysMessagesInStore >= MAX_ALLOWED_FREE_MESSAGE_COUNT &&
+    !isUserSubscriber;
 
   return (
-    <main className="flex h-[100svh] w-screen flex-col items-center justify-between overflow-hidden bg-light-base px-2 sm:px-6">
-      <HomeHeader user={user} />
-      <WelcomeAnimation removeBackground />
-      <ChatView
-        lastDayMessages={stats?.lastDayMessages}
-        uid={user.uid}
-        userName={user.displayName || userNameInFirestore}
-        userEmail={user.email || ''}
-        userHistory={userHistory}
-        isUserSubscriber={isUserSubscriber}
-      />
-    </main>
+    <>
+      <main className="flex h-[100svh] w-screen flex-col items-center justify-between overflow-hidden bg-light-base px-2 sm:px-6">
+        {subscriptionRequired && (
+          <Subscribe
+            userEmail={user.email as string}
+            usedAllFreeMessagesBefore={false}
+          />
+        )}
+        <HomeHeader user={user} />
+        <WelcomeAnimation removeBackground />
+        <ChatView
+          uid={user.uid}
+          userName={user.displayName || recordedUserName}
+          userHistory={userHistory}
+        />
+      </main>
+    </>
   );
 };
 
