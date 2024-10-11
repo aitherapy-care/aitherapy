@@ -39,10 +39,10 @@ export async function POST(req: NextRequest, { params }: Context) {
     // previous usage data
     const prevUsageToday = userUsageDoc
       ? userUsageDoc.get('lastDayMessages')
-      : 1;
+      : 0;
     const prevUsageTotal = userUsageDoc
       ? userUsageDoc.get('totalMessages')
-      : 1;
+      : 0;
 
     const body = await req.json();
     const { message } = body;

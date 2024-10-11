@@ -25,13 +25,18 @@ const Home = async ({ user, isUserSubscriber }: HomeProps) => {
   ).then(res => res.json());
   const userHistory = userSummaryData?.userHistory;
 
+  const statsApiRoute = `${process.env.NEXT_PUBLIC_APP_URL}/api/user/${user.uid}/get-stats`;
+  const stats = await fetch(statsApiRoute).then(res => res.json());
+
   return (
     <main className="flex h-[100svh] w-screen flex-col items-center justify-between overflow-hidden bg-light-base px-2 sm:px-6">
       <HomeHeader user={user} />
       <WelcomeAnimation removeBackground />
       <ChatView
+        lastDayMessages={stats?.lastDayMessages}
         uid={user.uid}
         userName={user.displayName || userNameInFirestore}
+        userEmail={user.email || ''}
         userHistory={userHistory}
         isUserSubscriber={isUserSubscriber}
       />
