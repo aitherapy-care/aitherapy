@@ -54,7 +54,7 @@ const Hero = () => {
             AI Therapy for a Better You
           </h1>
           <p className="my-4 text-sm leading-[2.5rem] md:text-base lg:my-8 lg:max-w-full xl:text-[1.5rem] xl:leading-[4rem]">
-            Accessible, Affordable, and Available Anytime
+            Improve your mental health just in 7 days for free
           </p>
           <div className="flex w-[clamp(20rem,75%,50rem)] flex-col gap-4">
             <form className="flex w-full gap-3" onSubmit={handleCTASubmit}>
