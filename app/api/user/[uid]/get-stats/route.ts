@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest } from 'next/server';
 
 import { usageDbConnect } from '@lib/mongoose/dbConnect';
 import Usage from '@lib/mongoose/models/Usage';
@@ -25,7 +25,7 @@ export async function GET(_req: NextRequest, { params }: Context) {
       : 1;
     const prevUsageTotal = userUsageDoc ? userUsageDoc.get('totalMessages') : 1;
 
-    return new NextResponse(
+    return new Response(
       JSON.stringify({
         lastDayMessages: prevUsageToday,
         totalMessages: prevUsageTotal,
@@ -33,6 +33,6 @@ export async function GET(_req: NextRequest, { params }: Context) {
       { status: 200 },
     );
   } catch (err: unknown) {
-    return new NextResponse(JSON.stringify({ error: err }), { status: 401 });
+    return new Response(JSON.stringify({ error: err }), { status: 401 });
   }
 }

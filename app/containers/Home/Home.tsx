@@ -1,4 +1,5 @@
 'use client';
+import { useRef, useState } from 'react';
 
 import { UserRecord } from 'next-firebase-auth-edge/lib/auth/user-record';
 
@@ -28,9 +29,34 @@ const Home = ({
 }: HomeProps) => {
   const todaysMessagesInStore = useUserStore(state => state.todaysMessages);
 
+  const subscribeShown = useRef(false);
+
+  const [showSubscribe, setShowSubscribe] = useState(false);
+
   const subscriptionRequired =
     todaysMessagesInStore >= MAX_ALLOWED_FREE_MESSAGE_COUNT &&
     !isUserSubscriber;
+
+  if (subscriptionRequired) {
+    return (
+      <Subscribe
+        userEmail={user.email as string}
+        usedAllFreeMessagesBefore={false}
+      />
+    );
+  }
+
+  if (showSubscribe) {
+    subscribeShown.current = true;
+    return (
+      <Subscribe
+        userEmail={user.email as string}
+        usedAllFreeMessagesBefore={false}
+        isUserInitiated
+        setShowSubscribe={setShowSubscribe}
+      />
+    );
+  }
 
   return (
     <>
@@ -41,8 +67,12 @@ const Home = ({
             usedAllFreeMessagesBefore={false}
           />
         )}
-        <HomeHeader user={user} />
-        <WelcomeAnimation removeBackground />
+        <HomeHeader
+          user={user}
+          isSubscriber={isUserSubscriber}
+          setShowSubscribe={setShowSubscribe}
+        />
+        {!subscribeShown.current && <WelcomeAnimation removeBackground />}
         <ChatView
           uid={user.uid}
           userName={user.displayName || recordedUserName}

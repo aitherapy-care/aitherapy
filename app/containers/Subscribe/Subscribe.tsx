@@ -1,19 +1,28 @@
 'use client';
+import { Dispatch, SetStateAction } from 'react';
+
 import Image from 'next/image';
 
+import { faClose } from '@fortawesome/free-solid-svg-icons/faClose';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { motion } from 'framer-motion';
 
+import logo from '@public/aitherapy-logo.svg';
+import welcomeBg from '@public/welcome-bg.svg';
+
 import {
+  headers,
   monthlyPrice,
   percentageDiscount,
   yearlyDiscountedPrice,
   yearlyTotalPrice,
 } from './config';
 
-import logo from '@/public/aitherapy-logo.svg';
-import welcomeBg from '@/public/welcome-bg.svg';
-
-const Header = ({ usedAllFreeMessagesBefore }: { usedAllFreeMessagesBefore: boolean; }) => (
+const Header = ({
+  usedAllFreeMessagesBefore,
+}: {
+  usedAllFreeMessagesBefore: boolean;
+}) => (
   <motion.header
     className="flex items-center gap-2"
     initial={{ opacity: 0, scale: 0.5 }}
@@ -43,20 +52,42 @@ const PlanDescription = () => (
 type SubscribeProps = {
   userEmail: string;
   usedAllFreeMessagesBefore: boolean;
+  setShowSubscribe?: Dispatch<SetStateAction<boolean>>;
+  isUserInitiated?: boolean;
 };
 
-const Subscribe = ({ userEmail, usedAllFreeMessagesBefore }: SubscribeProps) => {
+const Subscribe = ({
+  userEmail,
+  usedAllFreeMessagesBefore,
+  setShowSubscribe,
+  isUserInitiated,
+}: SubscribeProps) => {
   const stripeCheckoutDomain = '/api/stripe/checkout';
 
   const addDelay = usedAllFreeMessagesBefore ? 0 : 1;
 
+  const header = isUserInitiated
+    ? headers.subscribeHeader
+    : headers.limitHeader;
+  const subheader = isUserInitiated
+    ? headers.subscribeSubheader
+    : headers.limitSubheader;
+
   return (
     <motion.div
-    className="absolute left-0 top-0 flex min-h-full w-screen flex-col items-center justify-start bg-white z-50 gap-2 py-8 md:py-12 lg:gap-4 xl:justify-center"
-    initial={{ opacity: 0 }}  
-    animate={{ opacity: 1 }}
+      className="absolute left-0 top-0 flex min-h-full w-screen flex-col items-center justify-start gap-2 bg-white py-8 md:py-12 lg:gap-4 xl:justify-center"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
       transition={{ duration: 1, delay: 0 }}
     >
+      {setShowSubscribe && (
+        <FontAwesomeIcon
+          className="absolute right-8 top-8 z-50 !h-6 !w-6 text-xl text-gray-500 hover:cursor-pointer"
+          icon={faClose}
+          onClick={() => setShowSubscribe(false)}
+        ></FontAwesomeIcon>
+      )}
+
       <Image
         src={welcomeBg}
         fill
@@ -71,7 +102,7 @@ const Subscribe = ({ userEmail, usedAllFreeMessagesBefore }: SubscribeProps) => 
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.5 + addDelay }}
         >
-          Enjoy uninterrupted support with Aitherapy!
+          {header}
         </motion.span>
         <motion.p
           className="text-center text-lg font-bold leading-10 md:text-[1.5rem] md:leading-[3.5rem] lg:mt-4 lg:text-3xl"
@@ -79,7 +110,7 @@ const Subscribe = ({ userEmail, usedAllFreeMessagesBefore }: SubscribeProps) => 
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.8 + addDelay }}
         >
-          Get started with a 7-day free trial
+          {subheader}
         </motion.p>
       </article>
       <article className="z-50 mt-4 flex flex-col items-center justify-center gap-12 py-4 md:flex-row lg:items-end">

@@ -1,5 +1,7 @@
 'use client';
 
+import { Dispatch, SetStateAction } from 'react';
+
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -13,9 +15,15 @@ import logo from '@/public/aitherapy-logo.svg';
 
 type HomeHeaderProps = {
   user: UserRecord;
+  isSubscriber: boolean;
+  setShowSubscribe: Dispatch<SetStateAction<boolean>>;
 };
 
-export default function HomeHeader({ user }: HomeHeaderProps) {
+export default function HomeHeader({
+  user,
+  isSubscriber,
+  setShowSubscribe,
+}: HomeHeaderProps) {
   const { email, providerData } = user;
   const providerId = providerData[0]?.providerId as AuthProvider;
 
@@ -23,6 +31,11 @@ export default function HomeHeader({ user }: HomeHeaderProps) {
 
   const stripeCustomerPortalRoute = '/api/stripe/manage-subscription';
   const handleManageSubscriptionClick = async () => {
+    if (!isSubscriber) {
+      setShowSubscribe(true);
+      return;
+    }
+
     const portalResponse = await fetch(stripeCustomerPortalRoute, {
       method: 'POST',
       headers: {
@@ -42,6 +55,10 @@ export default function HomeHeader({ user }: HomeHeaderProps) {
     router.refresh();
   };
 
+  const handleSubscribeClick = () => {
+    setShowSubscribe(true);
+  };
+
   return (
     <header className="drawer drawer-end fixed top-0 z-10 w-screen grow-[1] bg-white px-4 shadow-sm md:px-16">
       <div className="flex items-center justify-between py-6">
@@ -52,7 +69,15 @@ export default function HomeHeader({ user }: HomeHeaderProps) {
             <span>therapy</span>
           </span>
         </div>
-        <div className="flex items-center justify-center gap-8">
+        <div className="flex items-center justify-center gap-4 md:gap-8">
+          {!isSubscriber && (
+            <button
+              className="btn btn-primary h-8 max-h-8 min-h-8 px-2 py-1 text-xs font-bold !text-white md:h-12 md:max-h-12 md:min-h-12 md:px-4 md:py-2 md:text-base"
+              onClick={handleSubscribeClick}
+            >
+              Explore Premium for Free!
+            </button>
+          )}
           <div>
             <input type="checkbox" className="drawer-toggle" id="user-menu" />
             <label
@@ -67,7 +92,9 @@ export default function HomeHeader({ user }: HomeHeaderProps) {
             <div className="drawer-content"></div>
             <div className="drawer-side overflow-hidden md:inset-x-[50%] md:w-[50%] xl:inset-x-[70%] xl:w-[30%] 2xl:inset-x-[80%] 2xl:w-[20%]">
               <div className="menu flex min-h-full min-w-full flex-col justify-start gap-4 overflow-hidden bg-white p-0 text-base text-base-content shadow-inner [&>li]:cursor-none">
-                <div className="flex flex-row items-center justify-end px-4 py-4 md:px-16">
+                <div
+                  className={`flex flex-row items-center justify-end px-4 ${isSubscriber ? 'py-4' : 'py-6'} md:px-16`}
+                >
                   <label
                     htmlFor="user-menu"
                     aria-label="close menu"
@@ -79,14 +106,14 @@ export default function HomeHeader({ user }: HomeHeaderProps) {
                     ></FontAwesomeIcon>
                   </label>
                 </div>
-                <div className="flex flex-col items-center relative px-8 justify-start gap-2">
+                <div className="relative flex flex-col items-center justify-start gap-2 px-8">
                   <Image
                     src={logo}
                     width={64}
                     alt="aitherapy logo"
                     className="inline-block"
                   />
-                  <p className='break-all whitespace-normal'>{email}</p>
+                  <p className="whitespace-normal break-all">{email}</p>
                 </div>
                 <div className="flex flex-col gap-4 px-8">
                   <button
