@@ -1,5 +1,7 @@
 'use client';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+
+import { useSearchParams } from 'next/navigation';
 
 import { UserRecord } from 'next-firebase-auth-edge/lib/auth/user-record';
 
@@ -10,9 +12,11 @@ import Subscribe from '@containers/Subscribe';
 import WelcomeAnimation from '@components/WelcomeAnimation';
 
 import { MAX_ALLOWED_FREE_MESSAGE_COUNT } from '@config/freemium';
+import { getUserDocumentByUserId } from '@lib/firebase/firestore';
 
 import ChatView from './ChatView';
 import HomeHeader from './HomeHeader';
+import Loading from '@app/loading';
 
 type HomeProps = {
   user: UserRecord;
@@ -29,9 +33,34 @@ const Home = ({
 }: HomeProps) => {
   const todaysMessagesInStore = useUserStore(state => state.todaysMessages);
 
+  const searchParams = useSearchParams();
+  const checkoutSuccess = searchParams.get('checkoutSuccess');
+
   const subscribeShown = useRef(false);
 
   const [showSubscribe, setShowSubscribe] = useState(false);
+  const [showSpinner, setShowSpinner] = useState(checkoutSuccess === 'true');
+
+  const checkUserSubscribed = () => {
+    getUserDocumentByUserId(user.uid).then(doc => {
+      const userData = doc.data();
+
+      if (userData?.isSubscriptionActive && window) {
+        setShowSpinner(false);
+        window.history.replaceState(null, '', '/');
+
+        return;
+      }
+
+      setTimeout(checkUserSubscribed, 1000);
+    });
+  };
+
+  useEffect(() => {
+    if (checkoutSuccess === 'true') {
+      checkUserSubscribed();
+    }
+  }, []);
 
   const subscriptionRequired =
     todaysMessagesInStore >= MAX_ALLOWED_FREE_MESSAGE_COUNT &&
@@ -61,6 +90,7 @@ const Home = ({
   return (
     <>
       <main className="flex h-[100svh] w-screen flex-col items-center justify-between overflow-hidden bg-light-base px-2 sm:px-6">
+        {showSpinner && <Loading />}
         {subscriptionRequired && (
           <Subscribe
             userEmail={user.email as string}
