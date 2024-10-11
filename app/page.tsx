@@ -41,22 +41,11 @@ export default async function Root() {
   const stats = await fetch(statsApiRoute).then(res => res.json());
   console.log('stats', stats);
 
-  // if (
-  //   !customClaims?.isSubscriber &&
-  //   stats.lastDayMessages >= MAX_ALLOWED_FREE_MESSAGE_COUNT
-  // ) {
-  //   return <Subscribe userEmail={user.email as string} />;
-  // }
-
-  const authProviders = customClaims?.authProviders;
-
-  const shouldSetPassword =
-    !authProviders?.includes('google.com') &&
-    authProviders?.includes('password') &&
-    !user.customClaims?.isPasswordSet;
-
-  if (shouldSetPassword) {
-    return <SetPassword email={user.email} userId={user.uid} />;
+  if (
+    !customClaims?.isSubscriber &&
+    stats.lastDayMessages >= MAX_ALLOWED_FREE_MESSAGE_COUNT
+  ) {
+    return <Subscribe userEmail={user.email as string} />;
   }
 
   return <Home user={user.toJSON() as UserRecord} isUserSubscriber={!!(customClaims?.isSubscriber)} />;

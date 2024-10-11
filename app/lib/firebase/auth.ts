@@ -1,5 +1,6 @@
 import {
   confirmPasswordReset,
+  createUserWithEmailAndPassword,
   fetchSignInMethodsForEmail,
   getAuth,
   GoogleAuthProvider,
@@ -16,6 +17,13 @@ import { getUserDocumentByUserId, setUserDocument } from './firestore';
 
 export const auth = getAuth(firebaseApp);
 
+/**
+ * @remarks This function was used to sign in users with custom tokens when the signup flow
+ * was "password-last". This was used to sign in users without password. Now we require
+ * password during the signup, so this function is not used anywhere.
+ * @param {string} customToken token created in backend by using Admin SDK
+ * @returns {string} an ID token to sign in the user with /api/login endpoint
+ */
 export async function signInUserWithCustomToken(customToken: string) {
   try {
     await signInWithCustomToken(auth, customToken);
@@ -57,6 +65,64 @@ export async function signInUserWithEmailAndPassword(
   }
 }
 
+export async function signUpUserWithEmailAndPassword(
+  email: string,
+  password: string,
+) {
+  if (!email || !password) throw new Error('Email and password are required');
+
+  try {
+    const { user } = await createUserWithEmailAndPassword(
+      auth,
+      email,
+      password,
+    );
+    const idToken = await user.getIdToken();
+
+    await setUserDocument(user.uid, {
+      email,
+      isSubscriptionActive: false,
+      signupDate: serverTimestamp(),
+      signupMethods: arrayUnion('emailAndPassword'),
+    });
+
+    return idToken;
+  } catch (error) {
+    throw error;
+  }
+}
+
+export async function signInWithGoogle() {
+  const provider = new GoogleAuthProvider();
+
+  try {
+    const googleSigninResult = await signInWithPopup(auth, provider);
+
+    const {
+      user: { email, uid },
+    } = googleSigninResult;
+
+    const idToken = await auth.currentUser?.getIdToken();
+
+    if (!email || !idToken) return;
+
+    const userSnapshot = await getUserDocumentByUserId(uid);
+
+    await setUserDocument(uid, {
+      email,
+      lastLogin: serverTimestamp(),
+      signupDate: userSnapshot.exists()
+        ? userSnapshot.data().lastLogin
+        : serverTimestamp(),
+      signupMethods: userSnapshot.exists() ? arrayUnion('google') : ['google'],
+    });
+
+    return idToken;
+  } catch (error) {
+    throw error;
+  }
+}
+
 export async function sendPasswordResetEmailTo(email: string) {
   try {
     await sendPasswordResetEmail(auth, email);
@@ -82,46 +148,4 @@ export async function confirmResetPassword(
 
 export async function fetchSignInMethods(email: string) {
   return fetchSignInMethodsForEmail(auth, email);
-}
-
-export async function signInWithGoogle() {
-  const provider = new GoogleAuthProvider();
-
-  try {
-    const googleSigninResult = await signInWithPopup(auth, provider);
-
-    const {
-      user: { email, uid },
-    } = googleSigninResult;
-
-    const idToken = await auth.currentUser?.getIdToken();
-
-    if (!email || !idToken) return;
-
-    const userSnapshot = await getUserDocumentByUserId(uid);
-
-    if (!userSnapshot.exists()) {
-      await setUserDocument(uid, {
-        email,
-        signupDate: serverTimestamp(),
-        lastLogin: serverTimestamp(),
-        signupMethods: ['google'],
-      });
-
-      return idToken;
-    }
-
-    await setUserDocument(uid, {
-      email,
-      lastLogin: serverTimestamp(),
-      signupMethods: arrayUnion('google'),
-      ...(email !== userSnapshot.data().email
-        ? { email: arrayUnion(email) }
-        : {}),
-    });
-
-    return idToken;
-  } catch (error) {
-    throw error;
-  }
 }

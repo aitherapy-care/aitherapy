@@ -1,12 +1,12 @@
 'use client';
-import { useCallback, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 
 import { loginUserWithIdToken } from '@utils';
 
-import { signInUserWithCustomToken } from '@lib/firebase/auth';
+import { signUpUserWithEmailAndPassword } from '@lib/firebase/auth';
 
 import GoogleAuthButton from '@components/GoogleAuthButton';
 import Spinner from '@components/Spinner';
@@ -17,54 +17,34 @@ type SignupError = 'email-already-in-use' | 'email-already-exists';
 const Signup = () => {
   const [isPending, setIsPending] = useState(false);
   const emailRef = useRef<TextInputHandle>(null);
-  const signupWithEmailRoute = '/api/auth/signup-with-email';
+  const passwordRef = useRef<TextInputHandle>(null);
 
   const searchParams = useSearchParams();
   const router = useRouter();
 
   const email = searchParams.get('email') || '';
 
-  const getIdTokenFromEmailSignup = useCallback(async (email: string) => {
-    if (!email) return;
-
-    try {
-      const signupResponse = await fetch(signupWithEmailRoute, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ email }),
-      });
-
-      const { signinToken: token, error } = await signupResponse.json();
-
-      if (error) {
-        throw new Error(error.code);
-      }
-
-      const idToken = await signInUserWithCustomToken(token);
-
-      return idToken;
-    } catch (error) {
-      throw error;
-    }
-  }, []);
-
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
     const emailValue = emailRef.current?.getValue() || '';
+    const passwordValue = passwordRef.current?.getValue() || '';
 
     const isEmailValid = emailRef.current?.checkValidity();
+    const isPasswordValid = passwordRef.current?.checkValidity();
 
-    if (!isEmailValid) {
+    if (!isEmailValid || !isPasswordValid) {
       return;
     }
 
     setIsPending(true);
 
     try {
-      const idToken = await getIdTokenFromEmailSignup(emailValue);
+      const idToken = await signUpUserWithEmailAndPassword(
+        emailValue,
+        passwordValue,
+      );
+
       await loginUserWithIdToken(idToken || '');
 
       router.push('/');
@@ -111,6 +91,13 @@ const Signup = () => {
           name="Email address"
           value={email}
           type="email"
+          required
+        />
+        <TextInput
+          ref={passwordRef}
+          placeholder="Password"
+          name="Password"
+          type="password"
           required
         />
         <button

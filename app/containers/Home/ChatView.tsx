@@ -7,25 +7,33 @@ import { type MessageType } from '@axflow/models/shared';
 import { getInitialMessages } from '@utils';
 
 import { ChatMessage, Input } from '@components/Chat';
-import FreemiumOverlay from '@components/FreemiumOverlay';
 
+import Subscribe from '../Subscribe';
 import styles from './Home.module.css';
 import { MAX_ALLOWED_FREE_MESSAGE_COUNT } from '@/app/config/freemium';
 
 type ChatViewProps = {
   uid: string;
   userName: string;
+  userEmail: string;
   userHistory: string | null;
   isUserSubscriber: boolean;
+  lastDayMessages: number;
 };
 
 export default function ChatView({
   uid,
   userName,
+  userEmail,
   userHistory,
-  isUserSubscriber
+  isUserSubscriber,
+  lastDayMessages
 }: ChatViewProps) {
-  const [requireSubscription, setRequireSubscription] = useState(false);
+  const needsSubscription = lastDayMessages === MAX_ALLOWED_FREE_MESSAGE_COUNT && !isUserSubscriber;
+  const [requireSubscription, setRequireSubscription] = useState(needsSubscription);
+  // number of messages sent by Aitherapy, including the greeting message
+  const [todaysMessageCount, setTodaysMessageCount] = useState(lastDayMessages);
+  console.log('todaysMessageCount', todaysMessageCount)
 
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const messageAreaRef = useRef<HTMLElement>(null);
@@ -38,11 +46,6 @@ export default function ChatView({
         message,
       }),
     });
-
-    const statsApiRoute = `${process.env.NEXT_PUBLIC_APP_URL}/api/user/${uid}/get-stats`;
-    const stats = await fetch(statsApiRoute).then(res => res.json());
-    const needsSubscription = stats.lastDayMessages === MAX_ALLOWED_FREE_MESSAGE_COUNT && !isUserSubscriber;
-    setRequireSubscription(needsSubscription);
   };
 
   const onMessagesChange = () => {
@@ -55,7 +58,12 @@ export default function ChatView({
   };
 
   const onNewMessage = (message: MessageType) => {
-    if (message.role !== 'user' || message.content.length === 0) return;
+    if (message.content.length === 0) return;
+
+    if (message.role !== 'user') {
+      setTodaysMessageCount(count => count + 1);
+      return;
+    }
 
     handleSetNewHistory(message);
   };
@@ -97,9 +105,21 @@ export default function ChatView({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  useEffect(() => {
+    if (isUserSubscriber) return;
+
+    console.log('todaysMessageCount', todaysMessageCount)
+
+    setRequireSubscription(todaysMessageCount === MAX_ALLOWED_FREE_MESSAGE_COUNT);
+
+  }, [isUserSubscriber, todaysMessageCount]);
+
+  if (requireSubscription) {
+    return <Subscribe userEmail={userEmail} />
+  }
+
   return (
     <>
-      {<FreemiumOverlay />}
       <section
         className={`${styles.customScrollbar} mt-[68px] flex h-full w-full flex-col gap-y-5 overflow-y-auto overflow-x-hidden px-4 py-4 sm:mt-[72px] sm:px-16 md:mt-[76px] md:px-20 lg:w-[70vw] 3xl:w-[55vw] [&>*:first-child]:mt-auto`}
         ref={messageAreaRef}

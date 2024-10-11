@@ -50,8 +50,8 @@ const Subscribe = ({ userEmail }: SubscribeProps) => {
 
   return (
     <>
-      <WelcomeAnimation />
       <main className="relative h-screen min-h-full w-screen overflow-auto">
+      <WelcomeAnimation />
         <motion.div className="flex min-h-full w-screen flex-col items-center justify-start gap-2 py-8 md:py-12 lg:gap-4 xl:justify-center">
           <Header />
           <article>
