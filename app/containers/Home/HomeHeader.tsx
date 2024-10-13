@@ -130,6 +130,14 @@ export default function HomeHeader({
                       Reset Password
                     </Link>
                   )}
+                  <Link
+                    href="https://form.jotform.com/242607579855168"
+                    className="rounded-lg border-[1px] border-slate-200 px-4 py-2 hover:bg-slate-200"
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    Give Feedback
+                  </Link>
                 </div>
                 <div className="absolute bottom-8 flex list-none flex-col items-center justify-end gap-4 self-center">
                   <button
