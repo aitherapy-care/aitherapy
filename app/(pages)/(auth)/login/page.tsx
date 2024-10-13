@@ -41,13 +41,13 @@ export default function Login() {
       return;
     }
 
-    setIsPending(true);
-
     try {
       const idToken = await signInUserWithEmailAndPassword(
         emailValue,
         passwordValue,
       );
+
+      setIsPending(true);
 
       await loginUserWithIdToken(idToken || '');
 
@@ -59,6 +59,7 @@ export default function Login() {
         .replace(').', '') as LoginError;
 
       if (errorValue === 'user-not-found' || errorValue === 'wrong-password') {
+        console.log('here');
         emailRef.current?.setHasError(true);
         passwordRef.current?.setHasError(true);
         passwordRef.current?.setErrorText('Username or password is incorrect');

@@ -37,13 +37,13 @@ export default function Signup() {
       return;
     }
 
-    setIsPending(true);
-
     try {
       const idToken = await signUpUserWithEmailAndPassword(
         emailValue,
         passwordValue,
       );
+
+      setIsPending(true);
 
       await loginUserWithIdToken(idToken || '');
 
