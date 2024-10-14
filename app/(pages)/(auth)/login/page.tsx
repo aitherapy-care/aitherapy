@@ -64,7 +64,7 @@ export default function Login() {
         passwordRef.current?.setErrorText('Username or password is incorrect');
       } else if (errorValue === 'user-not-found') {
         emailRef.current?.setHasError(true);
-        emailRef.current?.setErrorText('No registered user found with this email address');
+        emailRef.current?.setErrorText('No user found with this email address');
       }
 
       setIsPending(false);
