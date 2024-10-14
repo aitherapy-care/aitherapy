@@ -17,12 +17,14 @@ type HomeHeaderProps = {
   user: UserRecord;
   isSubscriber: boolean;
   setShowSubscribe: Dispatch<SetStateAction<boolean>>;
+  recordedUserName: string;
 };
 
 export default function HomeHeader({
   user,
   isSubscriber,
   setShowSubscribe,
+  recordedUserName,
 }: HomeHeaderProps) {
   const { email, providerData } = user;
   const providerId = providerData[0]?.providerId as AuthProvider;
@@ -131,7 +133,7 @@ export default function HomeHeader({
                     </Link>
                   )}
                   <Link
-                    href="https://form.jotform.com/242607579855168"
+                    href={`https://form.jotform.com/242607579855168?name=${recordedUserName || user.displayName}&email=${user.email}`}
                     className="rounded-lg border-[1px] border-slate-200 px-4 py-2 hover:bg-slate-200"
                     rel="noopener noreferrer"
                     target="_blank"

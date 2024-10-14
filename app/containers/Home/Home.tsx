@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { useSearchParams } from 'next/navigation';
 import { UserRecord } from 'next-firebase-auth-edge/lib/auth/user-record';
@@ -42,7 +42,7 @@ const Home = ({
   const [showSubscribe, setShowSubscribe] = useState(false);
   const [showSpinner, setShowSpinner] = useState(checkoutSuccess === 'true');
 
-  const checkUserSubscribed = () => {
+  const checkUserSubscribed = useCallback(() => {
     getUserDocumentByUserId(user.uid).then(doc => {
       const userData = doc.data();
 
@@ -55,13 +55,13 @@ const Home = ({
 
       setTimeout(checkUserSubscribed, 1000);
     });
-  };
+  }, [user.uid]);
 
   useEffect(() => {
     if (checkoutSuccess === 'true') {
       checkUserSubscribed();
     }
-  }, []);
+  }, [checkUserSubscribed, checkoutSuccess]);
 
   const subscriptionRequired =
     todaysMessagesInStore >= MAX_ALLOWED_FREE_MESSAGE_COUNT &&
@@ -102,6 +102,7 @@ const Home = ({
           user={user}
           isSubscriber={isUserSubscriber}
           setShowSubscribe={setShowSubscribe}
+          recordedUserName={recordedUserName}
         />
         {!subscribeShown.current && <WelcomeAnimation removeBackground />}
         <ChatView
