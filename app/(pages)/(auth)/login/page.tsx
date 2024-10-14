@@ -58,11 +58,13 @@ export default function Login() {
         .split('auth/')[1]
         .replace(').', '') as LoginError;
 
-      if (errorValue === 'user-not-found' || errorValue === 'wrong-password') {
-        console.log('here');
+      if (errorValue === 'wrong-password') {
         emailRef.current?.setHasError(true);
         passwordRef.current?.setHasError(true);
         passwordRef.current?.setErrorText('Username or password is incorrect');
+      } else if (errorValue === 'user-not-found') {
+        emailRef.current?.setHasError(true);
+        emailRef.current?.setErrorText('No registered user found with this email address');
       }
 
       setIsPending(false);
