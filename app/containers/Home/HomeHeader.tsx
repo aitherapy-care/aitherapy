@@ -29,6 +29,9 @@ export default function HomeHeader({
   const { email, providerData } = user;
   const providerId = providerData[0]?.providerId as AuthProvider;
 
+  const userName = recordedUserName || user.displayName;
+  console.log('userName :>> ', userName);
+
   const router = useRouter();
 
   const stripeCustomerPortalRoute = '/api/stripe/manage-subscription';
@@ -133,7 +136,7 @@ export default function HomeHeader({
                     </Link>
                   )}
                   <Link
-                    href={`https://form.jotform.com/242607579855168?name=${recordedUserName || user.displayName}&email=${user.email}`}
+                    href={`https://form.jotform.com/242607579855168?name=${userName ? userName : ''}&email=${user.email}`}
                     className="rounded-lg border-[1px] border-slate-200 px-4 py-2 hover:bg-slate-200"
                     rel="noopener noreferrer"
                     target="_blank"
