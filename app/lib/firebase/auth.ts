@@ -68,6 +68,7 @@ export async function signInUserWithEmailAndPassword(
 export async function signUpUserWithEmailAndPassword(
   email: string,
   password: string,
+  name: string,
 ) {
   if (!email || !password) throw new Error('Email and password are required');
 
@@ -81,6 +82,7 @@ export async function signUpUserWithEmailAndPassword(
 
     await setUserDocument(user.uid, {
       email,
+      name,
       isSubscriptionActive: false,
       signupDate: serverTimestamp(),
       signupMethods: arrayUnion('emailAndPassword'),

@@ -117,7 +117,7 @@ const SetPassword = ({ userId, email }: SetPasswordProps) => {
           <form className="flex flex-col gap-4" onSubmit={handleSetNewPassword}>
             <TextInput
               ref={nameRef}
-              placeholder="Your Name"
+              placeholder="Preferred Name"
               name="Name"
               type="text"
               required

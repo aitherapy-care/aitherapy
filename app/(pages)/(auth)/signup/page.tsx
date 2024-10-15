@@ -16,6 +16,7 @@ type SignupError = 'email-already-in-use' | 'email-already-exists';
 
 export default function Signup() {
   const [isPending, setIsPending] = useState(false);
+  const nameRef = useRef<TextInputHandle>(null);
   const emailRef = useRef<TextInputHandle>(null);
   const passwordRef = useRef<TextInputHandle>(null);
 
@@ -27,13 +28,15 @@ export default function Signup() {
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
+    const nameValue = nameRef.current?.getValue() || '';
     const emailValue = emailRef.current?.getValue() || '';
     const passwordValue = passwordRef.current?.getValue() || '';
 
+    const isNameValid = nameRef.current?.checkValidity();
     const isEmailValid = emailRef.current?.checkValidity();
     const isPasswordValid = passwordRef.current?.checkValidity();
 
-    if (!isEmailValid || !isPasswordValid) {
+    if (!isNameValid || !isEmailValid || !isPasswordValid) {
       return;
     }
 
@@ -41,6 +44,7 @@ export default function Signup() {
       const idToken = await signUpUserWithEmailAndPassword(
         emailValue,
         passwordValue,
+        nameValue
       );
 
       setIsPending(true);
@@ -85,6 +89,13 @@ export default function Signup() {
         or
       </div>
       <form className="flex w-80 flex-col gap-6" onSubmit={handleSubmit}>
+        <TextInput
+          ref={nameRef}
+          placeholder="Preferred Name"
+          name="Name"
+          type="text"
+          required
+        />
         <TextInput
           ref={emailRef}
           placeholder="Your Email Address"
