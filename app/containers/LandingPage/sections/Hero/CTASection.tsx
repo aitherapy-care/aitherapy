@@ -9,8 +9,6 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import GoogleAuthButton from '@components/GoogleAuthButton';
 import TextInput, { TextInputHandle } from '@components/TextInput';
 
-import heroImage from '@public/hero-image.svg';
-
 const CTASection = () => {
   const inputRef = useRef<TextInputHandle>(null);
 
@@ -32,8 +30,8 @@ const CTASection = () => {
         <h1 className="inline-block text-[2rem] font-bold lg:text-[2.25rem] xl:text-[2.5rem]">
           Feel Better, Faster
         </h1>
-        <p className="my-4 text-sm leading-[2.5rem] md:text-base lg:my-8 lg:max-w-full xl:text-[1.5rem] xl:leading-[4rem]">
-          Improve your mental health in just 7 days for free
+        <p className="mb-4 mt-2 text-sm leading-[2.5rem] md:text-base lg:my-8 lg:max-w-full xl:text-[1.5rem] xl:leading-[4rem]">
+          Improve your mental health for free
         </p>
         <div className="flex w-[clamp(20rem,75%,50rem)] flex-col gap-4">
           <form className="flex w-full gap-4" onSubmit={handleCTASubmit}>
@@ -64,12 +62,6 @@ const CTASection = () => {
           </div>
         </div>
       </div>
-      <Image
-        src={heroImage}
-        alt="communication leading to mental health improvements"
-        className="h-auto w-[50vw] sm:hidden sm:w-[30vw]"
-        priority
-      />
       <video
         className="hidden w-[32vw] sm:block xl:w-[24vw]"
         autoPlay
