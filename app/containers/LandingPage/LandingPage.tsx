@@ -14,16 +14,14 @@ const LandingPage = () => {
 
   // TODO: onScrollHandler not working
   return (
-    <>
-      <div className="max-w-screen scroll-smooth" onScroll={onScrollHandler}>
-        <Topbar boxShadow={boxShadow} />
-        <Hero />
-        <Info />
-        <UserReviews />
-        <FAQ />
-        <Footer />
-      </div>
-    </>
+    <div className="max-w-screen scroll-smooth" onScroll={onScrollHandler}>
+      <Topbar boxShadow={boxShadow} />
+      <Hero />
+      <Info />
+      <UserReviews />
+      <FAQ />
+      <Footer />
+    </div>
   );
 };
 

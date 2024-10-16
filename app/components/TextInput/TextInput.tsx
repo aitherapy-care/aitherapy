@@ -11,6 +11,7 @@ import {
 
 type TextInputProps = React.ComponentPropsWithoutRef<'input'> & {
   mustBeSameWith?: RefObject<TextInputHandle>;
+  fullWidth?: boolean;
 };
 export type TextInputHandle = {
   checkValidity: () => boolean;
@@ -31,6 +32,7 @@ const TextInput = forwardRef<TextInputHandle, TextInputProps>(
       required,
       name = 'This field',
       mustBeSameWith = null,
+      fullWidth = false,
     },
     ref,
   ) => {
@@ -101,7 +103,7 @@ const TextInput = forwardRef<TextInputHandle, TextInputProps>(
     );
 
     return (
-      <div className="w-full">
+      <div className={`${fullWidth && 'w-full'}`}>
         <input
           ref={inputRef}
           type={type}

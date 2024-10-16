@@ -87,6 +87,170 @@ const FAQ = () => {
           </Accordion.Content>
           <hr className="group-data-[state=open]:mt-8" />
         </Accordion.Item>
+        <Accordion.Item
+          value="aitherapy-definition"
+          className="group mb-8 bg-white"
+        >
+          <Accordion.Header className="mb-8">
+            <Accordion.Trigger className="group flex w-full justify-between">
+              <h3
+                className="text-lg font-semibold lg:text-xl"
+                id="aitherapy-definition-header"
+              >
+                What is AI Therapy?
+              </h3>
+              <Image
+                src={faqPlus}
+                alt=""
+                className="inline-block group-data-[state=closed]:visible group-data-[state=open]:hidden"
+                aria-hidden
+              />
+              <FontAwesomeIcon
+                className="h-6 w-6 pt-2 text-primary group-data-[state=open]:visible group-data-[state=closed]:hidden"
+                icon={faMinus}
+              ></FontAwesomeIcon>
+            </Accordion.Trigger>
+          </Accordion.Header>
+          <Accordion.Content
+            id="aitherapy-definition-content"
+            className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8"
+          >
+            AI therapy is a form of mental health support that utilizes
+            artificial intelligence to provide personalized therapy sessions. At
+            Aitherapy, our chatbot is trained to simulate conversations with a
+            licensed therapist, offering guidance, coping strategies, and
+            emotional support. It&apos;s designed to provide accessible,
+            affordable, and effective therapy without needing a human therapist
+            present for every session.
+          </Accordion.Content>
+          <hr className="group-data-[state=open]:mt-8" />
+        </Accordion.Item>
+        <Accordion.Item
+          value="aitherapy-effective"
+          className="group mb-8 bg-white"
+        >
+          <Accordion.Header className="mb-8">
+            <Accordion.Trigger className="group flex w-full justify-between">
+              <h3
+                className="text-lg font-semibold lg:text-xl"
+                id="aitherapy-effective-header"
+              >
+                Is AI Therapy Effective?
+              </h3>
+              <Image
+                src={faqPlus}
+                alt=""
+                className="inline-block group-data-[state=closed]:visible group-data-[state=open]:hidden"
+                aria-hidden
+              />
+              <FontAwesomeIcon
+                className="h-6 w-6 pt-2 text-primary group-data-[state=open]:visible group-data-[state=closed]:hidden"
+                icon={faMinus}
+              ></FontAwesomeIcon>
+            </Accordion.Trigger>
+          </Accordion.Header>
+          <Accordion.Content
+            id="aitherapy-effective-content"
+            className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8"
+          >
+            Yes, AI therapy has been shown to be effective for many users. While
+            it might not replace a human therapist in all situations, AI therapy
+            can provide significant support for individuals managing stress,
+            anxiety, depression, and other mental health concerns. Aitherapy
+            offers on-demand access to tools and conversations that help users
+            practice mindfulness, manage emotions, and receive guidance. Many
+            users find AI therapy beneficial as part of their overall mental
+            health care.
+          </Accordion.Content>
+          <hr className="group-data-[state=open]:mt-8" />
+        </Accordion.Item>
+        <Accordion.Item
+          value="aitherapy-reasons"
+          className="group mb-8 bg-white"
+        >
+          <Accordion.Header className="mb-8">
+            <Accordion.Trigger className="group flex w-full justify-between">
+              <h3
+                className="text-lg font-semibold lg:text-xl"
+                id="aitherapy-reasons-header"
+              >
+                Why AI Therapy?
+              </h3>
+              <Image
+                src={faqPlus}
+                alt=""
+                className="inline-block group-data-[state=closed]:visible group-data-[state=open]:hidden"
+                aria-hidden
+              />
+              <FontAwesomeIcon
+                className="h-6 w-6 pt-2 text-primary group-data-[state=open]:visible group-data-[state=closed]:hidden"
+                icon={faMinus}
+              ></FontAwesomeIcon>
+            </Accordion.Trigger>
+          </Accordion.Header>
+          <Accordion.Content
+            id="aitherapy-reasons-content"
+            className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8"
+          >
+            There are several reasons why AI therapy might be a good choice:
+            <ul className="list-disc [&>li]:my-2 [&>li]:ml-8">
+              <li>
+                <b>Same Experience as Traditional Therapy for Most Cases:</b>{' '}
+                For many mental health issues, AI therapy can offer the same
+                benefits as traditional therapy, providing tools, strategies,
+                and emotional support in a personalized way.
+              </li>
+              <li>
+                <b>Available 24/7:</b> You can access Aitherapy at any time, day
+                or night. There’s no need to schedule appointments, and help is
+                always available when you need it most.
+              </li>
+              <li>
+                <b>Affordable:</b> Aitherapy is designed to be cost-effective,
+                making it accessible to a wider range of people. You can receive
+                high-quality mental health support at a fraction of the cost of
+                traditional therapy.
+              </li>
+            </ul>
+          </Accordion.Content>
+          <hr className="group-data-[state=open]:mt-8" />
+        </Accordion.Item>
+        <Accordion.Item
+          value="aitherapy-customization"
+          className="group mb-8 bg-white"
+        >
+          <Accordion.Header className="mb-8">
+            <Accordion.Trigger className="group flex w-full justify-between">
+              <h3
+                className="text-left text-lg font-semibold lg:text-xl"
+                id="aitherapy-customization-header"
+              >
+                Can I Customize My AI Therapy Experience?
+              </h3>
+              <Image
+                src={faqPlus}
+                alt=""
+                className="inline-block group-data-[state=closed]:visible group-data-[state=open]:hidden"
+                aria-hidden
+              />
+              <FontAwesomeIcon
+                className="h-6 w-6 pt-2 text-primary group-data-[state=open]:visible group-data-[state=closed]:hidden"
+                icon={faMinus}
+              ></FontAwesomeIcon>
+            </Accordion.Trigger>
+          </Accordion.Header>
+          <Accordion.Content
+            id="aitherapy-customization-content"
+            className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8"
+          >
+            Yes! Aitherapy adapts to your preferences based on your feedback.
+            You can adjust the pace and style of responses—for example, shorter,
+            quicker replies or longer, more detailed ones. Simply tell Aitherapy
+            during your session, and it will personalize your experience based
+            on your input. These changes apply only to your version of Aitherapy
+          </Accordion.Content>
+          <hr className="group-data-[state=open]:mt-8" />
+        </Accordion.Item>
       </Accordion.Root>
     </article>
   );
