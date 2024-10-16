@@ -92,7 +92,7 @@ export default function Signup() {
         <TextInput
           ref={nameRef}
           placeholder="Preferred Name"
-          name="Name"
+          name="Preferred name"
           type="text"
           required
         />
