@@ -193,21 +193,21 @@ const FAQ = () => {
             className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8"
           >
             There are several reasons why AI therapy might be a good choice:
-            <ul className='list-disc [&>li]:ml-8 [&>li]:my-2'>
+            <ul className="list-disc [&>li]:my-2 [&>li]:ml-8">
               <li>
-                <b>Same Experience as Traditional Therapy for Most Cases:</b> For many
-                mental health issues, AI therapy can offer the same benefits as
-                traditional therapy, providing tools, strategies, and emotional
-                support in a personalized way.
+                <b>Same Experience as Traditional Therapy for Most Cases:</b>{' '}
+                For many mental health issues, AI therapy can offer the same
+                benefits as traditional therapy, providing tools, strategies,
+                and emotional support in a personalized way.
               </li>
               <li>
-              <b>Available 24/7:</b> You can access Aitherapy at any time, day or
-                night. There’s no need to schedule appointments, and help is
+                <b>Available 24/7:</b> You can access Aitherapy at any time, day
+                or night. There’s no need to schedule appointments, and help is
                 always available when you need it most.
               </li>
               <li>
-              <b>Affordable:</b> Aitherapy is designed to be cost-effective, making
-                it accessible to a wider range of people. You can receive
+                <b>Affordable:</b> Aitherapy is designed to be cost-effective,
+                making it accessible to a wider range of people. You can receive
                 high-quality mental health support at a fraction of the cost of
                 traditional therapy.
               </li>
@@ -222,7 +222,7 @@ const FAQ = () => {
           <Accordion.Header className="mb-8">
             <Accordion.Trigger className="group flex w-full justify-between">
               <h3
-                className="text-lg font-semibold text-left lg:text-xl"
+                className="text-left text-lg font-semibold lg:text-xl"
                 id="aitherapy-customization-header"
               >
                 Can I Customize My AI Therapy Experience?

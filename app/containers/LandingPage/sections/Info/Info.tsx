@@ -54,14 +54,16 @@ const Info = () => {
           className="absolute -right-[30%] bottom-40 sm:-right-[6%] sm:top-16 lg:top-[8rem]"
         />
       </section>
-      <video className="sm:hidden mt-8" autoPlay playsInline loop muted>
+      <video className="mt-8 sm:hidden" autoPlay playsInline loop muted>
         <source
           src="https://assets.aitherapy.care/ait-demo-phone.mp4"
           type="video/mp4"
         />
         Your browser does not support the video tag.
       </video>
-      <p className='sm:px-global-x-sm lg:px-global-x-lg 2xl:px-global-x-xl font-bold text-2xl'>Trusted by 10K+ users</p>
+      <p className="text-2xl font-bold sm:px-global-x-sm lg:px-global-x-lg 2xl:px-global-x-xl">
+        Trusted by 10K+ users
+      </p>
     </>
   );
 };
