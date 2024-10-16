@@ -17,76 +17,11 @@ const FAQ = () => {
       <Accordion.Root
         type="multiple"
         className="relative mt-8 w-full lg:mt-[6rem]"
-        defaultValue={['data-safety', 'aitherapy-help']}
+        defaultValue={[
+          'aitherapy-definition',
+          'aitherapy-help',
+        ]}
       >
-        <Accordion.Item value="data-safety" className="group mb-8 bg-white">
-          <Accordion.Header className="mb-8">
-            <Accordion.Trigger className="group flex w-full justify-between">
-              <h3
-                className="text-lg font-semibold lg:text-xl"
-                id="data-secure-header"
-              >
-                Is my data safe?
-              </h3>
-              <Image
-                src={faqPlus}
-                alt=""
-                className="inline-block group-data-[state=closed]:visible group-data-[state=open]:hidden"
-                aria-hidden
-              />
-              <FontAwesomeIcon
-                className="h-6 w-6 pt-2 text-primary group-data-[state=open]:visible group-data-[state=closed]:hidden"
-                icon={faMinus}
-              ></FontAwesomeIcon>
-            </Accordion.Trigger>
-          </Accordion.Header>
-          <Accordion.Content
-            id="data-secure-content"
-            className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8"
-          >
-            At aitherapy, we prioritize your data&apos;s security. Utilizing
-            advanced encryption, adhering to strict data protection laws like
-            GDPR, and maintaining a ready incident response plan, we ensure your
-            information is handled with the utmost care. You have complete
-            control over your data on our platform, and we&apos;re committed to
-            continuously evolving our security practices to safeguard your
-            privacy. For any queries, please feel free to reach out to us.
-          </Accordion.Content>
-          <hr className="group-data-[state=open]:mt-8" />
-        </Accordion.Item>
-        <Accordion.Item value="aitherapy-help" className="group mb-8 bg-white">
-          <Accordion.Header className="mb-8">
-            <Accordion.Trigger className="group flex w-full justify-between">
-              <h3
-                className="text-lg font-semibold lg:text-xl"
-                id="aitherapy-help-header"
-              >
-                How can aitherapy help me?
-              </h3>
-              <Image
-                src={faqPlus}
-                alt=""
-                className="inline-block group-data-[state=closed]:visible group-data-[state=open]:hidden"
-                aria-hidden
-              />
-              <FontAwesomeIcon
-                className="h-6 w-6 pt-2 text-primary group-data-[state=open]:visible group-data-[state=closed]:hidden"
-                icon={faMinus}
-              ></FontAwesomeIcon>
-            </Accordion.Trigger>
-          </Accordion.Header>
-          <Accordion.Content
-            id="aitherapy-help-content"
-            className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8"
-          >
-            aitherapy is here to offer a safe space where you can talk about
-            your feelings without judgement. Think aitherapy as a listening ear,
-            ready to understand and support you. While its not a replacement for
-            a human therapist, aitherapy is here to offer guidance, help you
-            understand your emotions, and suggest ways to cope.
-          </Accordion.Content>
-          <hr className="group-data-[state=open]:mt-8" />
-        </Accordion.Item>
         <Accordion.Item
           value="aitherapy-definition"
           className="group mb-8 bg-white"
@@ -125,17 +60,14 @@ const FAQ = () => {
           </Accordion.Content>
           <hr className="group-data-[state=open]:mt-8" />
         </Accordion.Item>
-        <Accordion.Item
-          value="aitherapy-effective"
-          className="group mb-8 bg-white"
-        >
+        <Accordion.Item value="aitherapy-help" className="group mb-8 bg-white">
           <Accordion.Header className="mb-8">
             <Accordion.Trigger className="group flex w-full justify-between">
               <h3
                 className="text-lg font-semibold lg:text-xl"
-                id="aitherapy-effective-header"
+                id="aitherapy-help-header"
               >
-                Is AI Therapy Effective?
+                How Can AI Therapy Help Me?
               </h3>
               <Image
                 src={faqPlus}
@@ -150,17 +82,15 @@ const FAQ = () => {
             </Accordion.Trigger>
           </Accordion.Header>
           <Accordion.Content
-            id="aitherapy-effective-content"
+            id="aitherapy-help-content"
             className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8"
           >
-            Yes, AI therapy has been shown to be effective for many users. While
-            it might not replace a human therapist in all situations, AI therapy
-            can provide significant support for individuals managing stress,
-            anxiety, depression, and other mental health concerns. Aitherapy
-            offers on-demand access to tools and conversations that help users
-            practice mindfulness, manage emotions, and receive guidance. Many
-            users find AI therapy beneficial as part of their overall mental
-            health care.
+            AI therapy is here to offer a safe space where you can talk about
+            your feelings without judgement. Think AI therapy as a listening
+            ear, ready to understand and support you. While its not a
+            replacement for a human therapist, AI therapy is here to offer
+            guidance, help you understand your emotions, and suggest ways to
+            cope.
           </Accordion.Content>
           <hr className="group-data-[state=open]:mt-8" />
         </Accordion.Item>
@@ -201,17 +131,56 @@ const FAQ = () => {
                 and emotional support in a personalized way.
               </li>
               <li>
-                <b>Available 24/7:</b> You can access Aitherapy at any time, day
-                or night. There’s no need to schedule appointments, and help is
+                <b>Available 24/7:</b> You can access AI therapy at any time, day
+                or night. There&apos;s no need to schedule appointments, and help is
                 always available when you need it most.
               </li>
               <li>
-                <b>Affordable:</b> Aitherapy is designed to be cost-effective,
+                <b>Affordable:</b> AI therapy is designed to be cost-effective,
                 making it accessible to a wider range of people. You can receive
                 high-quality mental health support at a fraction of the cost of
                 traditional therapy.
               </li>
             </ul>
+          </Accordion.Content>
+          <hr className="group-data-[state=open]:mt-8" />
+        </Accordion.Item>
+        <Accordion.Item
+          value="aitherapy-effective"
+          className="group mb-8 bg-white"
+        >
+          <Accordion.Header className="mb-8">
+            <Accordion.Trigger className="group flex w-full justify-between">
+              <h3
+                className="text-lg font-semibold lg:text-xl"
+                id="aitherapy-effective-header"
+              >
+                Is AI Therapy Effective?
+              </h3>
+              <Image
+                src={faqPlus}
+                alt=""
+                className="inline-block group-data-[state=closed]:visible group-data-[state=open]:hidden"
+                aria-hidden
+              />
+              <FontAwesomeIcon
+                className="h-6 w-6 pt-2 text-primary group-data-[state=open]:visible group-data-[state=closed]:hidden"
+                icon={faMinus}
+              ></FontAwesomeIcon>
+            </Accordion.Trigger>
+          </Accordion.Header>
+          <Accordion.Content
+            id="aitherapy-effective-content"
+            className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8"
+          >
+            Yes, AI therapy has been shown to be effective for many users. While
+            it might not replace a human therapist in all situations, AI therapy
+            can provide significant support for individuals managing stress,
+            anxiety, depression, and other mental health concerns. AI therapy
+            offers on-demand access to tools and conversations that help users
+            practice mindfulness, manage emotions, and receive guidance. Many
+            users find AI therapy beneficial as part of their overall mental
+            health care.
           </Accordion.Content>
           <hr className="group-data-[state=open]:mt-8" />
         </Accordion.Item>
@@ -247,7 +216,42 @@ const FAQ = () => {
             You can adjust the pace and style of responses—for example, shorter,
             quicker replies or longer, more detailed ones. Simply tell Aitherapy
             during your session, and it will personalize your experience based
-            on your input. These changes apply only to your version of Aitherapy
+            on your input. These changes apply only to your version of Aitherapy.
+          </Accordion.Content>
+          <hr className="group-data-[state=open]:mt-8" />
+        </Accordion.Item>
+        <Accordion.Item value="data-safety" className="group mb-8 bg-white">
+          <Accordion.Header className="mb-8">
+            <Accordion.Trigger className="group flex w-full justify-between">
+              <h3
+                className="text-lg font-semibold lg:text-xl"
+                id="data-secure-header"
+              >
+                Is My Data Safe with Aitherapy?
+              </h3>
+              <Image
+                src={faqPlus}
+                alt=""
+                className="inline-block group-data-[state=closed]:visible group-data-[state=open]:hidden"
+                aria-hidden
+              />
+              <FontAwesomeIcon
+                className="h-6 w-6 pt-2 text-primary group-data-[state=open]:visible group-data-[state=closed]:hidden"
+                icon={faMinus}
+              ></FontAwesomeIcon>
+            </Accordion.Trigger>
+          </Accordion.Header>
+          <Accordion.Content
+            id="data-secure-content"
+            className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8"
+          >
+            At Aitherapy, we prioritize your data&apos;s security. Utilizing
+            advanced encryption, adhering to strict data protection laws like
+            GDPR, and maintaining a ready incident response plan, we ensure your
+            information is handled with the utmost care. You have complete
+            control over your data on our platform, and we&apos;re committed to
+            continuously evolving our security practices to safeguard your
+            privacy. For any queries, please feel free to reach out to us.
           </Accordion.Content>
           <hr className="group-data-[state=open]:mt-8" />
         </Accordion.Item>

@@ -7,7 +7,7 @@ import phoneImage from '@/public/info-phone.png';
 const Info = () => {
   return (
     <>
-      <section className="relative flex flex-col items-center bg-primary px-4 sm:h-[calc(20rem+600px)] sm:px-global-x-sm md:mb-[5rem] lg:h-[28rem] lg:flex-row lg:gap-[5rem] xl:h-[30rem] 2xl:px-global-x-xl">
+      <section className="relative flex flex-col items-center bg-primary px-4 sm:h-[calc(20rem+600px)] sm:px-global-x-sm mb-[5rem] lg:h-[28rem] lg:flex-row lg:gap-[5rem] xl:h-[30rem] 2xl:px-global-x-xl">
         <div className="flex flex-col items-center gap-12 pt-8 md:py-16 lg:items-start">
           <ul className="timeline timeline-vertical px-8 text-white lg:px-0 [&>li]:mb-1 [&>li]:flex">
             <li>
@@ -54,14 +54,14 @@ const Info = () => {
           className="absolute -right-[30%] bottom-40 sm:-right-[6%] sm:top-16 lg:top-[8rem]"
         />
       </section>
-      <video className="mt-8 sm:hidden" autoPlay playsInline loop muted>
+      <video className="my-8 sm:hidden" autoPlay playsInline loop muted>
         <source
           src="https://assets.aitherapy.care/ait-demo-phone.mp4"
           type="video/mp4"
         />
         Your browser does not support the video tag.
       </video>
-      <p className="text-2xl font-bold sm:px-global-x-sm lg:px-global-x-lg 2xl:px-global-x-xl">
+      <p className="text-2xl font-bold px-global-x-sm lg:px-global-x-lg 2xl:px-global-x-xl">
         Trusted by 10K+ users
       </p>
     </>
