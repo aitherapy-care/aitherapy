@@ -30,7 +30,7 @@ const CTASection = () => {
         <h1 className="inline-block text-[2rem] font-bold lg:text-[2.25rem] xl:text-[2.5rem]">
           Feel Better, Faster
         </h1>
-        <p className="mb-4 mt-2 text-sm leading-[2.5rem] md:text-base lg:my-8 lg:max-w-full xl:text-[1.5rem] xl:leading-[4rem]">
+        <p className="mb-8 text-base lg:mt-2 lg:max-w-full xl:text-[1.5rem] xl:leading-[2rem]">
           Improve your mental health for free
         </p>
         <div className="flex w-[clamp(20rem,75%,50rem)] flex-col gap-4">

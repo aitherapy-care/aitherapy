@@ -7,7 +7,7 @@ import phoneImage from '@/public/info-phone.png';
 const Info = () => {
   return (
     <>
-      <section className="relative flex flex-col items-center bg-primary px-4 sm:h-[calc(20rem+600px)] sm:px-global-x-sm mb-[5rem] lg:h-[28rem] lg:flex-row lg:gap-[5rem] xl:h-[30rem] 2xl:px-global-x-xl">
+      <section className="relative mb-[2rem] flex flex-col items-center bg-primary px-4 sm:mb-[5rem] sm:h-[calc(20rem+600px)] sm:px-global-x-sm lg:h-[28rem] lg:flex-row lg:gap-[5rem] xl:h-[30rem] 2xl:px-global-x-xl">
         <div className="flex flex-col items-center gap-12 pt-8 md:py-16 lg:items-start">
           <ul className="timeline timeline-vertical px-8 text-white lg:px-0 [&>li]:mb-1 [&>li]:flex">
             <li>
@@ -61,7 +61,7 @@ const Info = () => {
         />
         Your browser does not support the video tag.
       </video>
-      <p className="text-2xl font-bold px-global-x-sm lg:px-global-x-lg 2xl:px-global-x-xl">
+      <p className="px-global-x-sm text-2xl font-bold lg:px-global-x-lg 2xl:px-global-x-xl">
         Trusted by 10K+ users
       </p>
     </>

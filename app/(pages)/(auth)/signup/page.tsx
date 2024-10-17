@@ -44,7 +44,7 @@ export default function Signup() {
       const idToken = await signUpUserWithEmailAndPassword(
         emailValue,
         passwordValue,
-        nameValue
+        nameValue,
       );
 
       setIsPending(true);

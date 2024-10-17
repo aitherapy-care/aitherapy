@@ -17,10 +17,7 @@ const FAQ = () => {
       <Accordion.Root
         type="multiple"
         className="relative mt-8 w-full lg:mt-[6rem]"
-        defaultValue={[
-          'aitherapy-definition',
-          'aitherapy-help',
-        ]}
+        defaultValue={['aitherapy-definition', 'aitherapy-help']}
       >
         <Accordion.Item
           value="aitherapy-definition"
@@ -131,9 +128,9 @@ const FAQ = () => {
                 and emotional support in a personalized way.
               </li>
               <li>
-                <b>Available 24/7:</b> You can access AI therapy at any time, day
-                or night. There&apos;s no need to schedule appointments, and help is
-                always available when you need it most.
+                <b>Available 24/7:</b> You can access AI therapy at any time,
+                day or night. There&apos;s no need to schedule appointments, and
+                help is always available when you need it most.
               </li>
               <li>
                 <b>Affordable:</b> AI therapy is designed to be cost-effective,
@@ -216,7 +213,8 @@ const FAQ = () => {
             You can adjust the pace and style of responses—for example, shorter,
             quicker replies or longer, more detailed ones. Simply tell Aitherapy
             during your session, and it will personalize your experience based
-            on your input. These changes apply only to your version of Aitherapy.
+            on your input. These changes apply only to your version of
+            Aitherapy.
           </Accordion.Content>
           <hr className="group-data-[state=open]:mt-8" />
         </Accordion.Item>
