@@ -23,7 +23,7 @@ export async function GET(_req: NextRequest, { params }: Context) {
     const prevUsageToday = userUsageDoc
       ? userUsageDoc.get('lastDayMessages')
       : 1;
-    const prevUsageTotal = userUsageDoc ? userUsageDoc.get('totalMessages') : 1;
+    const prevUsageTotal = userUsageDoc ? userUsageDoc.get('totalMessages') : 0;
 
     return new Response(
       JSON.stringify({
