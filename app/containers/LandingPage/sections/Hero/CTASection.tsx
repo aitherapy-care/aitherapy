@@ -31,7 +31,7 @@ const CTASection = () => {
           Feel Better, Faster
         </h1>
         <p className="mb-8 text-base lg:mt-2 lg:max-w-full xl:text-[1.5rem] xl:leading-[2rem]">
-          Improve your mental health
+          Improve your mental health with 24/7 personalized support
         </p>
         <div className="flex w-[clamp(20rem,75%,50rem)] flex-col gap-4">
           <form className="flex w-full gap-4" onSubmit={handleCTASubmit}>
