@@ -62,19 +62,21 @@ const CTASection = () => {
           </div>
         </div>
       </div>
-      <video
-        className="hidden w-[32vw] mb-8 sm:block xl:w-[24vw]"
-        autoPlay
-        playsInline
-        loop
-        muted
-      >
-        <source
-          src="https://assets.aitherapy.care/ait-demo.mp4"
-          type="video/mp4"
-        />
-        Your browser does not support the video tag.
-      </video>
+      <div className="hidden w-[32vw] sm:block xl:w-[24vw] overflow-hidden outline-none focus:outline-none">
+        <video
+        className='relative left-[1px] bottom-[1px]'
+          autoPlay
+          playsInline
+          loop
+          muted
+        >
+          <source
+            src="https://assets.aitherapy.care/ait-demo.mp4"
+            type="video/mp4"
+          />
+          Your browser does not support the video tag.
+        </video>
+      </div>
     </header>
   );
 };
