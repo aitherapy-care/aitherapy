@@ -17,7 +17,7 @@ export async function GET(_req: NextRequest, { params }: Context) {
   try {
     await usageDbConnect();
 
-    const userUsageDoc = await Usage.findOne({ uid });
+    const userUsageDoc = await Usage.findOne({ uid }).exec();
 
     // previous usage data
     const prevUsageToday = userUsageDoc

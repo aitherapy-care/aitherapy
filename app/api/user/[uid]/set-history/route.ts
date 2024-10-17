@@ -3,11 +3,9 @@ import { NextRequest, NextResponse } from 'next/server';
 import { OpenAIChat } from '@axflow/models/openai/chat';
 import { createMessage } from '@axflow/models/shared';
 
-import { summariesDbConnect, usageDbConnect } from '@lib/mongoose/dbConnect';
+import { summariesDbConnect } from '@lib/mongoose/dbConnect';
 import Summary from '@lib/mongoose/models/Summary';
-import Usage from '@lib/mongoose/models/Usage';
 
-import { getCurrentDateInUTC } from '@/app/lib/utils';
 import prompts from '@/systemMessages.json';
 
 type Params = {
@@ -28,19 +26,11 @@ export async function POST(req: NextRequest, { params }: Context) {
 
   try {
     await summariesDbConnect();
-    await usageDbConnect();
 
-    const userSummaryDoc = await Summary.findOne({ uid });
-    const userUsageDoc = await Usage.findOne({ uid });
+    const userSummaryDoc = await Summary.findOne({ uid }).exec();
 
     // previous chat history
     const prevSummary = userSummaryDoc ? userSummaryDoc.get('summary') : null;
-
-    // previous usage data
-    const prevUsageToday = userUsageDoc
-      ? userUsageDoc.get('lastDayMessages')
-      : 1;
-    const prevUsageTotal = userUsageDoc ? userUsageDoc.get('totalMessages') : 1;
 
     const body = await req.json();
     const { message } = body;
@@ -78,17 +68,6 @@ export async function POST(req: NextRequest, { params }: Context) {
       { uid, summary: newSummary },
       { upsert: true },
     ).exec();
-
-    await Usage.findOneAndUpdate(
-      { uid },
-      {
-        uid,
-        lastUsed: getCurrentDateInUTC(),
-        totalMessages: Number(prevUsageTotal) + 1,
-        lastDayMessages: Number(prevUsageToday) + 1,
-      },
-      { upsert: true },
-    );
 
     return new NextResponse(null, { status: 200 });
   } catch (err: unknown) {

@@ -19,7 +19,7 @@ export async function POST(_req: NextRequest, { params }: Context) {
   try {
     await usageDbConnect();
 
-    const userUsageDoc = await Usage.findOne({ uid });
+    const userUsageDoc = await Usage.findOne({ uid }).exec();
 
     // previous usage data
     const prevUsageToday = userUsageDoc
@@ -36,7 +36,7 @@ export async function POST(_req: NextRequest, { params }: Context) {
         lastDayMessages: Number(prevUsageToday) + 1,
       },
       { upsert: true },
-    );
+    ).exec();
 
     return new NextResponse(null, { status: 200 });
   } catch (err: unknown) {
