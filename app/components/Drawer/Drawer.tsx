@@ -54,7 +54,7 @@ const Drawer = () => {
               href="/signup"
               className="border-[1px] border-slate-200 text-primary hover:bg-slate-200"
             >
-              Start For Free
+              Sign Up
             </Link>
           </li>
           <li className="absolute bottom-4 flex list-none flex-col justify-end self-center">

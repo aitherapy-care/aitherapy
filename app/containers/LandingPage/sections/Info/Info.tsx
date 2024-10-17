@@ -1,10 +1,13 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 
 import bgImage from '@/public/aitherapy-bg.svg';
 import phoneImage from '@/public/info-phone.png';
 
 const Info = () => {
+  const router = useRouter();
+
   return (
     <>
       <section className="relative mb-[2rem] flex flex-col items-center bg-primary px-4 sm:mb-[5rem] sm:h-[calc(20rem+600px)] sm:px-global-x-sm lg:h-[28rem] lg:flex-row lg:gap-[5rem] xl:h-[30rem] 2xl:px-global-x-xl">
@@ -54,7 +57,7 @@ const Info = () => {
           className="absolute -right-[30%] bottom-40 sm:-right-[6%] sm:top-16 lg:top-[8rem]"
         />
       </section>
-      <video className="my-8 sm:hidden" autoPlay playsInline loop muted>
+      <video className="my-8 sm:hidden" autoPlay playsInline loop muted onClick={() => router.push('/signup')}>
         <source
           src="https://assets.aitherapy.care/ait-demo-phone.mp4"
           type="video/mp4"

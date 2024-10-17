@@ -36,7 +36,7 @@ const Topbar = ({ boxShadow }: TopbarProps) => {
           href="/signup"
           className="btn btn-primary h-12 rounded-lg border-[1px] px-[2.3425rem] py-[0.875rem] font-bold text-white"
         >
-          Start For Free
+          Sign Up
         </Link>
       </div>
       <HamburgerMenu />
