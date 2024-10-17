@@ -30,8 +30,8 @@ const CTASection = () => {
         <h1 className="inline-block text-[2rem] font-bold lg:text-[2.25rem] xl:text-[2.5rem]">
           Feel Better, Faster
         </h1>
-        <p className="mb-8 text-base lg:mt-2 lg:max-w-full xl:text-[1.5rem] xl:leading-[2rem]">
-          Improve your mental health with 24/7 personalized support
+        <p className="mb-8 mt-2 text-lg text-center sm:text-left lg:mt-2 lg:max-w-full xl:text-[1.5rem] xl:leading-[2rem]">
+          Improve your mental health <br className='sm:hidden'/> with 24/7 personalized support
         </p>
         <div className="flex w-[clamp(20rem,75%,50rem)] flex-col gap-4">
           <form className="flex w-full gap-4" onSubmit={handleCTASubmit}>
@@ -63,7 +63,7 @@ const CTASection = () => {
         </div>
       </div>
       <video
-        className="hidden w-[32vw] sm:block xl:w-[24vw]"
+        className="hidden w-[32vw] mb-8 sm:block xl:w-[24vw]"
         autoPlay
         playsInline
         loop
