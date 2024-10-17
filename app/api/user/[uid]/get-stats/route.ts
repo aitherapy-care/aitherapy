@@ -1,6 +1,6 @@
 import { NextRequest } from 'next/server';
 
-import { usageDbConnect } from '@lib/mongoose/dbConnect';
+import { dbConnect } from '@lib/mongoose/dbConnect';
 import Usage from '@lib/mongoose/models/Usage';
 
 type Params = {
@@ -15,7 +15,7 @@ export async function GET(_req: NextRequest, { params }: Context) {
   const { uid } = params;
 
   try {
-    await usageDbConnect();
+    await dbConnect();
 
     const userUsageDoc = await Usage.findOne({ uid }).exec();
 

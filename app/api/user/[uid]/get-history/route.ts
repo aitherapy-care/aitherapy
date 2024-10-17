@@ -1,6 +1,6 @@
 import { NextRequest } from 'next/server';
 
-import { summariesDbConnect } from '@lib/mongoose/dbConnect';
+import { dbConnect } from '@lib/mongoose/dbConnect';
 import Summary from '@lib/mongoose/models/Summary';
 
 type Params = {
@@ -15,7 +15,7 @@ export async function GET(_req: NextRequest, { params }: Context) {
   const { uid } = params;
 
   try {
-    await summariesDbConnect();
+    await dbConnect();
     const userHistoryDoc = await Summary.findOne({ uid }).exec();
     const userHistory = userHistoryDoc?.get('summary');
 

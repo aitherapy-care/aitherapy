@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { OpenAIChat } from '@axflow/models/openai/chat';
 import { createMessage } from '@axflow/models/shared';
 
-import { summariesDbConnect } from '@lib/mongoose/dbConnect';
+import { dbConnect } from '@lib/mongoose/dbConnect';
 import Summary from '@lib/mongoose/models/Summary';
 
 import prompts from '@/systemMessages.json';
@@ -25,7 +25,7 @@ export async function POST(req: NextRequest, { params }: Context) {
   const { uid } = params;
 
   try {
-    await summariesDbConnect();
+    await dbConnect();
 
     const userSummaryDoc = await Summary.findOne({ uid }).exec();
 
