@@ -1,10 +1,13 @@
-'use client';
-
-import { isEmbedded } from 'react-device-detect';
+import { getSelectorsByUserAgent } from 'react-device-detect';
 
 import GoogleAuthButton from '@components/GoogleAuthButton';
 
-const HeroSSO = () => {
+type HeroSSOProps = {
+  userAgent: string;
+};
+
+const HeroSSO = ({ userAgent }: HeroSSOProps) => {
+  const { isEmbedded } = getSelectorsByUserAgent(userAgent ?? '');
   if (isEmbedded) return null;
 
   return (

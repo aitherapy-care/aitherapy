@@ -1,6 +1,3 @@
-'use client';
-import useShadowOnScroll from '@hooks/useShadowOnScroll';
-
 import Footer from '@components/Footer';
 import Topbar from '@components/Topbar';
 
@@ -10,12 +7,9 @@ import Info from './sections/Info';
 import UserReviews from './sections/UserReviews';
 
 const LandingPage = () => {
-  const { onScrollHandler, boxShadow } = useShadowOnScroll('bottom');
-
-  // TODO: onScrollHandler not working
   return (
-    <div className="max-w-screen scroll-smooth" onScroll={onScrollHandler}>
-      <Topbar boxShadow={boxShadow} />
+    <div className="max-w-screen scroll-smooth">
+      <Topbar />
       <Hero />
       <Info />
       <UserReviews />
