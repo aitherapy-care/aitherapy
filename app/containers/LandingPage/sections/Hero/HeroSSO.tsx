@@ -1,4 +1,4 @@
-import useEmbeddedBrowsers from '@hooks/useEmbeddedBrowsers';
+import { checkEmbeddedBrowser } from '@utils';
 
 import GoogleAuthButton from '@components/GoogleAuthButton';
 
@@ -7,7 +7,7 @@ type HeroSSOProps = {
 };
 
 const HeroSSO = ({ userAgent }: HeroSSOProps) => {
-  const { isEmbeddedBrowser } = useEmbeddedBrowsers(userAgent);
+  const isEmbeddedBrowser = checkEmbeddedBrowser(userAgent);
 
   if (isEmbeddedBrowser) return null;
 

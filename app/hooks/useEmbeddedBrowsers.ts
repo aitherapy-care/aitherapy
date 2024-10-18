@@ -1,4 +1,14 @@
-export default function useEmbeddedBrowsers(userAgent: string) {
+'use client';
+
+import { useEffect, useState } from 'react';
+
+export default function useEmbeddedBrowsers() {
+  const [userAgent, setUserAgent] = useState<string>('');
+
+  useEffect(() => {
+    setUserAgent(navigator.userAgent);
+  }, []);
+
   const embeddedAgents = [
     'Instagram',
     'FBAN',

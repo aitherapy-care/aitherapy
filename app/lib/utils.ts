@@ -121,3 +121,20 @@ export const getCurrentDateInUTC = (): RawDateString => {
 
   return `${day}-${month}-${year}`;
 };
+
+export const checkEmbeddedBrowser = (userAgent: string) => {
+  const embeddedAgents = [
+    'Instagram',
+    'FBAN',
+    'FBAV',
+    'Twitter',
+    'LinkedIn',
+    'Reddit',
+    'WhatsApp',
+    'TikTok',
+    'Snapchat',
+    'Pinteres',
+  ];
+
+  return embeddedAgents.some(userAgent.includes);
+};
