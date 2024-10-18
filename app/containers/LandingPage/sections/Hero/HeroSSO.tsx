@@ -18,7 +18,6 @@ const HeroSSO = ({ userAgent }: HeroSSOProps) => {
       </div>
       <div className="flex flex-col items-center gap-4 self-start">
         <GoogleAuthButton />
-        <span>It&apos;s Free, Forever</span>
       </div>
     </>
   );
