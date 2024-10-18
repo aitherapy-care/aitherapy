@@ -1,13 +1,11 @@
 'use client';
 
-import useEmbeddedBrowsers from '@hooks/useEmbeddedBrowsers';
+import { isEmbedded } from 'react-device-detect';
 
 import GoogleAuthButton from '@components/GoogleAuthButton';
 
 const HeroSSO = () => {
-  const { isEmbeddedBrowser } = useEmbeddedBrowsers();
-
-  if (isEmbeddedBrowser) return null;
+  if (isEmbedded) return null;
 
   return (
     <>
