@@ -1,6 +1,5 @@
 import { useRef } from 'react';
 
-import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 
 import { faArrowRightLong } from '@fortawesome/free-solid-svg-icons';
@@ -9,8 +8,12 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import GoogleAuthButton from '@components/GoogleAuthButton';
 import TextInput, { TextInputHandle } from '@components/TextInput';
 
+import useEmbeddedBrowsers from '@/app/hooks/useEmbeddedBrowsers';
+
 const CTASection = () => {
   const inputRef = useRef<TextInputHandle>(null);
+
+  const { isEmbeddedBrowser } = useEmbeddedBrowsers();
 
   const router = useRouter();
 
@@ -30,8 +33,9 @@ const CTASection = () => {
         <h1 className="inline-block text-[2rem] font-bold lg:text-[2.25rem] xl:text-[2.5rem]">
           Feel Better, Faster
         </h1>
-        <p className="mb-8 mt-2 text-lg text-center sm:text-left lg:mt-2 lg:max-w-full xl:text-[1.5rem] xl:leading-[2rem]">
-          Improve your mental health <br className='sm:hidden'/> with 24/7 personalized support
+        <p className="mb-8 mt-2 text-center text-lg sm:text-left lg:mt-2 lg:max-w-full xl:text-[1.5rem] xl:leading-[2rem]">
+          Improve your mental health <br className="sm:hidden" /> with 24/7
+          personalized support
         </p>
         <div className="flex w-[clamp(20rem,75%,50rem)] flex-col gap-4">
           <form className="flex w-full gap-4" onSubmit={handleCTASubmit}>
@@ -53,18 +57,22 @@ const CTASection = () => {
               ></FontAwesomeIcon>
             </button>
           </form>
-          <div className="divider max-w-80 before:h-[1px] before:bg-[rgba(0,0,0,0.3)] after:h-[1px] after:bg-[rgba(0,0,0,0.3)]">
-            or
-          </div>
-          <div className="flex flex-col items-center gap-4 self-start">
-            <GoogleAuthButton />
-            <span>It&apos;s Free, Forever</span>
-          </div>
+          {!isEmbeddedBrowser && (
+            <>
+              <div className="divider max-w-80 before:h-[1px] before:bg-[rgba(0,0,0,0.3)] after:h-[1px] after:bg-[rgba(0,0,0,0.3)]">
+                or
+              </div>
+              <div className="flex flex-col items-center gap-4 self-start">
+                <GoogleAuthButton />
+                <span>It&apos;s Free, Forever</span>
+              </div>
+            </>
+          )}
         </div>
       </div>
-      <div className="hidden w-[32vw] sm:block xl:w-[24vw] overflow-hidden outline-none focus:outline-none">
+      <div className="hidden w-[32vw] overflow-hidden outline-none focus:outline-none sm:block xl:w-[24vw]">
         <video
-        className='relative left-[1px] bottom-[1px]'
+          className="relative bottom-[1px] left-[1px]"
           autoPlay
           playsInline
           loop

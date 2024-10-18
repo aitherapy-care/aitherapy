@@ -57,7 +57,14 @@ const Info = () => {
           className="absolute -right-[30%] bottom-40 sm:-right-[6%] sm:top-16 lg:top-[8rem]"
         />
       </section>
-      <video className="my-8 sm:hidden" autoPlay playsInline loop muted onClick={() => router.push('/signup')}>
+      <video
+        className="my-8 sm:hidden"
+        autoPlay
+        playsInline
+        loop
+        muted
+        onClick={() => router.push('/signup')}
+      >
         <source
           src="https://assets.aitherapy.care/ait-demo-phone.mp4"
           type="video/mp4"

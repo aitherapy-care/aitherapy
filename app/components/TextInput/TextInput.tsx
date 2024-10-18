@@ -103,7 +103,7 @@ const TextInput = forwardRef<TextInputHandle, TextInputProps>(
     );
 
     return (
-      <div className={`${fullWidth && 'w-full'}`}>
+      <div className={`${fullWidth ? 'w-full' : ''}`}>
         <input
           ref={inputRef}
           type={type}

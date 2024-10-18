@@ -8,6 +8,8 @@ import { loginUserWithIdToken } from '@utils';
 
 import { signUpUserWithEmailAndPassword } from '@lib/firebase/auth';
 
+import useEmbeddedBrowsers from '@hooks/useEmbeddedBrowsers';
+
 import GoogleAuthButton from '@components/GoogleAuthButton';
 import Spinner from '@components/Spinner';
 import TextInput, { TextInputHandle } from '@components/TextInput';
@@ -22,6 +24,8 @@ export default function Signup() {
 
   const searchParams = useSearchParams();
   const router = useRouter();
+
+  const { isEmbeddedBrowser } = useEmbeddedBrowsers();
 
   const email = searchParams.get('email') || '';
 
@@ -84,10 +88,14 @@ export default function Signup() {
           Start your journey today.
         </h2>
       </div>
-      <GoogleAuthButton />
-      <div className="divider my-1 max-w-80 before:h-[1px] before:bg-[rgba(0,0,0,0.3)] after:h-[1px] after:bg-[rgba(0,0,0,0.3)]">
-        or
-      </div>
+      {!isEmbeddedBrowser && (
+        <>
+          <GoogleAuthButton />
+          <div className="divider my-1 max-w-80 before:h-[1px] before:bg-[rgba(0,0,0,0.3)] after:h-[1px] after:bg-[rgba(0,0,0,0.3)]">
+            or
+          </div>
+        </>
+      )}
       <form className="flex w-80 flex-col gap-6" onSubmit={handleSubmit}>
         <TextInput
           ref={nameRef}
