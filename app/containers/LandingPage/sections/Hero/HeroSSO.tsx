@@ -7,6 +7,7 @@ type HeroSSOProps = {
 };
 
 const HeroSSO = ({ userAgent }: HeroSSOProps) => {
+  console.log('userAgent', userAgent)
   const isEmbeddedBrowser = checkEmbeddedBrowser(userAgent);
 
   if (isEmbeddedBrowser) return null;
