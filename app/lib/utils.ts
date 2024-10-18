@@ -136,5 +136,5 @@ export const checkEmbeddedBrowser = (userAgent: string) => {
     'Pinteres',
   ];
 
-  return embeddedAgents.some(userAgent.includes);
+  return embeddedAgents.some(agent => userAgent.includes(agent));
 };
