@@ -1,7 +1,11 @@
 import EmailInput from './EmailInput';
 import HeroSSO from './HeroSSO';
 
-const CTASection = () => (
+type CTASectionProps = {
+  userAgent: string;
+};
+
+const CTASection = ({ userAgent }: CTASectionProps) => (
   <header className="flex flex-col items-center justify-center gap-8 sm:flex-row sm:justify-between">
     <div className="flex flex-col items-center justify-center sm:items-start">
       <h1 className="inline-block text-[2rem] font-bold lg:text-[2.25rem] xl:text-[2.5rem]">
@@ -13,7 +17,7 @@ const CTASection = () => (
       </p>
       <div className="flex w-[clamp(20rem,75%,50rem)] flex-col gap-4">
         <EmailInput />
-        <HeroSSO />
+        <HeroSSO userAgent={userAgent} />
       </div>
     </div>
     <div className="hidden w-[32vw] overflow-hidden outline-none focus:outline-none sm:block xl:w-[24vw]">
