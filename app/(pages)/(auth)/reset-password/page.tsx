@@ -3,6 +3,12 @@ import { useRef, useState } from 'react';
 
 import { useSearchParams } from 'next/navigation';
 
+import Link from 'next/link';
+
+import aitherapyLogo from '@public/aitherapy-logo.svg';
+
+import Image from 'next/image';
+
 import {
   fetchSignInMethods,
   sendPasswordResetEmailTo,
@@ -112,7 +118,20 @@ export default function ResetPassword() {
   }
 
   return (
-    <>
+    <div className="flex flex-col gap-3 lg:gap-6">
+      <Link className="flex items-center justify-start gap-4" href="/">
+        <Image
+          priority
+          src={aitherapyLogo}
+          alt="aitherapy logo"
+          width={43}
+          height={35}
+        />
+        <span className="text-2xl font-bold leading-[88px] md:text-[2rem]">
+          <span className="text-primary">ai</span>
+          <span>therapy</span>
+        </span>
+      </Link>
       <div className="flex flex-col items-start">
         <h1 className="text-xl font-medium leading-normal md:text-[1.5rem]">
           Reset Your Password
@@ -120,6 +139,6 @@ export default function ResetPassword() {
         {statusText}
       </div>
       {body}
-    </>
+    </div>
   );
 }

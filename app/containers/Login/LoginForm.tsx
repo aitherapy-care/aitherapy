@@ -1,0 +1,111 @@
+'use client';
+import { useRef } from 'react';
+
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+
+import { loginUserWithIdToken } from '@utils';
+
+import { signInUserWithEmailAndPassword } from '@lib/firebase/auth';
+
+import TextInput, { TextInputHandle } from '@components/TextInput';
+import GoogleAuthButton from '@components/GoogleAuthButton';
+import useEmbeddedBrowsers from '@hooks/useEmbeddedBrowsers';
+
+type LoginError = 'user-not-found' | 'wrong-password';
+
+type LoginFormProps = {
+  center?: boolean;
+};
+
+export default function LoginForm({ center }: LoginFormProps) {
+  const emailRef = useRef<TextInputHandle>(null);
+  const passwordRef = useRef<TextInputHandle>(null);
+
+  const { isEmbeddedBrowser } = useEmbeddedBrowsers();
+
+  const router = useRouter();
+
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    const emailValue = emailRef.current?.getValue() || '';
+    const passwordValue = passwordRef.current?.getValue() || '';
+
+    const isEmailValid = emailRef.current?.checkValidity();
+    const isPasswordValid = passwordRef.current?.checkValidity();
+
+    if (!isEmailValid || !isPasswordValid) {
+      return;
+    }
+
+    try {
+      const idToken = await signInUserWithEmailAndPassword(
+        emailValue,
+        passwordValue,
+      );
+
+      await loginUserWithIdToken(idToken || '');
+
+      router.push('/');
+      router.refresh();
+    } catch (error: any) {
+      const errorValue = `${error.message}`
+        .split('auth/')[1]
+        .replace(').', '') as LoginError;
+
+      if (errorValue === 'wrong-password') {
+        emailRef.current?.setHasError(true);
+        passwordRef.current?.setHasError(true);
+        passwordRef.current?.setErrorText('Username or password is incorrect');
+      } else if (errorValue === 'user-not-found') {
+        emailRef.current?.setHasError(true);
+        emailRef.current?.setErrorText('No user found with this email address');
+      }
+    }
+  };
+
+  return (
+    <>
+      {!isEmbeddedBrowser && (
+        <>
+          <GoogleAuthButton />
+          <div className="divider my-1 max-w-80 before:h-[1px] before:bg-[rgba(0,0,0,0.3)] after:h-[1px] after:bg-[rgba(0,0,0,0.3)]">
+            or
+          </div>
+        </>
+      )}
+      <form className="flex w-80 flex-col gap-3" onSubmit={handleSubmit}>
+        <TextInput
+          ref={emailRef}
+          placeholder="Your Email Address"
+          name="Email address"
+          type="email"
+          required
+        />
+        <TextInput
+          ref={passwordRef}
+          placeholder="Password"
+          name="Password"
+          type="password"
+          required
+        />
+        <button
+          className="btn btn-primary mb-3 text-base text-white"
+          aria-label="Sign Up"
+          type="submit"
+        >
+          Log In
+        </button>
+        <p>
+          <Link
+            href="/reset-password"
+            className={`text-[12px] leading-normal ${center ? 'text-slate-600' : 'text-gray-link'} underline`}
+          >
+            Forgot Password
+          </Link>
+        </p>
+      </form>
+    </>
+  );
+}

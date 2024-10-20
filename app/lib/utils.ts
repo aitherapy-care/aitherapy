@@ -1,7 +1,7 @@
 import { ReadonlyRequestCookies } from 'next/dist/server/web/spec-extension/adapters/request-cookies';
 import { getFirebaseAuth, getTokens } from 'next-firebase-auth-edge';
 
-import { createMessage } from '@axflow/models/shared';
+import { createMessage, MessageType } from '@axflow/models/shared';
 import { signOut } from 'firebase/auth';
 
 import { clientConfig, serverConfig } from '@lib/firebase';
@@ -43,12 +43,12 @@ const addValuesToJSONString = (
 export const getInitialMessages = (
   userName: string | undefined,
   history: string | null = null,
+  userPlaygroundMessages: string[],
+  aitPlaygroundMessages: string[],
 ) => {
   const systemMessage = createMessage({
     role: 'system',
-    content: addValuesToJSONString(prompts.initialPrompt, {
-      history: history || '',
-    }),
+    content: prompts.initialPrompt,
     data: ['hidden'],
   });
 
@@ -74,11 +74,74 @@ export const getInitialMessages = (
     data: ['hidden'],
   });
 
+  const userPlaygroundChat: MessageType[] = [];
+  const aitPlaygroundChat: MessageType[] = [];
+
+  if (userPlaygroundMessages.length) {
+    userPlaygroundMessages.forEach(content =>
+      userPlaygroundChat.push(createMessage({ role: 'user', content })),
+    );
+  }
+
+  if (aitPlaygroundMessages.length) {
+    aitPlaygroundMessages.forEach(content =>
+      aitPlaygroundChat.push(createMessage({ role: 'assistant', content })),
+    );
+  }
+
+  // ['a', 'b', 'c']
+  // ['x', 'y', 'z']
+
+  // ['a', 'x', 'b', 'y', 'c', 'z']
+
   const initialMessages = [systemMessage];
 
   userNameMessage && initialMessages.push(userNameMessage);
 
   historyMessage && initialMessages.push(historyMessage);
+
+  initialMessages.push(initialUserMessage);
+
+  let i = 0;
+
+  for (let i = 0; i < aitPlaygroundChat.length; i++) {
+    initialMessages.push(aitPlaygroundChat[i]);
+    userPlaygroundChat[i] && initialMessages.push(userPlaygroundChat[i]);
+  }
+
+  for (; i < userPlaygroundChat.length; i++) {
+    initialMessages.push(userPlaygroundChat[i]);
+  }
+
+  return initialMessages;
+};
+
+export const getPlaygroundInitialMessages = (prevMessages: string[]) => {
+  const systemMessage = createMessage({
+    role: 'system',
+    content: prompts.initialPrompt,
+    data: ['hidden'],
+  });
+
+  const playgroundMessagesMessage = prevMessages.length
+    ? createMessage({
+        role: 'system',
+        content: addValuesToJSONString(prompts.playgroundMessagesPrompt, {
+          messages: prevMessages.join(' '),
+        }),
+        data: ['hidden'],
+      })
+    : null;
+
+  const initialUserMessage = createMessage({
+    role: 'system',
+    content: prompts.greetingPrompt,
+    data: ['hidden'],
+  });
+
+  const initialMessages = [systemMessage];
+
+  playgroundMessagesMessage && initialMessages.push(playgroundMessagesMessage);
 
   initialMessages.push(initialUserMessage);
 

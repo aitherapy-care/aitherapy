@@ -55,7 +55,7 @@ export default function RootLayout({
 
   return (
     <html lang="en" data-theme="aitherapy">
-      <Head>
+      <Head key="root head">
         <link
           rel="icon"
           type="image/png"

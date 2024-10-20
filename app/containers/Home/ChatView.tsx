@@ -11,6 +11,10 @@ import { useUserStore } from '@providers/userStoreProvider';
 import { ChatMessage, Input } from '@components/Chat';
 
 import styles from './Home.module.css';
+import {
+  FREE_AIT_MESSAGES_KEY,
+  FREE_USER_MESSAGES_KEY,
+} from '@/app/config/freemium';
 
 type ChatViewProps = {
   uid: string;
@@ -24,6 +28,18 @@ export default function ChatView({
   userHistory,
 }: ChatViewProps) {
   const receiveAitMessage = useUserStore(state => state.receiveAitMessage);
+
+  let userPlaygroundMessages = [];
+  let aitPlaygroundMessages = [];
+
+  if (typeof window !== undefined) {
+    userPlaygroundMessages = JSON.parse(
+      localStorage.getItem(FREE_USER_MESSAGES_KEY) || '[]',
+    );
+    aitPlaygroundMessages = JSON.parse(
+      localStorage.getItem(FREE_AIT_MESSAGES_KEY) || '[]',
+    );
+  }
 
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const messageAreaRef = useRef<HTMLElement>(null);
@@ -68,7 +84,12 @@ export default function ChatView({
 
   const { input, messages, onChange, onSubmit, setInput } = useChat({
     url: '/api/chat',
-    initialMessages: getInitialMessages(userName, userHistory),
+    initialMessages: getInitialMessages(
+      userName,
+      userHistory,
+      userPlaygroundMessages,
+      aitPlaygroundMessages,
+    ),
     onMessagesChange,
     onNewMessage,
   });
@@ -96,7 +117,9 @@ export default function ChatView({
     ));
 
   useEffect(() => {
-    onSubmit();
+    const lastMessageRole = messages.at(-1)?.role;
+    if (lastMessageRole !== 'assistant') onSubmit();
+    
     if (inputRef.current) {
       inputRef.current.focus();
     }

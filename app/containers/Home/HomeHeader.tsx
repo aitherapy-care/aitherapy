@@ -11,7 +11,7 @@ import { faBars, faXmark } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { signoutUser } from '@utils';
 
-import logo from '@/public/aitherapy-logo.svg';
+import logo from '@public/aitherapy-logo.svg';
 
 type HomeHeaderProps = {
   user: UserRecord;

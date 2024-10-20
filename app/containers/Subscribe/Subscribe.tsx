@@ -21,7 +21,7 @@ import {
 const Header = ({
   usedAllFreeMessagesBefore,
 }: {
-  usedAllFreeMessagesBefore: boolean;
+  usedAllFreeMessagesBefore?: boolean;
 }) => (
   <motion.header
     className="flex items-center gap-2"
@@ -50,8 +50,8 @@ const PlanDescription = () => (
 );
 
 type SubscribeProps = {
-  userEmail: string;
-  usedAllFreeMessagesBefore: boolean;
+  userEmail?: string;
+  usedAllFreeMessagesBefore?: boolean;
   setShowSubscribe?: Dispatch<SetStateAction<boolean>>;
   isUserInitiated?: boolean;
 };

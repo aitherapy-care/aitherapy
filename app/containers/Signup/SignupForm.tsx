@@ -1,0 +1,129 @@
+'use client';
+import { useRef } from 'react';
+
+import Link from 'next/link';
+import { useRouter, useSearchParams } from 'next/navigation';
+
+import { loginUserWithIdToken } from '@utils';
+
+import { signUpUserWithEmailAndPassword } from '@lib/firebase/auth';
+
+import TextInput, { TextInputHandle } from '@components/TextInput';
+import useEmbeddedBrowsers from '@hooks/useEmbeddedBrowsers';
+import GoogleAuthButton from '@components/GoogleAuthButton';
+
+type SignupError = 'email-already-in-use' | 'email-already-exists';
+
+type SignupFormProps = {
+  center?: boolean;
+};
+
+export default function SignupForm({ center = false }: SignupFormProps) {
+  const nameRef = useRef<TextInputHandle>(null);
+  const emailRef = useRef<TextInputHandle>(null);
+  const passwordRef = useRef<TextInputHandle>(null);
+
+  const { isEmbeddedBrowser } = useEmbeddedBrowsers();
+
+  const searchParams = useSearchParams();
+  const router = useRouter();
+
+  const email = searchParams.get('email') || '';
+
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    const nameValue = nameRef.current?.getValue() || '';
+    const emailValue = emailRef.current?.getValue() || '';
+    const passwordValue = passwordRef.current?.getValue() || '';
+
+    const isNameValid = nameRef.current?.checkValidity();
+    const isEmailValid = emailRef.current?.checkValidity();
+    const isPasswordValid = passwordRef.current?.checkValidity();
+
+    if (!isNameValid || !isEmailValid || !isPasswordValid) {
+      return;
+    }
+
+    try {
+      const idToken = await signUpUserWithEmailAndPassword(
+        emailValue,
+        passwordValue,
+        nameValue,
+      );
+
+      await loginUserWithIdToken(idToken || '');
+
+      router.push('/');
+      router.refresh();
+    } catch (error: any) {
+      const errorValue = `${error.message}`
+        .split('auth/')[1]
+        .replace(').', '') as SignupError;
+
+      if (
+        errorValue === 'email-already-in-use' ||
+        errorValue === 'email-already-exists'
+      ) {
+        emailRef.current?.setHasError(true);
+        emailRef.current?.setErrorText('This email is already in use');
+      }
+    }
+  };
+
+  return (
+    <>
+      {!isEmbeddedBrowser && (
+        <>
+          <GoogleAuthButton />
+          <div className="divider my-1 max-w-80 before:h-[1px] before:bg-[rgba(0,0,0,0.3)] after:h-[1px] after:bg-[rgba(0,0,0,0.3)]">
+            or
+          </div>
+        </>
+      )}
+      <form className="flex w-80 flex-col gap-6" onSubmit={handleSubmit}>
+        <TextInput
+          ref={nameRef}
+          placeholder="Preferred Name"
+          name="Preferred name"
+          type="text"
+          required
+        />
+        <TextInput
+          ref={emailRef}
+          placeholder="Your Email Address"
+          name="Email address"
+          value={email}
+          type="email"
+          required
+        />
+        <TextInput
+          ref={passwordRef}
+          placeholder="Password"
+          name="Password"
+          type="password"
+          required
+        />
+        <button
+          className="btn btn-primary mb-3 text-base text-white"
+          aria-label="Sign Up"
+        >
+          Sign Up
+        </button>
+        <p
+          className={`max-w-64 text-xs ${center ? 'text-slate-600' : 'text-slate-400'}`}
+        >
+          By signing up, you agree to the aitherapy&apos;s{' '}
+          <Link href="/terms-and-conditions" className="underline">
+            Terms and Conditions
+          </Link>{' '}
+          and{' '}
+          <Link href="/privacy-policy" className="underline">
+            Privacy Policy
+          </Link>
+          .
+        </p>
+      </form>
+    </>
+  );
+}
