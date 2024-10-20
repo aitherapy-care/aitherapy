@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { useSearchParams } from 'next/navigation';
+import dynamic from 'next/dynamic';
 import { UserRecord } from 'next-firebase-auth-edge/lib/auth/user-record';
 
 import Loading from '@app/loading';
@@ -16,7 +17,6 @@ import WelcomeAnimation from '@components/WelcomeAnimation';
 
 import { MAX_ALLOWED_FREE_MESSAGE_COUNT } from '@config/freemium';
 
-import ChatView from './ChatView';
 import HomeHeader from './HomeHeader';
 
 type HomeProps = {
@@ -25,6 +25,8 @@ type HomeProps = {
   isUserSubscriber: boolean;
   userHistory: string;
 };
+
+const DynamicChatView = dynamic(() => import('./ChatView'), { ssr: false });
 
 const Home = ({
   user,
@@ -105,7 +107,7 @@ const Home = ({
           recordedUserName={recordedUserName}
         />
         {!subscribeShown.current && <WelcomeAnimation removeBackground />}
-        <ChatView
+        <DynamicChatView
           uid={user.uid}
           userName={user.displayName || recordedUserName}
           userHistory={userHistory}

@@ -14,7 +14,7 @@ import styles from './Home.module.css';
 import {
   FREE_AIT_MESSAGES_KEY,
   FREE_USER_MESSAGES_KEY,
-} from '@/app/config/freemium';
+} from '@config/freemium';
 
 type ChatViewProps = {
   uid: string;
@@ -32,7 +32,7 @@ export default function ChatView({
   let userPlaygroundMessages = [];
   let aitPlaygroundMessages = [];
 
-  if (typeof window !== undefined) {
+  if (typeof window !== 'undefined') {
     userPlaygroundMessages = JSON.parse(
       localStorage.getItem(FREE_USER_MESSAGES_KEY) || '[]',
     );
@@ -119,7 +119,7 @@ export default function ChatView({
   useEffect(() => {
     const lastMessageRole = messages.at(-1)?.role;
     if (lastMessageRole !== 'assistant') onSubmit();
-    
+
     if (inputRef.current) {
       inputRef.current.focus();
     }

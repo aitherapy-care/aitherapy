@@ -12,7 +12,7 @@ import styles from './FreeHome.module.css';
 import {
   FREE_AIT_MESSAGES_KEY,
   FREE_USER_MESSAGES_KEY,
-} from '@/app/config/freemium';
+} from '@config/freemium';
 
 type FreeChatViewProps = {
   setFreeMessageCount: Dispatch<SetStateAction<number>>;

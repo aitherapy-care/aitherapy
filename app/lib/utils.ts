@@ -89,11 +89,6 @@ export const getInitialMessages = (
     );
   }
 
-  // ['a', 'b', 'c']
-  // ['x', 'y', 'z']
-
-  // ['a', 'x', 'b', 'y', 'c', 'z']
-
   const initialMessages = [systemMessage];
 
   userNameMessage && initialMessages.push(userNameMessage);
@@ -104,12 +99,12 @@ export const getInitialMessages = (
 
   let i = 0;
 
-  for (let i = 0; i < aitPlaygroundChat.length; i++) {
+  for (; i < aitPlaygroundChat.length; i++) {
     initialMessages.push(aitPlaygroundChat[i]);
     userPlaygroundChat[i] && initialMessages.push(userPlaygroundChat[i]);
   }
 
-  for (; i < userPlaygroundChat.length; i++) {
+  for (i; i < userPlaygroundChat.length; i++) {
     initialMessages.push(userPlaygroundChat[i]);
   }
 

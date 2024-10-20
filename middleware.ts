@@ -7,7 +7,7 @@ import {
 
 import { clientConfig, serverConfig } from '@lib/firebase';
 
-const PUBLIC_PATHS = ['/login', '/signup'];
+const PUBLIC_PATHS = ['/login', '/signup', '/free'];
 
 const commonOptions = {
   apiKey: clientConfig.apiKey,

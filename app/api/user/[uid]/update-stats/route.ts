@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { dbConnect } from '@lib/mongoose/dbConnect';
 import Usage from '@lib/mongoose/models/Usage';
 
-import { getCurrentDateInUTC } from '@/app/lib/utils';
+import { getCurrentDateInUTC } from '@utils';
 
 type Params = {
   uid: string;
