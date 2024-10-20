@@ -8,11 +8,12 @@ import { getPlaygroundInitialMessages } from '@utils';
 
 import { ChatMessage, Input } from '@components/Chat';
 
-import styles from './FreeHome.module.css';
 import {
   FREE_AIT_MESSAGES_KEY,
   FREE_USER_MESSAGES_KEY,
 } from '@config/freemium';
+
+import styles from './FreeHome.module.css';
 
 type FreeChatViewProps = {
   setFreeMessageCount: Dispatch<SetStateAction<number>>;
