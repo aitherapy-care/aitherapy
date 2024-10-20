@@ -8,9 +8,10 @@ import { loginUserWithIdToken } from '@utils';
 
 import { signInUserWithEmailAndPassword } from '@lib/firebase/auth';
 
-import TextInput, { TextInputHandle } from '@components/TextInput';
-import GoogleAuthButton from '@components/GoogleAuthButton';
 import useEmbeddedBrowsers from '@hooks/useEmbeddedBrowsers';
+
+import GoogleAuthButton from '@components/GoogleAuthButton';
+import TextInput, { TextInputHandle } from '@components/TextInput';
 
 type LoginError = 'user-not-found' | 'wrong-password';
 
