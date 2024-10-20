@@ -1,13 +1,9 @@
 'use client';
 import { useRef, useState } from 'react';
 
-import { useSearchParams } from 'next/navigation';
-
-import Link from 'next/link';
-
-import aitherapyLogo from '@public/aitherapy-logo.svg';
-
 import Image from 'next/image';
+import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
 
 import {
   fetchSignInMethods,
@@ -15,6 +11,8 @@ import {
 } from '@lib/firebase/auth';
 
 import TextInput, { TextInputHandle } from '@components/TextInput';
+
+import aitherapyLogo from '@public/aitherapy-logo.svg';
 
 type ResetEmailState = 'pendingEmail' | 'emailSent';
 

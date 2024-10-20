@@ -6,10 +6,10 @@ import {
   MAX_ALLOWED_PLAYGROUND_MESSAGE_COUNT,
 } from '@config/freemium';
 
+import Login from '../Login/Login';
+import Signup from '../Signup/Signup';
 import FreeChatView from './FreeChatView';
 import FreeHeader from './FreeHeader';
-import Signup from '../Signup/Signup';
-import Login from '../Login/Login';
 
 type PlaygroundMode = 'playground' | 'signup' | 'login';
 

@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 
+import { getCurrentDateInUTC } from '@utils';
+
 import { dbConnect } from '@lib/mongoose/dbConnect';
 import Usage from '@lib/mongoose/models/Usage';
-
-import { getCurrentDateInUTC } from '@utils';
 
 type Params = {
   uid: string;
