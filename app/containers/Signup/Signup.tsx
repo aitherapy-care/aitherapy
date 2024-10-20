@@ -1,5 +1,5 @@
-import Link from 'next/link';
 import Image from 'next/image';
+import Link from 'next/link';
 
 import aitherapyLogo from '@public/aitherapy-logo.svg';
 
@@ -11,9 +11,7 @@ type SignupProps = {
 
 export default function Signup({ setLoginMode }: SignupProps) {
   return (
-    <div
-      className="flex flex-col justify-center gap-3 lg:gap-4 xl:gap-6"
-    >
+    <div className="flex flex-col justify-center gap-3 lg:gap-4 xl:gap-6">
       <Link className="flex items-center justify-start gap-4" href="/">
         <Image
           priority
@@ -40,7 +38,7 @@ export default function Signup({ setLoginMode }: SignupProps) {
         Already have an account?{' '}
         {setLoginMode ? (
           <button
-            className="btn btn-link text-primary font-normal text-lg px-0 py-0 no-underline hover:underline"
+            className="btn btn-link px-0 py-0 text-lg font-normal text-primary no-underline hover:underline"
             onClick={setLoginMode}
           >
             Log in

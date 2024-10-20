@@ -14,15 +14,15 @@ const FreeHeader = () => {
             <span>therapy</span>
           </span>
         </div>
-        <div className="flex justify-center items-center gap-2 md:grid md:grid-cols-2 md:gap-4">
+        <div className="flex items-center justify-center gap-2 md:grid md:grid-cols-2 md:gap-4">
           <Link
-            className="text-sm border-primary border-[1px] rounded-lg py-2 px-2 md:px-4 text-center text-primary bg-white font-semibold hover:text-white hover:bg-primary transition ease-in-out duration-300 md:text-base"
+            className="rounded-lg border-[1px] border-primary bg-white px-2 py-2 text-center text-sm font-semibold text-primary transition duration-300 ease-in-out hover:bg-primary hover:text-white md:px-4 md:text-base"
             href="/login"
           >
             Login
           </Link>
           <Link
-            className="border-primary text-sm md:text-base border-2 rounded-lg py-2 px-2 md:px-4 text-center text-white bg-primary font-semibold hover:brightness-90 transition ease-in-out duration-300"
+            className="rounded-lg border-2 border-primary bg-primary px-2 py-2 text-center text-sm font-semibold text-white transition duration-300 ease-in-out hover:brightness-90 md:px-4 md:text-base"
             href="/signup"
           >
             Sign Up for Free

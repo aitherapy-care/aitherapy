@@ -18,7 +18,7 @@ const CTASection = ({ userAgent }: CTASectionProps) => (
       <div className="flex w-[clamp(20rem,75%,50rem)] flex-col gap-4">
         <EmailInput />
         <HeroSSO userAgent={userAgent} />
-        <span className='text-center w-80'>It&apos;s Free, Forever</span>
+        <span className="w-80 text-center">It&apos;s Free, Forever</span>
       </div>
     </div>
     <div className="hidden w-[32vw] overflow-hidden outline-none focus:outline-none sm:block xl:w-[24vw]">

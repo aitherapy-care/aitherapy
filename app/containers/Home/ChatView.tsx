@@ -10,11 +10,12 @@ import { useUserStore } from '@providers/userStoreProvider';
 
 import { ChatMessage, Input } from '@components/Chat';
 
-import styles from './Home.module.css';
 import {
   FREE_AIT_MESSAGES_KEY,
   FREE_USER_MESSAGES_KEY,
 } from '@config/freemium';
+
+import styles from './Home.module.css';
 
 type ChatViewProps = {
   uid: string;

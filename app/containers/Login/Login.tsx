@@ -2,8 +2,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 import aitherapyLogo from '@public/aitherapy-logo.svg';
-
 import greenCheckmark from '@public/green-checkmark.svg';
+
 import LoginForm from './LoginForm';
 
 type LoginProps = {

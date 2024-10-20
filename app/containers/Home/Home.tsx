@@ -1,8 +1,8 @@
 'use client';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-import { useSearchParams } from 'next/navigation';
 import dynamic from 'next/dynamic';
+import { useSearchParams } from 'next/navigation';
 import { UserRecord } from 'next-firebase-auth-edge/lib/auth/user-record';
 
 import Loading from '@app/loading';

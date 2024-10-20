@@ -8,9 +8,10 @@ import { loginUserWithIdToken } from '@utils';
 
 import { signUpUserWithEmailAndPassword } from '@lib/firebase/auth';
 
-import TextInput, { TextInputHandle } from '@components/TextInput';
 import useEmbeddedBrowsers from '@hooks/useEmbeddedBrowsers';
+
 import GoogleAuthButton from '@components/GoogleAuthButton';
+import TextInput, { TextInputHandle } from '@components/TextInput';
 
 type SignupError = 'email-already-in-use' | 'email-already-exists';
 
