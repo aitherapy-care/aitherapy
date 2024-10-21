@@ -8,6 +8,8 @@ import { loginUserWithIdToken } from '@utils';
 
 import { signInUserWithEmailAndPassword } from '@lib/firebase/auth';
 
+import { useUserStore } from '@providers/userStoreProvider';
+
 import useEmbeddedBrowsers from '@hooks/useEmbeddedBrowsers';
 
 import GoogleAuthButton from '@components/GoogleAuthButton';
@@ -22,6 +24,10 @@ type LoginFormProps = {
 export default function LoginForm({ center }: LoginFormProps) {
   const emailRef = useRef<TextInputHandle>(null);
   const passwordRef = useRef<TextInputHandle>(null);
+
+  const clearPlaygroundMessages = useUserStore(
+    state => state.clearPlaygroundMessages,
+  );
 
   const { isEmbeddedBrowser } = useEmbeddedBrowsers();
 
@@ -47,6 +53,8 @@ export default function LoginForm({ center }: LoginFormProps) {
       );
 
       await loginUserWithIdToken(idToken || '');
+
+      clearPlaygroundMessages();
 
       router.push('/');
       router.refresh();

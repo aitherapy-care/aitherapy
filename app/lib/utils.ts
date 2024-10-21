@@ -104,25 +104,25 @@ export const getInitialMessages = (
     userPlaygroundChat[i] && initialMessages.push(userPlaygroundChat[i]);
   }
 
-  for (i; i < userPlaygroundChat.length; i++) {
+  for (; i < userPlaygroundChat.length; i++) {
     initialMessages.push(userPlaygroundChat[i]);
   }
 
   return initialMessages;
 };
 
-export const getPlaygroundInitialMessages = (prevMessages: string[]) => {
+export const getPlaygroundInitialMessages = (prevUserMessages: string[]) => {
   const systemMessage = createMessage({
     role: 'system',
     content: prompts.initialPrompt,
     data: ['hidden'],
   });
 
-  const playgroundMessagesMessage = prevMessages.length
+  const playgroundMessagesMessage = prevUserMessages.length
     ? createMessage({
         role: 'system',
         content: addValuesToJSONString(prompts.playgroundMessagesPrompt, {
-          messages: prevMessages.join(' '),
+          messages: prevUserMessages.join(' '),
         }),
         data: ['hidden'],
       })
@@ -185,6 +185,7 @@ export const checkEmbeddedBrowser = (userAgent: string) => {
     'Instagram',
     'FBAN',
     'FBAV',
+    'Facebook',
     'Twitter',
     'LinkedIn',
     'Reddit',

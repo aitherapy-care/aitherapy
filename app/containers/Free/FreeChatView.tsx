@@ -1,51 +1,31 @@
 'use client';
 
-import { Dispatch, SetStateAction, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 
 import { useChat } from '@axflow/models/react';
 import { type MessageType } from '@axflow/models/shared';
 import { getPlaygroundInitialMessages } from '@utils';
 
-import { ChatMessage, Input } from '@components/Chat';
+import { useUserStore } from '@providers/userStoreProvider';
 
-import {
-  FREE_AIT_MESSAGES_KEY,
-  FREE_USER_MESSAGES_KEY,
-} from '@config/freemium';
+import { ChatMessage, Input } from '@components/Chat';
 
 import styles from './FreeHome.module.css';
 
 type FreeChatViewProps = {
-  setFreeMessageCount: Dispatch<SetStateAction<number>>;
+  isDisabled: boolean;
 };
 
-export default function FreeChatView({
-  setFreeMessageCount,
-}: FreeChatViewProps) {
-  const [prevFreeUserMessages, setPrevFreeUserMessages] = useState<string[]>(
-    [],
-  );
-  const [prevFreeAitMessages, setPrevAitMessages] = useState<string[]>([]);
+export default function FreeChatView({ isDisabled }: FreeChatViewProps) {
+  const {
+    aitPlaygroundMessages,
+    userPlaygroundMessages,
+    receiveAitPlaygroundMessage,
+    receiveUserPlaygroundMessage,
+  } = useUserStore(state => state);
 
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const messageAreaRef = useRef<HTMLElement>(null);
-
-  const addNewUserPlaygroundMessage = (message: string) => {
-    const newMessages = [...prevFreeUserMessages, message];
-
-    setPrevFreeUserMessages(newMessages);
-
-    localStorage.setItem(FREE_USER_MESSAGES_KEY, JSON.stringify(newMessages));
-  };
-
-  const addNewAitPlaygroundMessage = (message: string) => {
-    const newMessages = [...prevFreeAitMessages, message];
-
-    setPrevAitMessages(newMessages);
-    setFreeMessageCount(newMessages.length);
-
-    localStorage.setItem(FREE_AIT_MESSAGES_KEY, JSON.stringify(newMessages));
-  };
 
   const onMessagesChange = () => {
     if (!messageAreaRef.current) return;
@@ -61,10 +41,10 @@ export default function FreeChatView({
 
     switch (message.role) {
       case 'user':
-        addNewUserPlaygroundMessage(message.content);
+        receiveUserPlaygroundMessage(message.content);
         break;
       case 'assistant':
-        addNewAitPlaygroundMessage(message.content);
+        receiveAitPlaygroundMessage(message.content);
         break;
       default:
         break;
@@ -73,8 +53,8 @@ export default function FreeChatView({
 
   const { input, messages, onChange, onSubmit, setInput } = useChat({
     url: '/api/chat',
-    initialMessages: getPlaygroundInitialMessages(prevFreeUserMessages),
-    body: { freeMessageLength: prevFreeAitMessages.length },
+    initialMessages: getPlaygroundInitialMessages(userPlaygroundMessages),
+    body: { freeMessageLength: aitPlaygroundMessages.length },
     onMessagesChange,
     onNewMessage,
   });
@@ -102,9 +82,6 @@ export default function FreeChatView({
     ));
 
   useEffect(() => {
-    setPrevFreeUserMessages(
-      JSON.parse(localStorage.getItem(FREE_USER_MESSAGES_KEY) || '[]'),
-    );
     onSubmit();
     if (inputRef.current) {
       inputRef.current.focus();
@@ -122,6 +99,7 @@ export default function FreeChatView({
       </section>
       <section className="mb-6 h-[20vh] max-h-[20vh] w-full pt-1 sm:px-16 md:px-20 lg:w-[60vw] 3xl:w-[45vw]">
         <Input
+          isDisabled={isDisabled}
           input={input}
           onChange={onChange}
           onSubmit={handleSubmit}

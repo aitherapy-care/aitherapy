@@ -11,6 +11,7 @@ const config: Config = {
   theme: {
     extend: {
       screens: {
+        xsm: '380px',
         '3xl': '1920px',
       },
       fontFamily: {

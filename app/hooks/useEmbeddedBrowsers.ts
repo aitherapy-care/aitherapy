@@ -13,13 +13,14 @@ export default function useEmbeddedBrowsers() {
     'Instagram',
     'FBAN',
     'FBAV',
+    'Facebook',
     'Twitter',
     'LinkedIn',
     'Reddit',
     'WhatsApp',
     'TikTok',
     'Snapchat',
-    'Pinteres',
+    'Pinterest',
   ];
 
   return {

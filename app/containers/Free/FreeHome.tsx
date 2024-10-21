@@ -1,10 +1,9 @@
 'use client';
 import { useEffect, useState } from 'react';
 
-import {
-  FREE_USER_MESSAGES_KEY,
-  MAX_ALLOWED_PLAYGROUND_MESSAGE_COUNT,
-} from '@config/freemium';
+import { useUserStore } from '@providers/userStoreProvider';
+
+import { MAX_ALLOWED_PLAYGROUND_MESSAGE_COUNT } from '@config/freemium';
 
 import Login from '../Login/Login';
 import Signup from '../Signup/Signup';
@@ -14,14 +13,19 @@ import FreeHeader from './FreeHeader';
 type PlaygroundMode = 'playground' | 'signup' | 'login';
 
 const FreeHome = () => {
-  const [freeMessageCount, setFreeMessageCount] = useState(0);
   const [mode, setMode] = useState<PlaygroundMode>('playground');
 
+  const freeMessageCount = useUserStore(
+    state => state.aitPlaygroundMessages.length,
+  );
+
   useEffect(() => {
-    setFreeMessageCount(
-      JSON.parse(localStorage.getItem(FREE_USER_MESSAGES_KEY) || '[]').length,
-    );
-  }, []);
+    if (freeMessageCount < MAX_ALLOWED_PLAYGROUND_MESSAGE_COUNT) {
+      return;
+    }
+
+    setMode('signup');
+  }, [freeMessageCount]);
 
   const setLoginMode = () => {
     setMode('login');
@@ -38,16 +42,13 @@ const FreeHome = () => {
           <Login setSignupMode={setSignupMode} />
         </div>
       )}
-      {freeMessageCount >= MAX_ALLOWED_PLAYGROUND_MESSAGE_COUNT &&
-      mode !== 'login' ? (
+      {mode === 'signup' && (
         <div className="absolute z-50 flex h-screen w-screen items-center justify-center bg-white bg-opacity-90">
           <Signup setLoginMode={setLoginMode} />
         </div>
-      ) : (
-        <></>
       )}
       <FreeHeader />
-      <FreeChatView setFreeMessageCount={setFreeMessageCount} />
+      <FreeChatView isDisabled={mode !== 'playground'} />
     </main>
   );
 };
