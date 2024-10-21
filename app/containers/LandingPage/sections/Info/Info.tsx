@@ -40,10 +40,10 @@ const Info = () => {
             </li>
           </ul>
           <Link
-            href="/signup"
+            href="/free"
             className="btn btn-lg mb-12 bg-white text-lg font-semibold text-primary hover:-translate-y-1 hover:bg-white lg:ml-11"
           >
-            Start AI Therapy for Free!
+            Start Talking!
           </Link>
         </div>
         <Image
@@ -65,7 +65,7 @@ const Info = () => {
         playsInline
         loop
         muted
-        onClick={() => router.push('/signup')}
+        onClick={() => router.push('/free')}
       >
         <source
           src="https://assets.aitherapy.care/ait-demo-phone.mp4"

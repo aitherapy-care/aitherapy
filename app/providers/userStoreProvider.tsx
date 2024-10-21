@@ -18,12 +18,12 @@ export const UserStoreContext = createContext<UserStoreApi | undefined>(
 
 type UserStoreProviderProps = {
   children: ReactNode;
-  messageCount: number;
+  messageCount?: number;
 };
 
 export const UserStoreProvider = ({
   children,
-  messageCount,
+  messageCount = 0,
 }: UserStoreProviderProps) => {
   const storeRef = useRef<UserStoreApi>();
   if (!storeRef.current) {

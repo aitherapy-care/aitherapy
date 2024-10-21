@@ -26,7 +26,7 @@ type HomeProps = {
   userHistory: string;
 };
 
-const DynamicChatView = dynamic(() => import('./ChatView'), { ssr: false });
+const ChatView = dynamic(() => import('./ChatView'), { ssr: false });
 
 const Home = ({
   user,
@@ -107,7 +107,7 @@ const Home = ({
           recordedUserName={recordedUserName}
         />
         {!subscribeShown.current && <WelcomeAnimation removeBackground />}
-        <DynamicChatView
+        <ChatView
           uid={user.uid}
           userName={user.displayName || recordedUserName}
           userHistory={userHistory}

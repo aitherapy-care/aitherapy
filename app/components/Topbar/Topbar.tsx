@@ -25,16 +25,22 @@ const Topbar = ({ boxShadow }: TopbarProps) => {
           <span>therapy</span>
         </span>
       </Link>
-      <div className="hidden grid-flow-col grid-cols-2 items-center justify-end gap-6 md:grid lg:gap-8">
+      <Link
+        href="/free"
+        className="mr-4 rounded-lg border-2 border-primary bg-primary px-2 py-2 text-center text-sm font-semibold text-white transition duration-300 ease-in-out hover:brightness-90 md:mr-8 md:px-4 md:text-base"
+      >
+        Start Talking!
+      </Link>
+      <div className="hidden grid-flow-col grid-cols-2 items-center justify-end gap-6 md:grid lg:gap-4">
         <Link
           href="/login"
-          className="btn btn-outline btn-primary h-12 rounded-lg border-[1px] px-[2.3425rem] py-[0.875rem] font-bold hover:!text-white"
+          className="rounded-lg border-[1px] border-primary bg-white px-2 py-2 text-center text-sm font-semibold text-primary transition duration-300 ease-in-out hover:bg-primary hover:text-white md:px-4 md:text-base"
         >
           Log In
         </Link>
         <Link
           href="/signup"
-          className="btn btn-primary h-12 rounded-lg border-[1px] px-[2.3425rem] py-[0.875rem] font-bold text-white"
+          className="rounded-lg border-2 border-primary bg-primary px-2 py-2 text-center text-sm font-semibold text-white transition duration-300 ease-in-out hover:brightness-90 md:px-4 md:text-base"
         >
           Sign Up
         </Link>

@@ -10,11 +10,6 @@ import { useUserStore } from '@providers/userStoreProvider';
 
 import { ChatMessage, Input } from '@components/Chat';
 
-import {
-  FREE_AIT_MESSAGES_KEY,
-  FREE_USER_MESSAGES_KEY,
-} from '@config/freemium';
-
 import styles from './Home.module.css';
 
 type ChatViewProps = {
@@ -28,19 +23,12 @@ export default function ChatView({
   userName,
   userHistory,
 }: ChatViewProps) {
-  const receiveAitMessage = useUserStore(state => state.receiveAitMessage);
-
-  let userPlaygroundMessages = [];
-  let aitPlaygroundMessages = [];
-
-  if (typeof window !== 'undefined') {
-    userPlaygroundMessages = JSON.parse(
-      localStorage.getItem(FREE_USER_MESSAGES_KEY) || '[]',
-    );
-    aitPlaygroundMessages = JSON.parse(
-      localStorage.getItem(FREE_AIT_MESSAGES_KEY) || '[]',
-    );
-  }
+  const {
+    userPlaygroundMessages,
+    aitPlaygroundMessages,
+    receiveAitMessage,
+    clearPlaygroundMessages,
+  } = useUserStore(state => state);
 
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const messageAreaRef = useRef<HTMLElement>(null);
@@ -51,6 +39,16 @@ export default function ChatView({
       method: 'POST',
       body: JSON.stringify({
         message,
+      }),
+    });
+  };
+
+  const handleSetHistoryFromPlayground = async (messages: string[]) => {
+    const setHistoryEndpoint = `/api/user/${uid}/set-history`;
+    await fetch(setHistoryEndpoint, {
+      method: 'POST',
+      body: JSON.stringify({
+        messages,
       }),
     });
   };
@@ -118,6 +116,13 @@ export default function ChatView({
     ));
 
   useEffect(() => {
+    if (userPlaygroundMessages.length || aitPlaygroundMessages.length) {
+      messageAreaRef.current?.scrollTo(0, messageAreaRef.current.scrollHeight);
+      handleSetHistoryFromPlayground(userPlaygroundMessages);
+    }
+
+    clearPlaygroundMessages();
+
     const lastMessageRole = messages.at(-1)?.role;
     if (lastMessageRole !== 'assistant') onSubmit();
 
