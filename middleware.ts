@@ -7,7 +7,7 @@ import {
 
 import { clientConfig, serverConfig } from '@lib/firebase';
 
-const PUBLIC_PATHS = ['/login', '/signup', '/free'];
+const PUBLIC_PATHS = ['/login', '/signup'];
 
 const commonOptions = {
   apiKey: clientConfig.apiKey,
@@ -48,7 +48,7 @@ export async function middleware(request: NextRequest) {
     handleValidToken: async () => {
       let response = NextResponse.next();
 
-      if (PUBLIC_PATHS.includes(request.nextUrl.pathname)) {
+      if (PUBLIC_PATHS.includes(request.nextUrl.pathname) || request.nextUrl.pathname === '/free') {
         response = redirectToHome(request);
       }
 
