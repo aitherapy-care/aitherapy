@@ -1,6 +1,8 @@
 'use client';
 import { useEffect, useState } from 'react';
 
+import { motion } from 'framer-motion';
+
 import { useUserStore } from '@providers/userStoreProvider';
 
 import { MAX_ALLOWED_PLAYGROUND_MESSAGE_COUNT } from '@config/freemium';
@@ -36,16 +38,26 @@ const FreeHome = () => {
   };
 
   return (
-    <main className="flex h-[100svh] w-screen flex-col items-center justify-between overflow-hidden bg-light-base px-2 sm:px-6">
+    <main className="flex h-[100svh] w-screen flex-col items-center justify-between overflow-hidden bg-light-base bg-chat-bg bg-cover bg-top bg-no-repeat px-2 sm:px-6 md:bg-center">
       {mode === 'login' && (
-        <div className="absolute z-50 flex h-screen w-screen items-center justify-center bg-white bg-opacity-90">
+        <motion.div
+          initial={{ opacity: 0.6 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.6, delay: 0 }}
+          className="absolute z-50 flex h-screen w-screen items-center justify-center bg-white bg-opacity-90"
+        >
           <Login setSignupMode={setSignupMode} />
-        </div>
+        </motion.div>
       )}
       {mode === 'signup' && (
-        <div className="absolute z-50 flex h-screen w-screen items-center justify-center bg-white bg-opacity-90">
+        <motion.div
+          initial={{ opacity: 0.6 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.6, delay: 0 }}
+          className="absolute z-50 flex h-screen w-screen items-center justify-center bg-white bg-opacity-90"
+        >
           <Signup setLoginMode={setLoginMode} />
-        </div>
+        </motion.div>
       )}
       <FreeHeader />
       <FreeChatView isDisabled={mode !== 'playground'} />

@@ -17,6 +17,7 @@ import WelcomeAnimation from '@components/WelcomeAnimation';
 
 import { MAX_ALLOWED_FREE_MESSAGE_COUNT } from '@config/freemium';
 
+import ChatView from './ChatView';
 import HomeHeader from './HomeHeader';
 
 type HomeProps = {
@@ -25,8 +26,6 @@ type HomeProps = {
   isUserSubscriber: boolean;
   userHistory: string;
 };
-
-const ChatView = dynamic(() => import('./ChatView'), { ssr: false });
 
 const Home = ({
   user,
@@ -92,7 +91,7 @@ const Home = ({
 
   return (
     <>
-      <main className="flex h-[100svh] w-screen flex-col items-center justify-between overflow-hidden bg-light-base px-2 sm:px-6">
+      <main className="flex h-[100svh] w-screen flex-col items-center justify-between overflow-hidden bg-light-base bg-chat-bg bg-cover bg-top bg-no-repeat px-2 sm:px-6 md:bg-center">
         {showSpinner && <Loading />}
         {subscriptionRequired && (
           <Subscribe
