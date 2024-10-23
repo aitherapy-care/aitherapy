@@ -57,12 +57,6 @@ export async function middleware(request: NextRequest) {
     handleInvalidToken: async reason => {
       console.info('Missing or malformed credentials', { reason });
       let response = NextResponse.next();
-      if (PUBLIC_PATHS.includes(request.nextUrl.pathname)) {
-        response = redirectToLogin(request, {
-          path: '/login',
-          publicPaths: PUBLIC_PATHS,
-        });
-      }
 
       return setCSPHeadersToResponse(response);
     },
