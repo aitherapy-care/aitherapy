@@ -11,7 +11,7 @@ type SignupProps = {
 
 export default function Signup({ setLoginMode }: SignupProps) {
   return (
-    <div className="flex flex-col justify-center gap-3 lg:gap-4 xl:gap-6">
+    <div className="relative flex flex-col justify-center gap-3 lg:gap-4 xl:gap-6">
       <Link className="flex items-center justify-start gap-4" href="/">
         <Image
           priority

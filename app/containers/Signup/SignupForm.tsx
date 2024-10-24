@@ -1,5 +1,5 @@
 'use client';
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -11,6 +11,7 @@ import { signUpUserWithEmailAndPassword } from '@lib/firebase/auth';
 import useEmbeddedBrowsers from '@hooks/useEmbeddedBrowsers';
 
 import GoogleAuthButton from '@components/GoogleAuthButton';
+import Spinner from '@components/Spinner';
 import TextInput, { TextInputHandle } from '@components/TextInput';
 
 type SignupError = 'email-already-in-use' | 'email-already-exists';
@@ -20,6 +21,8 @@ type SignupFormProps = {
 };
 
 export default function SignupForm({ center = false }: SignupFormProps) {
+  const [isPending, setIsPending] = useState(false);
+
   const nameRef = useRef<TextInputHandle>(null);
   const emailRef = useRef<TextInputHandle>(null);
   const passwordRef = useRef<TextInputHandle>(null);
@@ -46,6 +49,8 @@ export default function SignupForm({ center = false }: SignupFormProps) {
       return;
     }
 
+    setIsPending(true);
+
     try {
       const idToken = await signUpUserWithEmailAndPassword(
         emailValue,
@@ -58,6 +63,8 @@ export default function SignupForm({ center = false }: SignupFormProps) {
       router.push('/');
       router.refresh();
     } catch (error: any) {
+      setIsPending(false);
+
       const errorValue = `${error.message}`
         .split('auth/')[1]
         .replace(').', '') as SignupError;
@@ -74,9 +81,10 @@ export default function SignupForm({ center = false }: SignupFormProps) {
 
   return (
     <>
+      {isPending && <Spinner isOverlay />}
       {!isEmbeddedBrowser && (
         <>
-          <GoogleAuthButton />
+          <GoogleAuthButton setIsPending={setIsPending} />
           <div className="divider my-1 max-w-80 before:h-[1px] before:bg-[rgba(0,0,0,0.3)] after:h-[1px] after:bg-[rgba(0,0,0,0.3)]">
             or
           </div>

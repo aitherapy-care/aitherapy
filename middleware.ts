@@ -48,7 +48,10 @@ export async function middleware(request: NextRequest) {
     handleValidToken: async () => {
       let response = NextResponse.next();
 
-      if (PUBLIC_PATHS.includes(request.nextUrl.pathname) || request.nextUrl.pathname === '/free') {
+      if (
+        PUBLIC_PATHS.includes(request.nextUrl.pathname) ||
+        request.nextUrl.pathname === '/free'
+      ) {
         response = redirectToHome(request);
       }
 

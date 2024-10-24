@@ -1,12 +1,15 @@
+import { Dispatch, SetStateAction } from 'react';
+
 import { checkEmbeddedBrowser } from '@utils';
 
 import GoogleAuthButton from '@components/GoogleAuthButton';
 
 type HeroSSOProps = {
   userAgent: string;
+  setIsPending: Dispatch<SetStateAction<boolean>>;
 };
 
-const HeroSSO = ({ userAgent }: HeroSSOProps) => {
+const HeroSSO = ({ userAgent, setIsPending }: HeroSSOProps) => {
   const isEmbeddedBrowser = checkEmbeddedBrowser(userAgent);
 
   if (isEmbeddedBrowser) return null;
@@ -17,7 +20,7 @@ const HeroSSO = ({ userAgent }: HeroSSOProps) => {
         or
       </div>
       <div className="flex flex-col items-center gap-4 self-start">
-        <GoogleAuthButton />
+        <GoogleAuthButton setIsPending={setIsPending} />
       </div>
     </>
   );

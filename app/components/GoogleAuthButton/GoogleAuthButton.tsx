@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback } from 'react';
+import { Dispatch, SetStateAction, useCallback } from 'react';
 
 import Image from 'next/image';
 import { usePathname, useRouter } from 'next/navigation';
@@ -13,13 +13,19 @@ import googleIcon from '@public/auth/google-icon.svg';
 
 type GoogleAuthButtonProps = {
   type?: 'small' | 'wide';
+  setIsPending: Dispatch<SetStateAction<boolean>>;
 };
 
-const GoogleAuthButton = ({ type = 'wide' }: GoogleAuthButtonProps) => {
+const GoogleAuthButton = ({
+  type = 'wide',
+  setIsPending,
+}: GoogleAuthButtonProps) => {
   const router = useRouter();
   const pathname = usePathname();
 
   const handleAuthWithGoogle = useCallback(async () => {
+    setIsPending(true);
+
     try {
       const idToken = await signInWithGoogle();
 
@@ -34,8 +40,9 @@ const GoogleAuthButton = ({ type = 'wide' }: GoogleAuthButtonProps) => {
       router.refresh();
     } catch (error) {
       console.error(error);
+      setIsPending(false);
     }
-  }, [pathname, router]);
+  }, [pathname, router, setIsPending]);
 
   return (
     <button

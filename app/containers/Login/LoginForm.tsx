@@ -1,5 +1,5 @@
 'use client';
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -13,6 +13,7 @@ import { useUserStore } from '@providers/userStoreProvider';
 import useEmbeddedBrowsers from '@hooks/useEmbeddedBrowsers';
 
 import GoogleAuthButton from '@components/GoogleAuthButton';
+import Spinner from '@components/Spinner';
 import TextInput, { TextInputHandle } from '@components/TextInput';
 
 type LoginError = 'user-not-found' | 'wrong-password';
@@ -22,6 +23,8 @@ type LoginFormProps = {
 };
 
 export default function LoginForm({ center }: LoginFormProps) {
+  const [isPending, setIsPending] = useState(false);
+
   const emailRef = useRef<TextInputHandle>(null);
   const passwordRef = useRef<TextInputHandle>(null);
 
@@ -46,6 +49,8 @@ export default function LoginForm({ center }: LoginFormProps) {
       return;
     }
 
+    setIsPending(true);
+
     try {
       const idToken = await signInUserWithEmailAndPassword(
         emailValue,
@@ -59,6 +64,8 @@ export default function LoginForm({ center }: LoginFormProps) {
       router.push('/');
       router.refresh();
     } catch (error: any) {
+      setIsPending(false);
+
       const errorValue = `${error.message}`
         .split('auth/')[1]
         .replace(').', '') as LoginError;
@@ -76,9 +83,10 @@ export default function LoginForm({ center }: LoginFormProps) {
 
   return (
     <>
+      {isPending && <Spinner isOverlay />}
       {!isEmbeddedBrowser && (
         <>
-          <GoogleAuthButton />
+          <GoogleAuthButton setIsPending={setIsPending} />
           <div className="divider my-1 max-w-80 before:h-[1px] before:bg-[rgba(0,0,0,0.3)] after:h-[1px] after:bg-[rgba(0,0,0,0.3)]">
             or
           </div>
@@ -90,6 +98,7 @@ export default function LoginForm({ center }: LoginFormProps) {
           placeholder="Your Email Address"
           name="Email address"
           type="email"
+          disabled={isPending}
           required
         />
         <TextInput
@@ -97,6 +106,7 @@ export default function LoginForm({ center }: LoginFormProps) {
           placeholder="Password"
           name="Password"
           type="password"
+          disabled={isPending}
           required
         />
         <button
