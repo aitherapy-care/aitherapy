@@ -55,6 +55,10 @@ export async function middleware(request: NextRequest) {
         response = redirectToHome(request);
       }
 
+      request.cookies
+        .getAll()
+        .forEach(cookie => response.cookies.set(cookie.name, cookie.value));
+
       return setCSPHeadersToResponse(response);
     },
     handleInvalidToken: async reason => {

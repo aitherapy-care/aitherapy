@@ -1,7 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { getTokens } from 'next-firebase-auth-edge';
 
 import { getCurrentDateInUTC } from '@utils';
 
+import { clientConfig, serverConfig } from '@lib/firebase';
 import { dbConnect } from '@lib/mongoose/dbConnect';
 import Usage from '@lib/mongoose/models/Usage';
 
@@ -13,8 +15,19 @@ type Context = {
   params: Params;
 };
 
-export async function POST(_req: NextRequest, { params }: Context) {
+export async function POST(req: NextRequest, { params }: Context) {
+  const tokens = await getTokens(req.cookies, {
+    apiKey: clientConfig.apiKey,
+    cookieName: serverConfig.cookieName,
+    cookieSignatureKeys: serverConfig.cookieSignatureKeys,
+    serviceAccount: serverConfig.serviceAccount,
+  });
+
   const { uid } = params;
+
+  if (!tokens || tokens.decodedToken.uid !== uid) {
+    return new Response(JSON.stringify('Access denied'), { status: 401 });
+  }
 
   try {
     await dbConnect();

@@ -1,8 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { getTokens } from 'next-firebase-auth-edge';
 
 import { OpenAIChat } from '@axflow/models/openai/chat';
 import { createMessage, MessageType } from '@axflow/models/shared';
 
+import { clientConfig, serverConfig } from '@lib/firebase';
 import { dbConnect } from '@lib/mongoose/dbConnect';
 import Summary from '@lib/mongoose/models/Summary';
 
@@ -41,7 +43,18 @@ async function getGptSummary(gptMessages: MessageType[]) {
 }
 
 export async function POST(req: NextRequest, { params }: Context) {
+  const tokens = await getTokens(req.cookies, {
+    apiKey: clientConfig.apiKey,
+    cookieName: serverConfig.cookieName,
+    cookieSignatureKeys: serverConfig.cookieSignatureKeys,
+    serviceAccount: serverConfig.serviceAccount,
+  });
+
   const { uid } = params;
+
+  if (!tokens || tokens.decodedToken.uid !== uid) {
+    return new Response(JSON.stringify('Access denied'), { status: 401 });
+  }
 
   try {
     await dbConnect();

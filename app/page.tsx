@@ -48,7 +48,10 @@ export default async function Root() {
   const customClaims = user.customClaims as Partial<CustomUserClaims>;
 
   const statsApiRoute = `${process.env.NEXT_PUBLIC_APP_URL}/api/user/${user.uid}/get-stats`;
-  const stats = (await fetch(statsApiRoute)
+  const stats = (await fetch(statsApiRoute, {
+    credentials: 'include',
+    cache: 'no-cache',
+  })
     .then(res => res.json())
     .catch(console.log)) as UserStats;
 
@@ -66,9 +69,11 @@ export default async function Root() {
     'name',
   )) as string;
 
-  const userSummaryData = (await fetch(
-    `${process.env.NEXT_PUBLIC_APP_URL}/api/user/${user.uid}/get-history`,
-  ).then(res => res.json())) as UserSummary;
+  const getHistoryApiRoute = `${process.env.NEXT_PUBLIC_APP_URL}/api/user/${user.uid}/get-history`;
+  const userSummaryData = (await fetch(getHistoryApiRoute, {
+    credentials: 'include',
+    cache: 'no-cache',
+  }).then(res => res.json())) as UserSummary;
   const userHistory = userSummaryData?.userHistory;
 
   return (
