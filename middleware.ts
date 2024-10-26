@@ -65,6 +65,10 @@ export async function middleware(request: NextRequest) {
       console.info('Missing or malformed credentials', { reason });
       let response = NextResponse.next();
 
+      request.cookies
+        .getAll()
+        .forEach(cookie => response.cookies.set(cookie.name, cookie.value));
+
       return setCSPHeadersToResponse(response);
     },
     handleError: async error => {

@@ -17,6 +17,10 @@ import Subscribe from '@containers/Subscribe';
 
 import { MAX_ALLOWED_FREE_MESSAGE_COUNT } from '@config/freemium';
 
+const getCookie = async (name: string) => {
+  return cookies().get(name)?.value ?? '';
+};
+
 export default async function Root() {
   const tokens = await getTokens(cookies(), {
     apiKey: clientConfig.apiKey,
@@ -47,10 +51,15 @@ export default async function Root() {
 
   const customClaims = user.customClaims as Partial<CustomUserClaims>;
 
+  const authCookie = await getCookie(serverConfig.cookieName);
+
   const statsApiRoute = `${process.env.NEXT_PUBLIC_APP_URL}/api/user/${user.uid}/get-stats`;
   const stats = (await fetch(statsApiRoute, {
     credentials: 'include',
     cache: 'no-cache',
+    headers: {
+      Cookie: `${serverConfig.cookieName}=${authCookie}`,
+    },
   })
     .then(res => res.json())
     .catch(console.log)) as UserStats;
@@ -73,6 +82,9 @@ export default async function Root() {
   const userSummaryData = (await fetch(getHistoryApiRoute, {
     credentials: 'include',
     cache: 'no-cache',
+    headers: {
+      Cookie: `${serverConfig.cookieName}=${authCookie}`,
+    },
   }).then(res => res.json())) as UserSummary;
   const userHistory = userSummaryData?.userHistory;
 
