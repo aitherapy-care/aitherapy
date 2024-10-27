@@ -1,5 +1,4 @@
 import { ReadonlyRequestCookies } from 'next/dist/server/web/spec-extension/adapters/request-cookies';
-import { cookies } from 'next/headers';
 import { getFirebaseAuth, getTokens } from 'next-firebase-auth-edge';
 
 import { createMessage, MessageType } from '@axflow/models/shared';
@@ -197,10 +196,4 @@ export const checkEmbeddedBrowser = (userAgent: string) => {
   ];
 
   return embeddedAgents.some(agent => userAgent.includes(agent));
-};
-
-export const getAuthCookieString = async () => {
-  const authCookie = cookies().get(serverConfig.cookieName)?.value ?? '';
-
-  return `${serverConfig.cookieName}=${authCookie}`;
 };
