@@ -17,7 +17,7 @@ import Subscribe from '@containers/Subscribe';
 
 import { MAX_ALLOWED_FREE_MESSAGE_COUNT } from '@config/freemium';
 
-export const getAuthCookieString = async () => {
+const getAuthCookieString = async () => {
   const authCookie = cookies().get(serverConfig.cookieName)?.value ?? '';
 
   return `${serverConfig.cookieName}=${authCookie}`;
