@@ -2,8 +2,6 @@ import { cookies } from 'next/headers';
 import { getFirebaseAuth, getTokens } from 'next-firebase-auth-edge';
 import { UserRecord } from 'next-firebase-auth-edge/lib/auth/user-record';
 
-import { getAuthCookieString } from '@utils';
-
 import { UserStats, UserSummary } from '@ait-types/user';
 
 import { clientConfig, serverConfig } from '@lib/firebase';
@@ -18,6 +16,12 @@ import SetPassword from '@containers/SetPassword';
 import Subscribe from '@containers/Subscribe';
 
 import { MAX_ALLOWED_FREE_MESSAGE_COUNT } from '@config/freemium';
+
+export const getAuthCookieString = async () => {
+  const authCookie = cookies().get(serverConfig.cookieName)?.value ?? '';
+
+  return `${serverConfig.cookieName}=${authCookie}`;
+};
 
 export default async function Root() {
   const tokens = await getTokens(cookies(), {

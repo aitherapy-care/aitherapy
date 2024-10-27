@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react';
 
 import { useChat } from '@axflow/models/react';
 import { type MessageType } from '@axflow/models/shared';
-import { getAuthCookieString, getInitialMessages } from '@utils';
+import { getInitialMessages } from '@utils';
 
 import { useUserStore } from '@providers/userStoreProvider';
 
