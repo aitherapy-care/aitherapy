@@ -15,8 +15,6 @@ type Context = {
 };
 
 export async function GET(_req: NextRequest, { params }: Context) {
-  console.log('cookies() :>> ', cookies());
-
   const tokens = await getTokens(cookies(), {
     apiKey: clientConfig.apiKey,
     cookieName: serverConfig.cookieName,
