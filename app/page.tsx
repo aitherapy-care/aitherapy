@@ -17,6 +17,10 @@ import Subscribe from '@containers/Subscribe';
 
 import { MAX_ALLOWED_FREE_MESSAGE_COUNT } from '@config/freemium';
 
+const getCookie = async (name: string) => {
+  return cookies().get(name)?.value ?? '';
+};
+
 export default async function Root() {
   const tokens = await getTokens(cookies(), {
     apiKey: clientConfig.apiKey,
@@ -40,6 +44,8 @@ export default async function Root() {
     return <LandingPage />;
   }
 
+  const authCookie = await getCookie(serverConfig.cookieName);
+
   // for legacy users without a set password for their accounts
   if (!user.providerData[0]) {
     return <SetPassword userId={user.uid} email={user.email} />;
@@ -49,8 +55,7 @@ export default async function Root() {
 
   const statsApiRoute = `${process.env.NEXT_PUBLIC_APP_URL}/api/user/${user.uid}/get-stats`;
   const stats = (await fetch(statsApiRoute, {
-    credentials: 'include',
-    cache: 'no-cache',
+    headers: { Cookie: `${serverConfig.cookieName}=${authCookie}` },
   })
     .then(res => res.json())
     .catch(console.log)) as UserStats;
@@ -71,8 +76,7 @@ export default async function Root() {
 
   const getHistoryApiRoute = `${process.env.NEXT_PUBLIC_APP_URL}/api/user/${user.uid}/get-history`;
   const userSummaryData = (await fetch(getHistoryApiRoute, {
-    credentials: 'include',
-    cache: 'no-cache',
+    headers: { Cookie: `${serverConfig.cookieName}=${authCookie}` },
   }).then(res => res.json())) as UserSummary;
   const userHistory = userSummaryData?.userHistory;
 
