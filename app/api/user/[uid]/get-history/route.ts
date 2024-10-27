@@ -18,6 +18,7 @@ export async function GET(_req: NextRequest, { params }: Context) {
   const cookieStore = await cookies();
 
   console.log('cookieStore', cookieStore)
+  console.log('_req.cookies', _req.cookies)
 
   const tokens = await getTokens(cookieStore, {
     apiKey: clientConfig.apiKey,

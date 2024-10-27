@@ -9,7 +9,6 @@ import { clientConfig, serverConfig } from '@/app/lib/firebase';
 export const runtime = 'edge';
 
 export async function POST(request: NextRequest) {
-  console.log('request.cookies', request.cookies)
   const tokens = await getTokens(request.cookies, {
     apiKey: clientConfig.apiKey,
     cookieName: serverConfig.cookieName,
