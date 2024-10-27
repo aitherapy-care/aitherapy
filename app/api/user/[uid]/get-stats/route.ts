@@ -15,20 +15,18 @@ type Context = {
 };
 
 export async function GET(_req: NextRequest, { params }: Context) {
-  // const cookieStore = await cookies();
-
-  // const tokens = await getTokens(cookieStore, {
-  //   apiKey: clientConfig.apiKey,
-  //   cookieName: serverConfig.cookieName,
-  //   cookieSignatureKeys: serverConfig.cookieSignatureKeys,
-  //   serviceAccount: serverConfig.serviceAccount,
-  // });
+  const tokens = await getTokens(cookies(), {
+    apiKey: clientConfig.apiKey,
+    cookieName: serverConfig.cookieName,
+    cookieSignatureKeys: serverConfig.cookieSignatureKeys,
+    serviceAccount: serverConfig.serviceAccount,
+  });
 
   const { uid } = params;
 
-  // if (!tokens || tokens.decodedToken.uid !== uid) {
-  //   return new Response(JSON.stringify('Access denied'), { status: 401 });
-  // }
+  if (!tokens || tokens.decodedToken.uid !== uid) {
+    return new Response(JSON.stringify('Access denied'), { status: 401 });
+  }
 
   try {
     await dbConnect();
