@@ -16,12 +16,14 @@ type ChatViewProps = {
   uid: string;
   userName: string;
   userHistory: string | null;
+  authCookie: string;
 };
 
 export default function ChatView({
   uid,
   userName,
   userHistory,
+  authCookie,
 }: ChatViewProps) {
   const {
     userPlaygroundMessages,
@@ -35,8 +37,6 @@ export default function ChatView({
 
   const handleSetNewHistory = async (message: MessageType) => {
     const setHistoryEndpoint = `/api/user/${uid}/set-history`;
-    const authCookie = await getAuthCookieString();
-
     await fetch(setHistoryEndpoint, {
       method: 'POST',
       headers: { Cookie: authCookie },
@@ -48,8 +48,6 @@ export default function ChatView({
 
   const handleSetHistoryFromPlayground = async (messages: string[]) => {
     const setHistoryEndpoint = `/api/user/${uid}/set-history`;
-    const authCookie = await getAuthCookieString();
-
     await fetch(setHistoryEndpoint, {
       method: 'POST',
       headers: { Cookie: authCookie },
@@ -61,8 +59,6 @@ export default function ChatView({
 
   const updateUserStats = async () => {
     const updateStatsEndpoint = `/api/user/${uid}/update-stats`;
-    const authCookie = await getAuthCookieString();
-
     await fetch(updateStatsEndpoint, {
       headers: { Cookie: authCookie },
       method: 'POST',

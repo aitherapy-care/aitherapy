@@ -1,7 +1,6 @@
 'use client';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-import dynamic from 'next/dynamic';
 import { useSearchParams } from 'next/navigation';
 import { UserRecord } from 'next-firebase-auth-edge/lib/auth/user-record';
 
@@ -25,6 +24,7 @@ type HomeProps = {
   recordedUserName: string;
   isUserSubscriber: boolean;
   userHistory: string;
+  authCookie: string;
 };
 
 const Home = ({
@@ -32,6 +32,7 @@ const Home = ({
   isUserSubscriber,
   userHistory,
   recordedUserName,
+  authCookie,
 }: HomeProps) => {
   const todaysMessagesInStore = useUserStore(state => state.todaysMessages);
 
@@ -110,6 +111,7 @@ const Home = ({
           uid={user.uid}
           userName={user.displayName || recordedUserName}
           userHistory={userHistory}
+          authCookie={authCookie}
         />
       </main>
     </>

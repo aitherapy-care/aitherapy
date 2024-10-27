@@ -85,6 +85,7 @@ export default async function Root() {
         isUserSubscriber={!!customClaims?.isSubscriber}
         recordedUserName={userNameInFirestore}
         userHistory={userHistory}
+        authCookie={authCookie}
       />
     </UserStoreProvider>
   );
