@@ -1,3 +1,4 @@
+import { cookies } from 'next/headers';
 import { NextRequest, NextResponse } from 'next/server';
 import {
   authMiddleware,
@@ -46,7 +47,7 @@ export async function middleware(request: NextRequest) {
     logoutPath: '/api/logout',
     ...commonOptions,
     handleValidToken: async () => {
-      let response = NextResponse.next();
+      let response = NextResponse.next({ headers: request.headers });
 
       if (
         PUBLIC_PATHS.includes(request.nextUrl.pathname) ||
@@ -54,10 +55,6 @@ export async function middleware(request: NextRequest) {
       ) {
         response = redirectToHome(request);
       }
-
-      request.cookies
-        .getAll()
-        .forEach(cookie => response.cookies.set(cookie.name, cookie.value));
 
       return setCSPHeadersToResponse(response);
     },
