@@ -2,6 +2,8 @@ import { cookies } from 'next/headers';
 import { getFirebaseAuth, getTokens } from 'next-firebase-auth-edge';
 import { UserRecord } from 'next-firebase-auth-edge/lib/auth/user-record';
 
+import { getAuthCookieString } from '@utils';
+
 import { UserStats, UserSummary } from '@ait-types/user';
 
 import { clientConfig, serverConfig } from '@lib/firebase';
@@ -16,10 +18,6 @@ import SetPassword from '@containers/SetPassword';
 import Subscribe from '@containers/Subscribe';
 
 import { MAX_ALLOWED_FREE_MESSAGE_COUNT } from '@config/freemium';
-
-const getCookie = async (name: string) => {
-  return cookies().get(name)?.value ?? '';
-};
 
 export default async function Root() {
   const tokens = await getTokens(cookies(), {
@@ -44,8 +42,6 @@ export default async function Root() {
     return <LandingPage />;
   }
 
-  const authCookie = await getCookie(serverConfig.cookieName);
-
   // for legacy users without a set password for their accounts
   if (!user.providerData[0]) {
     return <SetPassword userId={user.uid} email={user.email} />;
@@ -53,9 +49,11 @@ export default async function Root() {
 
   const customClaims = user.customClaims as Partial<CustomUserClaims>;
 
+  const authCookie = await getAuthCookieString();
+
   const statsApiRoute = `${process.env.NEXT_PUBLIC_APP_URL}/api/user/${user.uid}/get-stats`;
   const stats = (await fetch(statsApiRoute, {
-    headers: { Cookie: `${serverConfig.cookieName}=${authCookie}` },
+    headers: { Cookie: authCookie },
   })
     .then(res => res.json())
     .catch(console.log)) as UserStats;
@@ -76,7 +74,7 @@ export default async function Root() {
 
   const getHistoryApiRoute = `${process.env.NEXT_PUBLIC_APP_URL}/api/user/${user.uid}/get-history`;
   const userSummaryData = (await fetch(getHistoryApiRoute, {
-    headers: { Cookie: `${serverConfig.cookieName}=${authCookie}` },
+    headers: { Cookie: authCookie },
   }).then(res => res.json())) as UserSummary;
   const userHistory = userSummaryData?.userHistory;
 

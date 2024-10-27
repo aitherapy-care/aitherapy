@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react';
 
 import { useChat } from '@axflow/models/react';
 import { type MessageType } from '@axflow/models/shared';
-import { getInitialMessages } from '@utils';
+import { getAuthCookieString, getInitialMessages } from '@utils';
 
 import { useUserStore } from '@providers/userStoreProvider';
 
@@ -35,8 +35,11 @@ export default function ChatView({
 
   const handleSetNewHistory = async (message: MessageType) => {
     const setHistoryEndpoint = `/api/user/${uid}/set-history`;
+    const authCookie = await getAuthCookieString();
+
     await fetch(setHistoryEndpoint, {
       method: 'POST',
+      headers: { Cookie: authCookie },
       body: JSON.stringify({
         message,
       }),
@@ -45,8 +48,11 @@ export default function ChatView({
 
   const handleSetHistoryFromPlayground = async (messages: string[]) => {
     const setHistoryEndpoint = `/api/user/${uid}/set-history`;
+    const authCookie = await getAuthCookieString();
+
     await fetch(setHistoryEndpoint, {
       method: 'POST',
+      headers: { Cookie: authCookie },
       body: JSON.stringify({
         messages,
       }),
@@ -55,7 +61,10 @@ export default function ChatView({
 
   const updateUserStats = async () => {
     const updateStatsEndpoint = `/api/user/${uid}/update-stats`;
+    const authCookie = await getAuthCookieString();
+
     await fetch(updateStatsEndpoint, {
+      headers: { Cookie: authCookie },
       method: 'POST',
     });
   };
