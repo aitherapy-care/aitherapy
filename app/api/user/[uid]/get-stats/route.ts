@@ -1,3 +1,4 @@
+import { cookies } from 'next/headers';
 import { NextRequest } from 'next/server';
 import { getTokens } from 'next-firebase-auth-edge';
 
@@ -13,8 +14,12 @@ type Context = {
   params: Params;
 };
 
-export async function GET(req: NextRequest, { params }: Context) {
-  const tokens = await getTokens(req.cookies, {
+export async function GET(_req: NextRequest, { params }: Context) {
+  const cookieStore = await cookies();
+
+  console.log('cookieStore', cookieStore)
+
+  const tokens = await getTokens(cookieStore, {
     apiKey: clientConfig.apiKey,
     cookieName: serverConfig.cookieName,
     cookieSignatureKeys: serverConfig.cookieSignatureKeys,
