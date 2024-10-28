@@ -1,4 +1,3 @@
-import { cookies } from 'next/headers';
 import { NextRequest } from 'next/server';
 import { getTokens } from 'next-firebase-auth-edge';
 
@@ -14,19 +13,19 @@ type Context = {
   params: Params;
 };
 
-export async function GET(_req: NextRequest, { params }: Context) {
-  // const tokens = await getTokens(cookies(), {
-  //   apiKey: clientConfig.apiKey,
-  //   cookieName: serverConfig.cookieName,
-  //   cookieSignatureKeys: serverConfig.cookieSignatureKeys,
-  //   serviceAccount: serverConfig.serviceAccount,
-  // });
+export async function GET(req: NextRequest, { params }: Context) {
+  const tokens = await getTokens(req.cookies, {
+    apiKey: clientConfig.apiKey,
+    cookieName: serverConfig.cookieName,
+    cookieSignatureKeys: serverConfig.cookieSignatureKeys,
+    serviceAccount: serverConfig.serviceAccount,
+  });
 
   const { uid } = params;
 
-  // if (!tokens || tokens.decodedToken.uid !== uid) {
-  //   return new Response(JSON.stringify('Access denied'), { status: 401 });
-  // }
+  if (!tokens || tokens.decodedToken.uid !== uid) {
+    return new Response(JSON.stringify('Access denied'), { status: 401 });
+  }
 
   try {
     await dbConnect();
