@@ -29,5 +29,5 @@ export async function POST(request: NextRequest) {
     },
   );
 
-  return stream;
+  return new Response(stream);
 }
