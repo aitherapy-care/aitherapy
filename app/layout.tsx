@@ -85,7 +85,7 @@ export default function RootLayout({
           content="Transform your mental health journey with AI-powered therapy for free! Access help anytime, anywhere with no long wait times or high costs. Limited time offer!"
         />
       </Head>
-      <Script id="clarity" nonce={nonce}>
+      <Script id="ms_clarity" nonce={nonce}>
         {`
           (function(c,l,a,r,i,t,y){
               c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
