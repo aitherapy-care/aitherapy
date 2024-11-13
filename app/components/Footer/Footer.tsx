@@ -20,33 +20,34 @@ const Footer = () => {
             aitherapy
           </h2>
         </div>
-        <div className="flex w-full justify-between">
-          <a
-            className="text-base text-white no-underline md:text-[18px] md:leading-6"
-            href="mailto:support@aitherapy.care"
-          >
-            support@aitherapy.care
-          </a>
-          <div className="flex items-center gap-6 md:gap-12">
-            <a href="https://www.instagram.com/aitherapy.care/" target="_blank">
-              <Image
-                src={instagramIcon}
-                alt=""
-                className="h-5 w-5 md:h-6 md:w-6"
-              />
+          <div className="flex w-full justify-between mb-8 md:mb-0">
+            <a
+              className="text-base text-white no-underline md:text-[18px] md:leading-6"
+              href="mailto:support@aitherapy.care"
+            >
+              support@aitherapy.care
             </a>
-            <a href="https://x.com/aitherapycare" target="_blank">
-              <Image src={xIcon} alt="" className="h-5 w-5 md:h-6 md:w-6" />
-            </a>
-            <a href="https://www.tiktok.com/@aitherapy.care" target="_blank">
-              <Image
-                src={tiktokIcon}
-                alt=""
-                className="h-5 w-5 md:h-6 md:w-6"
-              />
-            </a>
+            <div className="flex items-center gap-6 md:gap-12">
+              <a href="https://www.instagram.com/aitherapy.care/" target="_blank">
+                <Image
+                  src={instagramIcon}
+                  alt=""
+                  className="h-5 w-5 md:h-6 md:w-6"
+                />
+              </a>
+              <a href="https://x.com/aitherapycare" target="_blank">
+                <Image src={xIcon} alt="" className="h-5 w-5 md:h-6 md:w-6" />
+              </a>
+              <a href="https://www.tiktok.com/@aitherapy.care" target="_blank">
+                <Image
+                  src={tiktokIcon}
+                  alt=""
+                  className="h-5 w-5 md:h-6 md:w-6"
+                />
+              </a>
           </div>
         </div>
+          <Link href="/care-alliance" className='text-white text-xs underline underline-offset-2 md:text-sm'>Find a Human Therapist</Link>
       </div>
       <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
         <span className="">
