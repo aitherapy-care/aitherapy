@@ -45,7 +45,7 @@ const baseCheckoutParams: Partial<CheckoutSessionCreateParams> = {
   subscription_data: {
     trial_period_days: trialPeriodDays,
   },
-  payment_method_collection: 'if_required',
+  payment_method_collection: 'always',
   success_url: successUrl,
   cancel_url: returnUrl,
   discounts: [
