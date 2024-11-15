@@ -12,9 +12,11 @@ import welcomeBg from '@public/welcome-bg.svg';
 
 import {
   headers,
+  monthlyDiscountedPrice,
   monthlyPrice,
   percentageDiscount,
   yearlyDiscountedPrice,
+  yearlyPrice,
   yearlyTotalPrice,
 } from './config';
 
@@ -104,14 +106,15 @@ const Subscribe = ({
         >
           {header}
         </motion.span>
-        <motion.p
-          className="mt-4 text-balance text-center !text-lg font-bold leading-10 md:!text-[1.5rem] md:!leading-[3.5rem] lg:mt-4 lg:!text-3xl"
+        <motion.div
+          className="mt-4 flex flex-col text-balance gap-2 text-center text-black !text-lg font-bold leading-10 md:!text-[1.5rem] md:!leading-[3.5rem] lg:mt-4 lg:!text-3xl"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.8 + addDelay }}
         >
-          {subheader}
-        </motion.p>
+          <span>{subheader}</span>
+          <span>{headers.marketingSubheader}</span>
+        </motion.div>
       </article>
       <article className="z-50 mt-4 flex flex-col items-center justify-center gap-12 py-4 md:flex-row lg:items-end">
         <motion.form
@@ -128,8 +131,11 @@ const Subscribe = ({
             <span className="text-center text-xl font-bold lg:text-4xl">
               Monthly
             </span>
-            <span className="text-center text-2xl font-bold lg:text-5xl">
+            <span className="text-center text-lg line-through lg:text-2xl">
               ${monthlyPrice}/month
+            </span>
+            <span className="text-center text-2xl font-bold lg:text-5xl">
+              ${monthlyDiscountedPrice}/month
             </span>
           </div>
           <motion.button
@@ -162,7 +168,7 @@ const Subscribe = ({
                 Annual
               </span>
               <span className="text-center text-lg line-through lg:text-2xl">
-                ${monthlyPrice}/month
+                ${yearlyPrice}/month
               </span>
               <span className="text-center text-2xl font-bold lg:text-5xl">
                 ${yearlyDiscountedPrice}/mo
