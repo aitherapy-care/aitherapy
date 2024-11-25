@@ -7,9 +7,12 @@ import SignupForm from './SignupForm';
 
 type SignupProps = {
   setLoginMode?: () => void;
+  isPlayground?: boolean;
 };
 
-export default function Signup({ setLoginMode }: SignupProps) {
+export default function Signup({ setLoginMode, isPlayground = false }: SignupProps) {
+  const subheader = isPlayground ? "Continue talking for free" : "Start your journey today.";
+
   return (
     <div className="relative flex flex-col justify-center gap-3 lg:gap-4 xl:gap-6">
       <Link className="flex items-center justify-start gap-4" href="/">
@@ -30,7 +33,7 @@ export default function Signup({ setLoginMode }: SignupProps) {
           Sign Up
         </h1>
         <h2 className="text-[14px] leading-6 -tracking-[0.28px] text-light-text">
-          Start your journey today.
+          {subheader}
         </h2>
       </div>
       <SignupForm center={!!setLoginMode} />

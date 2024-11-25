@@ -56,7 +56,7 @@ const FreeHome = () => {
           transition={{ duration: 0.6, delay: 0 }}
           className="absolute z-50 flex h-screen w-screen items-center justify-center bg-white bg-opacity-90"
         >
-          <Signup setLoginMode={setLoginMode} />
+          <Signup setLoginMode={setLoginMode} isPlayground />
         </motion.div>
       )}
       <FreeHeader />
