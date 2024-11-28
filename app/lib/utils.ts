@@ -192,7 +192,11 @@ export const checkEmbeddedBrowser = (userAgent: string) => {
     'WhatsApp',
     'TikTok',
     'Snapchat',
-    'Pinteres',
+    'Pinterest',
+    'ByteDance',
+    'Bytespider',
+    'Bytedance',
+    'ByteSpider'
   ];
 
   return embeddedAgents.some(agent => userAgent.includes(agent));

@@ -21,6 +21,10 @@ export default function useEmbeddedBrowsers() {
     'TikTok',
     'Snapchat',
     'Pinterest',
+    'ByteDance',
+    'Bytespider',
+    'Bytedance',
+    'ByteSpider'
   ];
 
   return {
