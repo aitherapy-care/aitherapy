@@ -55,7 +55,7 @@ const Subscribe = ({
 
   return (
     <motion.div
-      className="flex h-screen max-h-screen min-h-full w-screen flex-col items-center justify-start gap-1 overflow-y-hidden bg-white py-8 sm:justify-center sm:py-12 lg:gap-12"
+      className="flex h-svh max-h-svh min-h-svh w-screen flex-col items-center justify-start gap-1 overflow-y-hidden bg-white py-8 sm:justify-center sm:py-12 lg:gap-12"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 1, delay: 0 }}
@@ -72,7 +72,7 @@ const Subscribe = ({
         src={welcomeBg}
         fill
         alt="subscribe background image"
-        className="h-full w-screen object-cover object-center opacity-80"
+        className="h-full min-h-full w-screen object-cover object-center opacity-80"
       />
       <Header usedAllFreeMessagesBefore={usedAllFreeMessagesBefore} />
       <article className="flex flex-col items-center">
