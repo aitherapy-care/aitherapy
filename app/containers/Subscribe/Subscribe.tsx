@@ -114,7 +114,7 @@ const Subscribe = ({
               </span>
             </div>
             <motion.button
-              className="btn h-full rounded-2xl bg-black px-8 py-1 text-lg text-white hover:bg-slate-800 md:py-3 md:text-2xl lg:h-full lg:py-4 lg:text-3xl"
+              className="btn rounded-2xl bg-black px-8 py-1 text-lg text-white hover:bg-slate-800 sm:h-full md:py-3 md:text-2xl lg:h-full lg:py-4 lg:text-3xl"
               type="submit"
             >
               Select Plan
@@ -147,7 +147,7 @@ const Subscribe = ({
               </span>
             </div>
             <motion.button
-              className="btn btn-primary h-full rounded-2xl px-8 py-1 text-lg text-white md:py-3 md:text-2xl lg:h-full lg:py-4 lg:text-3xl"
+              className="btn btn-primary rounded-2xl px-8 py-1 text-lg text-white sm:h-full md:py-3 md:text-2xl lg:h-full lg:py-4 lg:text-3xl"
               type="submit"
             >
               Select Plan
