@@ -196,7 +196,7 @@ export const checkEmbeddedBrowser = (userAgent: string) => {
     'ByteDance',
     'Bytespider',
     'Bytedance',
-    'ByteSpider'
+    'ByteSpider',
   ];
 
   return embeddedAgents.some(agent => userAgent.includes(agent));

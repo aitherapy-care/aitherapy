@@ -10,8 +10,13 @@ type SignupProps = {
   isPlayground?: boolean;
 };
 
-export default function Signup({ setLoginMode, isPlayground = false }: SignupProps) {
-  const subheader = isPlayground ? "Continue talking for free" : "Start your journey today.";
+export default function Signup({
+  setLoginMode,
+  isPlayground = false,
+}: SignupProps) {
+  const subheader = isPlayground
+    ? 'Continue talking for free'
+    : 'Start your journey today.';
 
   return (
     <div className="relative flex flex-col justify-center gap-3 lg:gap-4 xl:gap-6">

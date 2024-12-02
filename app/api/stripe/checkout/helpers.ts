@@ -42,17 +42,9 @@ const hasCustomerUsedPromotionCode = async (
 // base checkout parameters - same for all customers
 const baseCheckoutParams: Partial<CheckoutSessionCreateParams> = {
   mode: 'subscription',
-  subscription_data: {
-    trial_period_days: trialPeriodDays,
-  },
   payment_method_collection: 'always',
   success_url: successUrl,
   cancel_url: returnUrl,
-  discounts: [
-    {
-      promotion_code: process.env.STRIPE_COUPON_BF90,
-    }
-  ],
 };
 
 // personalized checkout sesion parameters - may vary for each customer

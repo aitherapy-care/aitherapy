@@ -1,7 +1,7 @@
 import { NextRequest } from 'next/server';
 
 import { openai } from '@ai-sdk/openai';
-import { type Message,streamText } from 'ai';
+import { type Message, streamText } from 'ai';
 
 export const runtime = 'edge';
 

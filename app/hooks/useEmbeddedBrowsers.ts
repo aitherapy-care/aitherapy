@@ -24,7 +24,7 @@ export default function useEmbeddedBrowsers() {
     'ByteDance',
     'Bytespider',
     'Bytedance',
-    'ByteSpider'
+    'ByteSpider',
   ];
 
   return {
