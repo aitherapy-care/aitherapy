@@ -79,7 +79,7 @@ export default function HomeHeader({
               className="rounded-lg border-2 border-primary bg-primary px-1 py-2 text-center text-sm font-semibold text-white transition duration-300 ease-in-out hover:brightness-90 xsm:px-2 md:px-4 md:text-base"
               onClick={handleSubscribeClick}
             >
-              Explore Premium for Free!
+              Get Unlimited Messaging!
             </button>
           )}
           <div>
