@@ -36,8 +36,7 @@ const Subhero = () => {
           </header>
           <p className="text-balance text-xs leading-5 text-light-text md:text-[0.875rem] xl:leading-6">
             Keeping conversations private and safe is our top priority. We will
-            never sell or share users&apos; data for advertising or marketing
-            purposes.{' '}
+            never sell or share users&apos; data under any circumstance.{' '}
             <Link
               className="text-primary"
               href={DATA_SECURE_HEADER_ID}
@@ -59,7 +58,7 @@ const Subhero = () => {
             </h2>
           </header>
           <p className="text-balance text-xs leading-5 text-light-text md:text-[0.875rem] xl:leading-6">
-            aitherapy is designed based on the latest research available in the
+            Aitherapy is designed based on the latest research available in the
             mental health field to provide users with the most effective
             solutions.{' '}
             <Link
@@ -69,7 +68,7 @@ const Subhero = () => {
                 handleInternalLinkClick(event, AIT_HELP_HEADER_ID)
               }
             >
-              Learn more about how aitherapy can help you.
+              Learn more about how Aitherapy can help you.
             </Link>
           </p>
         </article>
