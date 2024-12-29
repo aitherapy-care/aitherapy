@@ -1,9 +1,13 @@
 import { NextRequest } from 'next/server';
 
-import { OpenAIChat } from '@axflow/models/openai/chat';
-import { type MessageType, StreamingJsonResponse } from '@axflow/models/shared';
+import { createAnthropic } from '@ai-sdk/anthropic';
+import { type Message, streamText } from 'ai';
 
 export const runtime = 'edge';
+
+const anthropic = createAnthropic({
+  apiKey: process.env.ANTHROPIC_API_KEY!,
+});
 
 export async function POST(request: NextRequest) {
   const { messages, freeMessageLength } = await request.json();
@@ -16,18 +20,13 @@ export async function POST(request: NextRequest) {
       { status: 401 },
     );
 
-  const stream = await OpenAIChat.streamTokens(
-    {
-      model: 'gpt-4o-mini',
-      messages: messages.map((msg: MessageType) => ({
-        role: msg.role,
-        content: msg.content,
-      })),
-    },
-    {
-      apiKey: process.env.OPENAI_API_KEY!,
-    },
-  );
+  const result = await streamText({
+    model: anthropic('claude-3-5-sonnet-latest'),
+    system: messages.filter((msg: Message) => msg.role === 'system'),
+    messages: messages.filter(
+      (msg: Message) => msg.role === 'assistant' || msg.role === 'user',
+    ),
+  });
 
-  return new StreamingJsonResponse(stream);
+  return result.toDataStreamResponse();
 }
