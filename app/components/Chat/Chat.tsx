@@ -1,6 +1,6 @@
 type ChatMessageProps = {
   content: string;
-  role: 'user' | 'assistant' | 'system';
+  role: 'function' | 'system' | 'user' | 'assistant' | 'data' | 'tool';
 };
 
 export default function ChatMessage({ content, role }: ChatMessageProps) {

@@ -2,9 +2,9 @@
 
 import { useEffect, useRef } from 'react';
 
-import { useChat } from '@axflow/models/react';
-import { type MessageType } from '@axflow/models/shared';
 import { getPlaygroundInitialMessages } from '@utils';
+import type { Message } from 'ai';
+import { useChat } from 'ai/react';
 
 import { useUserStore } from '@providers/userStoreProvider';
 
@@ -36,7 +36,8 @@ export default function FreeChatView({ isDisabled }: FreeChatViewProps) {
     );
   };
 
-  const onNewMessage = (message: MessageType) => {
+  const onFinish = (message: Message) => {
+    console.log('message', message);
     if (message.content.length === 0) return;
 
     switch (message.role) {
@@ -51,16 +52,17 @@ export default function FreeChatView({ isDisabled }: FreeChatViewProps) {
     }
   };
 
-  const { input, messages, onChange, onSubmit, setInput } = useChat({
-    url: '/api/chat',
-    initialMessages: getPlaygroundInitialMessages(userPlaygroundMessages),
-    body: { freeMessageLength: aitPlaygroundMessages.length },
-    onMessagesChange,
-    onNewMessage,
-  });
+  const { input, messages, handleInputChange, handleSubmit, setInput } =
+    useChat({
+      api: '/api/chat',
+      initialMessages: getPlaygroundInitialMessages(userPlaygroundMessages),
+      body: { freeMessageLength: aitPlaygroundMessages.length },
+      // onMessagesChange,
+      onFinish,
+    });
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
-    onSubmit(event);
+  const handleMessageSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    handleSubmit(event);
     setInput('');
 
     if (inputRef.current) {
@@ -73,16 +75,16 @@ export default function FreeChatView({ isDisabled }: FreeChatViewProps) {
   };
 
   const filteredMessages = messages.filter(
-    message => !(message.role === 'system') && message.content.length > 0,
+    message => !(message.role === 'system') && message.content.length > 0 && !message.data,
   );
 
-  const mapMessagesToUI = (messagesToMap: MessageType[]) =>
+  const mapMessagesToUI = (messagesToMap: Message[]) =>
     messagesToMap.map(({ content, id, role }) => (
       <ChatMessage content={content} role={role} key={id} />
     ));
 
   useEffect(() => {
-    onSubmit();
+    handleSubmit({ preventDefault() {} }, { allowEmptySubmit: true });
     if (inputRef.current) {
       inputRef.current.focus();
     }
@@ -101,8 +103,8 @@ export default function FreeChatView({ isDisabled }: FreeChatViewProps) {
         <Input
           isDisabled={isDisabled}
           input={input}
-          onChange={onChange}
-          onSubmit={handleSubmit}
+          onChange={handleInputChange}
+          onSubmit={handleMessageSubmit}
           ref={inputRef}
         />
       </section>

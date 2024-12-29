@@ -82,6 +82,8 @@ export default async function Root() {
   }).then(res => res.json())) as UserSummary;
   const userHistory = userSummaryData?.userHistory;
 
+  console.log('stats?.lastDayMessages', stats?.lastDayMessages)
+
   return (
     <UserStoreProvider messageCount={stats?.lastDayMessages || 0}>
       <Home

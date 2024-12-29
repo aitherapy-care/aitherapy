@@ -14,8 +14,7 @@ type InputProps = {
   onChange: (
     e:
       | React.ChangeEvent<HTMLInputElement>
-      | React.ChangeEvent<HTMLTextAreaElement>
-      | string,
+      | React.ChangeEvent<HTMLTextAreaElement>,
   ) => void;
   input: string;
   isDisabled?: boolean;

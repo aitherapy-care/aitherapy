@@ -2,9 +2,9 @@
 
 import { useEffect, useRef } from 'react';
 
-import { useChat } from '@axflow/models/react';
-import { type MessageType } from '@axflow/models/shared';
 import { getInitialMessages } from '@utils';
+import type { Message } from 'ai';
+import { useChat } from 'ai/react';
 
 import { useUserStore } from '@providers/userStoreProvider';
 
@@ -35,7 +35,7 @@ export default function ChatView({
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const messageAreaRef = useRef<HTMLElement>(null);
 
-  const handleSetNewHistory = async (message: MessageType) => {
+  const handleSetNewHistory = async (message: Message) => {
     const setHistoryEndpoint = `/api/user/${uid}/set-history`;
     await fetch(setHistoryEndpoint, {
       method: 'POST',
@@ -74,7 +74,7 @@ export default function ChatView({
     );
   };
 
-  const onNewMessage = (message: MessageType) => {
+  const onFinish = (message: Message) => {
     if (message.content.length === 0) return;
 
     if (message.role === 'assistant') {
@@ -86,20 +86,21 @@ export default function ChatView({
     handleSetNewHistory(message);
   };
 
-  const { input, messages, onChange, onSubmit, setInput } = useChat({
-    url: '/api/chat',
-    initialMessages: getInitialMessages(
-      userName,
-      userHistory,
-      userPlaygroundMessages,
-      aitPlaygroundMessages,
-    ),
-    onMessagesChange,
-    onNewMessage,
-  });
+  const { input, messages, handleInputChange, handleSubmit, setInput } =
+    useChat({
+      api: '/api/chat',
+      initialMessages: getInitialMessages(
+        userName,
+        userHistory,
+        userPlaygroundMessages,
+        aitPlaygroundMessages,
+      ),
+      // onMessagesChange,
+      onFinish,
+    });
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
-    onSubmit(event);
+  const handleMessageSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    handleSubmit(event);
     setInput('');
 
     if (inputRef.current) {
@@ -112,10 +113,10 @@ export default function ChatView({
   };
 
   const filteredMessages = messages.filter(
-    message => !(message.role === 'system') && message.content.length > 0,
+    message => !(message.role === 'system') && message.content.length > 0 && !message.data,
   );
 
-  const mapMessagesToUI = (messagesToMap: MessageType[]) =>
+  const mapMessagesToUI = (messagesToMap: Message[]) =>
     messagesToMap.map(({ content, id, role }) => (
       <ChatMessage content={content} role={role} key={id} />
     ));
@@ -129,7 +130,8 @@ export default function ChatView({
     clearPlaygroundMessages();
 
     const lastMessageRole = messages.at(-1)?.role;
-    if (lastMessageRole !== 'assistant') onSubmit();
+    if (lastMessageRole !== 'assistant')
+      handleSubmit({ preventDefault() {} }, { allowEmptySubmit: true });
 
     if (inputRef.current) {
       inputRef.current.focus();
@@ -148,8 +150,8 @@ export default function ChatView({
       <section className="mb-6 h-[20vh] max-h-[20vh] w-full pt-1 sm:px-16 md:px-20 lg:w-[60vw] 3xl:w-[45vw]">
         <Input
           input={input}
-          onChange={onChange}
-          onSubmit={handleSubmit}
+          onChange={handleInputChange}
+          onSubmit={handleMessageSubmit}
           ref={inputRef}
         />
       </section>

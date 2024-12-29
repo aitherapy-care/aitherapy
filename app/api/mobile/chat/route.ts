@@ -1,9 +1,13 @@
 import { NextRequest } from 'next/server';
 
-import { openai } from '@ai-sdk/openai';
+import { createAnthropic } from '@ai-sdk/anthropic';
 import { type Message, streamText } from 'ai';
 
 export const runtime = 'edge';
+
+const anthropic = createAnthropic({
+  apiKey: process.env.ANTHROPIC_API_KEY!,
+});
 
 export async function POST(request: NextRequest) {
   const { messages, freeMessageLength } = await request.json();
@@ -17,11 +21,11 @@ export async function POST(request: NextRequest) {
     );
 
   const result = await streamText({
-    model: openai('gpt-4o-mini'),
-    messages: messages.map((msg: Message) => ({
-      role: msg.role,
-      content: msg.content,
-    })),
+    model: anthropic('claude-3-5-sonnet-latest'),
+    system: messages.filter((msg: Message) => msg.role === 'system'),
+    messages: messages.filter(
+      (msg: Message) => msg.role === 'assistant' || msg.role === 'user',
+    ),
   });
 
   return result.toDataStreamResponse();
