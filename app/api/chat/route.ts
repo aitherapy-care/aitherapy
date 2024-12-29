@@ -22,10 +22,17 @@ export async function POST(request: NextRequest) {
 
   const result = await streamText({
     model: anthropic('claude-3-5-sonnet-latest'),
-    system: messages.filter((msg: Message) => msg.role === 'system').map((msg: Message) => msg.content).join(''),
-    messages: messages.filter(
-      (msg: Message) => msg.role === 'assistant' || msg.role === 'user',
-    ),
+    system: messages
+      .filter((msg: Message) => msg.role === 'system')
+      .map((msg: Message) => msg.content)
+      .join(''),
+    ...(messages?.length
+      ? {
+          messages: messages.filter(
+            (msg: Message) => msg.role === 'assistant' || msg.role === 'user',
+          ),
+        }
+      : {}),
   });
 
   return result.toDataStreamResponse();
