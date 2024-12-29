@@ -45,6 +45,7 @@ const baseCheckoutParams: Partial<CheckoutSessionCreateParams> = {
   payment_method_collection: 'always',
   success_url: successUrl,
   cancel_url: returnUrl,
+  allow_promotion_codes: true,
 };
 
 // personalized checkout sesion parameters - may vary for each customer
