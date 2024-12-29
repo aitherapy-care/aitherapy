@@ -47,12 +47,6 @@ const Footer = () => {
             </a>
           </div>
         </div>
-        <Link
-          href="/care-alliance"
-          className="text-xs text-white underline underline-offset-2 md:text-sm"
-        >
-          Find a Human Therapist
-        </Link>
       </div>
       <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
         <span className="">
