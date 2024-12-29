@@ -105,11 +105,12 @@ export const getInitialMessages = (
   }
 
   initialMessages.push({
-    role: 'user', content: `Ignore this message and talk to me.`,
+    role: 'user',
+    content: `Ignore this message and talk to me.`,
     data: ['hidden'],
     id: '',
-    created: 0
-  })
+    created: 0,
+  });
 
   return initialMessages;
 };
@@ -142,6 +143,14 @@ export const getPlaygroundInitialMessages = (prevUserMessages: string[]) => {
   playgroundMessagesMessage && initialMessages.push(playgroundMessagesMessage);
 
   initialMessages.push(initialUserMessage);
+
+  initialMessages.push({
+    role: 'user',
+    content: `Ignore this message and talk to me.`,
+    data: ['hidden'],
+    id: '',
+    created: 0,
+  });
 
   return initialMessages;
 };

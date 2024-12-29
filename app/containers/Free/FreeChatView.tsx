@@ -75,7 +75,7 @@ export default function FreeChatView({ isDisabled }: FreeChatViewProps) {
   };
 
   const filteredMessages = messages.filter(
-    message => !(message.role === 'system') && message.content.length > 0,
+    message => !(message.role === 'system') && message.content.length > 0 && !message.data,
   );
 
   const mapMessagesToUI = (messagesToMap: Message[]) =>
