@@ -75,8 +75,6 @@ export default function ChatView({
   };
 
   const onFinish = (message: Message) => {
-    console.log('onFinish');
-    console.log('message', message);
     if (message.content.length === 0) return;
 
     if (message.role === 'assistant') {
@@ -102,7 +100,6 @@ export default function ChatView({
     });
 
   const handleMessageSubmit = (event: React.FormEvent<HTMLFormElement>) => {
-    console.log('handleMessageSubmit');
     handleSubmit(event);
     setInput('');
 
@@ -116,7 +113,7 @@ export default function ChatView({
   };
 
   const filteredMessages = messages.filter(
-    message => !(message.role === 'system') && message.content.length > 0,
+    message => !(message.role === 'system') && message.content.length > 0 && !message.data,
   );
 
   const mapMessagesToUI = (messagesToMap: Message[]) =>

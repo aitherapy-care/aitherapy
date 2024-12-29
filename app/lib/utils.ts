@@ -49,14 +49,12 @@ export const getInitialMessages = (
   const systemMessage = createMessage({
     role: 'system',
     content: prompts.initialPrompt,
-    data: ['hidden'],
   });
 
   const userNameMessage = userName
     ? createMessage({
         role: 'system',
         content: addValuesToJSONString(prompts.namePrompt, { name: userName }),
-        data: ['hidden'],
       })
     : null;
 
@@ -64,14 +62,12 @@ export const getInitialMessages = (
     ? createMessage({
         role: 'system',
         content: addValuesToJSONString(prompts.contextPrompt, { history }),
-        data: ['hidden'],
       })
     : null;
 
   const initialUserMessage = createMessage({
     role: 'system',
     content: prompts.greetingPrompt,
-    data: ['hidden'],
   });
 
   const userPlaygroundChat: MessageType[] = [];
@@ -107,6 +103,13 @@ export const getInitialMessages = (
   for (; i < userPlaygroundChat.length; i++) {
     initialMessages.push(userPlaygroundChat[i]);
   }
+
+  initialMessages.push({
+    role: 'user', content: `Ignore this message and talk to me.`,
+    data: ['hidden'],
+    id: '',
+    created: 0
+  })
 
   return initialMessages;
 };
