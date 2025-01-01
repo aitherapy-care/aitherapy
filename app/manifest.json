@@ -1,7 +1,7 @@
 {
-  "name": "aitherapy",
-  "short_name": "aitherapy",
-  "description": "Discover the benefits of AI therapy with aitherapy.",
+  "name": "Aitherapy",
+  "short_name": "Aitherapy",
+  "description": "Discover the benefits of AI therapy with Aitherapy.",
   "icons": [
     {
       "src": "../public/metadata/favicon-16x16.png",

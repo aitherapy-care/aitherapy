@@ -1,7 +1,7 @@
 import { ReadonlyRequestCookies } from 'next/dist/server/web/spec-extension/adapters/request-cookies';
 import { getFirebaseAuth, getTokens } from 'next-firebase-auth-edge';
 
-import { createMessage, MessageType } from '@axflow/models/shared';
+import type { Message } from 'ai';
 import { signOut } from 'firebase/auth';
 
 import { clientConfig, serverConfig } from '@lib/firebase';
@@ -9,6 +9,19 @@ import { clientConfig, serverConfig } from '@lib/firebase';
 import { auth } from './firebase/auth';
 import { Plan } from './stripe';
 import prompts from '@/systemMessages.json';
+
+type CreateMessageProps = Pick<Message, 'role' | 'data' | 'content'>;
+
+const createMessage = ({
+  role,
+  content,
+  data,
+}: CreateMessageProps): Message => ({
+  role,
+  content,
+  data,
+  id: crypto.randomUUID(),
+});
 
 export const loginUserWithIdToken = async (idToken: string) => {
   if (!idToken) return;
@@ -70,8 +83,8 @@ export const getInitialMessages = (
     content: prompts.greetingPrompt,
   });
 
-  const userPlaygroundChat: MessageType[] = [];
-  const aitPlaygroundChat: MessageType[] = [];
+  const userPlaygroundChat: Message[] = [];
+  const aitPlaygroundChat: Message[] = [];
 
   if (userPlaygroundMessages.length) {
     userPlaygroundMessages.forEach(content =>
@@ -104,13 +117,13 @@ export const getInitialMessages = (
     initialMessages.push(userPlaygroundChat[i]);
   }
 
-  initialMessages.push({
-    role: 'user',
-    content: `Ignore this message and talk to me.`,
-    data: ['hidden'],
-    id: '',
-    created: 0,
-  });
+  initialMessages.push(
+    createMessage({
+      role: 'user',
+      content: `Ignore this message and talk to me.`,
+      data: ['hidden'],
+    }),
+  );
 
   return initialMessages;
 };
@@ -144,13 +157,13 @@ export const getPlaygroundInitialMessages = (prevUserMessages: string[]) => {
 
   initialMessages.push(initialUserMessage);
 
-  initialMessages.push({
-    role: 'user',
-    content: `Ignore this message and talk to me.`,
-    data: ['hidden'],
-    id: '',
-    created: 0,
-  });
+  initialMessages.push(
+    createMessage({
+      role: 'user',
+      content: `Ignore this message and talk to me.`,
+      data: ['hidden'],
+    }),
+  );
 
   return initialMessages;
 };
