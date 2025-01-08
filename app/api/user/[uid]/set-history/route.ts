@@ -1,14 +1,19 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getTokens } from 'next-firebase-auth-edge';
 
-import { OpenAIChat } from '@axflow/models/openai/chat';
-import { createMessage, MessageType } from '@axflow/models/shared';
+import { createAnthropic } from '@ai-sdk/anthropic';
+import { createMessage } from '@utils';
+import { generateText, type Message } from 'ai';
 
 import { clientConfig, serverConfig } from '@lib/firebase';
 import { dbConnect } from '@lib/mongoose/dbConnect';
 import Summary from '@lib/mongoose/models/Summary';
 
 import prompts from '@/systemMessages.json';
+
+const anthropic = createAnthropic({
+  apiKey: process.env.ANTHROPIC_API_KEY!,
+});
 
 type Params = {
   uid: string;
@@ -28,18 +33,13 @@ const playgroundSystemPrompt = createMessage({
   content: prompts.playgroundSummaryPrompt,
 });
 
-async function getGptSummary(gptMessages: MessageType[]) {
-  const gptResponse = await OpenAIChat.run(
-    {
-      model: 'gpt-4o-mini',
-      messages: gptMessages,
-    },
-    {
-      apiKey: process.env.OPENAI_API_KEY!,
-    },
-  );
+async function getSummary(messages: Message[]) {
+  const { text } = await generateText({
+    model: anthropic('claude-3-5-sonnet-latest'),
+    messages,
+  });
 
-  return gptResponse.choices[0].message.content;
+  return text;
 }
 
 export async function POST(req: NextRequest, { params }: Context) {
@@ -74,7 +74,7 @@ export async function POST(req: NextRequest, { params }: Context) {
         gptMessages.push(createMessage({ content: message, role: 'user' })),
       );
 
-      const summary = await getGptSummary(gptMessages);
+      const summary = await getSummary(gptMessages);
 
       await Summary.findOneAndUpdate(
         { uid },
@@ -101,7 +101,7 @@ export async function POST(req: NextRequest, { params }: Context) {
 
     gptMessages.push(message);
 
-    const newSummary = await getGptSummary(gptMessages);
+    const newSummary = await getSummary(gptMessages);
 
     await Summary.findOneAndUpdate(
       { uid },

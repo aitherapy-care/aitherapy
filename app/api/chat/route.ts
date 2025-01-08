@@ -12,10 +12,6 @@ const anthropic = createAnthropic({
 export async function POST(request: NextRequest) {
   const { messages, freeMessageLength } = await request.json();
 
-  const chatMessages = messages?.filter(
-    (msg: Message) => msg.role === 'assistant' || msg.role === 'user',
-  );
-
   if (freeMessageLength && freeMessageLength >= 5)
     return new Response(
       JSON.stringify(

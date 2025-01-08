@@ -24,6 +24,7 @@ const getAuthCookieString = async () => {
 };
 
 export default async function Root() {
+  // In Next.js 15 `cookies` function returns a Promise, so we need to precede it with `await` when bumping up Next.js version.
   const tokens = await getTokens(cookies(), {
     apiKey: clientConfig.apiKey,
     cookieName: serverConfig.cookieName,
@@ -81,8 +82,6 @@ export default async function Root() {
     headers: { Cookie: authCookie },
   }).then(res => res.json())) as UserSummary;
   const userHistory = userSummaryData?.userHistory;
-
-  console.log('stats?.lastDayMessages', stats?.lastDayMessages)
 
   return (
     <UserStoreProvider messageCount={stats?.lastDayMessages || 0}>
