@@ -3,7 +3,7 @@ import { getTokens } from 'next-firebase-auth-edge';
 
 import { createAnthropic } from '@ai-sdk/anthropic';
 import { createMessage } from '@utils';
-import { generateText,type Message } from 'ai';
+import { generateText, type Message } from 'ai';
 
 import { clientConfig, serverConfig } from '@lib/firebase';
 import { dbConnect } from '@lib/mongoose/dbConnect';
@@ -37,7 +37,7 @@ async function getSummary(messages: Message[]) {
   const { text } = await generateText({
     model: anthropic('claude-3-5-sonnet-latest'),
     messages,
-  })
+  });
 
   return text;
 }

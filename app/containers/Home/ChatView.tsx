@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 
-import { getInitialMessages } from '@utils';
+import { createMessage, getInitialMessages } from '@utils';
 import type { Message } from 'ai';
 import { useChat } from 'ai/react';
 
@@ -81,8 +81,6 @@ export default function ChatView({
       receiveAitMessage();
       updateUserStats();
     }
-
-    handleSetNewHistory(message);
   };
 
   const { input, messages, handleInputChange, handleSubmit, setInput } =
@@ -100,6 +98,7 @@ export default function ChatView({
 
   const handleMessageSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     handleSubmit(event);
+    handleSetNewHistory(createMessage({ content: input, role: 'user' }));
     setInput('');
 
     if (inputRef.current) {
@@ -112,7 +111,10 @@ export default function ChatView({
   };
 
   const filteredMessages = messages.filter(
-    message => !(message.role === 'system') && message.content.length > 0 && !message.data,
+    message =>
+      !(message.role === 'system') &&
+      message.content.length > 0 &&
+      !message.data,
   );
 
   const mapMessagesToUI = (messagesToMap: Message[]) =>
