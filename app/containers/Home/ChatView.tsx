@@ -80,7 +80,6 @@ export default function ChatView({
     if (message.role === 'assistant') {
       receiveAitMessage();
       updateUserStats();
-      return;
     }
 
     handleSetNewHistory(message);
