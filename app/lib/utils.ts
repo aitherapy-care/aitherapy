@@ -12,7 +12,7 @@ import prompts from '@/systemMessages.json';
 
 type CreateMessageProps = Pick<Message, 'role' | 'data' | 'content'>;
 
-const createMessage = ({
+export const createMessage = ({
   role,
   content,
   data,
