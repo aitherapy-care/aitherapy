@@ -21,7 +21,7 @@ const CTASection = ({ userAgent }: CTASectionProps) => {
           AI Therapy for Instant Mental Health Support
         </h1>
         <p className="mb-8 mt-2 text-center text-lg sm:text-left lg:mt-2 lg:max-w-full xl:text-[1.5rem] xl:leading-[2rem]">
-          Free AI Therapist: Immediate Support, No Waiting <br className='sm:hidden' /> and Always Available
+          Free AI Therapist: Immediate Support, No Waiting and Always Available
         </p>
         <div className="relative flex w-[clamp(20rem,75%,50rem)] flex-col gap-4">
           {isPending && <Spinner isOverlay />}
