@@ -27,11 +27,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: 'Free AI Therapist | AI Therapy',
   description:
-    'Discover the benefits of AI Therapy with your free AI therapist. Talk with your AI therapist anytime, anywhere. Start Today for Free!',
+    'Experience AI Therapy with a Free AI Therapist. No insurance needed, no waiting, immediate mental health support for free.',
   openGraph: {
     title: 'Free AI Therapist | AI Therapy',
     description:
-      'Discover the benefits of AI Therapy with your free AI therapist. Talk with your AI therapist anytime, anywhere. Start Today for Free!',
+      'Experience AI Therapy with a Free AI Therapist. No insurance needed, no waiting, immediate mental health support for free.',
     url: siteUrl,
     siteName: 'aitherapy',
     locale: 'en-US',
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     title: 'Free AI Therapist | AI Therapy',
     card: 'summary_large_image',
     description:
-      'Discover the benefits of AI Therapy with your free AI therapist. Talk with your AI therapist anytime, anywhere. Start Today for Free!',
+      'Experience AI Therapy with a Free AI Therapist. No insurance needed, no waiting, immediate mental health support for free.',
     creator: '@aitherapy',
   },
 };
