@@ -17,12 +17,11 @@ const CTASection = ({ userAgent }: CTASectionProps) => {
   return (
     <header className="flex flex-col items-center justify-center gap-8 sm:flex-row sm:justify-between">
       <div className="flex flex-col items-center justify-center sm:items-start">
-        <h1 className="inline-block text-[2rem] font-bold lg:text-[2.25rem] xl:text-[2.5rem]">
-          Feel Better, Faster
+        <h1 className="inline-block text-center text-[2rem] font-bold lg:text-[2.25rem] xl:text-[2.5rem]">
+          AI Therapy for Instant Mental Health Support
         </h1>
         <p className="mb-8 mt-2 text-center text-lg sm:text-left lg:mt-2 lg:max-w-full xl:text-[1.5rem] xl:leading-[2rem]">
-          Improve your mental health <br className="sm:hidden" /> with 24/7
-          personalized support
+          Free AI Therapist: Immediate Support, No Waiting <br className='sm:hidden' /> and Always Available
         </p>
         <div className="relative flex w-[clamp(20rem,75%,50rem)] flex-col gap-4">
           {isPending && <Spinner isOverlay />}
