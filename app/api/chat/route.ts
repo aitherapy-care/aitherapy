@@ -21,7 +21,7 @@ export async function POST(request: NextRequest) {
     );
 
   const result = await streamText({
-    model: anthropic('claude-3-5-sonnet-latest'),
+    model: anthropic('claude-3-5-haiku-latest'),
     system: messages
       .filter((msg: Message) => msg.role === 'system')
       .map((msg: Message) => msg.content)
