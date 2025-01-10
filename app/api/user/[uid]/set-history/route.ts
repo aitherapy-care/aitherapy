@@ -35,7 +35,7 @@ const playgroundSystemPrompt = createMessage({
 
 async function getSummary(messages: Message[]) {
   const { text } = await generateText({
-    model: anthropic('claude-3-5-sonnet-latest'),
+    model: anthropic('claude-3-5-haiku-latest'),
     messages,
   });
 
