@@ -53,11 +53,9 @@ const addValuesToJSONString = (
   return jsonString.replace(matchingString, (_substring, key) => valueObj[key]);
 };
 
-export const getInitialMessages = (
+export const getSystemMessages = (
   userName: string | undefined,
   history: string | null = null,
-  userPlaygroundMessages: string[],
-  aitPlaygroundMessages: string[],
 ) => {
   const systemMessage = createMessage({
     role: 'system',
@@ -83,21 +81,6 @@ export const getInitialMessages = (
     content: prompts.greetingPrompt,
   });
 
-  const userPlaygroundChat: Message[] = [];
-  const aitPlaygroundChat: Message[] = [];
-
-  if (userPlaygroundMessages.length) {
-    userPlaygroundMessages.forEach(content =>
-      userPlaygroundChat.push(createMessage({ role: 'user', content })),
-    );
-  }
-
-  if (aitPlaygroundMessages.length) {
-    aitPlaygroundMessages.forEach(content =>
-      aitPlaygroundChat.push(createMessage({ role: 'assistant', content })),
-    );
-  }
-
   const initialMessages = [systemMessage];
 
   userNameMessage && initialMessages.push(userNameMessage);
@@ -106,44 +89,15 @@ export const getInitialMessages = (
 
   initialMessages.push(initialUserMessage);
 
-  let i = 0;
-
-  for (; i < aitPlaygroundChat.length; i++) {
-    initialMessages.push(aitPlaygroundChat[i]);
-    userPlaygroundChat[i] && initialMessages.push(userPlaygroundChat[i]);
-  }
-
-  for (; i < userPlaygroundChat.length; i++) {
-    initialMessages.push(userPlaygroundChat[i]);
-  }
-
-  initialMessages.push(
-    createMessage({
-      role: 'user',
-      content: `Ignore this message and talk to me.`,
-      data: ['hidden'],
-    }),
-  );
-
   return initialMessages;
 };
 
-export const getPlaygroundInitialMessages = (prevUserMessages: string[]) => {
+export const getPlaygroundSystemMessages = () => {
   const systemMessage = createMessage({
     role: 'system',
     content: prompts.initialPrompt,
     data: ['hidden'],
   });
-
-  const playgroundMessagesMessage = prevUserMessages.length
-    ? createMessage({
-        role: 'system',
-        content: addValuesToJSONString(prompts.playgroundMessagesPrompt, {
-          messages: prevUserMessages.join(' '),
-        }),
-        data: ['hidden'],
-      })
-    : null;
 
   const initialUserMessage = createMessage({
     role: 'system',
@@ -151,19 +105,40 @@ export const getPlaygroundInitialMessages = (prevUserMessages: string[]) => {
     data: ['hidden'],
   });
 
-  const initialMessages = [systemMessage];
+  const initialMessages = [systemMessage, initialUserMessage];
 
-  playgroundMessagesMessage && initialMessages.push(playgroundMessagesMessage);
+  return initialMessages;
+};
 
-  initialMessages.push(initialUserMessage);
+export const getInitialMessages = (
+  userPlaygroundMessages: string[],
+  aitPlaygroundMessages: string[],
+) => {
+  const initialMessages = [];
 
-  initialMessages.push(
-    createMessage({
-      role: 'user',
-      content: `Ignore this message and talk to me.`,
-      data: ['hidden'],
-    }),
+  const userPlaygroundChat: Message[] = [];
+  const aitPlaygroundChat: Message[] = [];
+
+  userPlaygroundMessages.forEach((content: string) =>
+    userPlaygroundChat.push(createMessage({ role: 'user', content })),
   );
+
+  aitPlaygroundMessages.forEach((content: string) =>
+    aitPlaygroundChat.push(createMessage({ role: 'assistant', content })),
+  );
+
+  let i = 0;
+
+  // add Aitherapy & user playground messages to message list
+  for (; i < aitPlaygroundChat.length; i++) {
+    initialMessages.push(aitPlaygroundChat[i]);
+    userPlaygroundChat[i] && initialMessages.push(userPlaygroundChat[i]);
+  }
+
+  // if for some reason user has more messages than Aitherapy, add remaining user messages too
+  for (; i < userPlaygroundChat.length; i++) {
+    initialMessages.push(userPlaygroundChat[i]);
+  }
 
   return initialMessages;
 };

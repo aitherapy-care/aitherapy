@@ -65,15 +65,6 @@ export default function ChatView({
     });
   };
 
-  const onMessagesChange = () => {
-    if (!messageAreaRef.current) return;
-
-    messageAreaRef.current.scrollTo(
-      0,
-      messageAreaRef.current.scrollHeight + 16,
-    );
-  };
-
   const onFinish = (message: Message) => {
     if (message.content.length === 0) return;
 
@@ -81,19 +72,24 @@ export default function ChatView({
       receiveAitMessage();
       updateUserStats();
     }
+
+    if (messageAreaRef.current) {
+      messageAreaRef.current.scrollTo(0, messageAreaRef.current.scrollHeight);
+    }
   };
 
   const { input, messages, handleInputChange, handleSubmit, setInput } =
     useChat({
       api: '/api/chat',
-      initialMessages: getInitialMessages(
+      body: {
         userName,
         userHistory,
+      },
+      onFinish,
+      initialMessages: getInitialMessages(
         userPlaygroundMessages,
         aitPlaygroundMessages,
       ),
-      // onMessagesChange,
-      onFinish,
     });
 
   const handleMessageSubmit = (event: React.FormEvent<HTMLFormElement>) => {
@@ -128,8 +124,6 @@ export default function ChatView({
       handleSetHistoryFromPlayground(userPlaygroundMessages);
     }
 
-    clearPlaygroundMessages();
-
     const lastMessageRole = messages.at(-1)?.role;
     if (lastMessageRole !== 'assistant')
       handleSubmit({ preventDefault() {} }, { allowEmptySubmit: true });
@@ -137,6 +131,8 @@ export default function ChatView({
     if (inputRef.current) {
       inputRef.current.focus();
     }
+
+    return () => clearPlaygroundMessages();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
