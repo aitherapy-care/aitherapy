@@ -2,7 +2,6 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getTokens } from 'next-firebase-auth-edge';
 
 import { createAnthropic } from '@ai-sdk/anthropic';
-import { createMessage } from '@utils';
 import { generateText, type Message } from 'ai';
 
 import { clientConfig, serverConfig } from '@lib/firebase';
@@ -23,19 +22,10 @@ type Context = {
   params: Params;
 };
 
-const systemPrompt = createMessage({
-  role: 'system',
-  content: prompts.summaryPrompt,
-});
-
-const playgroundSystemPrompt = createMessage({
-  role: 'system',
-  content: prompts.playgroundSummaryPrompt,
-});
-
-async function getSummary(messages: Message[]) {
+async function getSummary(systemMessage: string, messages: Message[]) {
   const { text } = await generateText({
     model: anthropic('claude-3-5-haiku-latest'),
+    system: systemMessage,
     messages,
   });
 
@@ -68,13 +58,10 @@ export async function POST(req: NextRequest, { params }: Context) {
     const { message, messages } = body;
 
     if (messages && messages.length) {
-      let gptMessages = [playgroundSystemPrompt];
-
-      messages.forEach((message: string) =>
-        gptMessages.push(createMessage({ content: message, role: 'user' })),
+      const summary = await getSummary(
+        prompts.playgroundSummaryPrompt,
+        messages,
       );
-
-      const summary = await getSummary(gptMessages);
 
       await Summary.findOneAndUpdate(
         { uid },
@@ -85,23 +72,16 @@ export async function POST(req: NextRequest, { params }: Context) {
       return new NextResponse(null, { status: 200 });
     }
 
-    let gptMessages = [systemPrompt];
-
     if (message.content.length === 0)
       return new NextResponse(null, { status: 200 });
 
-    const prevSummaryPrompt = prevSummary
-      ? createMessage({
-          role: 'system',
-          content: prevSummary,
-        })
-      : null;
+    let summaryPrompt = prompts.summaryPrompt;
 
-    prevSummaryPrompt && gptMessages.push(prevSummaryPrompt);
+    if (prevSummary) {
+      summaryPrompt = `${summaryPrompt} Here is the previous summary for this patient: ${prevSummary}`;
+    }
 
-    gptMessages.push(message);
-
-    const newSummary = await getSummary(gptMessages);
+    const newSummary = await getSummary(summaryPrompt, [message]);
 
     await Summary.findOneAndUpdate(
       { uid },

@@ -46,7 +46,7 @@ export default function ChatView({
     });
   };
 
-  const handleSetHistoryFromPlayground = async (messages: string[]) => {
+  const handleSetHistoryFromPlayground = async (messages: Message[]) => {
     const setHistoryEndpoint = `/api/user/${uid}/set-history`;
     await fetch(setHistoryEndpoint, {
       method: 'POST',
@@ -65,15 +65,6 @@ export default function ChatView({
     });
   };
 
-  const onMessagesChange = () => {
-    if (!messageAreaRef.current) return;
-
-    messageAreaRef.current.scrollTo(
-      0,
-      messageAreaRef.current.scrollHeight + 16,
-    );
-  };
-
   const onFinish = (message: Message) => {
     if (message.content.length === 0) return;
 
@@ -81,19 +72,24 @@ export default function ChatView({
       receiveAitMessage();
       updateUserStats();
     }
+
+    if (messageAreaRef.current) {
+      messageAreaRef.current.scrollTo(0, messageAreaRef.current.scrollHeight);
+    }
   };
 
   const { input, messages, handleInputChange, handleSubmit, setInput } =
     useChat({
       api: '/api/chat',
-      initialMessages: getInitialMessages(
+      body: {
         userName,
         userHistory,
+      },
+      onFinish,
+      initialMessages: getInitialMessages(
         userPlaygroundMessages,
         aitPlaygroundMessages,
       ),
-      // onMessagesChange,
-      onFinish,
     });
 
   const handleMessageSubmit = (event: React.FormEvent<HTMLFormElement>) => {
@@ -122,13 +118,19 @@ export default function ChatView({
       <ChatMessage content={content} role={role} key={id} />
     ));
 
+  const clearMessages = () => {
+    clearPlaygroundMessages();
+  };
+
   useEffect(() => {
     if (userPlaygroundMessages.length || aitPlaygroundMessages.length) {
       messageAreaRef.current?.scrollTo(0, messageAreaRef.current.scrollHeight);
-      handleSetHistoryFromPlayground(userPlaygroundMessages);
+      handleSetHistoryFromPlayground(
+        userPlaygroundMessages.map(message =>
+          createMessage({ role: 'user', content: message }),
+        ),
+      );
     }
-
-    clearPlaygroundMessages();
 
     const lastMessageRole = messages.at(-1)?.role;
     if (lastMessageRole !== 'assistant')
@@ -137,6 +139,12 @@ export default function ChatView({
     if (inputRef.current) {
       inputRef.current.focus();
     }
+
+    window.addEventListener('beforeunload', clearMessages);
+
+    return () => {
+      window.removeEventListener('beforeunload', clearMessages);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

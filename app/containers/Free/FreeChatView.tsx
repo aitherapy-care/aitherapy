@@ -2,7 +2,6 @@
 
 import { useEffect, useRef } from 'react';
 
-import { getPlaygroundInitialMessages } from '@utils';
 import type { Message } from 'ai';
 import { useChat } from 'ai/react';
 
@@ -27,17 +26,7 @@ export default function FreeChatView({ isDisabled }: FreeChatViewProps) {
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const messageAreaRef = useRef<HTMLElement>(null);
 
-  const onMessagesChange = () => {
-    if (!messageAreaRef.current) return;
-
-    messageAreaRef.current.scrollTo(
-      0,
-      messageAreaRef.current.scrollHeight + 16,
-    );
-  };
-
   const onFinish = (message: Message) => {
-    console.log('message', message);
     if (message.content.length === 0) return;
 
     switch (message.role) {
@@ -50,19 +39,25 @@ export default function FreeChatView({ isDisabled }: FreeChatViewProps) {
       default:
         break;
     }
+
+    if (messageAreaRef.current) {
+      messageAreaRef.current.scrollTo(0, messageAreaRef.current.scrollHeight);
+    }
   };
 
   const { input, messages, handleInputChange, handleSubmit, setInput } =
     useChat({
       api: '/api/chat',
-      initialMessages: getPlaygroundInitialMessages(userPlaygroundMessages),
-      body: { freeMessageLength: aitPlaygroundMessages.length },
-      // onMessagesChange,
+      body: {
+        freeMessageLength: aitPlaygroundMessages.length,
+        userPlaygroundMessages,
+      },
       onFinish,
     });
 
   const handleMessageSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     handleSubmit(event);
+    receiveUserPlaygroundMessage(input);
     setInput('');
 
     if (inputRef.current) {
@@ -75,7 +70,10 @@ export default function FreeChatView({ isDisabled }: FreeChatViewProps) {
   };
 
   const filteredMessages = messages.filter(
-    message => !(message.role === 'system') && message.content.length > 0 && !message.data,
+    message =>
+      !(message.role === 'system') &&
+      message.content.length > 0 &&
+      !message.data,
   );
 
   const mapMessagesToUI = (messagesToMap: Message[]) =>

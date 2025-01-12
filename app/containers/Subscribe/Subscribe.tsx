@@ -131,7 +131,7 @@ const Subscribe = ({
         >
           <input type="hidden" name="email" value={userEmail} />
           <input type="hidden" name="plan" value="annual" />
-          <div className="absolute -top-1 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border-[1px] border-black bg-white px-2 text-sm font-bold lg:px-3 md:text-lg lg:top-0 lg:text-2xl">
+          <div className="absolute -top-1 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border-[1px] border-black bg-white px-2 text-sm font-bold md:text-lg lg:top-0 lg:px-3 lg:text-2xl">
             BEST VALUE
           </div>
           <div className="min-w-full rounded-t-[18px] bg-primary pb-2 pt-4 text-center text-lg font-bold text-white md:text-xl lg:pb-4 lg:pt-8 lg:text-4xl">

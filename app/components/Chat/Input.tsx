@@ -69,7 +69,7 @@ const Input = forwardRef<HTMLTextAreaElement, InputProps>(
             className="border-chat-border textarea relative h-[50px] max-h-[16vh] w-full resize-none pr-16 text-base !outline-0 focus:border-primary focus:outline-none focus:!outline-0 md:h-16 md:pr-20 md:text-base"
           ></textarea>
           <button
-            className={`btn btn-circle btn-ghost btn-sm absolute bottom-4 right-2 p-1 pl-2 md:btn-md hover:bg-slate-100 md:bottom-3 md:right-6 lg:bottom-4 ${isButtonDisabled ? 'btn-disabled' : ''}`}
+            className={`btn btn-circle btn-ghost btn-sm absolute bottom-2 right-2 p-1 pl-2 md:btn-md hover:bg-slate-100 md:right-6 ${isButtonDisabled ? 'btn-disabled' : ''}`}
             type="submit"
             disabled={isButtonDisabled}
           >

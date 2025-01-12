@@ -109,7 +109,7 @@ const Home = ({
         {!subscribeShown.current && <WelcomeAnimation removeBackground />}
         <ChatView
           uid={user.uid}
-          userName={recordedUserName || user.displayName as string}
+          userName={recordedUserName || (user.displayName as string)}
           userHistory={userHistory}
           authCookie={authCookie}
         />
