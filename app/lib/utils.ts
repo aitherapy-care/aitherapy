@@ -76,20 +76,20 @@ export const getSystemMessages = (
       })
     : null;
 
-  const initialUserMessage = createMessage({
+  const greetingMessage = createMessage({
     role: 'system',
     content: prompts.greetingPrompt,
   });
 
-  const initialMessages = [systemMessage];
+  const systemMessages = [systemMessage];
 
-  userNameMessage && initialMessages.push(userNameMessage);
+  userNameMessage && systemMessages.push(userNameMessage);
 
-  historyMessage && initialMessages.push(historyMessage);
+  historyMessage && systemMessages.push(historyMessage);
 
-  initialMessages.push(initialUserMessage);
+  systemMessages.push(greetingMessage);
 
-  return initialMessages;
+  return systemMessages;
 };
 
 export const getPlaygroundSystemMessages = () => {
@@ -105,9 +105,9 @@ export const getPlaygroundSystemMessages = () => {
     data: ['hidden'],
   });
 
-  const initialMessages = [systemMessage, initialUserMessage];
+  const systemMessages = [systemMessage, initialUserMessage];
 
-  return initialMessages;
+  return systemMessages;
 };
 
 export const getInitialMessages = (

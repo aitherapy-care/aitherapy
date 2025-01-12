@@ -30,18 +30,34 @@ export async function POST(request: NextRequest) {
     }
 
     initialMessages = getPlaygroundSystemMessages();
+
+    if (!messages.length) {
+      messages.push(
+        createMessage({
+          role: 'user',
+          content:
+            'Briefly introduce yourself and greet me warmly and thoughtfully.',
+        }),
+      );
+    }
   } else {
     initialMessages = getSystemMessages(userName, userHistory);
+
+    if (!messages.length) {
+      messages.push(
+        createMessage({
+          role: 'user',
+          content:
+            'If we have talked before, briefly reference the last topic or progress in a way that feels natural and familiar, as though continuing an ongoing conversation. If not, greet me warmly and thoughtfully',
+        }),
+      );
+    }
   }
 
   const systemMessage = initialMessages
     .filter((msg: Message) => msg.role === 'system')
     .map((msg: Message) => msg.content)
     .join(' ');
-
-  if (!messages.length) {
-    messages.push(createMessage({ role: 'user', content: 'Greet me warmly' }));
-  }
 
   const result = await streamText({
     model: anthropic('claude-3-5-haiku-latest'),

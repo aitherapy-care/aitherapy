@@ -46,7 +46,7 @@ export default function ChatView({
     });
   };
 
-  const handleSetHistoryFromPlayground = async (messages: string[]) => {
+  const handleSetHistoryFromPlayground = async (messages: Message[]) => {
     const setHistoryEndpoint = `/api/user/${uid}/set-history`;
     await fetch(setHistoryEndpoint, {
       method: 'POST',
@@ -118,10 +118,18 @@ export default function ChatView({
       <ChatMessage content={content} role={role} key={id} />
     ));
 
+  const clearMessages = () => {
+    clearPlaygroundMessages();
+  };
+
   useEffect(() => {
     if (userPlaygroundMessages.length || aitPlaygroundMessages.length) {
       messageAreaRef.current?.scrollTo(0, messageAreaRef.current.scrollHeight);
-      handleSetHistoryFromPlayground(userPlaygroundMessages);
+      handleSetHistoryFromPlayground(
+        userPlaygroundMessages.map(message =>
+          createMessage({ role: 'user', content: message }),
+        ),
+      );
     }
 
     const lastMessageRole = messages.at(-1)?.role;
@@ -132,7 +140,11 @@ export default function ChatView({
       inputRef.current.focus();
     }
 
-    return () => clearPlaygroundMessages();
+    window.addEventListener('beforeunload', clearMessages);
+
+    return () => {
+      window.removeEventListener('beforeunload', clearMessages);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
