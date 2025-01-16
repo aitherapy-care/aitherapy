@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 import logoLight from '@/public/aitherapy-logo-light.svg';
+import facebookIcon from '@/public/facebook-icon.svg';
 import instagramIcon from '@/public/instagram-icon.svg';
 import tiktokIcon from '@/public/tiktok-icon.svg';
 import xIcon from '@/public/x-icon.svg';
@@ -10,15 +11,24 @@ const Footer = () => {
   return (
     <section className="mt-[6rem] w-screen bg-primary px-4 py-16 md:px-[4.75rem] md:py-32 lg:mt-[8.25rem] lg:py-40">
       <div className="mb-10 flex w-full flex-col items-start justify-start border-b-[1px] border-[#414141] pb-10 md:mb-20 md:gap-[3.75rem] md:pb-20">
-        <div className="flex items-center gap-4">
-          <Image
-            src={logoLight}
-            alt=""
-            className="h-[27px] w-[33px] md:h-[35px] md:w-[43px]"
-          />
-          <h2 className="inline-block text-[2rem] font-bold leading-[5.5rem] text-white">
-            aitherapy
-          </h2>
+        <div className="flex w-full justify-between">
+          <div className="flex items-center gap-4">
+            <Image
+              src={logoLight}
+              alt=""
+              className="h-[27px] w-[33px] md:h-[35px] md:w-[43px]"
+            />
+            <h2 className="inline-block text-[2rem] font-bold leading-[5.5rem] text-white">
+              aitherapy
+            </h2>
+          </div>
+          <Link
+            href="/online-therapy"
+            aria-label="Online Therapy"
+            className="text-xs text-white text-center no-underline transition-all my-auto sm:text-sm md:text-base md:leading-6 lg:hover:underline"
+          >
+            Read Our Blog | Online Therapy
+          </Link>
         </div>
         <div className="mb-8 flex w-full justify-between md:mb-0">
           <a
@@ -28,6 +38,14 @@ const Footer = () => {
             support@aitherapy.care
           </a>
           <div className="flex items-center gap-6 md:gap-12">
+            {/* Facebook logo svg has some gaps around, so to make it look better we have it 1px larger */}
+            <a href="https://www.facebook.com/people/AI-Therapy/61553166075130/" target="_blank">
+              <Image
+                src={facebookIcon}
+                alt=""
+                className="h-5 w-5 md:h-[25px] md:w-[25px]"
+              />
+            </a>
             <a href="https://www.instagram.com/aitherapy.care/" target="_blank">
               <Image
                 src={instagramIcon}
