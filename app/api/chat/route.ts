@@ -59,8 +59,6 @@ export async function POST(request: NextRequest) {
     .map((msg: Message) => msg.content)
     .join(' ');
 
-    console.log('systemMessage', systemMessage)
-
   const result = await streamText({
     model: anthropic('claude-3-5-haiku-latest'),
     system: systemMessage,
