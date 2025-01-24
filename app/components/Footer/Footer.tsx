@@ -27,7 +27,7 @@ const Footer = () => {
             aria-label="Online Therapy"
             className="text-xs text-white text-center no-underline transition-all my-auto sm:text-sm md:text-base md:leading-6 lg:hover:underline"
           >
-            Read Our Blog | Online Therapy
+            Read Our Blog
           </Link>
         </div>
         <div className="mb-8 flex w-full justify-between md:mb-0">
