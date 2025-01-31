@@ -30,7 +30,7 @@ const CTASection = ({ userAgent }: CTASectionProps) => {
           <span className="w-80 text-center">It&apos;s Free, Forever</span>
         </div>
       </div>
-      <div className="hidden w-[32vw] overflow-hidden outline-none focus:outline-none sm:block xl:w-[24vw]">
+      <div className="hidden w-[32vw] overflow-hidden outline-none focus:outline-none sm:block lg:w-[24vw]">
         <video
           className="relative bottom-[1px] left-[1px]"
           autoPlay

@@ -10,6 +10,7 @@ import { signUpUserWithEmailAndPassword } from '@lib/firebase/auth';
 
 import useEmbeddedBrowsers from '@hooks/useEmbeddedBrowsers';
 
+import AppleAuthButton from '@components/AppleAuthButton';
 import GoogleAuthButton from '@components/GoogleAuthButton';
 import Spinner from '@components/Spinner';
 import TextInput, { TextInputHandle } from '@components/TextInput';
@@ -84,13 +85,16 @@ export default function SignupForm({ center = false }: SignupFormProps) {
       {isPending && <Spinner isOverlay />}
       {!isEmbeddedBrowser && (
         <>
-          <GoogleAuthButton setIsPending={setIsPending} />
+          <div className="flex flex-col gap-3">
+            <GoogleAuthButton setIsPending={setIsPending} />
+            <AppleAuthButton setIsPending={setIsPending} />
+          </div>
           <div className="divider my-1 max-w-80 before:h-[1px] before:bg-[rgba(0,0,0,0.3)] after:h-[1px] after:bg-[rgba(0,0,0,0.3)]">
             or
           </div>
         </>
       )}
-      <form className="flex w-80 flex-col gap-6" onSubmit={handleSubmit}>
+      <form className="flex w-80 flex-col gap-3" onSubmit={handleSubmit}>
         <TextInput
           ref={nameRef}
           placeholder="Preferred Name"

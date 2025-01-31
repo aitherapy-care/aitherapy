@@ -24,7 +24,7 @@ export default function Login({ searchParams, setSignupMode }: LoginProps) {
           width={43}
           height={35}
         />
-        <span className="text-2xl font-bold leading-[88px] md:text-[2rem]">
+        <span className="text-2xl font-bold leading-snug md:text-[2rem]">
           <span className="text-primary">ai</span>
           <span>therapy</span>
         </span>

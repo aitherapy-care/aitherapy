@@ -2,6 +2,7 @@ import { Dispatch, SetStateAction } from 'react';
 
 import { checkEmbeddedBrowser } from '@utils';
 
+import AppleAuthButton from '@components/AppleAuthButton';
 import GoogleAuthButton from '@components/GoogleAuthButton';
 
 type HeroSSOProps = {
@@ -21,6 +22,7 @@ const HeroSSO = ({ userAgent, setIsPending }: HeroSSOProps) => {
       </div>
       <div className="flex flex-col items-center gap-4 self-start">
         <GoogleAuthButton setIsPending={setIsPending} />
+        <AppleAuthButton setIsPending={setIsPending} />
       </div>
     </>
   );
