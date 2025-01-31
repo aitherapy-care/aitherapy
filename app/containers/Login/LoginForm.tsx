@@ -87,7 +87,7 @@ export default function LoginForm({ center }: LoginFormProps) {
       {isPending && <Spinner isOverlay />}
       {!isEmbeddedBrowser && (
         <>
-          <div className='flex flex-col gap-3'>
+          <div className="flex flex-col gap-3">
             <GoogleAuthButton setIsPending={setIsPending} />
             <AppleAuthButton setIsPending={setIsPending} />
           </div>

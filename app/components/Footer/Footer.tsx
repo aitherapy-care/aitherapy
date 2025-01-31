@@ -25,7 +25,7 @@ const Footer = () => {
           <Link
             href="/online-therapy"
             aria-label="Online Therapy"
-            className="text-xs text-white text-center no-underline transition-all my-auto sm:text-sm md:text-base md:leading-6 lg:hover:underline"
+            className="my-auto text-center text-xs text-white no-underline transition-all sm:text-sm md:text-base md:leading-6 lg:hover:underline"
           >
             Read Our Blog
           </Link>
@@ -39,7 +39,10 @@ const Footer = () => {
           </a>
           <div className="flex items-center gap-6 md:gap-12">
             {/* Facebook logo svg has some gaps around, so to make it look better we have it 1px larger */}
-            <a href="https://www.facebook.com/people/AI-Therapy/61553166075130/" target="_blank">
+            <a
+              href="https://www.facebook.com/people/AI-Therapy/61553166075130/"
+              target="_blank"
+            >
               <Image
                 src={facebookIcon}
                 alt=""

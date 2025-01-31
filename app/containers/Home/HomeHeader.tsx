@@ -76,7 +76,7 @@ export default function HomeHeader({
         <div className="flex items-center justify-center gap-2 xsm:gap-4 md:gap-8">
           {!isSubscriber && (
             <button
-              className="rounded-lg border-2 border-primary bg-primary px-1 py-2 text-center text-sm font-semibold text-white transition duration-300 ease-in-out hover:brightness-90 xsm:px-2 md:px-4 md:text-base"
+              className="rounded-lg border-2 border-primary bg-primary px-1 py-2 text-center text-xs font-semibold text-white transition duration-300 ease-in-out hover:brightness-90 xsm:px-2 xsm:text-sm md:px-4 md:text-base"
               onClick={handleSubscribeClick}
             >
               Get Unlimited Messaging!

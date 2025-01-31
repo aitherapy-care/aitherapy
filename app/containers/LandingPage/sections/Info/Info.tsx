@@ -21,7 +21,7 @@ const Info = () => {
               </div>
               <div className="timeline-end">
                 <p className="mb-0 text-sm md:text-[18px] md:leading-5">
-                  Start your mental health journey with <b>aitherapy</b> today.
+                  Start your mental health journey with <b>Aitherapy</b> today.
                 </p>
               </div>
             </li>
