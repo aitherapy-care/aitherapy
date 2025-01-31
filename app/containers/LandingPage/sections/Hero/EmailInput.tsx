@@ -25,11 +25,11 @@ const EmailInput = () => {
   };
 
   return (
-    <form className="flex gap-4" onSubmit={handleCTASubmit}>
+    <form className="flex w-full max-w-80 gap-4" onSubmit={handleCTASubmit}>
       <TextInput
-        fullWidth
         type="email"
         required
+        fullWidth
         placeholder="Your Email Address"
         name="Email address"
         ref={inputRef}

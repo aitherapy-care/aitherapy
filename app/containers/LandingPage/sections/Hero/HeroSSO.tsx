@@ -16,7 +16,7 @@ const HeroSSO = ({ userAgent, setIsPending }: HeroSSOProps) => {
   if (isEmbeddedBrowser) return null;
 
   return (
-    <>
+    <div>
       <div className="divider max-w-80 before:h-[1px] before:bg-[rgba(0,0,0,0.3)] after:h-[1px] after:bg-[rgba(0,0,0,0.3)]">
         or
       </div>
@@ -24,7 +24,7 @@ const HeroSSO = ({ userAgent, setIsPending }: HeroSSOProps) => {
         <GoogleAuthButton setIsPending={setIsPending} />
         <AppleAuthButton setIsPending={setIsPending} />
       </div>
-    </>
+    </div>
   );
 };
 

@@ -17,13 +17,13 @@ const CTASection = ({ userAgent }: CTASectionProps) => {
   return (
     <header className="flex flex-col items-center justify-center gap-8 sm:flex-row sm:justify-between">
       <div className="flex flex-col items-center justify-center sm:items-start">
-        <h1 className="inline-block text-center text-[2rem] font-bold md:text-left md:text-[1.25rem] xl:text-[1.75rem] 2xl:text-[2.5rem]">
+        <h1 className="inline-block text-center text-[1.75rem] font-bold md:text-left md:text-[1.25rem] xl:text-[1.75rem] 2xl:text-[2.5rem]">
           AI Therapy for Instant Mental Health Support
         </h1>
         <p className="mb-8 mt-2 text-center text-lg sm:text-left md:text-base lg:mt-2 lg:max-w-full xl:text-[1.25rem] xl:leading-[2rem] 2xl:text-[1.5rem]">
           Talk through your problems at your own pace, without judgment
         </p>
-        <div className="relative flex flex-col gap-4">
+        <div className="relative flex w-[clamp(20rem,75%,50rem)] flex-col items-center gap-4 md:items-start">
           {isPending && <Spinner isOverlay />}
           <EmailInput />
           <HeroSSO userAgent={userAgent} setIsPending={setIsPending} />
