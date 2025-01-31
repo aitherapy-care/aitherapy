@@ -4,6 +4,7 @@ import {
   fetchSignInMethodsForEmail,
   getAuth,
   GoogleAuthProvider,
+  OAuthProvider,
   sendPasswordResetEmail,
   signInWithCustomToken,
   signInWithEmailAndPassword,
@@ -123,6 +124,12 @@ export async function signInWithGoogle() {
   } catch (error) {
     throw error;
   }
+}
+
+export async function signInWithApple() {
+  const provider = new OAuthProvider("apple.com");
+  provider.addScope("email");
+  provider.addScope("name");
 }
 
 export async function sendPasswordResetEmailTo(email: string) {
