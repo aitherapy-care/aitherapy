@@ -91,6 +91,7 @@ export default async function Root() {
         recordedUserName={userNameInFirestore}
         userHistory={userHistory}
         authCookie={authCookie}
+        todaysMessages={stats?.lastDayMessages}
       />
     </UserStoreProvider>
   );

@@ -25,6 +25,7 @@ type HomeProps = {
   isUserSubscriber: boolean;
   userHistory: string;
   authCookie: string;
+  todaysMessages: number;
 };
 
 const Home = ({
@@ -33,8 +34,10 @@ const Home = ({
   userHistory,
   recordedUserName,
   authCookie,
+  todaysMessages,
 }: HomeProps) => {
-  const todaysMessagesInStore = useUserStore(state => state.todaysMessages);
+  const { todaysMessages: todaysMessagesInStore, setTodaysMessages } =
+    useUserStore(state => state);
 
   const searchParams = useSearchParams();
   const checkoutSuccess = searchParams.get('checkoutSuccess');
@@ -58,6 +61,10 @@ const Home = ({
       setTimeout(checkUserSubscribed, 1000);
     });
   }, [user.uid]);
+
+  useEffect(() => {
+    setTodaysMessages(todaysMessages);
+  }, [setTodaysMessages, todaysMessages]);
 
   useEffect(() => {
     if (checkoutSuccess === 'true') {

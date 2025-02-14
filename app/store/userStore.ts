@@ -12,6 +12,7 @@ export type UserActions = {
   receiveAitPlaygroundMessage: (message: string) => void;
   receiveUserPlaygroundMessage: (message: string) => void;
   clearPlaygroundMessages: () => void;
+  setTodaysMessages: (messageCount: number) => void; 
 };
 
 export type UserStore = UserState & UserActions;
@@ -44,6 +45,10 @@ export const createUserStore = (initState: UserState = defaultInitState) => {
         receiveUserPlaygroundMessage: (message: string) =>
           set(state => ({
             userPlaygroundMessages: [...state.userPlaygroundMessages, message],
+          })),
+        setTodaysMessages: (messageCount: number) =>
+          set(() => ({
+            todaysMessages: messageCount,
           })),
         clearPlaygroundMessages: () =>
           set(() => ({
