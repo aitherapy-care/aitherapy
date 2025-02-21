@@ -2,7 +2,7 @@ import type { FieldValue } from 'firebase/firestore';
 
 import type { Plan } from '@lib/stripe';
 
-type SignupMethod = 'emailAndPassword' | 'google';
+type SignupMethod = 'emailAndPassword' | 'google' | 'apple';
 
 export interface FirebaseUser {
   email: string | FieldValue;

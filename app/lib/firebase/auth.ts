@@ -127,9 +127,36 @@ export async function signInWithGoogle() {
 }
 
 export async function signInWithApple() {
-  const provider = new OAuthProvider("apple.com");
-  provider.addScope("email");
-  provider.addScope("name");
+  const provider = new OAuthProvider('apple.com');
+  provider.addScope('email');
+  provider.addScope('name');
+
+  try {
+    const appleSigninResult = await signInWithPopup(auth, provider);
+
+    const {
+      user: { email, uid },
+    } = appleSigninResult;
+
+    const idToken = await auth.currentUser?.getIdToken();
+
+    if (!email || !idToken) return;
+
+    const userSnapshot = await getUserDocumentByUserId(uid);
+
+    await setUserDocument(uid, {
+      email,
+      lastLogin: serverTimestamp(),
+      signupDate: userSnapshot.exists()
+        ? userSnapshot.data().lastLogin
+        : serverTimestamp(),
+      signupMethods: userSnapshot.exists() ? arrayUnion('apple') : ['apple'],
+    });
+
+    return idToken;
+  } catch (error) {
+    throw error;
+  }
 }
 
 export async function sendPasswordResetEmailTo(email: string) {

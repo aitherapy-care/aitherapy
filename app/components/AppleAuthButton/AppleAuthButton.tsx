@@ -7,7 +7,7 @@ import { usePathname, useRouter } from 'next/navigation';
 
 import { loginUserWithIdToken } from '@utils';
 
-import { signInWithGoogle } from '@lib/firebase/auth';
+import { signInWithApple } from '@lib/firebase/auth';
 
 import appleLogo from '@public/auth/apple-logo.svg';
 
@@ -27,7 +27,7 @@ const AppleAuthButton = ({
     setIsPending(true);
 
     try {
-      const idToken = await signInWithGoogle();
+      const idToken = await signInWithApple();
 
       await loginUserWithIdToken(idToken || '');
 
