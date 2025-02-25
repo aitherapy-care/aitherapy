@@ -253,6 +253,42 @@ const FAQ = () => {
           </Accordion.Content>
           <hr className="group-data-[state=open]:mt-8" />
         </Accordion.Item>
+        <Accordion.Item value="multilingual" className="group mb-8 bg-white">
+          <Accordion.Header className="mb-8">
+            <Accordion.Trigger className="group flex w-full justify-between">
+              <h3
+                className="text-lg font-semibold lg:text-xl"
+                id="multilingual-header"
+              >
+                Can Aitherapy Talk in My Language?
+              </h3>
+              <Image
+                src={faqPlus}
+                alt=""
+                className="inline-block group-data-[state=closed]:visible group-data-[state=open]:hidden"
+                aria-hidden
+              />
+              <FontAwesomeIcon
+                className="h-6 w-6 pt-2 text-primary group-data-[state=open]:visible group-data-[state=closed]:hidden"
+                icon={faMinus}
+              ></FontAwesomeIcon>
+            </Accordion.Trigger>
+          </Accordion.Header>
+          <Accordion.Content
+            id="multilingual-content"
+            className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8"
+          >
+            Yes! Aitherapy supports multiple languages, making mental health
+            support accessible to people worldwide. Aitherapy can communicate in
+            languages such as English, Spanish, French, German, Italian,
+            Portuguese, Dutch, Arabic, Russian, Chinese (Simplified &amp;
+            Traditional), Japanese, Korean, Hindi, Turkish, and many more. To
+            chat in your preferred language, simply type: &quot;Can we talk in
+            [your language]?&quot; or &quot;Switch to [your language].&quot;
+            Aitherapy will then continue the conversation in that language.
+          </Accordion.Content>
+          <hr className="group-data-[state=open]:mt-8" />
+        </Accordion.Item>
       </Accordion.Root>
     </article>
   );
