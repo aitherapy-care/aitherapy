@@ -22,7 +22,7 @@ export const setUserDocumentFromAdmin = async (
   userReference.set(data, options);
 };
 
-const getUserDocumentFromAdmin = async (
+export const getUserDocumentFromAdmin = async (
   userId: string,
 ): Promise<DocumentSnapshot<FirebaseUser>> => {
   await initAdmin();
