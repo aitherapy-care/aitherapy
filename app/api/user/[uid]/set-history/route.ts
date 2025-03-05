@@ -1,10 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getTokens } from 'next-firebase-auth-edge';
 
 import { createAnthropic } from '@ai-sdk/anthropic';
 import { generateText, type Message } from 'ai';
 
-import { clientConfig, serverConfig } from '@lib/firebase';
+import { getAuthenticatedUser } from '@lib/authUtils';
 import { dbConnect } from '@lib/mongoose/dbConnect';
 import Summary from '@lib/mongoose/models/Summary';
 
@@ -33,16 +32,11 @@ async function getSummary(systemMessage: string, messages: Message[]) {
 }
 
 export async function POST(req: NextRequest, { params }: Context) {
-  const tokens = await getTokens(req.cookies, {
-    apiKey: clientConfig.apiKey,
-    cookieName: serverConfig.cookieName,
-    cookieSignatureKeys: serverConfig.cookieSignatureKeys,
-    serviceAccount: serverConfig.serviceAccount,
-  });
-
   const { uid } = params;
 
-  if (!tokens || tokens.decodedToken.uid !== uid) {
+  const user = await getAuthenticatedUser(req, uid);
+
+  if (!user) {
     return new Response(JSON.stringify('Access denied'), { status: 401 });
   }
 

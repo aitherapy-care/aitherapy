@@ -1,7 +1,6 @@
 import { NextRequest } from 'next/server';
-import { getTokens } from 'next-firebase-auth-edge';
 
-import { clientConfig, serverConfig } from '@lib/firebase';
+import { getAuthenticatedUser } from '@lib/authUtils';
 import { dbConnect } from '@lib/mongoose/dbConnect';
 import Summary from '@lib/mongoose/models/Summary';
 
@@ -14,16 +13,11 @@ type Context = {
 };
 
 export async function GET(req: NextRequest, { params }: Context) {
-  const tokens = await getTokens(req.cookies, {
-    apiKey: clientConfig.apiKey,
-    cookieName: serverConfig.cookieName,
-    cookieSignatureKeys: serverConfig.cookieSignatureKeys,
-    serviceAccount: serverConfig.serviceAccount,
-  });
-
   const { uid } = params;
 
-  if (!tokens || tokens.decodedToken.uid !== uid) {
+  const user = await getAuthenticatedUser(req, uid);
+
+  if (!user) {
     return new Response(JSON.stringify('Access denied'), { status: 401 });
   }
 

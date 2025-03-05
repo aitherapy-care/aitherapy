@@ -1,4 +1,3 @@
-import { cookies } from 'next/headers';
 import { NextRequest, NextResponse } from 'next/server';
 import {
   authMiddleware,
@@ -32,8 +31,8 @@ const setCSPHeadersToResponse = (response: NextResponse) => {
 
   const newResponse = response.clone();
 
-  newResponse.headers.set('x-nonce', nonce);
-  newResponse.headers.set(
+  newResponse.headers.append('x-nonce', nonce);
+  newResponse.headers.append(
     'Content-Security-Policy',
     contentSecurityPolicyHeaderValue,
   );
