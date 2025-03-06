@@ -44,7 +44,7 @@ const Drawer = () => {
           <li>
             <Link
               href="/login"
-              className="border-[1px] border-slate-200 hover:bg-slate-200"
+              className="hover:bg-slate-200 w-max"
             >
               Log In
             </Link>
@@ -52,9 +52,29 @@ const Drawer = () => {
           <li>
             <Link
               href="/signup"
-              className="border-[1px] border-slate-200 text-primary hover:bg-slate-200"
+              className="text-primary hover:bg-slate-200 w-max"
             >
               Sign Up
+            </Link>
+          </li>
+          <li>
+            <Link className='font-semibold w-max hover:bg-slate-200' href="/">
+              Blog
+            </Link>
+          </li>
+          <li>
+            <Link className='font-semibold w-max hover:bg-slate-200' href="/">
+              About Us
+            </Link>
+          </li>
+          <li>
+            <Link className='font-semibold w-max hover:bg-slate-200' href="/">
+              How It Works
+            </Link>
+          </li>
+          <li>
+            <Link className='font-semibold w-max hover:bg-slate-200' href="/">
+              Pricing
             </Link>
           </li>
           <li className="absolute bottom-4 flex list-none flex-col justify-end self-center">

@@ -12,35 +12,41 @@ type TopbarProps = {
 const Topbar = ({ boxShadow }: TopbarProps) => {
   return (
     <header
-      className="max-w-screen drawer drawer-end fixed top-0 z-10 flex w-screen items-center justify-between bg-white p-4 sm:px-global-x-sm lg:px-global-x-lg 2xl:px-global-x-xl"
+      className="max-w-screen drawer drawer-end fixed top-0 z-10 flex w-screen items-center justify-between bg-white p-4 sm:px-global-x-sm lg:px-global-x-sm 2xl:px-global-x-xl"
       style={{ boxShadow }}
     >
       <Link
-        className="flex flex-1 items-center justify-start gap-2 sm:gap-4"
+        className="flex flex-1 items-center justify-start gap-2 sm:gap-2"
         href="/"
       >
-        <Image src={logo} alt="aitherapy logo" />
-        <span className="text-2xl font-bold md:text-[2rem] md:leading-[5.5rem]">
+        <Image src={logo} alt="aitherapy logo" width={32} />
+        <span className="text-2xl font-bold xl:text-[2rem] xl:leading-[5.5rem]">
           <span className="text-primary">ai</span>
           <span>therapy</span>
         </span>
       </Link>
+      <nav className='grow-[2] justify-center gap-12 font-semibold text-base leading-8 text-center hidden lg:flex xl:text-lg'>
+        <Link className='hover:bg-slate-200 px-2 py-1 rounded-lg' href="/">Blog</Link>
+        <Link className='hover:bg-slate-200 px-2 py-1 rounded-lg' href="/">About Us</Link>
+        <Link className='hover:bg-slate-200 px-2 py-1 rounded-lg' href="/">How It Works</Link>
+        <Link className='hover:bg-slate-200 px-2 py-1 rounded-lg' href="/">Pricing</Link>
+      </nav>
       <Link
         href="/free"
-        className="mr-4 rounded-lg border-2 border-primary bg-primary px-2 py-2 text-center text-sm font-semibold text-white transition duration-300 ease-in-out hover:brightness-90 md:mr-8 md:px-4 md:text-base"
+        className="mr-4 rounded-lg border-2 border-primary bg-primary px-2 py-2 text-center text-sm font-semibold text-white transition duration-300 ease-in-out hover:brightness-90 xl:mr-8 xl:px-4 xl:text-base"
       >
         Start Talking!
       </Link>
-      <div className="hidden grid-flow-col grid-cols-2 items-center justify-end gap-6 md:grid lg:gap-4">
+      <div className="hidden grid-flow-col grid-cols-2 items-center justify-end gap-6 lg:grid lg:gap-4">
         <Link
           href="/login"
-          className="rounded-lg border-[1px] border-primary bg-white px-2 py-2 text-center text-sm font-semibold text-primary transition duration-300 ease-in-out hover:bg-primary hover:text-white md:px-4 md:text-base"
+          className="rounded-lg border-[1px] border-primary bg-white px-2 py-2 text-center text-sm font-semibold text-primary transition duration-300 ease-in-out hover:bg-primary hover:text-white xl:px-4 xl:text-base"
         >
           Log In
         </Link>
         <Link
           href="/signup"
-          className="rounded-lg border-2 border-primary bg-primary px-2 py-2 text-center text-sm font-semibold text-white transition duration-300 ease-in-out hover:brightness-90 md:px-4 md:text-base"
+          className="rounded-lg border-2 border-primary bg-primary px-2 py-2 text-center text-sm font-semibold text-white transition duration-300 ease-in-out hover:brightness-90 xl:px-4 xl:text-base"
         >
           Sign Up
         </Link>

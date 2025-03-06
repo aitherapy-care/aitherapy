@@ -7,7 +7,7 @@ const HamburgerMenu = () => {
       <input type="checkbox" className="drawer-toggle" id="sidebar" />
       <label
         htmlFor="sidebar"
-        className="flex items-center justify-center md:hidden"
+        className="flex items-center justify-center lg:hidden"
       >
         <FontAwesomeIcon
           className="swap-on text-xl text-primary hover:cursor-pointer sm:text-2xl"
