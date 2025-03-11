@@ -10,6 +10,10 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      listStyleType: {
+        check: 'var(--check)',
+        cross: 'var(--cross)'
+      },
       screens: {
         xsm: '380px',
         '3xl': '1920px',

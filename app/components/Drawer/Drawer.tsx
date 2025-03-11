@@ -12,7 +12,7 @@ import aitherapyLogo from '@public/aitherapy-logo.svg';
 const Drawer = () => {
   const screenSize = useScreenSize();
 
-  const isLargeScreen = screenSize.width >= 768;
+  const isLargeScreen = screenSize.width >= 1024;
 
   if (isLargeScreen) {
     return null;
@@ -58,22 +58,22 @@ const Drawer = () => {
             </Link>
           </li>
           <li>
-            <Link className='font-semibold w-max hover:bg-slate-200' href="/">
+            <Link className='font-semibold w-max hover:bg-slate-200' href="/ai-therapy-blog">
               Blog
             </Link>
           </li>
           <li>
-            <Link className='font-semibold w-max hover:bg-slate-200' href="/">
+            <Link className='font-semibold w-max hover:bg-slate-200' href="/about-ai-therapy">
               About Us
             </Link>
           </li>
           <li>
-            <Link className='font-semibold w-max hover:bg-slate-200' href="/">
+            <Link className='font-semibold w-max hover:bg-slate-200' href="/ai-therapy-blog/ai-therapy-explained">
               How It Works
             </Link>
           </li>
           <li>
-            <Link className='font-semibold w-max hover:bg-slate-200' href="/">
+            <Link className='font-semibold w-max hover:bg-slate-200' href="/pricing-ai-therapy">
               Pricing
             </Link>
           </li>
