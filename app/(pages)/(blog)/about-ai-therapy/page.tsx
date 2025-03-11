@@ -89,6 +89,8 @@ export default function AboutAITPage() {
             src="https://api.producthunt.com/widgets/embed-image/v1/follow.svg?product_id=858498&theme=light"
             alt="Aitherapy - AI&#0045;Powered&#0032;Therapy&#0032;Chatbot | Product Hunt"
             className="h-full w-full"
+            width={150}
+            height={100}
           />
         </a>
         <a
@@ -99,6 +101,8 @@ export default function AboutAITPage() {
             src="https://aitools.inc/tools/aitherapy/embeds/v1/featured-badge.svg?theme=light"
             alt="Aitherapy | AI Tools"
             className="h-full w-full"
+            width={150}
+            height={100}
           />
         </a>
         <a
@@ -109,6 +113,8 @@ export default function AboutAITPage() {
             src="https://scoutforge.net/wp-content/themes/wp-theme/assets/img/badges/badge-light.webp"
             alt="Trusted and Reviewed by Scout Forge"
             className="h-full w-full"
+            width={150}
+            height={100}
           />
         </a>
       </section>
