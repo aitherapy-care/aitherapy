@@ -1,26 +1,28 @@
 'use client';
+import { useRef } from 'react';
+
 import Image from 'next/image';
 import Link from 'next/link';
 
 import { faXmark } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
-import useScreenSize from '@hooks/useScreenSize';
-
 import aitherapyLogo from '@public/aitherapy-logo.svg';
 
 const Drawer = () => {
-  const screenSize = useScreenSize();
+  const labelRef = useRef<HTMLLabelElement>(null);
 
-  const isLargeScreen = screenSize.width >= 1024;
+  const toggleDrawer = () => {
+    if (!labelRef.current) return;
 
-  if (isLargeScreen) {
-    return null;
-  }
+    const controlEl = labelRef.current.control as HTMLInputElement;
+
+    controlEl.checked = !controlEl.checked;
+  };
 
   return (
     <>
-      <div className="drawer-side">
+      <div className="drawer-side lg:hidden">
         <ul className="menu flex min-h-full min-w-full flex-col justify-start gap-4 overflow-hidden bg-white p-4 text-base text-base-content shadow-inner sm:px-global-x-sm">
           <li className="mb-8 flex list-none flex-row items-center justify-between p-0">
             <span className="flex flex-1 items-center justify-start gap-2 p-0 sm:gap-4">
@@ -34,6 +36,7 @@ const Drawer = () => {
               htmlFor="sidebar"
               aria-label="close sidebar"
               className="drawer-overlay p-0"
+              ref={labelRef}
             >
               <FontAwesomeIcon
                 className="swap-on text-2xl text-primary hover:cursor-pointer sm:text-3xl"
@@ -58,6 +61,7 @@ const Drawer = () => {
             <Link
               className="w-max font-semibold hover:bg-slate-200"
               href="/ai-therapy-blog"
+              onClick={toggleDrawer}
             >
               Blog
             </Link>
@@ -66,6 +70,7 @@ const Drawer = () => {
             <Link
               className="w-max font-semibold hover:bg-slate-200"
               href="/about-ai-therapy"
+              onClick={toggleDrawer}
             >
               About Us
             </Link>
@@ -74,6 +79,7 @@ const Drawer = () => {
             <Link
               className="w-max font-semibold hover:bg-slate-200"
               href="/ai-therapy-blog/ai-therapy-explained"
+              onClick={toggleDrawer}
             >
               How It Works
             </Link>
@@ -82,6 +88,7 @@ const Drawer = () => {
             <Link
               className="w-max font-semibold hover:bg-slate-200"
               href="/pricing-ai-therapy"
+              onClick={toggleDrawer}
             >
               Pricing
             </Link>

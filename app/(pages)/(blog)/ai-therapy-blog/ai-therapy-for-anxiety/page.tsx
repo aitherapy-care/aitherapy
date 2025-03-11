@@ -5,6 +5,13 @@ export const metadata: Metadata = {
     'How AI Therapy Helps with Anxiety: Digital Solutions for Mental Health',
   description:
     'Discover how AI-powered therapy supports anxiety management. Learn about AI-driven mental health tools, chatbots, and self-help apps for reducing stress and anxiety.',
+  openGraph: {
+    title:
+      'How AI Therapy Helps with Anxiety: Digital Solutions for Mental Health',
+    description:
+      'Discover how AI-powered therapy supports anxiety management. Learn about AI-driven mental health tools, chatbots, and self-help apps for reducing stress and anxiety.',
+    type: 'article',
+  },
 };
 
 export default function AITForAnxietyPage() {

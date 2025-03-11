@@ -4,6 +4,12 @@ export const metadata: Metadata = {
   title: 'Cognitive Behavioral Therapy with AI: How AI is Enhancing CBT',
   description:
     'Explore how AI is enhancing Cognitive Behavioral Therapy (CBT). Learn how AI-powered therapy tools support mental health, anxiety management, and emotional well-being.',
+  openGraph: {
+    title: 'Cognitive Behavioral Therapy with AI: How AI is Enhancing CBT',
+    description:
+      'Explore how AI is enhancing Cognitive Behavioral Therapy (CBT). Learn how AI-powered therapy tools support mental health, anxiety management, and emotional well-being.',
+    type: 'article',
+  },
 };
 
 export default function CBTWithAITPage() {

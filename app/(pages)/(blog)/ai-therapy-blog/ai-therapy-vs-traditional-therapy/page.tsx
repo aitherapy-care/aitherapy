@@ -4,6 +4,12 @@ export const metadata: Metadata = {
   title: 'AI Therapy vs. Traditional Therapy: Which One is More Effective?',
   description:
     'Explore the differences between AI therapy and traditional therapy. Compare effectiveness, benefits, and limitations to determine which mental health solution is best for you.',
+  openGraph: {
+    title: 'AI Therapy vs. Traditional Therapy: Which One is More Effective?',
+    description:
+      'Explore the differences between AI therapy and traditional therapy. Compare effectiveness, benefits, and limitations to determine which mental health solution is best for you.',
+    type: 'article',
+  },
 };
 
 export default function AITVSTraditionalPage() {

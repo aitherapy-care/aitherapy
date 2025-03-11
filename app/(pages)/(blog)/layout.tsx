@@ -13,6 +13,11 @@ export const metadata: Metadata = {
   title: 'AI Therapy Blog | Expert Insights on Mental Health & AI',
   description:
     'Discover how AI therapy is shaping mental health. Get expert insights on AI therapy, emotional well-being, digital counseling, and self-help strategies.',
+  openGraph: {
+    title: 'AI Therapy Blog | Expert Insights on Mental Health & AI',
+    description:
+      'Discover how AI therapy is shaping mental health. Get expert insights on AI therapy, emotional well-being, digital counseling, and self-help strategies.',
+  },
 };
 
 export default function BlogLayout({ children }: { children: ReactNode }) {

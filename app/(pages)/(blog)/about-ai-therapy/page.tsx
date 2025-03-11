@@ -5,6 +5,11 @@ export const metadata: Metadata = {
   title: 'About Aitherapy | AI Therapy Chatbot for Mental Health Support',
   description:
     'Discover Aitherapy, an AI-powered therapy chatbot providing 24/7 mental health support. Get personalized AI therapy for anxiety, stress, and emotional well-being.',
+  openGraph: {
+    title: 'About Aitherapy | AI Therapy Chatbot for Mental Health Support',
+    description:
+      'Discover Aitherapy, an AI-powered therapy chatbot providing 24/7 mental health support. Get personalized AI therapy for anxiety, stress, and emotional well-being.',
+  },
 };
 
 export default function AboutAITPage() {

@@ -4,6 +4,12 @@ export const metadata: Metadata = {
   title: 'Best AI Therapy Tools & Apps for Digital Therapy',
   description:
     'Discover the best AI-powered mental health tools and therapy apps for anxiety, stress, and emotional well-being. Find out how digital therapy is transforming mental healthcare.',
+  openGraph: {
+    title: 'Best AI Therapy Tools & Apps for Digital Therapy',
+    description:
+      'Discover the best AI-powered mental health tools and therapy apps for anxiety, stress, and emotional well-being. Find out how digital therapy is transforming mental healthcare.',
+    type: 'article',
+  },
 };
 
 export default function DigitalMentalHealthToolsPage() {

@@ -4,6 +4,13 @@ export const metadata: Metadata = {
   title: 'What is AI Therapy? Understanding AI-Powered Mental Health Solutions',
   description:
     'Learn how AI therapy works, its benefits, and how artificial intelligence is transforming mental health care through digital counseling and therapy chatbots.',
+  openGraph: {
+    title:
+      'What is AI Therapy? Understanding AI-Powered Mental Health Solutions',
+    description:
+      'Learn how AI therapy works, its benefits, and how artificial intelligence is transforming mental health care through digital counseling and therapy chatbots.',
+    type: 'article',
+  },
 };
 
 export default function AITExplainedPage() {
