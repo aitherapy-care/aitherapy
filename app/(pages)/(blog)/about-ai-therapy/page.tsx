@@ -78,38 +78,38 @@ export default function AboutAITPage() {
         Aitherapy has been recognized by leading platforms in mental health and
         AI technology, ensuring ethical AI therapy and high standards of care.
       </p>
-      <section className='my-12 grid gap-8 md:gap-12 grid-cols-1 auto-rows-fr md:grid-cols-3'>
-      <a
-        href="https://www.producthunt.com/products/aitherapy?utm_source=badge-follow&utm_medium=badge&utm_souce=badge-aitherapy"
-        target="_blank"
-        className='w-full h-full'
-      >
-        <img
-          src="https://api.producthunt.com/widgets/embed-image/v1/follow.svg?product_id=858498&theme=light"
-          alt="Aitherapy - AI&#0045;Powered&#0032;Therapy&#0032;Chatbot | Product Hunt"
-          className='w-full h-full'
-        />
-      </a>
-      <a
-        href="https://aitools.inc/tools/aitherapy?toolVerificationChallenge=5febe42e-05f7-4c78-b7a5-6e02af3f1f0d&utm_source=embed-badge-aitherapy&utm_medium=embed&utm_campaign=embed-badge-featured"
-        target="_blank"
-      >
-        <img
-          src="https://aitools.inc/tools/aitherapy/embeds/v1/featured-badge.svg?theme=light"
-          alt="Aitherapy | AI Tools"
-          className='w-full h-full'
-        />
-      </a>
-      <a
-        href="https://scoutforge.net/reviews/aitherapy/"
-        title="Trusted and reviewed by Scout Forge"
-      >
-        <img
-          src="https://scoutforge.net/wp-content/themes/wp-theme/assets/img/badges/badge-light.webp"
-          alt="Trusted and Reviewed by Scout Forge"
-          className='w-full h-full'
-        />
-      </a>
+      <section className="my-12 grid auto-rows-fr grid-cols-1 gap-8 md:grid-cols-3 md:gap-12">
+        <a
+          href="https://www.producthunt.com/products/aitherapy?utm_source=badge-follow&utm_medium=badge&utm_souce=badge-aitherapy"
+          target="_blank"
+          className="h-full w-full"
+        >
+          <img
+            src="https://api.producthunt.com/widgets/embed-image/v1/follow.svg?product_id=858498&theme=light"
+            alt="Aitherapy - AI&#0045;Powered&#0032;Therapy&#0032;Chatbot | Product Hunt"
+            className="h-full w-full"
+          />
+        </a>
+        <a
+          href="https://aitools.inc/tools/aitherapy?toolVerificationChallenge=5febe42e-05f7-4c78-b7a5-6e02af3f1f0d&utm_source=embed-badge-aitherapy&utm_medium=embed&utm_campaign=embed-badge-featured"
+          target="_blank"
+        >
+          <img
+            src="https://aitools.inc/tools/aitherapy/embeds/v1/featured-badge.svg?theme=light"
+            alt="Aitherapy | AI Tools"
+            className="h-full w-full"
+          />
+        </a>
+        <a
+          href="https://scoutforge.net/reviews/aitherapy/"
+          title="Trusted and reviewed by Scout Forge"
+        >
+          <img
+            src="https://scoutforge.net/wp-content/themes/wp-theme/assets/img/badges/badge-light.webp"
+            alt="Trusted and Reviewed by Scout Forge"
+            className="h-full w-full"
+          />
+        </a>
       </section>
     </>
   );

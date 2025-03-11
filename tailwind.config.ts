@@ -12,7 +12,7 @@ const config: Config = {
     extend: {
       listStyleType: {
         check: 'var(--check)',
-        cross: 'var(--cross)'
+        cross: 'var(--cross)',
       },
       screens: {
         xsm: '380px',

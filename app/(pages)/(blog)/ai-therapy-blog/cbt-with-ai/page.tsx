@@ -169,7 +169,7 @@ export default function CBTWithAITPage() {
         </strong>
         , particularly for:
       </p>
-      <ul className='list-disc'>
+      <ul className="list-disc">
         <li>
           Managing <strong>generalized anxiety and stress</strong>
         </li>

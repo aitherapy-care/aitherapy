@@ -42,38 +42,47 @@ const Drawer = () => {
             </label>
           </li>
           <li>
-            <Link
-              href="/login"
-              className="hover:bg-slate-200 w-max"
-            >
+            <Link href="/login" className="w-max hover:bg-slate-200">
               Log In
             </Link>
           </li>
           <li>
             <Link
               href="/signup"
-              className="text-primary hover:bg-slate-200 w-max"
+              className="w-max text-primary hover:bg-slate-200"
             >
               Sign Up
             </Link>
           </li>
           <li>
-            <Link className='font-semibold w-max hover:bg-slate-200' href="/ai-therapy-blog">
+            <Link
+              className="w-max font-semibold hover:bg-slate-200"
+              href="/ai-therapy-blog"
+            >
               Blog
             </Link>
           </li>
           <li>
-            <Link className='font-semibold w-max hover:bg-slate-200' href="/about-ai-therapy">
+            <Link
+              className="w-max font-semibold hover:bg-slate-200"
+              href="/about-ai-therapy"
+            >
               About Us
             </Link>
           </li>
           <li>
-            <Link className='font-semibold w-max hover:bg-slate-200' href="/ai-therapy-blog/ai-therapy-explained">
+            <Link
+              className="w-max font-semibold hover:bg-slate-200"
+              href="/ai-therapy-blog/ai-therapy-explained"
+            >
               How It Works
             </Link>
           </li>
           <li>
-            <Link className='font-semibold w-max hover:bg-slate-200' href="/pricing-ai-therapy">
+            <Link
+              className="w-max font-semibold hover:bg-slate-200"
+              href="/pricing-ai-therapy"
+            >
               Pricing
             </Link>
           </li>

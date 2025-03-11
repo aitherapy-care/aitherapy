@@ -12,7 +12,7 @@ export type UserActions = {
   receiveAitPlaygroundMessage: (message: string) => void;
   receiveUserPlaygroundMessage: (message: string) => void;
   clearPlaygroundMessages: () => void;
-  setTodaysMessages: (messageCount: number) => void; 
+  setTodaysMessages: (messageCount: number) => void;
 };
 
 export type UserStore = UserState & UserActions;

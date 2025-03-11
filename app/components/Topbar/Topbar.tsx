@@ -25,11 +25,31 @@ const Topbar = ({ boxShadow }: TopbarProps) => {
           <span>therapy</span>
         </span>
       </Link>
-      <nav className='grow-[2] justify-center gap-12 font-semibold text-base leading-8 text-center hidden lg:flex xl:text-lg'>
-        <Link className='hover:bg-slate-200 px-2 py-1 rounded-lg' href="/ai-therapy-blog">Blog</Link>
-        <Link className='hover:bg-slate-200 px-2 py-1 rounded-lg' href="/about-ai-therapy">About Us</Link>
-        <Link className='hover:bg-slate-200 px-2 py-1 rounded-lg' href="/ai-therapy-blog/ai-therapy-explained">How It Works</Link>
-        <Link className='hover:bg-slate-200 px-2 py-1 rounded-lg' href="/pricing-ai-therapy">Pricing</Link>
+      <nav className="hidden grow-[2] justify-center gap-12 text-center text-base font-semibold leading-8 lg:flex xl:text-lg">
+        <Link
+          className="rounded-lg px-2 py-1 hover:bg-slate-200"
+          href="/ai-therapy-blog"
+        >
+          Blog
+        </Link>
+        <Link
+          className="rounded-lg px-2 py-1 hover:bg-slate-200"
+          href="/about-ai-therapy"
+        >
+          About Us
+        </Link>
+        <Link
+          className="rounded-lg px-2 py-1 hover:bg-slate-200"
+          href="/ai-therapy-blog/ai-therapy-explained"
+        >
+          How It Works
+        </Link>
+        <Link
+          className="rounded-lg px-2 py-1 hover:bg-slate-200"
+          href="/pricing-ai-therapy"
+        >
+          Pricing
+        </Link>
       </nav>
       <Link
         href="/free"

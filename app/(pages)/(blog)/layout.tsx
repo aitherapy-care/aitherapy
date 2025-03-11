@@ -19,7 +19,7 @@ export default function BlogLayout({ children }: { children: ReactNode }) {
     <>
       <Topbar />
       <main className="pt-32">
-        <article className="prose mb-12 px-4 prose-img:mt-0 prose-img:mb-0 prose-headings:leading-9 prose-h1:mb-2 prose-h1:text-2xl prose-h1:font-bold prose-h2:text-[20px] prose-h2:font-semibold prose-h3:text-[16px] prose-h3:font-semibold prose-a:text-primary sm:px-global-x-sm md:max-w-none lg:px-global-x-lg 2xl:px-global-x-xl">
+        <article className="prose mb-12 px-4 prose-headings:leading-9 prose-h1:mb-2 prose-h1:text-2xl prose-h1:font-bold prose-h2:text-[20px] prose-h2:font-semibold prose-h3:text-[16px] prose-h3:font-semibold prose-a:text-primary prose-img:mb-0 prose-img:mt-0 sm:px-global-x-sm md:max-w-none lg:px-global-x-lg 2xl:px-global-x-xl">
           {children}
         </article>
         <section className="mb-8 flex w-screen flex-col items-center justify-center gap-4">

@@ -146,7 +146,7 @@ export default function AITVSTraditionalPage() {
         psychological support.
       </p>
       <p>For example:</p>
-      <ul className='list-disc'>
+      <ul className="list-disc">
         <li>
           AI therapy is ideal for daily check-ins, stress management, and
           self-help strategies.

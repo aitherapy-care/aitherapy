@@ -257,7 +257,7 @@ const FAQ = () => {
           <Accordion.Header className="mb-8">
             <Accordion.Trigger className="group flex w-full justify-between">
               <h3
-                className="text-lg text-left font-semibold lg:text-xl"
+                className="text-left text-lg font-semibold lg:text-xl"
                 id="multilingual-header"
               >
                 Can Aitherapy Talk in My Language?
