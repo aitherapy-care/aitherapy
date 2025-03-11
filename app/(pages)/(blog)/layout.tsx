@@ -1,12 +1,13 @@
 import { ReactNode } from 'react';
 
+import { Metadata } from 'next';
 import Link from 'next/link';
 
-import Topbar from '@components/Topbar';
-import Footer from '@components/Footer';
-import UserReviews from '@containers/LandingPage/sections/UserReviews';
 import FAQ from '@containers/LandingPage/sections/FAQ';
-import { Metadata } from 'next';
+import UserReviews from '@containers/LandingPage/sections/UserReviews';
+
+import Footer from '@components/Footer';
+import Topbar from '@components/Topbar';
 
 export const metadata: Metadata = {
   title: 'AI Therapy Blog | Expert Insights on Mental Health & AI',

@@ -60,7 +60,7 @@ export default function AITForAnxietyPage() {
       <p>Some of the most popular AI therapy chatbots include:</p>
       <ul className="list-check">
         <li>
-          Aitherapy -{' '}
+          Aitherapy -&nbsp;
           <a href="https://www.aitherapy.care">AI-powered chatbot</a> that helps
           users manage anxiety and stress with guided support.
         </li>
@@ -90,11 +90,11 @@ export default function AITForAnxietyPage() {
       <p>Some of the most effective AI-driven mindfulness apps include:</p>
       <ul className="list-check">
         <li>
-          Aitherapy -{' '}
+          Aitherapy -&nbsp;
           <a href="https://www.aitherapy.care">
             AI-guided relaxation techniques
-          </a>{' '}
-          for reducing stress.
+          </a>
+          &nbsp; for reducing stress.
         </li>
         <li>Headspace - Personalized meditation programs using AI.</li>
         <li>Calm - AI-driven breathing exercises and mindfulness coaching.</li>
@@ -120,7 +120,7 @@ export default function AITForAnxietyPage() {
         <li>Improve emotional regulation through guided exercises</li>
       </ul>
       <p>
-        AI-assisted CBT platforms, such as{' '}
+        AI-assisted CBT platforms, such as&nbsp;
         <a href="https://www.aitherapy.care">Aitherapy</a>, use AI-driven
         learning techniques to provide tailored CBT exercises based on user
         interactions.
@@ -151,7 +151,7 @@ export default function AITForAnxietyPage() {
         cases.
       </p>
       <p>
-        If you're looking for an AI tool to help manage anxiety,{' '}
+        If you&apos;re looking for an AI tool to help manage anxiety,&nbsp;
         <a href="https://www.aitherapy.care">Aitherapy</a> offers instant access
         to AI-driven support.
       </p>
@@ -233,7 +233,7 @@ export default function AITForAnxietyPage() {
         tool rather than a full replacement for professional treatment.
       </p>
       <p>
-        Ready to explore AI therapy? Try{' '}
+        Ready to explore AI therapy? Try&nbsp;
         <a href="https://www.aitherapy.care">Aitherapy</a> today.
       </p>
       <div className="mt-12 flex w-full flex-col items-center justify-center text-center text-base">

@@ -122,10 +122,10 @@ const FAQ = () => {
             There are several reasons why AI therapy might be a good choice:
             <ul className="list-disc [&>li]:my-2 [&>li]:ml-8">
               <li>
-                <b>Same Experience as Traditional Therapy for Most Cases:</b>{' '}
-                For many mental health issues, AI therapy can offer the same
-                benefits as traditional therapy, providing tools, strategies,
-                and emotional support in a personalized way.
+                <b>Same Experience as Traditional Therapy for Most Cases:</b>
+                &nbsp; For many mental health issues, AI therapy can offer the
+                same benefits as traditional therapy, providing tools,
+                strategies, and emotional support in a personalized way.
               </li>
               <li>
                 <b>Available 24/7:</b> You can access AI therapy at any time,

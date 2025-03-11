@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import Image from 'next/image';
 
 export const metadata: Metadata = {
   title: 'About Aitherapy | AI Therapy Chatbot for Mental Health Support',
@@ -14,7 +15,7 @@ export default function AboutAITPage() {
         At Aitherapy, we believe that mental health support should be
         accessible, affordable, and always available. Powered by AI therapy, our
         chatbot provides instant emotional support, making it easier for people
-        to manage their mental well-being without barriers. Whether you're
+        to manage their mental well-being without barriers. Whether you&apos;re
         seeking guidance from an AI therapist or simply need someone to talk to,
         Aitherapy is here to help—anytime, anywhere.
       </p>
@@ -65,12 +66,12 @@ export default function AboutAITPage() {
       <h3>Trusted by Users Worldwide</h3>
       <p>
         Aitherapy has helped thousands of users across the globe. But don’t just
-        take our word for it—check out our{' '}
+        take our word for it—check out our&nbsp;
         <a href="https://www.trustpilot.com/review/aitherapy.care">
           Trustpilot reviews
-        </a>{' '}
-        and hear real stories of people who have improved their mental health
-        with the help of our AI therapy chatbot.
+        </a>
+        &nbsp; and hear real stories of people who have improved their mental
+        health with the help of our AI therapy chatbot.
       </p>
 
       <h2>Recognized & Vetted by Trusted Platforms</h2>
@@ -84,7 +85,7 @@ export default function AboutAITPage() {
           target="_blank"
           className="h-full w-full"
         >
-          <img
+          <Image
             src="https://api.producthunt.com/widgets/embed-image/v1/follow.svg?product_id=858498&theme=light"
             alt="Aitherapy - AI&#0045;Powered&#0032;Therapy&#0032;Chatbot | Product Hunt"
             className="h-full w-full"
@@ -94,7 +95,7 @@ export default function AboutAITPage() {
           href="https://aitools.inc/tools/aitherapy?toolVerificationChallenge=5febe42e-05f7-4c78-b7a5-6e02af3f1f0d&utm_source=embed-badge-aitherapy&utm_medium=embed&utm_campaign=embed-badge-featured"
           target="_blank"
         >
-          <img
+          <Image
             src="https://aitools.inc/tools/aitherapy/embeds/v1/featured-badge.svg?theme=light"
             alt="Aitherapy | AI Tools"
             className="h-full w-full"
@@ -104,7 +105,7 @@ export default function AboutAITPage() {
           href="https://scoutforge.net/reviews/aitherapy/"
           title="Trusted and reviewed by Scout Forge"
         >
-          <img
+          <Image
             src="https://scoutforge.net/wp-content/themes/wp-theme/assets/img/badges/badge-light.webp"
             alt="Trusted and Reviewed by Scout Forge"
             className="h-full w-full"

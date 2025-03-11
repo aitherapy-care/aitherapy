@@ -41,8 +41,8 @@ export default function AITExplainedPage() {
       </p>
       <h3>Affordable and Accessible</h3>
       <p>
-        Many AI therapy tools, like{' '}
-        <a href="https://www.aitherapy.care">Aitherapy</a>, offer{' '}
+        Many AI therapy tools, like&nbsp;
+        <a href="https://www.aitherapy.care">Aitherapy</a>, offer&nbsp;
         <strong>free or low-cost</strong> mental health support, making therapy
         accessible to more people.
       </p>
@@ -54,13 +54,13 @@ export default function AITExplainedPage() {
       </p>
       <h3>Evidence-Based Techniques</h3>
       <p>
-        AI therapy integrates{' '}
+        AI therapy integrates&nbsp;
         <strong>CBT, mindfulness, and guided relaxation techniques</strong> to
         help users manage anxiety and stress effectively.
       </p>
       <h3>Personalized Support</h3>
       <p>
-        AI tools learn from user interactions to provide{' '}
+        AI tools learn from user interactions to provide&nbsp;
         <strong>tailored mental health strategies</strong>, improving over time
         based on past conversations.
       </p>
@@ -72,7 +72,7 @@ export default function AITExplainedPage() {
       </p>
       <p>
         For <strong>self-help and mild mental health support</strong>, AI
-        therapy is a great option. However, those facing{' '}
+        therapy is a great option. However, those facing&nbsp;
         <strong>severe mental health issues</strong> should seek professional
         therapy.
       </p>
@@ -111,11 +111,11 @@ export default function AITExplainedPage() {
       </ul>
       <p>
         AI therapy is a great <strong>first step</strong> toward improving
-        mental well-being but is{' '}
+        mental well-being but is&nbsp;
         <strong>
           not a substitute for professional mental health treatment
-        </strong>{' '}
-        in severe cases.
+        </strong>
+        &nbsp; in severe cases.
       </p>
       <h2>The Role of AI Chatbots in Therapy</h2>
       <p>AI-powered chatbots serve as virtual mental health assistants by:</p>
@@ -133,7 +133,8 @@ export default function AITExplainedPage() {
         </li>
       </ul>
       <p>
-        While AI chatbots can <strong>enhance mental wellness</strong>, they{' '}
+        While AI chatbots can <strong>enhance mental wellness</strong>,
+        they&nbsp;
         <strong>do not replace human therapists</strong>, especially for complex
         mental health conditions.
       </p>
@@ -173,16 +174,16 @@ export default function AITExplainedPage() {
         </li>
       </ul>
       <p>
-        Although AI therapy is{' '}
+        Although AI therapy is&nbsp;
         <strong>
           becoming more advanced, human therapists will remain essential
-        </strong>{' '}
-        for deep emotional healing.
+        </strong>
+        &nbsp; for deep emotional healing.
       </p>
       <h2>Final Thoughts</h2>
       <p>
-        AI therapy is changing the way people access{' '}
-        <strong>mental health support</strong>, making it more{' '}
+        AI therapy is changing the way people access&nbsp;
+        <strong>mental health support</strong>, making it more&nbsp;
         <strong>affordable, accessible, and private</strong>. While it&apos;s a
         great tool for <strong>self-help and emotional well-being</strong>,
         it&apos;s important to seek
@@ -190,7 +191,7 @@ export default function AITExplainedPage() {
         concerns.
       </p>
       <p>
-        Ready to experience AI therapy? Try{' '}
+        Ready to experience AI therapy? Try&nbsp;
         <a href="https://www.aitherapy.care">Aitherapy</a> today.
       </p>
       <div className="mt-12 flex w-full flex-col items-center justify-center text-center text-base">

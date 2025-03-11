@@ -43,7 +43,7 @@ export default function Signup({
       </div>
       <SignupForm center={!!setLoginMode} />
       <span className="self-center text-lg leading-[88px]">
-        Already have an account?{' '}
+        Already have an account?&nbsp;
         {setLoginMode ? (
           <button
             className="btn btn-link px-0 py-0 text-lg font-normal text-primary no-underline hover:underline"

@@ -48,7 +48,7 @@ export default function Login({ searchParams, setSignupMode }: LoginProps) {
       </div>
       <LoginForm center={!!setSignupMode} />
       <span className="self-center text-lg leading-[88px]">
-        Don&apos;t have an account?{' '}
+        Don&apos;t have an account?&nbsp;
         {setSignupMode ? (
           <button
             className="btn btn-link px-0 py-0 text-lg font-normal text-primary no-underline hover:underline"

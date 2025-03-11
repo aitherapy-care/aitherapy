@@ -23,8 +23,8 @@ const Footer = () => {
             </h2>
           </div>
           <Link
-            href="/online-therapy"
-            aria-label="Online Therapy"
+            href="/ai-therapy-blog"
+            aria-label="Aitherapy Blog"
             className="my-auto text-center text-xs text-white no-underline transition-all sm:text-sm md:text-base md:leading-6 lg:hover:underline"
           >
             Read Our Blog
@@ -75,8 +75,7 @@ const Footer = () => {
             Copyright © {new Date().getFullYear()} aitherapy.
           </span>
           <span className="self-start text-xs text-white sm:text-sm md:text-base md:leading-6">
-            {' '}
-            All rights reserved.
+            &nbsp; All rights reserved.
           </span>
         </span>
         <div className="flex items-center justify-center gap-2">

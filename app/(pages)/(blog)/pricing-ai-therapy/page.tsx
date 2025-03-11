@@ -13,9 +13,9 @@ export default function PricingAITPage() {
       <h1 className="text-center">Affordable AI-Powered Therapy</h1>
       <h2>Find the Right Aitherapy Plan for You</h2>
       Experience AI-powered therapy with Aitherapy’s flexible pricing plans.
-      Whether you're exploring AI therapy for the first time or need unlimited
-      support, we have a plan that fits your needs. Get started today with
-      our Freemium plan or upgrade to Premium for unlimited messaging.
+      Whether you&apos;re exploring AI therapy for the first time or need
+      unlimited support, we have a plan that fits your needs. Get started today
+      with our Freemium plan or upgrade to Premium for unlimited messaging.
       <h3>Freemium Plan - Try AI Therapy for Free</h3>
       <ul className="list-disc">
         <li>20 free messages per day</li>

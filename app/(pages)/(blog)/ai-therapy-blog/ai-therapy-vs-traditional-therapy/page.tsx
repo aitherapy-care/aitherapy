@@ -68,7 +68,7 @@ export default function AITVSTraditionalPage() {
           times for appointments.
         </li>
         <li>
-          Affordable and Free Options - Many AI-based therapy tools, like{' '}
+          Affordable and Free Options - Many AI-based therapy tools, like&nbsp;
           <a href="https://www.aitherapy.care">Aitherapy</a>, provide free or
           low-cost support, making mental health care more accessible.
         </li>
@@ -158,7 +158,7 @@ export default function AITVSTraditionalPage() {
       </ul>
       <p>
         AI and traditional therapy can also complement each other. Some people
-        use AI therapy for daily mental wellness support, such as with{' '}
+        use AI therapy for daily mental wellness support, such as with&nbsp;
         <a href="https://www.aitherapy.care">Aitherapy</a>, while attending
         human therapy sessions for in-depth guidance.
       </p>
@@ -171,7 +171,7 @@ export default function AITVSTraditionalPage() {
         <li>You prefer privacy and anonymity.</li>
         <li>
           You are looking for self-help techniques for stress, anxiety, or mood
-          tracking.{' '}
+          tracking.&nbsp;
         </li>
       </ul>
       <h3>When to Choose a Human Therapist:</h3>
@@ -184,7 +184,7 @@ export default function AITVSTraditionalPage() {
         <li>You need diagnosis, medication, or crisis intervention.</li>
       </ul>
       <p>
-        If you’re unsure, you can try AI therapy as a starting point with{' '}
+        If you’re unsure, you can try AI therapy as a starting point with&nbsp;
         <a href="https://www.aitherapy.care">Aitherapy</a> and transition to
         traditional therapy if needed.
       </p>
@@ -197,7 +197,7 @@ export default function AITVSTraditionalPage() {
         <li>Providing reminders for healthy habits</li>
       </ul>
       <p>
-        AI-powered tools, like{' '}
+        AI-powered tools, like&nbsp;
         <a href="https://www.aitherapy.care">Aitherapy</a>, use machine learning
         to refine recommendations, making mental health guidance more relevant
         to individual needs.
@@ -259,7 +259,7 @@ export default function AITVSTraditionalPage() {
         when needed.
       </p>
       <p>
-        If you’re looking to explore AI therapy, try{' '}
+        If you’re looking to explore AI therapy, try&nbsp;
         <a href="https://www.aitherapy.care">Aitherapy</a> — an AI-driven mental
         wellness tool designed to provide support anytime, anywhere.
       </p>

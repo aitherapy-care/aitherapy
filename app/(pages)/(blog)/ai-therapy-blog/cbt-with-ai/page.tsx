@@ -18,17 +18,17 @@ export default function CBTWithAITPage() {
       </div>
       <p>
         Cognitive Behavioral Therapy (CBT) is one of the most effective
-        treatments for{' '}
+        treatments for&nbsp;
         <strong>anxiety, depression, and stress management</strong>. With the
         rise of <strong>AI-powered therapy</strong>, CBT is being enhanced
-        through{' '}
+        through&nbsp;
         <strong>
           AI-driven mental health tools, chatbots, and digital therapy programs
         </strong>
         .
       </p>
       <p>
-        AI-enhanced CBT provides{' '}
+        AI-enhanced CBT provides&nbsp;
         <strong>
           personalized, accessible, and evidence-based mental health support
         </strong>
@@ -39,9 +39,9 @@ export default function CBTWithAITPage() {
       <hr />
       <h2>What is Cognitive Behavioral Therapy (CBT)?</h2>
       <p>
-        CBT is a{' '}
+        CBT is a&nbsp;
         <strong>structured and evidence-based psychotherapy method</strong> that
-        helps individuals{' '}
+        helps individuals&nbsp;
         <strong>identify and change negative thought patterns</strong>. It is
         commonly used for treating:
       </p>
@@ -63,14 +63,15 @@ export default function CBTWithAITPage() {
         </li>
       </ul>
       <p>
-        CBT focuses on{' '}
+        CBT focuses on&nbsp;
         <strong>
           breaking negative cycles of thoughts, emotions, and behaviors
-        </strong>{' '}
-        by helping individuals develop healthier ways to cope with challenges.
+        </strong>
+        &nbsp; by helping individuals develop healthier ways to cope with
+        challenges.
       </p>
       <p>
-        With AI advancements,{' '}
+        With AI advancements,&nbsp;
         <strong>
           CBT techniques are now being integrated into digital platforms
         </strong>
@@ -85,7 +86,7 @@ export default function CBTWithAITPage() {
       <h2>How AI is Revolutionizing CBT for Anxiety, Depression & Stress</h2>
       <p>
         AI is <strong>enhancing traditional CBT techniques</strong> by using
-        machine learning and natural language processing (NLP) to{' '}
+        machine learning and natural language processing (NLP) to&nbsp;
         <strong>
           understand user emotions, analyze thought patterns, and provide
           tailored CBT exercises
@@ -113,19 +114,22 @@ export default function CBTWithAITPage() {
         </li>
       </ul>
       <p>
-        AI-driven CBT tools can{' '}
-        <strong>guide users through structured CBT sessions</strong>, offering{' '}
+        AI-driven CBT tools can&nbsp;
+        <strong>guide users through structured CBT sessions</strong>,
+        offering&nbsp;
         <strong>step-by-step support</strong> for anxiety and stress management.
       </p>
       <p>
-        For example, <a href="https://www.aitherapy.care">Aitherapy</a> offers{' '}
-        <strong>AI-powered CBT strategies</strong>, allowing users to practice{' '}
+        For example, <a href="https://www.aitherapy.care">Aitherapy</a>{' '}
+        offers&nbsp;
+        <strong>AI-powered CBT strategies</strong>, allowing users to
+        practice&nbsp;
         <strong>thought reframing and coping techniques</strong> anytime.
       </p>
       <hr />
       <h2>Top AI-Based CBT Therapy Apps & Tools</h2>
       <p>
-        Several AI-powered mental health apps are integrating{' '}
+        Several AI-powered mental health apps are integrating&nbsp;
         <strong>CBT techniques</strong> to help users manage their emotions.
         Here are some of the most effective AI-enhanced CBT tools:
       </p>
@@ -147,22 +151,22 @@ export default function CBTWithAITPage() {
         </li>
       </ul>
       <p>
-        These tools allow individuals to{' '}
+        These tools allow individuals to&nbsp;
         <strong>
           engage in CBT techniques without the need for in-person therapy
         </strong>
-        , making mental health care{' '}
+        , making mental health care&nbsp;
         <strong>more convenient and affordable</strong>.
       </p>
       <hr />
       <h2>The Science Behind AI & Cognitive Behavioral Therapy</h2>
       <p>
-        AI-powered CBT is built on{' '}
+        AI-powered CBT is built on&nbsp;
         <strong>scientifically validated therapy techniques</strong>, but how
         effective is it compared to traditional therapy?
       </p>
       <p>
-        Studies have shown that{' '}
+        Studies have shown that&nbsp;
         <strong>
           AI-assisted CBT can be effective for mild to moderate mental health
           concerns
@@ -177,30 +181,31 @@ export default function CBTWithAITPage() {
           Supporting individuals with <strong>mild depression</strong>
         </li>
         <li>
-          Providing{' '}
+          Providing&nbsp;
           <strong>
             mental health education and self-guided coping strategies
           </strong>
         </li>
       </ul>
       <p>
-        However, AI-driven therapy{' '}
+        However, AI-driven therapy&nbsp;
         <strong>is not a replacement for professional therapists</strong>,
-        especially for individuals dealing with{' '}
+        especially for individuals dealing with&nbsp;
         <strong>severe mental health conditions or trauma</strong>.
       </p>
       <p>
-        AI-powered CBT tools, such as{' '}
-        <a href="https://www.aitherapy.care">Aitherapy</a>, are best used as{' '}
-        <strong>a supplement to traditional therapy</strong> or as a{' '}
+        AI-powered CBT tools, such as&nbsp;
+        <a href="https://www.aitherapy.care">Aitherapy</a>, are best used
+        as&nbsp;
+        <strong>a supplement to traditional therapy</strong> or as a&nbsp;
         <strong>self-help option for daily emotional well-being</strong>.
       </p>
       <hr />
       <h2>How AI Therapy Personalizes CBT for Better Results</h2>
       <p>
-        One of the most significant advantages of AI in CBT is{' '}
+        One of the most significant advantages of AI in CBT is&nbsp;
         <strong>personalization</strong>. AI therapy can adapt to a user’s
-        emotional state,{' '}
+        emotional state,&nbsp;
         <strong>
           offering dynamic responses and tailored therapy exercises
         </strong>
@@ -209,8 +214,8 @@ export default function CBTWithAITPage() {
       <h3>How AI Therapy Customizes CBT:</h3>
       <ul className="list-check">
         <li>
-          Uses <strong>machine learning to analyze user conversations</strong>{' '}
-          and detect emotional patterns
+          Uses <strong>machine learning to analyze user conversations</strong>
+          &nbsp; and detect emotional patterns
         </li>
         <li>
           Offers <strong>personalized CBT exercises</strong> based on individual
@@ -222,16 +227,16 @@ export default function CBTWithAITPage() {
         </li>
       </ul>
       <p>
-        This level of customization makes{' '}
+        This level of customization makes&nbsp;
         <strong>
           AI-powered CBT a flexible and accessible mental health resource
-        </strong>{' '}
-        for many individuals.
+        </strong>
+        &nbsp; for many individuals.
       </p>
       <hr />
       <h2>Does AI-Based CBT Work? Research & Clinical Findings</h2>
       <p>
-        Scientific studies on AI-enhanced CBT indicate{' '}
+        Scientific studies on AI-enhanced CBT indicate&nbsp;
         <strong>positive outcomes</strong> for individuals managing anxiety and
         mild depression.
       </p>
@@ -251,8 +256,8 @@ export default function CBTWithAITPage() {
         </li>
       </ul>
       <p>
-        However, researchers emphasize that{' '}
-        <strong>AI therapy should be used as a complementary tool</strong>{' '}
+        However, researchers emphasize that&nbsp;
+        <strong>AI therapy should be used as a complementary tool</strong>&nbsp;
         rather than a substitute for human-led therapy sessions.
       </p>
       <hr />
@@ -273,18 +278,18 @@ export default function CBTWithAITPage() {
       </ul>
       <p>
         Both traditional and AI-enhanced CBT have their place in mental health
-        care.{' '}
+        care.&nbsp;
         <strong>
           For serious mental health concerns, professional human guidance is
           essential
         </strong>
-        , while{' '}
+        , while&nbsp;
         <strong>AI therapy can serve as a valuable daily support system</strong>
         .
       </p>
       <p>
-        If you’re looking for an AI-assisted CBT platform,{' '}
-        <a href="https://www.aitherapy.care">Aitherapy</a> offers{' '}
+        If you’re looking for an AI-assisted CBT platform,&nbsp;
+        <a href="https://www.aitherapy.care">Aitherapy</a> offers&nbsp;
         <strong>structured CBT therapy sessions</strong> powered by AI.
       </p>
       <hr />
@@ -308,12 +313,12 @@ export default function CBTWithAITPage() {
         </li>
       </ul>
       <p>
-        As technology advances,{' '}
+        As technology advances,&nbsp;
         <strong>
           AI therapy will become even more effective at delivering personalized
           CBT interventions
         </strong>
-        . However,{' '}
+        . However,&nbsp;
         <strong>
           human therapists will always remain essential for deeper psychological
           care
@@ -324,25 +329,27 @@ export default function CBTWithAITPage() {
       <h2>Final Thoughts</h2>
       <p>
         AI therapy is <strong>enhancing traditional CBT techniques</strong>,
-        making mental health support{' '}
-        <strong>more accessible, affordable, and personalized</strong>. While{' '}
+        making mental health support&nbsp;
+        <strong>more accessible, affordable, and personalized</strong>.
+        While&nbsp;
         <strong>
           AI-powered CBT tools are highly effective for managing stress,
           anxiety, and mild depression
         </strong>
-        , they should be{' '}
+        , they should be&nbsp;
         <strong>
           used alongside human therapy for more complex mental health concerns
         </strong>
         .
       </p>
       <p>
-        If you’re looking for <strong>AI-assisted CBT therapy</strong>,{' '}
-        <a href="https://www.aitherapy.care">Aitherapy</a> offers structured{' '}
+        If you’re looking for <strong>AI-assisted CBT therapy</strong>,&nbsp;
+        <a href="https://www.aitherapy.care">Aitherapy</a> offers
+        structured&nbsp;
         <strong>
           CBT exercises, emotional support, and self-help strategies
-        </strong>{' '}
-        to help you manage anxiety and improve well-being.
+        </strong>
+        &nbsp; to help you manage anxiety and improve well-being.
       </p>
       <div className="mt-12 flex w-full flex-col items-center justify-center text-center text-base">
         <span className="font-semibold">Ali Yilmaz</span>
