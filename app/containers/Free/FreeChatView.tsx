@@ -39,10 +39,6 @@ export default function FreeChatView({ isDisabled }: FreeChatViewProps) {
       default:
         break;
     }
-
-    if (messageAreaRef.current) {
-      messageAreaRef.current.scrollTo(0, messageAreaRef.current.scrollHeight);
-    }
   };
 
   const { input, messages, handleInputChange, handleSubmit, setInput } =
@@ -63,10 +59,6 @@ export default function FreeChatView({ isDisabled }: FreeChatViewProps) {
     if (inputRef.current) {
       inputRef.current.style.height = '64px';
     }
-
-    if (messageAreaRef.current) {
-      messageAreaRef.current.scrollTo(0, messageAreaRef.current.scrollHeight);
-    }
   };
 
   const filteredMessages = messages.filter(
@@ -80,6 +72,12 @@ export default function FreeChatView({ isDisabled }: FreeChatViewProps) {
     messagesToMap.map(({ content, id, role }) => (
       <ChatMessage content={content} role={role} key={id} />
     ));
+
+  useEffect(() => {
+    if (!messages.length || !messageAreaRef.current) return;
+
+    messageAreaRef.current.scrollTo(0, messageAreaRef.current.scrollHeight);
+  }, [messages]);
 
   useEffect(() => {
     handleSubmit({ preventDefault() {} }, { allowEmptySubmit: true });

@@ -74,12 +74,6 @@ export default function ChatView({
     }
   };
 
-  useEffect(() => {
-    if (messageAreaRef.current) {
-      messageAreaRef.current.scrollTo(0, messageAreaRef.current.scrollHeight);
-    }
-  }, [messageAreaRef.current?.scrollHeight]);
-
   const { input, messages, handleInputChange, handleSubmit, setInput } =
     useChat({
       api: '/api/chat',
@@ -102,10 +96,6 @@ export default function ChatView({
     if (inputRef.current) {
       inputRef.current.style.height = '64px';
     }
-
-    if (messageAreaRef.current) {
-      messageAreaRef.current.scrollTo(0, messageAreaRef.current.scrollHeight);
-    }
   };
 
   const filteredMessages = messages.filter(
@@ -123,6 +113,12 @@ export default function ChatView({
   const clearMessages = () => {
     clearPlaygroundMessages();
   };
+
+  useEffect(() => {
+    if (!messages.length || !messageAreaRef.current) return;
+
+    messageAreaRef.current.scrollTo(0, messageAreaRef.current.scrollHeight);
+  }, [messages]);
 
   useEffect(() => {
     if (userPlaygroundMessages.length || aitPlaygroundMessages.length) {
