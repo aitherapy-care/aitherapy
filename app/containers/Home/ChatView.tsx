@@ -72,11 +72,13 @@ export default function ChatView({
       receiveAitMessage();
       updateUserStats();
     }
+  };
 
+  useEffect(() => {
     if (messageAreaRef.current) {
       messageAreaRef.current.scrollTo(0, messageAreaRef.current.scrollHeight);
     }
-  };
+  }, [messageAreaRef.current?.scrollHeight]);
 
   const { input, messages, handleInputChange, handleSubmit, setInput } =
     useChat({
