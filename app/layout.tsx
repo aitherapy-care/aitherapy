@@ -26,6 +26,17 @@ const siteUrl =
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: 'Free AI Therapist | AI Therapy',
+  formatDetection: {
+    email: true,
+    telephone: false,
+    url: true,
+    address: false,
+    date: false,
+  },
+  appleWebApp: {
+    capable: true,
+    title: "Aitherapy"
+  },
   description:
     'Experience AI Therapy with a Free AI Therapist. No insurance needed, no waiting, immediate mental health support for free.',
   openGraph: {

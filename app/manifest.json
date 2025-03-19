@@ -26,5 +26,6 @@
   ],
   "theme_color": "#3664FD",
   "background_color": "#ffffff",
-  "display": "standalone"
+  "display": "standalone",
+  "categories": ["health", "lifestyle", "productivity"]
 }
