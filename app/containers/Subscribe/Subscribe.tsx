@@ -55,7 +55,7 @@ const Subscribe = ({
 
   return (
     <motion.div
-      className="flex relative h-svh z-20 max-h-svh min-h-svh w-screen flex-col items-center justify-start gap-4 overflow-y-hidden bg-white py-8 sm:justify-center sm:py-12 lg:gap-12"
+      className="flex relative h-full z-20 max-h-full min-h-svh w-screen flex-col items-center justify-start gap-4 overflow-y-hidden bg-white py-8 sm:justify-center sm:py-12 lg:gap-12"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 1, delay: 0 }}
