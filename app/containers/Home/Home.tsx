@@ -98,7 +98,7 @@ const Home = ({
             setShowSubscribe={setShowSubscribe}
           />
         ) : null}
-        {showSubscribe ? (
+        {(showSubscribe && !subscriptionRequired ) ? (
           <Subscribe
             userEmail={user.email as string}
             usedAllFreeMessagesBefore={false}
