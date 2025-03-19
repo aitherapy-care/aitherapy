@@ -13,7 +13,7 @@ const WelcomeAnimation = ({
   removeBackground = false,
 }: WelcomeAnimationProps) => (
   <motion.div
-    className={`fixed left-0 top-0 bottom-0 right-0 ${removeBackground ? 'z-50' : '-z-50'} flex h-svh min-h-full w-svw flex-col items-center justify-center bg-white`}
+    className={`fixed left-0 top-0 bottom-0 right-0 ${removeBackground ? 'z-50' : '-z-50'} flex h-svh min-h-full max-h-svh overflow-hidden w-svw flex-col items-center justify-center bg-white`}
     animate={
       removeBackground && { opacity: 0, transitionEnd: { display: 'none' } }
     }
