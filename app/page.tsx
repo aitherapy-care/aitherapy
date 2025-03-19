@@ -63,15 +63,6 @@ export default async function Root() {
     .then(res => res.json())
     .catch(console.log)) as UserStats;
 
-  if (
-    !customClaims?.isSubscriber &&
-    stats?.lastDayMessages >= MAX_ALLOWED_FREE_MESSAGE_COUNT
-  ) {
-    return (
-      <Subscribe userEmail={user.email as string} usedAllFreeMessagesBefore />
-    );
-  }
-
   const userNameInFirestore = (await getUserDBFieldFromAdmin(
     user.uid,
     'name',

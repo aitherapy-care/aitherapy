@@ -46,6 +46,7 @@ const Home = ({
 
   const [showSubscribe, setShowSubscribe] = useState(false);
   const [showSpinner, setShowSpinner] = useState(checkoutSuccess === 'true');
+  const [subscriptionRequired, setSubscriptionRequired] = useState(false);
 
   const checkUserSubscribed = useCallback(() => {
     getUserDocumentByUserId(user.uid).then(doc => {
@@ -63,6 +64,12 @@ const Home = ({
   }, [user.uid]);
 
   useEffect(() => {
+    if (!showSubscribe) return;
+
+    subscribeShown.current = true;
+  }, [showSubscribe]);
+
+  useEffect(() => {
     setTodaysMessages(todaysMessages);
   }, [setTodaysMessages, todaysMessages]);
 
@@ -72,41 +79,33 @@ const Home = ({
     }
   }, [checkUserSubscribed, checkoutSuccess]);
 
-  const subscriptionRequired =
-    todaysMessagesInStore >= MAX_ALLOWED_FREE_MESSAGE_COUNT &&
-    !isUserSubscriber;
+  useEffect(() => {
+    if (todaysMessagesInStore < MAX_ALLOWED_FREE_MESSAGE_COUNT || isUserSubscriber) return;
 
-  if (subscriptionRequired) {
-    return (
-      <Subscribe
-        userEmail={user.email as string}
-        usedAllFreeMessagesBefore={false}
-      />
-    );
-  }
+    setSubscriptionRequired(true);
+    setShowSubscribe(true);
 
-  if (showSubscribe) {
-    subscribeShown.current = true;
-    return (
-      <Subscribe
-        userEmail={user.email as string}
-        usedAllFreeMessagesBefore={false}
-        isUserInitiated
-        setShowSubscribe={setShowSubscribe}
-      />
-    );
-  }
+  }, [isUserSubscriber, todaysMessagesInStore]);
 
   return (
     <>
       <main className="flex h-[100svh] w-screen flex-col items-center justify-between overflow-hidden bg-light-base bg-chat-bg bg-cover bg-top bg-no-repeat px-2 sm:px-6 md:bg-center">
         {showSpinner && <Loading />}
-        {subscriptionRequired && (
+        {(subscriptionRequired && showSubscribe) ? (
+          <Subscribe
+            userEmail={user.email as string}
+            usedAllFreeMessagesBefore
+            setShowSubscribe={setShowSubscribe}
+          />
+        ) : null}
+        {showSubscribe ? (
           <Subscribe
             userEmail={user.email as string}
             usedAllFreeMessagesBefore={false}
+            isUserInitiated
+            setShowSubscribe={setShowSubscribe}
           />
-        )}
+        ) : null}
         <HomeHeader
           user={user}
           isSubscriber={isUserSubscriber}
@@ -119,6 +118,7 @@ const Home = ({
           userName={recordedUserName || (user.displayName as string)}
           userHistory={userHistory}
           authCookie={authCookie}
+          subscriptionRequired={subscriptionRequired}
         />
       </main>
     </>

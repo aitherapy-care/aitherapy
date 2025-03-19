@@ -17,6 +17,7 @@ type ChatViewProps = {
   userName: string;
   userHistory: string | null;
   authCookie: string;
+  subscriptionRequired: boolean;
 };
 
 export default function ChatView({
@@ -24,6 +25,7 @@ export default function ChatView({
   userName,
   userHistory,
   authCookie,
+  subscriptionRequired,
 }: ChatViewProps) {
   const {
     userPlaygroundMessages,
@@ -74,21 +76,30 @@ export default function ChatView({
     }
   };
 
-  const { input, messages, handleInputChange, handleSubmit, setInput } =
-    useChat({
-      api: '/api/chat',
-      body: {
-        userName,
-        userHistory,
-      },
-      onFinish,
-      initialMessages: getInitialMessages(
-        userPlaygroundMessages,
-        aitPlaygroundMessages,
-      ),
-    });
+  const {
+    input,
+    messages,
+    handleInputChange,
+    handleSubmit,
+    setInput,
+    setMessages,
+    stop,
+  } = useChat({
+    api: '/api/chat',
+    body: {
+      userName,
+      userHistory,
+    },
+    onFinish,
+    initialMessages: getInitialMessages(
+      userPlaygroundMessages,
+      aitPlaygroundMessages,
+    ),
+  });
 
   const handleMessageSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    if (subscriptionRequired) return;
+
     handleSubmit(event);
     handleSetNewHistory(createMessage({ content: input, role: 'user' }));
     setInput('');
@@ -121,6 +132,16 @@ export default function ChatView({
   }, [messages]);
 
   useEffect(() => {
+    if (!subscriptionRequired) return;
+
+    stop();
+
+    if (messages.length === 1) {
+      setMessages([]);
+    }
+  }, [messages, setMessages, stop, subscriptionRequired]);
+
+  useEffect(() => {
     if (userPlaygroundMessages.length || aitPlaygroundMessages.length) {
       messageAreaRef.current?.scrollTo(0, messageAreaRef.current.scrollHeight);
       handleSetHistoryFromPlayground(
@@ -131,7 +152,7 @@ export default function ChatView({
     }
 
     const lastMessageRole = messages.at(-1)?.role;
-    if (lastMessageRole !== 'assistant')
+    if (lastMessageRole !== 'assistant' && !subscriptionRequired)
       handleSubmit({ preventDefault() {} }, { allowEmptySubmit: true });
 
     if (inputRef.current) {
@@ -160,6 +181,7 @@ export default function ChatView({
           onChange={handleInputChange}
           onSubmit={handleMessageSubmit}
           ref={inputRef}
+          isDisabled={subscriptionRequired}
         />
       </section>
     </>

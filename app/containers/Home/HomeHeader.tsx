@@ -1,6 +1,6 @@
 'use client';
 
-import { Dispatch, SetStateAction } from 'react';
+import { Dispatch, SetStateAction, useRef } from 'react';
 
 import Image from 'next/image';
 import Link from 'next/link';
@@ -31,12 +31,24 @@ export default function HomeHeader({
 
   const userName = recordedUserName || user.displayName;
 
+  const labelRef = useRef<HTMLLabelElement>(null);
+
   const router = useRouter();
 
   const stripeCustomerPortalRoute = '/api/stripe/manage-subscription';
+
+  const closeDrawer = () => {
+    if (!labelRef.current) return;
+
+    const controlEl = labelRef.current.control as HTMLInputElement;
+
+    controlEl.checked = !controlEl.checked;
+  };
+
   const handleManageSubscriptionClick = async () => {
     if (!isSubscriber) {
       setShowSubscribe(true);
+      closeDrawer();
       return;
     }
 
@@ -103,6 +115,7 @@ export default function HomeHeader({
                     htmlFor="user-menu"
                     aria-label="close menu"
                     className="drawer-overlay p-0 pt-2"
+                    ref={labelRef}
                   >
                     <FontAwesomeIcon
                       className="swap-on text-2xl text-primary hover:cursor-pointer sm:text-3xl"

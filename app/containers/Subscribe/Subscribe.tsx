@@ -55,7 +55,7 @@ const Subscribe = ({
 
   return (
     <motion.div
-      className="flex h-svh max-h-svh min-h-svh w-screen flex-col items-center justify-start gap-1 overflow-y-hidden bg-white py-8 sm:justify-center sm:py-12 lg:gap-12"
+      className="flex relative h-svh z-20 max-h-svh min-h-svh w-screen flex-col items-center justify-start gap-4 overflow-y-hidden bg-white py-8 sm:justify-center sm:py-12 lg:gap-12"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 1, delay: 0 }}
@@ -72,7 +72,7 @@ const Subscribe = ({
         src={welcomeBg}
         fill
         alt="subscribe background image"
-        className="h-full min-h-full w-screen object-cover object-center opacity-80"
+        className="-z-10 h-full min-h-full w-screen object-cover object-center opacity-80"
       />
       <Header usedAllFreeMessagesBefore={usedAllFreeMessagesBefore} />
       <article className="flex flex-col items-center">
@@ -93,7 +93,7 @@ const Subscribe = ({
           {subheader}
         </motion.span>
       </article>
-      <article className="z-50 mt-1 flex w-full max-w-[440px] flex-col items-center justify-center gap-8 px-12 py-4 sm:mt-4 sm:max-w-screen-3xl sm:flex-row sm:gap-12 sm:px-24 lg:w-full lg:max-w-screen-lg lg:items-center lg:px-2">
+      <article className="mt-1 flex w-full max-w-[440px] flex-col items-center justify-center gap-8 px-12 py-4 sm:mt-4 sm:max-w-screen-3xl sm:flex-row sm:gap-12 sm:px-24 lg:w-full lg:max-w-screen-lg lg:items-center lg:px-2">
         <motion.form
           className="flex w-full flex-col rounded-3xl border-2 border-black bg-white md:gap-4"
           action={stripeCheckoutDomain}

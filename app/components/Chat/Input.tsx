@@ -66,7 +66,7 @@ const Input = forwardRef<HTMLTextAreaElement, InputProps>(
             onChange={handleInput}
             onKeyDown={handleKeydown}
             placeholder="Message aitherapy..."
-            className="border-chat-border textarea relative h-[50px] max-h-[16vh] w-full resize-none pr-16 text-base !outline-0 focus:border-primary focus:outline-none focus:!outline-0 md:h-16 md:pr-20 md:text-base"
+            className="textarea relative h-[50px] max-h-[16vh] w-full resize-none pr-16 text-base !outline-0 focus:border-primary focus:outline-none focus:!outline-0 md:h-16 md:pr-20 md:text-base"
           ></textarea>
           <button
             className={`btn btn-circle btn-ghost btn-sm absolute bottom-4 right-2 p-1 pl-2 md:btn-md hover:bg-slate-100 md:right-6 ${isButtonDisabled ? 'btn-disabled' : ''}`}
