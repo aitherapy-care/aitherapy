@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { Dispatch, SetStateAction, useEffect, useRef } from 'react';
 
 import { createMessage, getInitialMessages } from '@utils';
 import type { Message } from 'ai';
@@ -18,6 +18,7 @@ type ChatViewProps = {
   userHistory: string | null;
   authCookie: string;
   subscriptionRequired: boolean;
+  setShowSubscribe: Dispatch<SetStateAction<boolean>>;
 };
 
 export default function ChatView({
@@ -26,6 +27,7 @@ export default function ChatView({
   userHistory,
   authCookie,
   subscriptionRequired,
+  setShowSubscribe,
 }: ChatViewProps) {
   const {
     userPlaygroundMessages,
@@ -175,14 +177,16 @@ export default function ChatView({
       >
         {mapMessagesToUI(filteredMessages)}
       </section>
-      <section className="mb-6 h-[20vh] max-h-[20vh] w-full pt-1 sm:px-16 md:px-20 lg:w-[60vw] 3xl:w-[45vw]">
-        <Input
+      <section className="mb-6 h-[20vh] flex items-center justify-center max-h-[20vh] w-full pt-1 sm:px-16 md:px-20 lg:w-[60vw] 3xl:w-[45vw]">
+        {subscriptionRequired ? (
+          <button className='btn btn-primary text-xl text-white' onClick={() => setShowSubscribe(true)}>Get Unlimited Messaging!</button>
+        ) : (<Input
           input={input}
           onChange={handleInputChange}
           onSubmit={handleMessageSubmit}
           ref={inputRef}
           isDisabled={subscriptionRequired}
-        />
+        />)}
       </section>
     </>
   );

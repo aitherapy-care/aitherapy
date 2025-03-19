@@ -119,6 +119,7 @@ const Home = ({
           userHistory={userHistory}
           authCookie={authCookie}
           subscriptionRequired={subscriptionRequired}
+          setShowSubscribe={setShowSubscribe}
         />
       </main>
     </>
