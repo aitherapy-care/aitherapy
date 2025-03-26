@@ -1,5 +1,21 @@
 import { Metadata } from 'next';
 
+import type { ArticleStructuredData } from '@ait-types/seo';
+
+const articleStructuredData: ArticleStructuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline:
+    'What is AI Therapy? Understanding AI-Powered Mental Health Solutions',
+  datePublished: '2025-01-01T08:00:00+08:00',
+  author: [
+    {
+      '@type': 'Person',
+      name: 'Ali Yilmaz',
+    },
+  ],
+};
+
 export const metadata: Metadata = {
   title: 'What is AI Therapy? Understanding AI-Powered Mental Health Solutions',
   description:
@@ -16,6 +32,12 @@ export const metadata: Metadata = {
 export default function AITExplainedPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(articleStructuredData),
+        }}
+      />
       <h1>
         What is AI Therapy? Understanding AI-Powered Mental Health Solutions
       </h1>

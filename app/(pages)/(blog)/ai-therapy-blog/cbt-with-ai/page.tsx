@@ -1,5 +1,21 @@
 import { Metadata } from 'next';
 
+import type { ArticleStructuredData } from '@ait-types/seo';
+
+const articleStructuredData: ArticleStructuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline:
+    'Cognitive Behavioral Therapy with AI: A New Era of Mental Health Support',
+  datePublished: '2025-02-01T08:00:00+08:00',
+  author: [
+    {
+      '@type': 'Person',
+      name: 'Ali Yilmaz',
+    },
+  ],
+};
+
 export const metadata: Metadata = {
   title: 'Cognitive Behavioral Therapy with AI: How AI is Enhancing CBT',
   description:
@@ -15,6 +31,12 @@ export const metadata: Metadata = {
 export default function CBTWithAITPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(articleStructuredData),
+        }}
+      />
       <h1>
         Cognitive Behavioral Therapy with AI: A New Era of Mental Health Support
       </h1>

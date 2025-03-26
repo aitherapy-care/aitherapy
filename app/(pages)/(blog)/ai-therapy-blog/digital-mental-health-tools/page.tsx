@@ -1,5 +1,20 @@
 import { Metadata } from 'next';
 
+import type { ArticleStructuredData } from '@ait-types/seo';
+
+const articleStructuredData: ArticleStructuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: 'Best AI Therapy Tools & Apps for Digital Therapy',
+  datePublished: '2024-01-24T08:00:00+08:00',
+  author: [
+    {
+      '@type': 'Person',
+      name: 'Ali Yilmaz',
+    },
+  ],
+};
+
 export const metadata: Metadata = {
   title: 'Best AI Therapy Tools & Apps for Digital Therapy',
   description:
@@ -15,6 +30,12 @@ export const metadata: Metadata = {
 export default function DigitalMentalHealthToolsPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(articleStructuredData),
+        }}
+      />
       <h1>Best AI Therapy Tools & Apps for Digital Therapy</h1>
       <div className="flex gap-4 text-[14px] font-medium">
         <span>Ali Yilmaz</span>

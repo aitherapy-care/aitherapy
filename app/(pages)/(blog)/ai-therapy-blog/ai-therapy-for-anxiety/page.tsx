@@ -1,5 +1,20 @@
 import { Metadata } from 'next';
 
+import type { ArticleStructuredData } from '@ait-types/seo';
+
+const articleStructuredData: ArticleStructuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: 'How AI Therapy Can Help with Anxiety & Stress Management',
+  datePublished: '2025-01-10T08:00:00+08:00',
+  author: [
+    {
+      '@type': 'Person',
+      name: 'Ali Yilmaz',
+    },
+  ],
+};
+
 export const metadata: Metadata = {
   title:
     'How AI Therapy Helps with Anxiety: Digital Solutions for Mental Health',
@@ -17,6 +32,12 @@ export const metadata: Metadata = {
 export default function AITForAnxietyPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(articleStructuredData),
+        }}
+      />
       <h1>How AI Therapy Can Help with Anxiety & Stress Management</h1>
       <div className="flex gap-4 text-[14px] font-medium">
         <span>Ali Yilmaz</span>

@@ -1,5 +1,20 @@
 import { Metadata } from 'next';
 
+import type { ArticleStructuredData } from '@ait-types/seo';
+
+const articleStructuredData: ArticleStructuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: 'AI Therapy vs. Traditional Therapy: Which One Works Best?',
+  datePublished: '2024-12-10T08:00:00+08:00',
+  author: [
+    {
+      '@type': 'Person',
+      name: 'Ali Yilmaz',
+    },
+  ],
+};
+
 export const metadata: Metadata = {
   title: 'AI Therapy vs. Traditional Therapy: Which One is More Effective?',
   description:
@@ -15,6 +30,12 @@ export const metadata: Metadata = {
 export default function AITVSTraditionalPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(articleStructuredData),
+        }}
+      />
       <h1>AI Therapy vs. Traditional Therapy: Which One Works Best?</h1>
       <div className="flex gap-4 text-[14px] font-medium">
         <span>Ali Yilmaz</span>
