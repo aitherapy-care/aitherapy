@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy',
+  title: 'Privacy Policy | Your Data, Your Privacy',
   description:
-    'Discover the benefits of AI Therapy with your free AI therapist. Talk with your AI therapist anytime, anywhere. Start Today for Free!',
+    'Learn how we protect your privacy and keep your AI therapy sessions secure. Read our Privacy Policy to understand our commitment to your data.',
 };
 
 export default function PrivacyPolicyLayout({

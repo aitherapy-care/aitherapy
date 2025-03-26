@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Terms and Conditions',
+  title: 'Terms & Conditions | AI Therapy Usage Guidelines',
   description:
-    'Discover the benefits of AI Therapy with your free AI therapist. Talk with your AI therapist anytime, anywhere. Start Today for Free!',
+    'Review the terms and conditions for using our AI therapy platform. Understand your rights and responsibilities before getting started.',
 };
 
 export default function TermsAndConditionsLayout({
