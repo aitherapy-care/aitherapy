@@ -6,8 +6,58 @@ import Script from 'next/script';
 
 import { config } from '@fortawesome/fontawesome-svg-core';
 
+import type { FAQStructuredData } from '@ait-types/seo';
+
 import './globals.css';
 import '@fortawesome/fontawesome-svg-core/styles.css';
+
+const faqStructuredData: FAQStructuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'What is AI Therapy?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: `AI therapy is a form of mental health support that utilizes
+            artificial intelligence to provide personalized therapy sessions. At
+            Aitherapy, our chatbot is trained to simulate conversations with a
+            licensed therapist, offering guidance, coping strategies, and
+            emotional support. It's designed to provide accessible,
+            affordable, and effective therapy without needing a human therapist
+            present for every session.`,
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'How Can AI Therapy Help Me?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: `AI therapy is here to offer a safe space where you can talk about
+            your feelings without judgement. Think AI therapy as a listening
+            ear, ready to understand and support you. While its not a
+            replacement for a human therapist, AI therapy is here to offer
+            guidance, help you understand your emotions, and suggest ways to
+            cope.`,
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Is My Data Safe with Aitherapy?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: `At Aitherapy, we prioritize your data's security. Utilizing
+            advanced encryption, adhering to strict data protection laws like
+            GDPR, and maintaining a ready incident response plan, we ensure your
+            information is handled with the utmost care. You have complete
+            control over your data on our platform, and we're committed to
+            continuously evolving our security practices to safeguard your
+            privacy. For any queries, please feel free to reach out to us.`,
+      },
+    },
+  ],
+};
 
 config.autoAddCss = false;
 
@@ -35,7 +85,7 @@ export const metadata: Metadata = {
   },
   appleWebApp: {
     capable: true,
-    title: "Aitherapy"
+    title: 'Aitherapy',
   },
   description:
     'Experience AI Therapy with a Free AI Therapist. No insurance needed, no waiting, immediate mental health support for free.',
@@ -94,6 +144,12 @@ export default function RootLayout({
         <meta
           name="description"
           content="Transform your mental health journey with AI-powered therapy for free! Access help anytime, anywhere with no long wait times or high costs. Limited time offer!"
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(faqStructuredData),
+          }}
         />
       </Head>
       <Script id="ms_clarity" nonce={nonce}>
