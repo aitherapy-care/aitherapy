@@ -7,7 +7,7 @@ import { getAuthenticatedUser } from '@lib/authUtils';
 import { dbConnect } from '@lib/mongoose/dbConnect';
 import Summary from '@lib/mongoose/models/Summary';
 
-import prompts from '@/systemMessages.json';
+import { prompts } from '@/prompts';
 
 const anthropic = createAnthropic({
   apiKey: process.env.ANTHROPIC_API_KEY!,

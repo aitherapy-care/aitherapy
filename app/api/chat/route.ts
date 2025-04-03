@@ -2,11 +2,13 @@ import { NextRequest } from 'next/server';
 
 import { createAnthropic } from '@ai-sdk/anthropic';
 import {
+  addValuesToJSONString,
   createMessage,
   getPlaygroundSystemMessages,
-  getSystemMessages,
 } from '@utils';
 import { type Message, streamText } from 'ai';
+
+import { prompts } from '@/prompts';
 
 export const runtime = 'edge';
 
@@ -35,33 +37,32 @@ export async function POST(request: NextRequest) {
       messages.push(
         createMessage({
           role: 'user',
-          content:
-            'Briefly introduce yourself and greet me warmly and thoughtfully.',
+          content: prompts.greetingPrompt,
         }),
       );
     }
   } else {
-    initialMessages = getSystemMessages(userName, userHistory);
-
     if (!messages.length) {
       messages.push(
         createMessage({
           role: 'user',
-          content:
-            'If we have talked before, briefly reference the last topic or progress in a way that feels natural and familiar, as though continuing an ongoing conversation. If not, greet me warmly and thoughtfully',
+          content: prompts.greetingPrompt,
         }),
       );
     }
   }
 
-  const systemMessage = initialMessages
-    .filter((msg: Message) => msg.role === 'system')
-    .map((msg: Message) => msg.content)
-    .join(' ');
+  const systemMessage = createMessage({
+    role: 'system',
+    content: addValuesToJSONString(prompts.initialPrompt, {
+      history: userHistory || 'No previous chat history found.',
+      name: userName,
+    }),
+  });
 
   const result = await streamText({
     model: anthropic('claude-3-5-haiku-latest'),
-    system: systemMessage,
+    system: systemMessage.content,
     messages,
   });
 

@@ -3,7 +3,7 @@ import { signOut } from 'firebase/auth';
 
 import { auth } from './firebase/auth';
 import { Plan } from './stripe';
-import prompts from '@/systemMessages.json';
+import { prompts } from '@/prompts';
 
 type CreateMessageProps = Pick<Message, 'role' | 'data' | 'content'>;
 
@@ -39,52 +39,13 @@ export const getPriceId = (plan: Plan) => {
   return process.env.STRIPE_ANNUAL_PRICE_ID!;
 };
 
-const addValuesToJSONString = (
+export const addValuesToJSONString = (
   jsonString: string,
   valueObj: Record<string, string>,
 ) => {
   const matchingString = /{{\s?([^{}\s]*)\s?}}/g;
 
   return jsonString.replace(matchingString, (_substring, key) => valueObj[key]);
-};
-
-export const getSystemMessages = (
-  userName: string | undefined,
-  history: string | null = null,
-) => {
-  const systemMessage = createMessage({
-    role: 'system',
-    content: prompts.initialPrompt,
-  });
-
-  const userNameMessage = userName
-    ? createMessage({
-        role: 'system',
-        content: addValuesToJSONString(prompts.namePrompt, { name: userName }),
-      })
-    : null;
-
-  const historyMessage = history
-    ? createMessage({
-        role: 'system',
-        content: addValuesToJSONString(prompts.contextPrompt, { history }),
-      })
-    : null;
-
-  const greetingMessage = createMessage({
-    role: 'system',
-    content: prompts.greetingPrompt,
-  });
-
-  const systemMessages = [systemMessage];
-
-  userNameMessage && systemMessages.push(userNameMessage);
-
-  historyMessage && systemMessages.push(historyMessage);
-
-  systemMessages.push(greetingMessage);
-
-  return systemMessages;
 };
 
 export const getPlaygroundSystemMessages = () => {
