@@ -140,10 +140,10 @@ export default function RootLayout({
           name="viewport"
           content="width=device-width, initial-scale=1, maximum-scale=1"
         />
-        <title>aitherapy</title>
+        <title>Free AI Therapist | AI Therapy</title>
         <meta
           name="description"
-          content="Transform your mental health journey with AI-powered therapy for free! Access help anytime, anywhere with no long wait times or high costs. Limited time offer!"
+          content="Experience AI Therapy with a Free AI Therapist. No insurance needed, no waiting, immediate mental health support for free."
         />
         <script
           type="application/ld+json"
@@ -152,15 +152,6 @@ export default function RootLayout({
           }}
         />
       </Head>
-      <Script id="ms_clarity" nonce={nonce}>
-        {`
-          (function(c,l,a,r,i,t,y){
-              c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-              t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-              y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-          })(window, document, "clarity", "script", "ova6z4nteq");
-        `}
-      </Script>
       <Script
         src="https://www.googletagmanager.com/gtag/js?id=G-K77S6ZNEBK"
         nonce={nonce}
