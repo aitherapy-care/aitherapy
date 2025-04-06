@@ -71,6 +71,7 @@ export default async function Root() {
   const getHistoryApiRoute = `${process.env.NEXT_PUBLIC_APP_URL}/api/user/${user.uid}/get-history`;
   const userSummaryData = (await fetch(getHistoryApiRoute, {
     headers: { Cookie: authCookie },
+    cache: 'no-cache'
   }).then(res => res.json())) as UserSummary;
   const userHistory = userSummaryData?.userHistory;
 
