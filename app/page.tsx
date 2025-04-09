@@ -13,9 +13,6 @@ import { UserStoreProvider } from '@providers/userStoreProvider';
 import Home from '@containers/Home';
 import LandingPage from '@containers/LandingPage';
 import SetPassword from '@containers/SetPassword';
-import Subscribe from '@containers/Subscribe';
-
-import { MAX_ALLOWED_FREE_MESSAGE_COUNT } from '@config/freemium';
 
 const getAuthCookieString = async () => {
   const authCookie = cookies().get(serverConfig.cookieName)?.value ?? '';
