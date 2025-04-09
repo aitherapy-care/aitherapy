@@ -172,7 +172,7 @@ export default function MentalHealthSupportDuringRecessionPage() {
       <h2>When You&apos;re Burnt Out From Hustling</h2>
       <p>
         Recessions often come with a toxic narrative:{' '}
-        <i>&apos;Just hustle harder.&apos;</i>
+        <em>&quot;Just hustle harder.&quot;</em>
       </p>
       <p>
         But burnout isn&apos;t noble — it&apos;s dangerous. Constant hustle without rest
