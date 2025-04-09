@@ -4,12 +4,12 @@ export const metadata: Metadata = {
   title:
     'Aitherapy Pricing | Free & Premium AI Therapy Plans – Get Started Today',
   description:
-    'Explore Aitherapy’s pricing plans and start AI therapy for free! Get 15 daily messages with the Freemium plan or unlimited chat for $14.99/month. Try AI-powered mental health support today!',
+    'Explore Aitherapy’s pricing plans and start AI therapy for free! Get 30 daily messages with the Freemium plan or unlimited chat for $14.99/month. Try AI-powered mental health support today!',
   openGraph: {
     title:
       'Aitherapy Pricing | Free & Premium AI Therapy Plans – Get Started Today',
     description:
-      'Explore Aitherapy’s pricing plans and start AI therapy for free! Get 15 daily messages with the Freemium plan or unlimited chat for $14.99/month. Try AI-powered mental health support today!',
+      'Explore Aitherapy’s pricing plans and start AI therapy for free! Get 30 daily messages with the Freemium plan or unlimited chat for $14.99/month. Try AI-powered mental health support today!',
   },
 };
 
@@ -24,7 +24,7 @@ export default function PricingAITPage() {
       with our Freemium plan or upgrade to Premium for unlimited messaging.
       <h3>Freemium Plan - Try AI Therapy for Free</h3>
       <ul className="list-disc">
-        <li>15 free messages per day</li>
+        <li>30 free messages per day</li>
         <li>No credit card required</li>
         <li>Instant AI-generated responses</li>
         <li>Secure & confidential conversations</li>
