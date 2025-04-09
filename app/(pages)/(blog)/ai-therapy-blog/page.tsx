@@ -13,6 +13,12 @@ export default function BlogHomepage() {
       </h2>
       <nav className="grid auto-rows-fr grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
         <BlogCard
+          title="Mental Health Support During a Recession: How to Cope Without Breaking the Bank"
+          author="Ali Yilmaz"
+          date="04/09/2025"
+          slug="mental-health-support-during-recession"
+        />
+        <BlogCard
           title="Cognitive Behavioral Therapy with AI: A New Era of Mental Health Support"
           author="Ali Yilmaz"
           date="02/01/2025"
