@@ -56,9 +56,7 @@ const Subscribe = ({
   const header = isUserInitiated
     ? headers.subscribeHeader
     : headers.limitHeader;
-  const subheader = isUserInitiated
-    ? headers.subheader
-    : headers.subscribeHeader;
+  const subheader = headers.subheader;
 
   return (
     <motion.div
