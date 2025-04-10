@@ -42,8 +42,14 @@ export default function PricingAITPage() {
           <strong>Price:</strong>
         </li>
         <ul className="list-disc">
-          <li><span className='line-through'>$14.99/month</span>&nbsp;$3.75/month (billed monthly)</li>
-          <li><span className='line-through'>$149.99/year</span>&nbsp;$37.47/year (save 15% with annual billing)</li>
+          <li>
+            <span className="line-through">$14.99/month</span>&nbsp;$3.75/month
+            (billed monthly)
+          </li>
+          <li>
+            <span className="line-through">$149.99/year</span>&nbsp;$37.47/year
+            (save 15% with annual billing)
+          </li>
         </ul>
       </ul>
       <h3>Why Choose Aitherapy?</h3>

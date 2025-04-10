@@ -59,8 +59,8 @@ export default function MentalHealthSupportDuringRecessionPage() {
       <hr />
       <h2>How Recession Affects Mental Health</h2>
       <p>
-        A recession doesn&apos;t just shrink your wallet — it increases your stress
-        load.
+        A recession doesn&apos;t just shrink your wallet — it increases your
+        stress load.
       </p>
       <p>Financial instability can trigger or worsen:</p>
       <ul className="list-disc">
@@ -82,8 +82,8 @@ export default function MentalHealthSupportDuringRecessionPage() {
         </li>
       </ul>
       <p>
-        These symptoms don&apos;t mean you&apos;re weak — they mean you&apos;re human. And
-        you&apos;re not alone in this.
+        These symptoms don&apos;t mean you&apos;re weak — they mean you&apos;re
+        human. And you&apos;re not alone in this.
       </p>
       <p>
         According to the American Psychological Association, over 70% of adults
@@ -93,8 +93,8 @@ export default function MentalHealthSupportDuringRecessionPage() {
       <hr />
       <h2>Prioritize the Basics (Even When It&apos;s Hard)</h2>
       <p>
-        When life feels unstable, start with what grounds you. You don&apos;t need
-        expensive solutions. You just need consistent ones.
+        When life feels unstable, start with what grounds you. You don&apos;t
+        need expensive solutions. You just need consistent ones.
       </p>
       <ul className="list-none">
         <li>
@@ -124,9 +124,9 @@ export default function MentalHealthSupportDuringRecessionPage() {
         <li>
           <h3>📱 Connection</h3>
           <p>
-            Don&apos;t isolate. Talk to someone — even if it&apos;s a short call or
-            message. Human connection helps reduce emotional load and gives your
-            brain a reset.
+            Don&apos;t isolate. Talk to someone — even if it&apos;s a short call
+            or message. Human connection helps reduce emotional load and gives
+            your brain a reset.
           </p>
         </li>
       </ul>
@@ -136,7 +136,9 @@ export default function MentalHealthSupportDuringRecessionPage() {
       </p>
       <hr />
       <h2>Cut the Stigma, Not the Support</h2>
-      <p>Let&apos;s be honest: traditional therapy isn&apos;t always accessible.</p>
+      <p>
+        Let&apos;s be honest: traditional therapy isn&apos;t always accessible.
+      </p>
       <p>
         Therapy can be expensive, waitlists are long, and some people just
         don&apos;t feel comfortable opening up in person. But therapy isn&apos;t
@@ -148,8 +150,8 @@ export default function MentalHealthSupportDuringRecessionPage() {
         .
       </p>
       <p>
-        That&apos;s why we built&nbsp;<strong>Aitherapy</strong>&nbsp;— an AI-powered
-        mental health support system that&apos;s:
+        That&apos;s why we built&nbsp;<strong>Aitherapy</strong>&nbsp;— an
+        AI-powered mental health support system that&apos;s:
       </p>
       <ul className="list-check">
         <li>
@@ -175,8 +177,8 @@ export default function MentalHealthSupportDuringRecessionPage() {
         <em>&quot;Just hustle harder.&quot;</em>
       </p>
       <p>
-        But burnout isn&apos;t noble — it&apos;s dangerous. Constant hustle without rest
-        can lead to long-term mental and physical exhaustion.
+        But burnout isn&apos;t noble — it&apos;s dangerous. Constant hustle
+        without rest can lead to long-term mental and physical exhaustion.
       </p>
       <p>Instead of pushing harder, try pausing with intention:</p>
       <ul className="list-disc">
@@ -186,13 +188,21 @@ export default function MentalHealthSupportDuringRecessionPage() {
           </strong>
           &nbsp;to check in with how you feel
         </li>
-        <li><strong>Journal</strong>&nbsp;about your fears and frustrations</li>
-        <li><strong>Set boundaries</strong>&nbsp;with work and screen time</li>
-        <li><strong>Rest</strong>&nbsp;without guilt — doing &quot;nothing&quot; is part of healing</li>
+        <li>
+          <strong>Journal</strong>&nbsp;about your fears and frustrations
+        </li>
+        <li>
+          <strong>Set boundaries</strong>&nbsp;with work and screen time
+        </li>
+        <li>
+          <strong>Rest</strong>&nbsp;without guilt — doing &quot;nothing&quot;
+          is part of healing
+        </li>
       </ul>
       <p>
-        You&apos;re not lazy for needing rest. You&apos;re not behind for feeling tired.
-        You&apos;re responding to real pressure — and you deserve support.
+        You&apos;re not lazy for needing rest. You&apos;re not behind for
+        feeling tired. You&apos;re responding to real pressure — and you deserve
+        support.
       </p>
       <hr />
       <h2>Additional Free or Low-Cost Mental Health Resources</h2>
@@ -244,7 +254,8 @@ export default function MentalHealthSupportDuringRecessionPage() {
         </li>
         <li>
           <strong>Say one kind thing to yourself:</strong>&nbsp;Yes, really. Try
-          it. &quot;I&apos;m doing my best, and that&apos;s enough for today.&quot;
+          it. &quot;I&apos;m doing my best, and that&apos;s enough for
+          today.&quot;
         </li>
       </ul>
       <p>These moments add up. And they matter.</p>
@@ -252,9 +263,9 @@ export default function MentalHealthSupportDuringRecessionPage() {
       <h2>Final Thoughts</h2>
       <p>Hard times test us — but they also show us what matters most.</p>
       <p>
-        Taking care of your mental health during a recession isn&apos;t a luxury.
-        It&apos;s survival. It&apos;s strength. And it&apos;s something you deserve access to —
-        no matter what&apos;s in your bank account.
+        Taking care of your mental health during a recession isn&apos;t a
+        luxury. It&apos;s survival. It&apos;s strength. And it&apos;s something
+        you deserve access to — no matter what&apos;s in your bank account.
       </p>
       <p>If you&apos;re feeling overwhelmed right now, let us remind you:</p>
       <strong>

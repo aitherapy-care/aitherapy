@@ -48,9 +48,9 @@ const baseCheckoutParams: Partial<CheckoutSessionCreateParams> = {
   // allow_promotion_codes: true,
   discounts: [
     {
-      promotion_code: currentPromotionCode
-    }
-  ]
+      promotion_code: currentPromotionCode,
+    },
+  ],
 };
 
 // personalized checkout sesion parameters - may vary for each customer

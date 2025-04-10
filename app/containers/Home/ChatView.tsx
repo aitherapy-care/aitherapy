@@ -177,16 +177,23 @@ export default function ChatView({
       >
         {mapMessagesToUI(filteredMessages)}
       </section>
-      <section className="mb-6 h-[20vh] flex items-center justify-center max-h-[20vh] w-full pt-1 sm:px-16 md:px-20 lg:w-[60vw] 3xl:w-[45vw]">
+      <section className="mb-6 flex h-[20vh] max-h-[20vh] w-full items-center justify-center pt-1 sm:px-16 md:px-20 lg:w-[60vw] 3xl:w-[45vw]">
         {subscriptionRequired ? (
-          <button className='btn btn-primary text-xl text-white' onClick={() => setShowSubscribe(true)}>Get Unlimited Messaging!</button>
-        ) : (<Input
-          input={input}
-          onChange={handleInputChange}
-          onSubmit={handleMessageSubmit}
-          ref={inputRef}
-          isDisabled={subscriptionRequired}
-        />)}
+          <button
+            className="btn btn-primary text-xl text-white"
+            onClick={() => setShowSubscribe(true)}
+          >
+            Get Unlimited Messaging!
+          </button>
+        ) : (
+          <Input
+            input={input}
+            onChange={handleInputChange}
+            onSubmit={handleMessageSubmit}
+            ref={inputRef}
+            isDisabled={subscriptionRequired}
+          />
+        )}
       </section>
     </>
   );

@@ -1,3 +1,5 @@
+import Link from 'next/link';
+
 import Footer from '@components/Footer';
 import Topbar from '@components/Topbar';
 
@@ -15,7 +17,12 @@ const LandingPage = () => {
       <UserReviews />
       <FAQ />
       <Footer />
-      <div className='bg-primary z-10 w-full fixed bottom-0 text-white text-base md:text-2xl font-semibold text-center py-2'>&#127881;&nbsp;75% OFF Premium Plan -  Ends Monday!</div>
+      <Link
+        href="/signup"
+        className="fixed bottom-0 z-10 w-full bg-primary py-2 text-center text-base font-semibold text-white md:text-2xl"
+      >
+        &#127881;&nbsp;75% OFF Premium Plan - Ends Monday!
+      </Link>
     </div>
   );
 };

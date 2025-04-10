@@ -80,25 +80,28 @@ const Home = ({
   }, [checkUserSubscribed, checkoutSuccess]);
 
   useEffect(() => {
-    if (todaysMessagesInStore < MAX_ALLOWED_FREE_MESSAGE_COUNT || isUserSubscriber) return;
+    if (
+      todaysMessagesInStore < MAX_ALLOWED_FREE_MESSAGE_COUNT ||
+      isUserSubscriber
+    )
+      return;
 
     setSubscriptionRequired(true);
     setShowSubscribe(true);
-
   }, [isUserSubscriber, todaysMessagesInStore]);
 
   return (
     <>
-      <main className="flex relative h-svh w-screen flex-col items-center justify-between overflow-hidden bg-light-base bg-chat-bg bg-cover bg-top bg-no-repeat px-2 sm:px-6 md:bg-center">
+      <main className="relative flex h-svh w-screen flex-col items-center justify-between overflow-hidden bg-light-base bg-chat-bg bg-cover bg-top bg-no-repeat px-2 sm:px-6 md:bg-center">
         {showSpinner && <Loading />}
-        {(subscriptionRequired && showSubscribe) ? (
+        {subscriptionRequired && showSubscribe ? (
           <Subscribe
             userEmail={user.email as string}
             usedAllFreeMessagesBefore
             setShowSubscribe={setShowSubscribe}
           />
         ) : null}
-        {(showSubscribe && !subscriptionRequired ) ? (
+        {showSubscribe && !subscriptionRequired ? (
           <Subscribe
             userEmail={user.email as string}
             usedAllFreeMessagesBefore={false}
