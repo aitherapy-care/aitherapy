@@ -91,7 +91,7 @@ export default function HomeHeader({
               className="rounded-lg border-2 border-primary bg-primary px-1 py-2 text-center text-xs font-semibold text-white transition duration-300 ease-in-out hover:brightness-90 xsm:px-2 xsm:text-sm md:px-4 md:text-base"
               onClick={handleSubscribeClick}
             >
-              Get Unlimited Messaging!
+              Upgrade to Premium
             </button>
           )}
           <div>
@@ -182,6 +182,11 @@ export default function HomeHeader({
           </div>
         </div>
       </div>
+      {!isSubscriber ? (
+        <div className="absolute -bottom-8 -z-10 w-full bg-primary py-2 text-center text-base font-semibold text-white md:-bottom-12 md:text-2xl">
+          &#127881;&nbsp;75% OFF Premium Plan - Ends Monday!
+        </div>
+      ) : null}
     </header>
   );
 }

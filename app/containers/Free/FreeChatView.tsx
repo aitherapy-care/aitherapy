@@ -90,7 +90,7 @@ export default function FreeChatView({ isDisabled }: FreeChatViewProps) {
   return (
     <>
       <section
-        className={`${styles.customScrollbar} mt-[68px] flex h-full w-full flex-col gap-y-5 overflow-y-auto overflow-x-hidden px-4 py-4 sm:mt-[72px] sm:px-16 md:mt-[76px] md:px-20 lg:w-[70vw] 3xl:w-[55vw] [&>*:first-child]:mt-auto`}
+        className={`${styles.customScrollbar} mt-32 flex h-full w-full flex-col gap-y-5 overflow-y-auto overflow-x-hidden px-4 py-4 sm:px-16 md:px-20 lg:w-[70vw] 3xl:w-[55vw] [&>*:first-child]:mt-auto`}
         ref={messageAreaRef}
       >
         {mapMessagesToUI(filteredMessages)}

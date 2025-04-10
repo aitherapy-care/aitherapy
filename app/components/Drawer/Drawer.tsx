@@ -21,9 +21,8 @@ const Drawer = () => {
   };
 
   return (
-    <>
-      <div className="drawer-side lg:hidden">
-        <ul className="menu flex min-h-full min-w-full flex-col justify-start gap-4 overflow-hidden bg-white p-4 text-base text-base-content shadow-inner sm:px-global-x-sm">
+      <div className="drawer-side z-50 lg:hidden">
+        <ul className="menu z-50 flex min-h-full min-w-full flex-col justify-start gap-4 overflow-hidden bg-white p-4 text-base text-base-content shadow-inner sm:px-global-x-sm">
           <li className="mb-8 flex list-none flex-row items-center justify-between p-0">
             <span className="flex flex-1 items-center justify-start gap-2 p-0 sm:gap-4">
               <Image src={aitherapyLogo} alt="aitherapy logo" />
@@ -113,7 +112,6 @@ const Drawer = () => {
           </li>
         </ul>
       </div>
-    </>
   );
 };
 

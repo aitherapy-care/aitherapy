@@ -12,7 +12,7 @@ type TopbarProps = {
 const Topbar = ({ boxShadow }: TopbarProps) => {
   return (
     <header
-      className="max-w-screen drawer drawer-end fixed top-0 z-10 flex w-screen items-center justify-between bg-white p-4 sm:px-global-x-sm lg:px-global-x-sm 2xl:px-global-x-xl"
+      className="max-w-screen drawer drawer-end fixed top-0 z-50 flex w-screen items-center justify-between bg-white p-4 sm:px-global-x-sm lg:px-global-x-sm 2xl:px-global-x-xl"
       style={{ boxShadow }}
     >
       <Link
