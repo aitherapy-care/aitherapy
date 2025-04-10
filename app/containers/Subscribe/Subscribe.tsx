@@ -8,9 +8,14 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { motion } from 'framer-motion';
 
 import logo from '@public/aitherapy-logo.svg';
-import welcomeBg from '@public/welcome-bg.svg';
 
-import { headers, monthlyPrice, yearlyPrice } from './config';
+import {
+  discountedMonthlyPrice,
+  discountedYearlyPrice,
+  headers,
+  monthlyPrice,
+  yearlyPrice,
+} from './config';
 
 const Header = ({
   usedAllFreeMessagesBefore,
@@ -51,11 +56,13 @@ const Subscribe = ({
   const header = isUserInitiated
     ? headers.subscribeHeader
     : headers.limitHeader;
-  const subheader = headers.subscribeHeader;
+  const subheader = isUserInitiated
+    ? headers.subheader
+    : headers.subscribeHeader;
 
   return (
     <motion.div
-      className="flex absolute inset-0 h-full z-20 min-h-svh w-screen flex-col items-center justify-start gap-4 overflow-y-hidden bg-white py-8 sm:justify-center sm:py-12 lg:gap-12"
+      className="absolute inset-0 z-20 flex h-full min-h-svh w-screen flex-col items-center justify-start gap-4 overflow-auto bg-light-base bg-chat-bg bg-cover bg-top bg-no-repeat py-8 sm:justify-center sm:py-12 md:overflow-y-hidden lg:gap-12"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 1, delay: 0 }}
@@ -68,12 +75,6 @@ const Subscribe = ({
         ></FontAwesomeIcon>
       )}
 
-      <Image
-        src={welcomeBg}
-        fill
-        alt="subscribe background image"
-        className="-z-10 h-full min-h-full w-screen object-cover object-center opacity-80"
-      />
       <Header usedAllFreeMessagesBefore={usedAllFreeMessagesBefore} />
       <article className="flex flex-col items-center">
         <motion.span
@@ -85,7 +86,7 @@ const Subscribe = ({
           {header}
         </motion.span>
         <motion.span
-          className={`${isUserInitiated ? 'hidden' : ''} mt-4 gap-2 text-balance text-center !text-lg font-bold leading-10 text-black md:!text-[1.5rem] md:!leading-[3.5rem] lg:mt-4 lg:!text-3xl`}
+          className="mt-4 gap-2 text-balance text-center !text-lg font-bold leading-10 text-black md:!text-[1.5rem] md:!leading-[3.5rem] lg:mt-4 lg:!text-3xl"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.8 + addDelay }}
@@ -109,8 +110,11 @@ const Subscribe = ({
               <span className="text-center text-xl font-bold lg:text-4xl">
                 Monthly
               </span>
-              <span className="text-center text-2xl font-bold lg:text-5xl">
+              <span className="text-center text-xl font-bold line-through lg:text-3xl">
                 ${monthlyPrice}/month
+              </span>
+              <span className="text-center text-2xl font-bold lg:text-5xl">
+                ${discountedMonthlyPrice}/month
               </span>
             </div>
             <motion.button
@@ -142,8 +146,11 @@ const Subscribe = ({
               <span className="base:text-xl text-center text-xl font-bold lg:text-4xl">
                 Annual
               </span>
-              <span className="text-center text-2xl font-bold lg:text-5xl">
+              <span className="text-center text-xl font-bold line-through lg:text-3xl">
                 ${Number(yearlyPrice).toFixed(2)}/year
+              </span>
+              <span className="text-center text-2xl font-bold lg:text-5xl">
+                ${Number(discountedYearlyPrice).toFixed(2)}/year
               </span>
             </div>
             <motion.button
