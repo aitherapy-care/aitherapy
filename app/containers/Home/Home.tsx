@@ -123,6 +123,7 @@ const Home = ({
           authCookie={authCookie}
           subscriptionRequired={subscriptionRequired}
           setShowSubscribe={setShowSubscribe}
+          isSubscriber={isUserSubscriber}
         />
       </main>
     </>
