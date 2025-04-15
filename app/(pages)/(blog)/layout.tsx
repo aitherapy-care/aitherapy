@@ -54,7 +54,7 @@ export default function BlogLayout({ children }: { children: ReactNode }) {
         href="/signup"
         className="fixed bottom-0 z-10 w-full bg-primary py-2 text-center text-base font-semibold text-white md:text-2xl"
       >
-        &#127881;&nbsp;75% OFF Premium Plan - Ends Monday!
+        &#127881;&nbsp;75% OFF Premium Plan - Ends Tuesday!
       </Link>
     </>
   );
