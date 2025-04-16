@@ -174,7 +174,7 @@ export default function ChatView({
   return (
     <>
       <section
-        className={`${styles.customScrollbar} ${isSubscriber ? 'mt-16' : 'mt-32'} flex h-full w-full flex-col gap-y-5 overflow-y-auto overflow-x-hidden px-4 py-4 sm:px-16 md:px-20 lg:w-[70vw] 3xl:w-[55vw] [&>*:first-child]:mt-auto`}
+        className={`${styles.customScrollbar} mt-24 flex h-full w-full flex-col gap-y-5 overflow-y-auto overflow-x-hidden px-4 py-4 sm:px-16 md:px-20 lg:w-[70vw] 3xl:w-[55vw] [&>*:first-child]:mt-auto`}
         ref={messageAreaRef}
       >
         {mapMessagesToUI(filteredMessages)}

@@ -10,8 +10,6 @@ import { motion } from 'framer-motion';
 import logo from '@public/aitherapy-logo.svg';
 
 import {
-  discountedMonthlyPrice,
-  discountedYearlyPrice,
   headers,
   monthlyPrice,
   yearlyPrice,
@@ -84,7 +82,7 @@ const Subscribe = ({
           {header}
         </motion.span>
         <motion.span
-          className="mt-4 gap-2 text-balance text-center !text-lg font-bold leading-10 text-black md:!text-[1.5rem] md:!leading-[3.5rem] lg:mt-4 lg:!text-3xl"
+          className={`${isUserInitiated ? 'hidden' : ''} mt-4 gap-2 text-balance text-center !text-lg font-bold leading-10 text-black md:!text-[1.5rem] md:!leading-[3.5rem] lg:mt-4 lg:!text-3xl`}
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.8 + addDelay }}
@@ -108,11 +106,8 @@ const Subscribe = ({
               <span className="text-center text-xl font-bold lg:text-4xl">
                 Monthly
               </span>
-              <span className="text-center text-xl font-bold line-through lg:text-3xl">
-                ${monthlyPrice}/month
-              </span>
               <span className="text-center text-2xl font-bold lg:text-5xl">
-                ${discountedMonthlyPrice}/month
+                ${monthlyPrice}/month
               </span>
             </div>
             <motion.button
@@ -144,11 +139,8 @@ const Subscribe = ({
               <span className="base:text-xl text-center text-xl font-bold lg:text-4xl">
                 Annual
               </span>
-              <span className="text-center text-xl font-bold line-through lg:text-3xl">
-                ${Number(yearlyPrice).toFixed(2)}/year
-              </span>
               <span className="text-center text-2xl font-bold lg:text-5xl">
-                ${Number(discountedYearlyPrice).toFixed(2)}/year
+                ${Number(yearlyPrice).toFixed(2)}/year
               </span>
             </div>
             <motion.button

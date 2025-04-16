@@ -182,14 +182,6 @@ export default function HomeHeader({
           </div>
         </div>
       </div>
-      {!isSubscriber ? (
-        <button
-          onClick={() => setShowSubscribe(true)}
-          className="absolute -bottom-8 -z-10 w-full bg-primary py-2 text-center text-base font-semibold text-white md:-bottom-12 md:text-2xl"
-        >
-          &#127881;&nbsp;75% OFF Premium Plan - Ends Tuesday!
-        </button>
-      ) : null}
     </header>
   );
 }
