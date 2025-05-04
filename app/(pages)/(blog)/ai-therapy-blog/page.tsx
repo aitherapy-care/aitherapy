@@ -13,6 +13,36 @@ export default function BlogHomepage() {
       </h2>
       <nav className="grid auto-rows-fr grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
         <BlogCard
+          title="Top 5 AI Therapy Tools Revolutionizing Mental Health in 2025 | Aitherapy"
+          author="Ali Yilmaz"
+          date="05/01/2025"
+          slug="ai-therapy-tools-2025"
+        />
+        <BlogCard
+          title="Is There an AI Therapy Option for Free?"
+          author="Ali Yilmaz"
+          date="04/28/2025"
+          slug="free-ai-therapist"
+        />
+        <BlogCard
+          title="Why People Fear AI Therapy: Turing's Insight from 1950 Still Matters"
+          author="Ali Yilmaz"
+          date="04/25/2025"
+          slug="fear-of-ai-therapy-turing-heads-in-sand"
+        />
+        <BlogCard
+          title="Can AI Be Your Therapist? ChatGPT vs Human Empathy in New Study"
+          author="Ali Yilmaz"
+          date="04/23/2025"
+          slug="can-ai-be-your-therapist-chatgpt-research"
+        />
+        <BlogCard
+          title="Can AI Be Used as a Therapist? Benefits, Risks & Real-World Insights"
+          author="Ali Yilmaz"
+          date="04/16/2025"
+          slug="can-ai-be-used-as-a-therapist"
+        />
+        <BlogCard
           title="Mental Health Support During a Recession: How to Cope Without Breaking the Bank"
           author="Ali Yilmaz"
           date="04/09/2025"

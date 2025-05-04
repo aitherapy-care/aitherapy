@@ -83,7 +83,7 @@ The software offers various settings and controls for users to manage their data
 
 <h2>5. Data Security and Protection</h2>
 <p>
-The highest standard of security measures is in place to protect user data. These measures include data encryption, firewalls, and access control systems. Additionally, all data is regularly monitored and assessed to protect against unauthorized access and breaches.
+We apply the highest standards of data protection, including <strong>HIPAA-inspired safeguards</strong>. This includes encryption, firewalls, and strict access controls. All data is regularly monitored and assessed to prevent unauthorized access or breaches.
 </p>
 
 <h2>6. Third-Party Service Providers</h2>

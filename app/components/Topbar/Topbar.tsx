@@ -19,7 +19,7 @@ const Topbar = ({ boxShadow }: TopbarProps) => {
         className="flex flex-1 items-center justify-start gap-2 sm:gap-2"
         href="/"
       >
-        <Image src={logo} alt="aitherapy logo" width={32} />
+        <Image src={logo} alt="aitherapy logo" width={0} className='w-8 lg:w-10 lg:h-10' />
         <span className="text-2xl font-bold xl:text-[2rem] xl:leading-[5.5rem]">
           <span className="text-primary">ai</span>
           <span>therapy</span>
@@ -40,7 +40,7 @@ const Topbar = ({ boxShadow }: TopbarProps) => {
         </Link>
         <Link
           className="rounded-lg px-2 py-1 hover:bg-slate-200"
-          href="/ai-therapy-blog/ai-therapy-explained"
+          href="/how-aitherapy-works"
         >
           How It Works
         </Link>
