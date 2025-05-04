@@ -41,7 +41,7 @@ export default function FreeChatView({ isDisabled }: FreeChatViewProps) {
     }
   };
 
-  const { input, messages, handleInputChange, handleSubmit, setInput } =
+  const { input, isLoading, messages, handleInputChange, handleSubmit, setInput } =
     useChat({
       api: '/api/chat',
       body: {
@@ -95,7 +95,8 @@ export default function FreeChatView({ isDisabled }: FreeChatViewProps) {
       >
         {mapMessagesToUI(filteredMessages)}
       </section>
-      <section className="mb-6 h-[20vh] max-h-[20vh] w-full pt-1 sm:px-16 md:px-20 lg:w-[60vw] 3xl:w-[45vw]">
+      <section className="flex flex-col gap-2 mb-6 h-[20vh] max-h-[20vh] w-full pt-1 sm:px-16 md:px-20 lg:w-[60vw] 3xl:w-[45vw]">
+        {isLoading ? <span className='loading loading-dots loading-sm text-primary'></span> : null}
         <Input
           isDisabled={isDisabled}
           input={input}
