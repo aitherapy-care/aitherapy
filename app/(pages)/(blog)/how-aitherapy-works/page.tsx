@@ -133,7 +133,7 @@ export default function HowAITWorksPage() {
       </p>
       <ul className="list-disc">
         <li>Continuously reviewed by mental health professionals</li>
-        <li>HIPAA-compliant to protect your data</li>
+        <li>Designed with HIPAA-inspired safeguards to protect your data</li>
         <li>
           Transparent about its limitations and when to seek professional help
         </li>
