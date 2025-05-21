@@ -92,15 +92,14 @@ export default function SetNewPassword() {
   switch (passwordResetState) {
     case 'pendingPasswordSet': {
       return (
-        <>
-          <div className="flex flex-col items-start">
-            <h1 className="text-xl font-medium leading-normal md:text-[1.5rem]">
-              Set Your New Password
-            </h1>
-            <h2 className="max-w-[20rem] text-[14px] leading-6 -tracking-[0.28px] text-light-text lg:max-w-none">
-              Please enter your new password.
-            </h2>
-          </div>
+        <div className="flex flex-col items-start">
+          <h1 className="text-xl font-medium leading-normal md:text-[1.5rem]">
+            Set Your New Password
+          </h1>
+          <h2 className="max-w-[20rem] text-[14px] leading-6 -tracking-[0.28px] mb-3 text-light-text lg:max-w-none">
+            Please enter your new password.
+          </h2>
+
           <form className="flex flex-col gap-3" onSubmit={handleSetNewPassword}>
             <TextInput
               ref={passwordRef}
@@ -125,7 +124,7 @@ export default function SetNewPassword() {
               Reset
             </button>
           </form>
-        </>
+        </div>
       );
     }
     case 'invalidCode': {
