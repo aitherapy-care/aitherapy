@@ -1,11 +1,14 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 
+import Image from 'next/image';
 import { useRouter, useSearchParams } from 'next/navigation';
 
 import { confirmResetPassword, verifyResetPassword } from '@lib/firebase/auth';
 
 import TextInput, { TextInputHandle } from '@components/TextInput';
+
+import aitLogo from '@public/aitherapy-logo.svg';
 
 type PasswordResetState =
   | 'pendingEmail'
@@ -93,10 +96,11 @@ export default function SetNewPassword() {
     case 'pendingPasswordSet': {
       return (
         <div className="flex flex-col items-start">
+          <Image src={aitLogo} alt="aitherapy logo" width={43} height={35} />
           <h1 className="text-xl font-medium leading-normal md:text-[1.5rem]">
             Set Your New Password
           </h1>
-          <h2 className="max-w-[20rem] text-[14px] leading-6 -tracking-[0.28px] mb-3 text-light-text lg:max-w-none">
+          <h2 className="mb-3 max-w-[20rem] text-[14px] leading-6 -tracking-[0.28px] text-light-text lg:max-w-none">
             Please enter your new password.
           </h2>
 
