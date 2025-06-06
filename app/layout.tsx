@@ -116,7 +116,7 @@ export default function RootLayout({
 
   return (
     <html lang="en" data-theme="aitherapy">
-      <Head key="root head">
+      <head key="root head">
         <link
           rel="icon"
           type="image/png"
@@ -151,20 +151,20 @@ export default function RootLayout({
             __html: JSON.stringify(faqStructuredData),
           }}
         />
-      </Head>
-      <Script
-        src="https://www.googletagmanager.com/gtag/js?id=G-K77S6ZNEBK"
-        nonce={nonce}
-      />
-      <Script id="google-analytics" nonce={nonce}>
-        {`
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-K77S6ZNEBK"
+          nonce={nonce}
+        />
+        <Script id="google-analytics" nonce={nonce}>
+          {`
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
           gtag('js', new Date());
 
           gtag('config', 'G-K77S6ZNEBK');
         `}
-      </Script>
+        </Script>
+      </head>
       <body className={`${poppins.variable} font-sans`}>{children}</body>
     </html>
   );
