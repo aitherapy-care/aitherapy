@@ -59,7 +59,7 @@ const Drawer = () => {
         <li>
           <Link
             className="w-max font-semibold hover:bg-slate-200"
-            href="/ai-therapy-blog"
+            href="https://blog.aitherapy.care"
             onClick={toggleDrawer}
           >
             Blog

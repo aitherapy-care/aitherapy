@@ -23,7 +23,7 @@ const Footer = () => {
             </h2>
           </div>
           <Link
-            href="/ai-therapy-blog"
+            href="https://blog.aitherapy.care"
             aria-label="Aitherapy Blog"
             className="my-auto text-center text-xs text-white no-underline transition-all sm:text-sm md:text-base md:leading-6 lg:hover:underline"
           >

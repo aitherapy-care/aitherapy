@@ -15,6 +15,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: 'https://aitherapy.care/ai-therapy-blog',
     },
     {
+      url: 'https://blog.aitherapy.care',
+    },
+    {
       url: 'https://aitherapy.care/privacy-policy',
     },
     {

@@ -28,7 +28,7 @@ const Topbar = ({ boxShadow }: TopbarProps) => {
       <nav className="hidden grow-[2] justify-center gap-12 text-center text-base font-semibold leading-8 lg:flex xl:text-lg">
         <Link
           className="rounded-lg px-2 py-1 hover:bg-slate-200"
-          href="/ai-therapy-blog"
+          href="https://blog.aitherapy.care"
         >
           Blog
         </Link>
