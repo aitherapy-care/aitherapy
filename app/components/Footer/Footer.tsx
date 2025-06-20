@@ -31,12 +31,11 @@ const Footer = () => {
           </Link>
         </div>
         <div className="mb-8 flex w-full justify-between md:mb-0">
-          <a
+          <span
             className="text-base text-white no-underline md:text-[18px] md:leading-6"
-            href="mailto:support@aitherapy.care"
           >
             support@aitherapy.care
-          </a>
+          </span>
           <div className="flex items-center gap-6 md:gap-12">
             {/* Facebook logo svg has some gaps around, so to make it look better we have it 1px larger */}
             <a
