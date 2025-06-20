@@ -23,11 +23,11 @@ const Footer = () => {
             </h2>
           </div>
           <Link
-            href="https://blog.aitherapy.care"
-            aria-label="Aitherapy Blog"
+            href="/aitherapy-vs-betterhelp"
+            aria-label="Aitherapy vs BetterHelp"
             className="my-auto text-center text-xs text-white no-underline transition-all sm:text-sm md:text-base md:leading-6 lg:hover:underline"
           >
-            Read Our Blog
+            Aitherapy vs BetterHelp
           </Link>
         </div>
         <div className="mb-8 flex w-full justify-between md:mb-0">

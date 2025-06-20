@@ -48,7 +48,7 @@ const Home = ({
   const [showSpinner, setShowSpinner] = useState(checkoutSuccess === 'true');
   const [subscriptionRequired, setSubscriptionRequired] = useState(false);
 
-  const checkUserSubscribed = useCallback(() => {
+  const checkUserSubscribed = () => {
     getUserDocumentByUserId(user.uid).then(doc => {
       const userData = doc.data();
 
@@ -61,7 +61,7 @@ const Home = ({
 
       setTimeout(checkUserSubscribed, 1000);
     });
-  }, [user.uid]);
+  };
 
   useEffect(() => {
     if (!showSubscribe) return;
@@ -77,7 +77,8 @@ const Home = ({
     if (checkoutSuccess === 'true') {
       checkUserSubscribed();
     }
-  }, [checkUserSubscribed, checkoutSuccess]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [checkoutSuccess]);
 
   useEffect(() => {
     if (
