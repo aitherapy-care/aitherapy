@@ -126,7 +126,7 @@ export default function SignupForm({ center = false }: SignupFormProps) {
         <p
           className={`max-w-64 text-xs ${center ? 'text-slate-600' : 'text-slate-400'}`}
         >
-          By signing up, you agree to the aitherapy&apos;s&nbsp;
+          By signing up, you agree to the Aitherapy&apos;s&nbsp;
           <Link href="/terms-and-conditions" className="underline">
             Terms and Conditions
           </Link>
