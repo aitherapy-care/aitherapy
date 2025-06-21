@@ -11,7 +11,7 @@ const Footer = () => {
   return (
     <section className="mt-[6rem] w-screen bg-primary px-4 py-16 md:px-[4.75rem] md:py-32 lg:mt-[8.25rem] lg:py-40">
       <div className="mb-10 flex w-full flex-col items-start justify-start border-b-[1px] border-[#414141] pb-10 md:mb-20 md:gap-[3.75rem] md:pb-20">
-        <div className="flex w-full justify-between">
+        <div className="flex flex-col w-full justify-between items-start mb-4 md:flex-row md:items-center">
           <div className="flex items-center gap-4">
             <Image
               src={logoLight}
@@ -22,18 +22,25 @@ const Footer = () => {
               aitherapy
             </h2>
           </div>
-          <Link
-            href="/aitherapy-vs-betterhelp"
-            aria-label="Aitherapy vs BetterHelp"
-            className="my-auto text-center text-xs text-white no-underline transition-all sm:text-sm md:text-base md:leading-6 lg:hover:underline"
-          >
-            Aitherapy vs BetterHelp
-          </Link>
+          <div className="flex flex-col items-start gap-2">
+            <Link
+              href="/aitherapy-vs-betterhelp"
+              aria-label="Aitherapy vs BetterHelp"
+              className="my-auto text-center text-base text-white no-underline transition-all md:leading-6 lg:hover:underline"
+            >
+              Aitherapy vs BetterHelp
+            </Link>
+            <Link
+              href="/aitherapy-vs-chatgpt"
+              aria-label="Aitherapy vs ChatGPT"
+              className="my-auto text-center text-base text-white no-underline transition-all md:leading-6 lg:hover:underline"
+            >
+              Aitherapy vs ChatGPT
+            </Link>
+          </div>
         </div>
-        <div className="mb-8 flex w-full justify-between md:mb-0">
-          <span
-            className="text-base text-white no-underline md:text-[18px] md:leading-6"
-          >
+        <div className="mb-8 flex flex-col gap-4 md:flex-row w-full justify-between md:mb-0">
+          <span className="text-base text-white no-underline md:text-[18px] md:leading-6">
             support@aitherapy.care
           </span>
           <div className="flex items-center gap-6 md:gap-12">

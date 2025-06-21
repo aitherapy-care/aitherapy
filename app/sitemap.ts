@@ -23,5 +23,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     {
       url: 'https://aitherapy.care/terms-and-conditions',
     },
+    {
+      url: 'https://www.aitherapy.care/aitherapy-vs-betterhelp',
+    },
+    {
+      url: 'https://www.aitherapy.care/aitherapy-vs-chatgpt',
+    },
   ];
 }

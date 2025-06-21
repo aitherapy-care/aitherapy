@@ -61,6 +61,11 @@ export async function middleware(request: NextRequest) {
       console.info('Missing or malformed credentials', { reason });
       let response = NextResponse.next();
 
+      const ua = request.headers.get('user-agent') || '';
+      if (ua.includes('Googlebot')) {
+        return NextResponse.next();
+      }
+
       request.cookies
         .getAll()
         .forEach(cookie => response.cookies.set(cookie.name, cookie.value));
