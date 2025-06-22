@@ -22,7 +22,7 @@ const Footer = () => {
               aitherapy
             </h2>
           </div>
-          <div className="flex flex-col items-start gap-2">
+          <div className="flex flex-col items-start gap-2 md:pt-[4rem]">
             <Link
               href="/aitherapy-vs-betterhelp"
               aria-label="Aitherapy vs BetterHelp"
@@ -36,6 +36,13 @@ const Footer = () => {
               className="my-auto text-center text-base text-white no-underline transition-all md:leading-6 lg:hover:underline"
             >
               Aitherapy vs ChatGPT
+            </Link>
+            <Link
+              href="/cbt-ai-therapy"
+              aria-label="CBT with AI"
+              className="my-auto text-center text-base text-white no-underline transition-all md:leading-6 lg:hover:underline"
+            >
+              CBT with AI Therapy
             </Link>
           </div>
         </div>
