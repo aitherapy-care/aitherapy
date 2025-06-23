@@ -175,12 +175,16 @@ export default function RootLayout({
         </Script>
         <Script id="first-promoter">
           {`
-            function(w){w.fpr=w.fpr||function(){w.fpr.q = w.fpr.q||[];w.fpr.q[arguments[0]=='set'?'unshift':'push'](arguments);};})(window);
+            (function(w){w.fpr=w.fpr||function(){w.fpr.q = w.fpr.q||[];w.fpr.q[arguments[0]=='set'?'unshift':'push'](arguments);};})(window);
             fpr("init", {cid:"4kc532es"}); 
             fpr("click");
           `}
         </Script>
-        <Script src="https://cdn.firstpromoter.com/fpr.js" async />
+        <Script
+          id="first-promoter-cdn"
+          src="https://cdn.firstpromoter.com/fpr.js"
+          async
+        />
       </head>
       <body className={`${poppins.variable} font-sans`}>{children}</body>
     </html>
