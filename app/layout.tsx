@@ -157,18 +157,30 @@ export default function RootLayout({
         />
         <Script id="google-analytics" nonce={nonce}>
           {`
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
 
-          gtag('config', 'G-K77S6ZNEBK');
-        `}
+            gtag('config', 'G-K77S6ZNEBK');
+          `}
         </Script>
-        <Script id="google-tag">{`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-M9WTHNJW');`}</Script>
+        <Script id="google-tag">
+          {`
+            (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+            new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+            j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+            'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+            })(window,document,'script','dataLayer','GTM-M9WTHNJW');
+          `}
+        </Script>
+        <Script id="first-promoter">
+          {`
+            function(w){w.fpr=w.fpr||function(){w.fpr.q = w.fpr.q||[];w.fpr.q[arguments[0]=='set'?'unshift':'push'](arguments);};})(window);
+            fpr("init", {cid:"4kc532es"}); 
+            fpr("click");
+          `}
+        </Script>
+        <Script src="https://cdn.firstpromoter.com/fpr.js" async />
       </head>
       <body className={`${poppins.variable} font-sans`}>{children}</body>
     </html>

@@ -60,6 +60,7 @@ type PersonalizedCheckoutSessionInfo = {
   hasUsedPromotionCode: boolean;
   plan: Plan;
   priceId: string;
+  fprVisitorId: string;
 };
 
 const generatePersonalizedCheckoutParams = ({
@@ -68,6 +69,7 @@ const generatePersonalizedCheckoutParams = ({
   priceId,
   customerId,
   hasUsedPromotionCode,
+  fprVisitorId,
 }: PersonalizedCheckoutSessionInfo): CheckoutSessionCreateParams => ({
   ...baseCheckoutParams,
   line_items: [
@@ -81,6 +83,7 @@ const generatePersonalizedCheckoutParams = ({
     ...(hasUsedPromotionCode
       ? { usedPromotionCode: currentPromotionCode }
       : {}),
+    ...(fprVisitorId ? { fp_tid: fprVisitorId } : {}),
   },
   ...(customerId
     ? { customer: customerId }
@@ -111,11 +114,14 @@ export const getCheckoutSessionCreateParamsFromRequest = async (
     currentPromotionCode,
   );
 
+  console.log('req.cookies :>> ', req.cookies);
+
   return generatePersonalizedCheckoutParams({
     priceId,
     customerId,
     customerEmail,
     plan,
     hasUsedPromotionCode,
+    fprVisitorId: req.cookies.get('_fprom_tid')?.value || '',
   });
 };
