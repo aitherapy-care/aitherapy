@@ -1,14 +1,13 @@
 import { Metadata } from 'next';
-import Image from 'next/image';
 
 export const metadata: Metadata = {
-  title: 'How Aitherapy Works: Built on Research, Backed by Experts',
+  title: 'How Aitherapy Works | AI-Powered CBT Support',
   description:
-    'Discover how Aitherapy provides research-backed, AI-driven mental health support. Developed with therapists and grounded in proven methods, Aitherapy ensures safe, accessible, and effective care for everyone.',
+    'See how Aitherapy combines AI and Cognitive Behavioral Therapy to deliver personalized mental health support. Safe, private, and available 24/7.',
   openGraph: {
-    title: 'How Aitherapy Works: Built on Research, Backed by Experts',
+    title: 'How Aitherapy Works | AI-Powered CBT Support',
     description:
-      'Discover how Aitherapy provides research-backed, AI-driven mental health support. Developed with therapists and grounded in proven methods, Aitherapy ensures safe, accessible, and effective care for everyone.',
+      'See how Aitherapy combines AI and Cognitive Behavioral Therapy to deliver personalized mental health support. Safe, private, and available 24/7.',
   },
 };
 

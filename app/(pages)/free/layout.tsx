@@ -3,9 +3,9 @@ import type { ReactNode } from 'react';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Try Free AI Therapy | Experience Your AI Therapist Now',
+  title: 'Free AI Therapy Chat | Start Talking in Minutes',
   description:
-    'Discover AI Therapy for free! Chat with your AI therapist and explore how AI can support your mental wellness. No signup required.',
+    'Explore Aitherapy for free. No sign-up needed to try, just instant mental health support when you need it.',
 };
 
 export default function FreeLayout({ children }: { children: ReactNode }) {

@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import { Poppins } from 'next/font/google';
-import Head from 'next/head';
 import { headers } from 'next/headers';
 import Script from 'next/script';
 
@@ -75,7 +74,7 @@ const siteUrl =
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: 'Free AI Therapist | AI Therapy',
+  title: 'Aitherapy | Talk to a Free AI Therapist Trained in CBT',
   formatDetection: {
     email: true,
     telephone: false,
@@ -88,21 +87,21 @@ export const metadata: Metadata = {
     title: 'Aitherapy',
   },
   description:
-    'Experience AI Therapy with a Free AI Therapist. No insurance needed, no waiting, immediate mental health support for free.',
+    'Start feeling better in minutes. Aitherapy is your AI therapist trained in CBT techniques for anxiety, stress, depression and emotional support.',
   openGraph: {
-    title: 'Free AI Therapist | AI Therapy',
+    title: 'Aitherapy | Talk to a Free AI Therapist Trained in CBT',
     description:
-      'Experience AI Therapy with a Free AI Therapist. No insurance needed, no waiting, immediate mental health support for free.',
+      'Start feeling better in minutes. Aitherapy is your AI therapist trained in CBT techniques for anxiety, stress, depression and emotional support.',
     url: siteUrl,
     siteName: 'aitherapy',
     locale: 'en-US',
     type: 'website',
   },
   twitter: {
-    title: 'Free AI Therapist | AI Therapy',
+    title: 'Aitherapy | Talk to a Free AI Therapist Trained in CBT',
     card: 'summary_large_image',
     description:
-      'Experience AI Therapy with a Free AI Therapist. No insurance needed, no waiting, immediate mental health support for free.',
+      'Start feeling better in minutes. Aitherapy is your AI therapist trained in CBT techniques for anxiety, stress, depression and emotional support.',
     creator: '@aitherapy',
   },
 };
@@ -140,10 +139,10 @@ export default function RootLayout({
           name="viewport"
           content="width=device-width, initial-scale=1, maximum-scale=1"
         />
-        <title>Free AI Therapist | AI Therapy</title>
+        <title>Aitherapy | Talk to a Free AI Therapist Trained in CBT</title>
         <meta
           name="description"
-          content="Experience AI Therapy with a Free AI Therapist. No insurance needed, no waiting, immediate mental health support for free."
+          content="Start feeling better in minutes. Aitherapy is your AI therapist trained in CBT techniques for anxiety, stress, depression and emotional support."
         />
         <script
           type="application/ld+json"

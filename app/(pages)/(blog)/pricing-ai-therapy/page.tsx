@@ -1,15 +1,13 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title:
-    'Aitherapy Pricing | Free & Premium AI Therapy Plans – Get Started Today',
+  title: 'Aitherapy Pricing | Affordable AI Therapy Plans',
   description:
-    'Explore Aitherapy’s pricing plans and start AI therapy for free! Get 30 daily messages with the Freemium plan or unlimited chat for $14.99/month. Try AI-powered mental health support today!',
+    'When 20 free messages a day aren’t enough, upgrade to Aitherapy Premium. Get unlimited 24/7 AI therapy powered by CBT.',
   openGraph: {
-    title:
-      'Aitherapy Pricing | Free & Premium AI Therapy Plans – Get Started Today',
+    title: 'Aitherapy Pricing | Affordable AI Therapy Plans',
     description:
-      'Explore Aitherapy’s pricing plans and start AI therapy for free! Get 30 daily messages with the Freemium plan or unlimited chat for $14.99/month. Try AI-powered mental health support today!',
+      'When 20 free messages a day aren’t enough, upgrade to Aitherapy Premium. Get unlimited 24/7 AI therapy powered by CBT.',
   },
 };
 

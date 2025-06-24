@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Reset your password',
-  description: 'Enter your e-mail to get a password reset link',
+  title: 'Reset Your Aitherapy Password Securely',
+  description:
+    'Reset your Aitherapy password safely. Follow a simple, secure process to regain access to your private AI therapy conversations.',
 };
 
 export default function ResetPasswordLayout({

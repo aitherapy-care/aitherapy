@@ -2,13 +2,13 @@ import { Metadata } from 'next';
 import Image from 'next/image';
 
 export const metadata: Metadata = {
-  title: 'About Aitherapy | AI Therapy Chatbot for Mental Health Support',
+  title: 'About Aitherapy | Meet Your AI Therapist',
   description:
-    'Discover Aitherapy, an AI-powered therapy chatbot providing 24/7 mental health support. Get personalized AI therapy for anxiety, stress, and emotional well-being.',
+    'Discover Aitherapy, an evidence-based AI therapist built with CBT techniques, emotional intelligence, and human-like support.',
   openGraph: {
-    title: 'About Aitherapy | AI Therapy Chatbot for Mental Health Support',
+    title: 'About Aitherapy | Meet Your AI Therapist',
     description:
-      'Discover Aitherapy, an AI-powered therapy chatbot providing 24/7 mental health support. Get personalized AI therapy for anxiety, stress, and emotional well-being.',
+      'Discover Aitherapy, an evidence-based AI therapist built with CBT techniques, emotional intelligence, and human-like support.',
   },
 };
 
