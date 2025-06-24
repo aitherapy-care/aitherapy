@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 
 import Footer from '@components/Footer';
@@ -10,12 +11,25 @@ import UserReviews from './sections/UserReviews';
 
 const LandingPage = () => {
   return (
-    <div className="max-w-screen relative scroll-smooth">
+    <div className="max-w-screen relative flex flex-col scroll-smooth">
       <Topbar />
       <Hero />
       <Info />
       <UserReviews />
       <FAQ />
+      <Link
+        className="self-center"
+        href="https://theresanaiforthat.com/ai/aitherapy/?ref=featured&v=2745526"
+        target="_blank"
+        rel="nofollow"
+      >
+        <Image
+          alt="TAAFT logo"
+          width={300}
+          height={0}
+          src="https://media.theresanaiforthat.com/featured-on-taaft.png?width=600"
+        />
+      </Link>
       <Footer />
     </div>
   );
