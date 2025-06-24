@@ -49,12 +49,12 @@ const nextConfig = {
       {
         source: '/ai-therapy-blog/can-ai-be-your-therapist-chatgpt-research',
         destination:
-          'https://blog.aitherapy.care/can-ai-be-your-therapist-chatgpt-research',
+          'https://blog.aitherapy.care/can-ai-be-your-therapist',
         permanent: true,
       },
       {
         source: '/ai-therapy-blog/cbt-with-ai',
-        destination: 'https://blog.aitherapy.care/cbt-with-ai',
+        destination: 'https://blog.aitherapy.care/cognitive-behavioral-therapy-with-ai',
         permanent: true,
       },
       {
