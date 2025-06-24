@@ -11,7 +11,7 @@ const Footer = () => {
   return (
     <section className="mt-[6rem] w-screen bg-primary px-4 py-16 md:px-[4.75rem] md:py-32 lg:mt-[8.25rem] lg:py-40">
       <div className="mb-10 flex w-full flex-col items-start justify-start border-b-[1px] border-[#414141] pb-10 md:mb-20 md:gap-[3.75rem] md:pb-20">
-        <div className="flex flex-col w-full justify-between items-start mb-4 md:flex-row md:items-center">
+        <div className="mb-4 flex w-full flex-col items-start justify-between md:flex-row md:items-center">
           <div className="flex items-center gap-4">
             <Image
               src={logoLight}
@@ -44,9 +44,16 @@ const Footer = () => {
             >
               CBT with AI Therapy
             </Link>
+            <Link
+              href="/online-therapy-for-anxiety"
+              aria-label="Online Therapy for Anxiety"
+              className="my-auto text-center text-base text-white no-underline transition-all md:leading-6 lg:hover:underline"
+            >
+              AI Therapy for Anxiety
+            </Link>
           </div>
         </div>
-        <div className="mb-8 flex flex-col gap-4 md:flex-row w-full justify-between md:mb-0">
+        <div className="mb-8 flex w-full flex-col justify-between gap-4 md:mb-0 md:flex-row">
           <span className="text-base text-white no-underline md:text-[18px] md:leading-6">
             support@aitherapy.care
           </span>
