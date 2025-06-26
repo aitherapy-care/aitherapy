@@ -25,14 +25,14 @@ const Footer = () => {
             </div>
             <Link
               href="https://aitherapy.firstpromoter.com"
-              target='_blank'
+              target="_blank"
               aria-label="Aitherapy vs BetterHelp"
               className="my-auto text-center text-base text-white no-underline transition-all md:text-[18px] md:leading-6 lg:hover:underline"
             >
               Earn by Sharing Aitherapy
             </Link>
           </div>
-          <div className="flex flex-col items-start gap-2 mb-6 md:mb-0">
+          <div className="mb-6 flex flex-col items-start gap-2 md:mb-0">
             <Link
               href="/aitherapy-vs-betterhelp"
               aria-label="Aitherapy vs BetterHelp"
@@ -67,6 +67,13 @@ const Footer = () => {
               className="my-auto text-center text-base text-white no-underline transition-all md:leading-6 lg:hover:underline"
             >
               AI Therapy for Stress
+            </Link>
+            <Link
+              href="/online-therapy-for-depression"
+              aria-label="AI Therapy for Depression"
+              className="my-auto text-center text-base text-white no-underline transition-all md:leading-6 lg:hover:underline"
+            >
+              AI Therapy for Depression
             </Link>
           </div>
         </div>
