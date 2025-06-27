@@ -75,6 +75,13 @@ const Footer = () => {
             >
               AI Therapy for Depression
             </Link>
+            <Link
+              href="/online-therapy-for-burnout"
+              aria-label="AI Therapy for Burnout"
+              className="my-auto text-center text-base text-white no-underline transition-all md:leading-6 lg:hover:underline"
+            >
+              AI Therapy for Burnout
+            </Link>
           </div>
         </div>
         <div className="mb-8 flex w-full flex-col justify-between gap-4 md:mb-0 md:flex-row">
