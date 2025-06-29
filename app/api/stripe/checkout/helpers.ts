@@ -1,11 +1,12 @@
 import { NextRequest } from 'next/server';
 
+import { getUserIdFromAdmin } from '@lib/firebase/admin/auth';
 import type {
   CheckoutSessionCreateParams,
   Plan,
   PlanDetails,
 } from '@lib/stripe';
-import AitStripe, { trialPeriodDays } from '@lib/stripe';
+import AitStripe from '@lib/stripe';
 import { getPriceId } from '@lib/utils';
 
 import { currentPromotionCode, returnUrl, successUrl } from './config';
@@ -61,6 +62,7 @@ type PersonalizedCheckoutSessionInfo = {
   plan: Plan;
   priceId: string;
   fprVisitorId: string;
+  firebaseUID: string;
 };
 
 const generatePersonalizedCheckoutParams = ({
@@ -70,6 +72,7 @@ const generatePersonalizedCheckoutParams = ({
   customerId,
   hasUsedPromotionCode,
   fprVisitorId,
+  firebaseUID,
 }: PersonalizedCheckoutSessionInfo): CheckoutSessionCreateParams => ({
   ...baseCheckoutParams,
   line_items: [
@@ -80,10 +83,14 @@ const generatePersonalizedCheckoutParams = ({
   ],
   metadata: {
     plan,
+    firebaseUID,
     ...(hasUsedPromotionCode
       ? { usedPromotionCode: currentPromotionCode }
       : {}),
     ...(fprVisitorId ? { fp_tid: fprVisitorId } : {}),
+  },
+  subscription_data: {
+    metadata: { firebaseUID },
   },
   ...(customerId
     ? { customer: customerId }
@@ -113,8 +120,7 @@ export const getCheckoutSessionCreateParamsFromRequest = async (
     customerId,
     currentPromotionCode,
   );
-
-  console.log('req.cookies :>> ', req.cookies);
+  const firebaseUID = await getUserIdFromAdmin(customerEmail);
 
   return generatePersonalizedCheckoutParams({
     priceId,
@@ -123,5 +129,6 @@ export const getCheckoutSessionCreateParamsFromRequest = async (
     plan,
     hasUsedPromotionCode,
     fprVisitorId: req.cookies.get('_fprom_tid')?.value || '',
+    firebaseUID,
   });
 };

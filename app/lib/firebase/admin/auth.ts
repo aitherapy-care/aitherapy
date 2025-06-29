@@ -73,3 +73,18 @@ export const setUserPassword = async (
   const token = await adminAuth.createCustomToken(userId);
   return token;
 };
+
+export const getUserIdFromAdmin = async (userEmail: string): Promise<string> => {
+  try {
+    await initAdmin();
+    const adminAuth = getAuth();
+
+    const uid = (await adminAuth.getUserByEmail(userEmail)).uid;
+
+    return uid;
+
+  } catch (error) {
+    console.error(error);
+    throw error;
+  }
+}
