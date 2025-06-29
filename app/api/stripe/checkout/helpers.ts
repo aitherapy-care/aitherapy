@@ -1,6 +1,5 @@
 import { NextRequest } from 'next/server';
 
-import { getUserIdFromAdmin } from '@lib/firebase/admin/auth';
 import type {
   CheckoutSessionCreateParams,
   Plan,
@@ -111,8 +110,11 @@ const getPlanDetailsFromRequest = async (
 export const getCheckoutSessionCreateParamsFromRequest = async (
   req: NextRequest,
 ): Promise<CheckoutSessionCreateParams> => {
-  const { email: customerEmail = '', plan } =
-    await getPlanDetailsFromRequest(req);
+  const {
+    email: customerEmail = '',
+    plan,
+    userId,
+  } = await getPlanDetailsFromRequest(req);
 
   const priceId = getPriceId(plan);
   const customerId = await getCustomerId(customerEmail);
@@ -120,7 +122,6 @@ export const getCheckoutSessionCreateParamsFromRequest = async (
     customerId,
     currentPromotionCode,
   );
-  const firebaseUID = await getUserIdFromAdmin(customerEmail);
 
   return generatePersonalizedCheckoutParams({
     priceId,
@@ -129,6 +130,6 @@ export const getCheckoutSessionCreateParamsFromRequest = async (
     plan,
     hasUsedPromotionCode,
     fprVisitorId: req.cookies.get('_fprom_tid')?.value || '',
-    firebaseUID,
+    firebaseUID: userId,
   });
 };

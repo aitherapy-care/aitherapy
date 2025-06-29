@@ -98,6 +98,7 @@ const Home = ({
         {subscriptionRequired && showSubscribe ? (
           <Subscribe
             userEmail={user.email as string}
+            userId={user.uid}
             usedAllFreeMessagesBefore
             setShowSubscribe={setShowSubscribe}
           />
@@ -105,6 +106,7 @@ const Home = ({
         {showSubscribe && !subscriptionRequired ? (
           <Subscribe
             userEmail={user.email as string}
+            userId={user.uid}
             usedAllFreeMessagesBefore={false}
             isUserInitiated
             setShowSubscribe={setShowSubscribe}

@@ -4,6 +4,7 @@ export type Plan = 'monthly' | 'annual';
 
 export type PlanDetails = {
   email: string;
+  userId: string;
   plan: Plan;
 };
 

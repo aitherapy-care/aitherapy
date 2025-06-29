@@ -36,6 +36,7 @@ const Header = ({
 
 type SubscribeProps = {
   userEmail?: string;
+  userId?: string;
   usedAllFreeMessagesBefore?: boolean;
   setShowSubscribe?: Dispatch<SetStateAction<boolean>>;
   isUserInitiated?: boolean;
@@ -43,6 +44,7 @@ type SubscribeProps = {
 
 const Subscribe = ({
   userEmail,
+  userId,
   usedAllFreeMessagesBefore,
   setShowSubscribe,
   isUserInitiated,
@@ -100,6 +102,7 @@ const Subscribe = ({
           transition={{ duration: 0.5, delay: 1.1 + addDelay }}
         >
           <input type="hidden" name="email" value={userEmail} />
+          <input type="hidden" name="userId" value={userId} />
           <input type="hidden" name="plan" value="monthly" />
           <div className="flex flex-col gap-1 px-1 py-3 md:gap-4 md:px-4 md:py-6 lg:gap-8 lg:px-8 lg:py-8">
             <div className="flex flex-col gap-2 lg:gap-8">
