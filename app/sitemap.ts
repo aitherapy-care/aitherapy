@@ -29,5 +29,29 @@ export default function sitemap(): MetadataRoute.Sitemap {
     {
       url: 'https://www.aitherapy.care/aitherapy-vs-chatgpt',
     },
+    {
+      url: 'https://www.aitherapy.care/cbt',
+    },
+    {
+      url: 'https://www.aitherapy.care/anxiety',
+    },
+    {
+      url: 'https://www.aitherapy.care/stress',
+    },
+    {
+      url: 'https://www.aitherapy.care/depression',
+    },
+    {
+      url: 'https://www.aitherapy.care/burnout',
+    },
+    {
+      url: 'https://www.aitherapy.care/therapy-without-insurance',
+    },
+    {
+      url: 'https://www.aitherapy.care/therapy-without-politics',
+    },
+    {
+      url: 'https://www.aitherapy.care/overthinking',
+    },
   ];
 }
