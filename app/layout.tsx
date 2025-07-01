@@ -139,11 +139,6 @@ export default function RootLayout({
           name="viewport"
           content="width=device-width, initial-scale=1, maximum-scale=1"
         />
-        <title>Aitherapy | Talk to a Free AI Therapist Trained in CBT</title>
-        <meta
-          name="description"
-          content="Start feeling better in minutes. Aitherapy is your AI therapist trained in CBT techniques for anxiety, stress, depression and emotional support."
-        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
