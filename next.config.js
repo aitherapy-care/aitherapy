@@ -79,6 +79,31 @@ const nextConfig = {
           'https://blog.aitherapy.care/mental-health-support-during-recession',
         permanent: true,
       },
+      {
+        source: '/online-therapy-for-anxiety',
+        destination: '/anxiety',
+        permanent: true,
+      },
+      {
+        source: '/online-therapy-for-stress',
+        destination: '/stress',
+        permanent: true,
+      },
+      {
+        source: '/online-therapy-for-depression',
+        destination: '/depression',
+        permanent: true,
+      },
+      {
+        source: '/online-therapy-for-burnout',
+        destination: '/burnout',
+        permanent: true,
+      },
+      {
+        source: '/cbt-ai-therapy',
+        destination: '/cbt',
+        permanent: true,
+      },
     ];
   },
 };
