@@ -23,14 +23,6 @@ const Footer = () => {
                 aitherapy
               </h2>
             </div>
-            <Link
-              href="https://aitherapy.firstpromoter.com"
-              target="_blank"
-              aria-label="Aitherapy vs BetterHelp"
-              className="my-auto text-center text-base text-white no-underline transition-all md:text-[18px] md:leading-6 lg:hover:underline"
-            >
-              Earn by Sharing Aitherapy
-            </Link>
           </div>
           <div className="mb-6 flex flex-col items-start gap-2 md:mb-0">
             <Link
@@ -48,35 +40,35 @@ const Footer = () => {
               Aitherapy vs ChatGPT
             </Link>
             <Link
-              href="/cbt-ai-therapy"
+              href="/cbt"
               aria-label="CBT with AI"
               className="my-auto text-center text-base text-white no-underline transition-all md:leading-6 lg:hover:underline"
             >
               CBT with AI Therapy
             </Link>
             <Link
-              href="/online-therapy-for-anxiety"
+              href="/anxiety"
               aria-label="Online Therapy for Anxiety"
               className="my-auto text-center text-base text-white no-underline transition-all md:leading-6 lg:hover:underline"
             >
               AI Therapy for Anxiety
             </Link>
             <Link
-              href="/online-therapy-for-stress"
+              href="/stress"
               aria-label="AI Therapy for Stress"
               className="my-auto text-center text-base text-white no-underline transition-all md:leading-6 lg:hover:underline"
             >
               AI Therapy for Stress
             </Link>
             <Link
-              href="/online-therapy-for-depression"
+              href="/depression"
               aria-label="AI Therapy for Depression"
               className="my-auto text-center text-base text-white no-underline transition-all md:leading-6 lg:hover:underline"
             >
               AI Therapy for Depression
             </Link>
             <Link
-              href="/online-therapy-for-burnout"
+              href="/burnout"
               aria-label="AI Therapy for Burnout"
               className="my-auto text-center text-base text-white no-underline transition-all md:leading-6 lg:hover:underline"
             >
@@ -95,6 +87,13 @@ const Footer = () => {
               className="my-auto text-center text-base text-white no-underline transition-all md:leading-6 lg:hover:underline"
             >
               Therapy without Politics
+            </Link>
+            <Link
+              href="/overthinking"
+              aria-label="Therapy without Politics"
+              className="my-auto text-center text-base text-white no-underline transition-all md:leading-6 lg:hover:underline"
+            >
+              AI Therapy for Overthinking
             </Link>
           </div>
         </div>
