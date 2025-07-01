@@ -5,7 +5,7 @@
       {
         "appID": "67Z5MZN84H.com.aitherapy.aitherapy-ios",
         "paths": [
-          "/reset-password/*"
+          "/reset-password/*", "/"
         ]
       }
     ]
