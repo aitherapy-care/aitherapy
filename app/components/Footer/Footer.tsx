@@ -40,6 +40,13 @@ const Footer = () => {
               Aitherapy vs ChatGPT
             </Link>
             <Link
+              href="/abby-vs-aitherapy"
+              aria-label="Aitherapy vs Abby"
+              className="my-auto text-center text-base text-white no-underline transition-all md:leading-6 lg:hover:underline"
+            >
+              Aitherapy vs Abby
+            </Link>
+            <Link
               href="/cbt"
               aria-label="CBT with AI"
               className="my-auto text-center text-base text-white no-underline transition-all md:leading-6 lg:hover:underline"
