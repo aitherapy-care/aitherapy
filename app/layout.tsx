@@ -88,6 +88,9 @@ export const metadata: Metadata = {
   },
   description:
     'Start feeling better in minutes. Aitherapy is your AI therapist trained in CBT techniques for anxiety, stress, depression and emotional support.',
+  alternates: {
+    canonical: 'https://www.aitherapy.care/',
+  },
   openGraph: {
     title: 'Aitherapy | Talk to a Free AI Therapist Trained in CBT',
     description:

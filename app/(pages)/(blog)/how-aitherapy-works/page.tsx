@@ -4,6 +4,9 @@ export const metadata: Metadata = {
   title: 'How Aitherapy Works | AI-Powered CBT Support',
   description:
     'See how Aitherapy combines AI and Cognitive Behavioral Therapy to deliver personalized mental health support. Safe, private, and available 24/7.',
+  alternates: {
+    canonical: 'https://www.aitherapy.care/how-aitherapy-works',
+  },
   openGraph: {
     title: 'How Aitherapy Works | AI-Powered CBT Support',
     description:
