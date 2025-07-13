@@ -85,7 +85,7 @@ const Info = () => {
         />
         <Image
           src={bgImage}
-          alt=""
+          alt="Aitherapy logo in the background"
           className="absolute -right-[30%] bottom-4 sm:-right-[6%] sm:top-16 lg:top-[8rem]"
         />
       </section>

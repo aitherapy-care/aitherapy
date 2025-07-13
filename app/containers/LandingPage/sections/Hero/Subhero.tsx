@@ -27,7 +27,7 @@ const Subhero = () => {
   return (
     <div className="mt-4 flex max-w-[60rem] flex-col gap-6 self-center rounded-3xl border-[1px] border-primary bg-infobox-bg p-4 sm:mt-0 sm:flex-row sm:gap-8 sm:p-8">
       <div className="flex flex-1 items-center gap-4 rounded-3xl border-[1px] border-primary p-5">
-        <Image src={secureIcon} alt="" />
+        <Image className='w-8 h-8' src={secureIcon} alt="lock icon" />
         <article>
           <header>
             <h2 className="mb-[6px] text-base font-semibold text-dark-text md:text-[1.25rem]">
@@ -51,7 +51,7 @@ const Subhero = () => {
         </article>
       </div>
       <div className="flex flex-1 items-center gap-4 rounded-3xl border-[1px] border-border-dark p-5">
-        <Image src={verifiedIcon} alt="" />
+        <Image className='w-8 h-8' src={verifiedIcon} alt="check icon" />
         <article>
           <header>
             <h2 className="mb-[6px] text-base font-semibold text-dark-text md:text-[1.25rem]">

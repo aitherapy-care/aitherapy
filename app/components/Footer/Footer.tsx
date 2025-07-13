@@ -16,7 +16,7 @@ const Footer = () => {
             <div className="flex items-center gap-4">
               <Image
                 src={logoLight}
-                alt=""
+                alt="Aitherapy logo"
                 className="h-[27px] w-[33px] md:h-[35px] md:w-[43px]"
               />
               <h2 className="inline-block text-[2rem] font-bold text-white">
@@ -116,24 +116,24 @@ const Footer = () => {
             >
               <Image
                 src={facebookIcon}
-                alt=""
+                alt="Facebook logo"
                 className="h-5 w-5 md:h-[25px] md:w-[25px]"
               />
             </a>
             <a href="https://www.instagram.com/aitherapy.care/" target="_blank">
               <Image
                 src={instagramIcon}
-                alt=""
+                alt="Instagram logo"
                 className="h-5 w-5 md:h-6 md:w-6"
               />
             </a>
             <a href="https://x.com/aitherapycare" target="_blank">
-              <Image src={xIcon} alt="" className="h-5 w-5 md:h-6 md:w-6" />
+              <Image src={xIcon} alt="X logo" className="h-5 w-5 md:h-6 md:w-6" />
             </a>
             <a href="https://www.tiktok.com/@aitherapy.care" target="_blank">
               <Image
                 src={tiktokIcon}
-                alt=""
+                alt="TikTok logo"
                 className="h-5 w-5 md:h-6 md:w-6"
               />
             </a>

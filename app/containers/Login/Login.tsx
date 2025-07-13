@@ -32,7 +32,7 @@ export default function Login({ searchParams, setSignupMode }: LoginProps) {
       <div className="flex flex-col items-start">
         {redirectFrom === 'reset-password' && (
           <div className="mb-8 flex gap-2">
-            <Image src={greenCheckmark} alt="" />
+            <Image src={greenCheckmark} alt="green checkmark icon" />
             <span className="self-center text-base">
               Your password has <br className="hidden lg:block" /> successfully
               changed

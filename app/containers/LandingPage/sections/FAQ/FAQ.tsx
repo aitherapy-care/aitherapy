@@ -34,7 +34,7 @@ const FAQ = () => {
               </h3>
               <Image
                 src={faqPlus}
-                alt=""
+                alt="Plus icon"
                 className="inline-block group-data-[state=closed]:visible group-data-[state=open]:hidden"
                 aria-hidden
               />
@@ -78,7 +78,7 @@ const FAQ = () => {
               </h3>
               <Image
                 src={faqPlus}
-                alt=""
+                alt="Plus icon"
                 className="inline-block group-data-[state=closed]:visible group-data-[state=open]:hidden"
                 aria-hidden
               />
@@ -122,7 +122,7 @@ const FAQ = () => {
               </h3>
               <Image
                 src={faqPlus}
-                alt=""
+                alt="Plus icon"
                 className="inline-block group-data-[state=closed]:visible group-data-[state=open]:hidden"
                 aria-hidden
               />
@@ -190,7 +190,7 @@ const FAQ = () => {
               </h3>
               <Image
                 src={faqPlus}
-                alt=""
+                alt="Plus icon"
                 className="inline-block group-data-[state=closed]:visible group-data-[state=open]:hidden"
                 aria-hidden
               />
@@ -241,7 +241,7 @@ const FAQ = () => {
               </h3>
               <Image
                 src={faqPlus}
-                alt=""
+                alt="Plus icon"
                 className="inline-block group-data-[state=closed]:visible group-data-[state=open]:hidden"
                 aria-hidden
               />
@@ -277,7 +277,7 @@ const FAQ = () => {
               </h3>
               <Image
                 src={faqPlus}
-                alt=""
+                alt="Plus icon"
                 className="inline-block group-data-[state=closed]:visible group-data-[state=open]:hidden"
                 aria-hidden
               />
@@ -315,7 +315,7 @@ const FAQ = () => {
               </h3>
               <Image
                 src={faqPlus}
-                alt=""
+                alt="Plus icon"
                 className="inline-block group-data-[state=closed]:visible group-data-[state=open]:hidden"
                 aria-hidden
               />
@@ -352,7 +352,7 @@ const FAQ = () => {
               </h3>
               <Image
                 src={faqPlus}
-                alt=""
+                alt="Plus icon"
                 className="inline-block group-data-[state=closed]:visible group-data-[state=open]:hidden"
                 aria-hidden
               />
@@ -391,7 +391,7 @@ const FAQ = () => {
               </h3>
               <Image
                 src={faqPlus}
-                alt=""
+                alt="Plus icon"
                 className="inline-block group-data-[state=closed]:visible group-data-[state=open]:hidden"
                 aria-hidden
               />
@@ -433,7 +433,7 @@ const FAQ = () => {
               </h3>
               <Image
                 src={faqPlus}
-                alt=""
+                alt="Plus icon"
                 className="inline-block group-data-[state=closed]:visible group-data-[state=open]:hidden"
                 aria-hidden
               />
@@ -473,7 +473,7 @@ const FAQ = () => {
               </h3>
               <Image
                 src={faqPlus}
-                alt=""
+                alt="Plus icon"
                 className="inline-block group-data-[state=closed]:visible group-data-[state=open]:hidden"
                 aria-hidden
               />
@@ -508,7 +508,7 @@ const FAQ = () => {
               </h3>
               <Image
                 src={faqPlus}
-                alt=""
+                alt="Plus icon"
                 className="inline-block group-data-[state=closed]:visible group-data-[state=open]:hidden"
                 aria-hidden
               />
@@ -550,7 +550,7 @@ const FAQ = () => {
               </h3>
               <Image
                 src={faqPlus}
-                alt=""
+                alt="Plus icon"
                 className="inline-block group-data-[state=closed]:visible group-data-[state=open]:hidden"
                 aria-hidden
               />
@@ -587,7 +587,7 @@ const FAQ = () => {
               </h3>
               <Image
                 src={faqPlus}
-                alt=""
+                alt="Plus icon"
                 className="inline-block group-data-[state=closed]:visible group-data-[state=open]:hidden"
                 aria-hidden
               />
@@ -626,7 +626,7 @@ const FAQ = () => {
               </h3>
               <Image
                 src={faqPlus}
-                alt=""
+                alt="Plus icon"
                 className="inline-block group-data-[state=closed]:visible group-data-[state=open]:hidden"
                 aria-hidden
               />
@@ -664,7 +664,7 @@ const FAQ = () => {
               </h3>
               <Image
                 src={faqPlus}
-                alt=""
+                alt="Plus icon"
                 className="inline-block group-data-[state=closed]:visible group-data-[state=open]:hidden"
                 aria-hidden
               />
@@ -709,7 +709,7 @@ const FAQ = () => {
               </h3>
               <Image
                 src={faqPlus}
-                alt=""
+                alt="Plus icon"
                 className="inline-block group-data-[state=closed]:visible group-data-[state=open]:hidden"
                 aria-hidden
               />
