@@ -161,7 +161,7 @@ const FAQ = () => {
               </li>
               <li>
                 <b>Affordable and accessible:</b> Aitherapy is a fraction of the{' '}
-                <Link href="/pricing-ai-therapy">
+                <Link href="/pricing">
                   cost of traditional therapy
                 </Link>
                 , making mental health support available to more people,
@@ -367,11 +367,11 @@ const FAQ = () => {
             className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8 [&>a]:text-blue-500"
           >
             Yes, Aitherapy offers a{' '}
-            <Link href="/pricing-ai-therapy">free plan</Link> where you can send
+            <Link href="/pricing">free plan</Link> where you can send
             up to 20 messages per day without paying, and there&apos;s no credit
             card needed to sign up. This allows you to try the experience and
             see how helpful it is before deciding whether to upgrade. Our{' '}
-            <Link href="/pricing-ai-therapy">premium plan</Link> unlocks
+            <Link href="/pricing">premium plan</Link> unlocks
             unlimited message, giving you more freedom to explore your thoughts
             and emotions without limits.
           </Accordion.Content>
@@ -611,7 +611,7 @@ const FAQ = () => {
             <Link href="/privacy-policy">GDPR and HIPAA</Link>. While others
             charge after a few messages, Aitherapy offers 20 messages every day
             for free and has a clear, affordable{' '}
-            <Link href="/pricing-ai-therapy">pricing plan</Link>.
+            <Link href="/pricing">pricing plan</Link>.
           </Accordion.Content>
           <hr className="group-data-[state=open]:mt-8" />
         </Accordion.Item>

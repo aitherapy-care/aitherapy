@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   description:
     'When 20 free messages a day aren’t enough, upgrade to Aitherapy Premium. Get unlimited 24/7 AI therapy powered by CBT.',
   alternates: {
-    canonical: 'https://www.aitherapy.care/pricing-ai-therapy',
+    canonical: 'https://www.aitherapy.care/pricing',
   },
   openGraph: {
     title: 'Aitherapy Pricing | Affordable AI Therapy Plans',

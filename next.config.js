@@ -80,6 +80,18 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: '/ai-therapy-blog/ai-therapy-vs-traditional-therapy-benefits',
+        destination:
+          'https://blog.aitherapy.care/ai-therapy-vs-traditional-therapy',
+        permanent: true,
+      },
+      {
+        source: '/ai-therapy-blog/why-we-started-aitherapy-free-ai-therapist',
+        destination:
+          '/about ',
+        permanent: true,
+      },
+      {
         source: '/online-therapy-for-anxiety',
         destination: '/anxiety',
         permanent: true,
@@ -102,6 +114,16 @@ const nextConfig = {
       {
         source: '/cbt-ai-therapy',
         destination: '/cbt',
+        permanent: true,
+      },
+      {
+        source: '/about-ai-therapy',
+        destination: '/about',
+        permanent: true,
+      },
+      {
+        source: '/pricing-ai-therapy',
+        destination: '/pricing',
         permanent: true,
       },
     ];

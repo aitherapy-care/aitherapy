@@ -34,7 +34,7 @@ const Topbar = ({ boxShadow }: TopbarProps) => {
         </Link>
         <Link
           className="rounded-lg px-2 py-1 hover:bg-slate-200"
-          href="/about-ai-therapy"
+          href="/about"
         >
           About Us
         </Link>
@@ -46,7 +46,7 @@ const Topbar = ({ boxShadow }: TopbarProps) => {
         </Link>
         <Link
           className="rounded-lg px-2 py-1 hover:bg-slate-200"
-          href="/pricing-ai-therapy"
+          href="/pricing"
         >
           Pricing
         </Link>

@@ -6,10 +6,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: 'https://aitherapy.care',
     },
     {
-      url: 'https://aitherapy.care/about-ai-therapy',
+      url: 'https://aitherapy.care/about',
     },
     {
-      url: 'https://aitherapy.care/pricing-ai-therapy',
+      url: 'https://aitherapy.care/pricing',
     },
     {
       url: 'https://aitherapy.care/ai-therapy-blog',

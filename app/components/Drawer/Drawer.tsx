@@ -68,7 +68,7 @@ const Drawer = () => {
         <li>
           <Link
             className="w-max font-semibold hover:bg-slate-200"
-            href="/about-ai-therapy"
+            href="/about"
             onClick={toggleDrawer}
           >
             About Us
@@ -86,7 +86,7 @@ const Drawer = () => {
         <li>
           <Link
             className="w-max font-semibold hover:bg-slate-200"
-            href="/pricing-ai-therapy"
+            href="/pricing"
             onClick={toggleDrawer}
           >
             Pricing
