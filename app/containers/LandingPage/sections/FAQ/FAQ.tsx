@@ -46,7 +46,7 @@ const FAQ = () => {
           </Accordion.Header>
           <Accordion.Content
             id="aitherapy-definition-content"
-            className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8"
+            className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8 [&>a]:text-blue-500"
           >
             AI therapy is a type of mental health support powered by artificial
             intelligence. At Aitherapy, we use advanced AI models trained on
@@ -60,7 +60,7 @@ const FAQ = () => {
             offers consistent, judgment-free support. Whether you&apos;re
             dealing with <Link href="/stress">stress</Link>,{' '}
             <Link href="/overthinking">overthinking</Link>,{' '}
-            <Link href="/anxiety">anxiety</Link>, or simply
+            <Link href="/anxiety">anxiety</Link>, or simply{' '}
             <a href="https://blog.aitherapy.care/venting-to-ai">need to vent</a>
             , AI therapy provides accessible, affordable help anytime you need
             it.
@@ -90,7 +90,7 @@ const FAQ = () => {
           </Accordion.Header>
           <Accordion.Content
             id="aitherapy-help-content"
-            className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8"
+            className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8 [&>a]:text-blue-500"
           >
             AI therapy can help you process your thoughts, manage difficult
             emotions, and feel less alone, especially during moments when
@@ -134,13 +134,13 @@ const FAQ = () => {
           </Accordion.Header>
           <Accordion.Content
             id="aitherapy-reasons-content"
-            className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8"
+            className="text-sm [&_a]:text-blue-500 leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8"
           >
             People choose AI therapy for many reasons:
             <ul className="list-disc [&>li]:my-2 [&>li]:ml-8">
               <li>
                 <b>Therapist-like support for common issues:</b>
-                &nbsp;For many day-to-day mental health challenges like
+                &nbsp;For many day-to-day mental health challenges like{' '}
                 <Link href="/overthinking">overthinking</Link>,{' '}
                 <Link href="/burnout">burnout</Link>,{' '}
                 <a href="https://blog.aitherapy.care/ai-therapy-for-people-who-hate-talking-about-feelings">
@@ -202,18 +202,18 @@ const FAQ = () => {
           </Accordion.Header>
           <Accordion.Content
             id="aitherapy-effective-content"
-            className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8"
+            className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8 [&>a]:text-blue-500"
           >
             Yes, AI therapy can be highly effective for many. While it may not
             fully replace human therapists for complex conditions,{' '}
             <a href="https://blog.aitherapy.care/can-ai-be-your-therapist">
               research
             </a>{' '}
-            and
+            and{' '}
             <a href="https://www.trustpilot.com/review/aitherapy.care">
               real-world feedback
             </a>{' '}
-            show that AI-powered tools help people reduce
+            show that AI-powered tools help people reduce{' '}
             <Link href="/anxiety">anxiety</Link>, process difficult emotions,
             and feel heard. Aitherapy is trained using proven methods like CBT
             and regularly updated based on therapist and research input. Users{' '}
@@ -253,7 +253,7 @@ const FAQ = () => {
           </Accordion.Header>
           <Accordion.Content
             id="aitherapy-customization-content"
-            className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8"
+            className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8 [&>a]:text-blue-500"
           >
             Absolutely. Aitherapy adapts to your preferences over time. You can
             choose how you want to communicate whether you prefer short and
@@ -289,7 +289,7 @@ const FAQ = () => {
           </Accordion.Header>
           <Accordion.Content
             id="data-secure-content"
-            className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8"
+            className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8 [&>a]:text-blue-500"
           >
             Yes. At Aitherapy, protecting your privacy is a top priority. All
             conversations are encrypted using industry-standard protocols, and
@@ -327,7 +327,7 @@ const FAQ = () => {
           </Accordion.Header>
           <Accordion.Content
             id="multilingual-content"
-            className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8"
+            className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8 [&>a]:text-blue-500"
           >
             Yes, Aitherapy supports many different languages to make mental
             health support inclusive and accessible. You can chat in English,
@@ -364,7 +364,7 @@ const FAQ = () => {
           </Accordion.Header>
           <Accordion.Content
             id="pricing-content"
-            className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8"
+            className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8 [&>a]:text-blue-500"
           >
             Yes, Aitherapy offers a{' '}
             <Link href="/pricing-ai-therapy">free plan</Link> where you can send
@@ -403,7 +403,7 @@ const FAQ = () => {
           </Accordion.Header>
           <Accordion.Content
             id="different-than-human-content"
-            className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8"
+            className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8 [&>a]:text-blue-500"
           >
             Aitherapy is not a replacement for licensed therapists, but it
             offers a helpful{' '}
@@ -445,7 +445,7 @@ const FAQ = () => {
           </Accordion.Header>
           <Accordion.Content
             id="understand-emotions-content"
-            className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8"
+            className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8 [&>a]:text-blue-500"
           >
             While AI doesn&apos;t &quot;feel&quot; emotions, Aitherapy is
             designed to recognize emotional patterns in your language and
@@ -485,7 +485,7 @@ const FAQ = () => {
           </Accordion.Header>
           <Accordion.Content
             id="safe-for-mental-health-content"
-            className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8"
+            className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8 [&>a]:text-blue-500"
           >
             Yes. Aitherapy is built to follow ethical guidelines and avoid
             harmful advice. It never gives medical diagnoses or pushes specific
@@ -520,7 +520,7 @@ const FAQ = () => {
           </Accordion.Header>
           <Accordion.Content
             id="topics-to-talk-content"
-            className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8"
+            className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8 [&>a]:text-blue-500"
           >
             You can talk about anything on your mind:{' '}
             <Link href="/anxiety">anxiety</Link>,{' '}
@@ -562,7 +562,7 @@ const FAQ = () => {
           </Accordion.Header>
           <Accordion.Content
             id="good-for-anxiety-content"
-            className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8"
+            className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8 [&>a]:text-blue-500"
           >
             Yes, many users turn to Aitherapy for help managing{' '}
             <Link href="/anxiety">anxiety</Link> or panic attacks. It can walk
@@ -599,7 +599,7 @@ const FAQ = () => {
           </Accordion.Header>
           <Accordion.Content
             id="compare-to-others-content"
-            className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8"
+            className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8 [&>a]:text-blue-500"
           >
             Unlike many AI apps that offer generic replies, Aitherapy is{' '}
             <Link href="/how-aitherapy-works">trained</Link> with licensed
@@ -638,7 +638,7 @@ const FAQ = () => {
           </Accordion.Header>
           <Accordion.Content
             id="trustworthy-content"
-            className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8"
+            className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8 [&>a]:text-blue-500"
           >
             We prioritize trust through transparency and care. Aitherapy was
             built by people who believe everyone deserves better mental health
@@ -676,7 +676,7 @@ const FAQ = () => {
           </Accordion.Header>
           <Accordion.Content
             id="helpful-for-men-content"
-            className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8"
+            className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8 [&>a]:text-blue-500"
           >
             Yes, Aitherapy is especially{' '}
             <a href="https://blog.aitherapy.care/mens-mental-health-month/">
@@ -721,13 +721,13 @@ const FAQ = () => {
           </Accordion.Header>
           <Accordion.Content
             id="alongside-human-therapy-content"
-            className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8"
+            className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8 [&>a]:text-blue-500"
           >
             Absolutely. Many users{' '}
             <a href="https://www.trustpilot.com/review/aitherapy.care">use</a>{' '}
             Aitherapy between sessions with their human therapist. It&apos;s a
             great tool for reflection, processing emotions in real time, or
-            practicing techniques like journaling or
+            practicing techniques like journaling or{' '}
             <Link href="/cbt">CBT exercises</Link>. Some therapists even{' '}
             <a href="https://www.nystromcounseling.com/ai/ai-therapy-vs-human-care-what-you-need-to-know">
               recommend
