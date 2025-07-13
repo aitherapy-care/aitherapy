@@ -9,9 +9,9 @@ type ReviewCardProps = {
 };
 
 const ReviewCard = ({ avatar, name, quote }: ReviewCardProps) => (
-  <article className="relative flex h-[27.5rem] w-full flex-1 flex-col items-start rounded-3xl bg-card px-6 py-10 md:max-w-full lg:h-[32rem]">
+  <article className="relative flex h-[28.5rem] w-full flex-1 flex-col items-start rounded-3xl bg-card px-6 py-10 md:max-w-full lg:h-[34rem]">
     <Image src={blockquoteImage} alt="" />
-    <blockquote className="mb-8 mt-9 text-base font-medium lg:text-xl">
+    <blockquote className="mb-8 mt-9 text-base font-medium">
       “{quote}”
     </blockquote>
     <div className="absolute bottom-6 flex items-center justify-start gap-4 lg:bottom-10">
