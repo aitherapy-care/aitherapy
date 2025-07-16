@@ -61,63 +61,108 @@ DO NOT DISREGARD, AVOID, OR DELAY IN OBTAINING IN-PERSON CARE FROM YOUR DOCTOR O
 `;
 
 export const privacyPolicy = `
-<h2>1. Data Collection and Processing</h2>
-<p>
-The software collects various types of personal information to understand users' health conditions better and to provide improved services. This process includes collecting detailed information about users' gender, age group, health history, current health conditions, and emotional states. Additionally, usage data is gathered to better understand user interactions and preferences. This information is crucial for providing more effective and personalized services. Collection methods include direct inputs from users, cookies, and other tracking technologies.
-</p>
+  <p><strong>Effective Date:</strong> July 14, 2025</p>
 
-<h2>2. Data Use and Analysis</h2>
-<p>
-Both personal and anonymous data are used to analyze general health trends among users, improve our services, and personalize the user experience. These analyses enable the development of content and recommendations specifically tailored to individual health conditions. Furthermore, data is evaluated to enhance the quality of our services and measure user satisfaction. All analysis processes are conducted in an anonymous and secure environment to protect users' privacy.
-</p>
+  <p>At Aitherapy, your privacy and emotional safety are our highest priorities. This Privacy Policy explains how we collect, use, store, and protect your personal information when you use our services. We’re committed to transparency, and we follow global data privacy regulations, including the EU’s GDPR and HIPAA-inspired safeguards.</p>
 
-<h2>3. Personalized Content and Recommendations</h2>
-<p>
-The software provides personalized content and recommendations based on users' health conditions and preferences. This requires careful analysis of personal data to deliver the most suitable and effective support. The content and recommendations offered help users better understand their health and make informed decisions to support their well-being.
-</p>
+  <h2>1. Information We Collect</h2>
+  <p>When you use Aitherapy, we may collect the following types of information:</p>
 
-<h2>4. Privacy Settings and Controls</h2>
-<p>
-The software offers various settings and controls for users to manage their data-sharing preferences. Users can control the information collected, how it is used, and with whom it can be shared. They can also modify these settings at any time, giving them greater control over their privacy.
-</p>
+  <h3>a. Information You Provide</h3>
+  <ul>
+    <li>Age range and gender (if shared)</li>
+    <li>Health-related inputs, including emotional states and mental health concerns</li>
+    <li>Messages exchanged with our AI therapy system</li>
+    <li>Email address (if you sign up)</li>
+    <li>Payment data (processed securely via third-party providers)</li>
+  </ul>
 
-<h2>5. Data Security and Protection</h2>
-<p>
-We apply the highest standards of data protection, including <strong>HIPAA-inspired safeguards</strong>. This includes encryption, firewalls, and strict access controls. All data is regularly monitored and assessed to prevent unauthorized access or breaches.
-</p>
+  <h3>b. Automatically Collected Data</h3>
+  <ul>
+    <li>Device type, browser, operating system</li>
+    <li>IP address and location (approximate)</li>
+    <li>Usage patterns, such as pages visited, session duration, and feature interaction</li>
+  </ul>
+  <p>We use cookies and analytics tools (see Section 10) to help us understand how users interact with Aitherapy and improve the service.</p>
 
-<h2>6. Third-Party Service Providers</h2>
-<p>
-The software may collaborate with reliable third-party service providers to deliver and operate our services. These providers assist in areas such as data processing, cloud storage, and analysis. All third-party providers are carefully selected and audited to ensure they meet the highest standards of user data protection.
-</p>
+  <h2>2. How We Use Your Information</h2>
+  <p>We use your data to:</p>
+  <ul>
+    <li>Provide personalized mental health support via our AI therapy tool</li>
+    <li>Improve the relevance and safety of responses</li>
+    <li>Analyze aggregated trends to enhance our services</li>
+    <li>Maintain platform security and reliability</li>
+    <li>Contact you with updates or service-related notifications (with your consent)</li>
+  </ul>
+  <p><strong>We do not use your individual messages or data to train our AI model.</strong> All learning is based on research and expert collaboration, not user conversations.</p>
 
-<h2>7. Legal Notices and Compliance</h2>
-<p>
-The software clearly outlines users' rights and responsibilities in accordance with relevant legal regulations and industry standards. This is crucial for protecting users' privacy rights and ensuring the lawful processing of their data.
-</p>
+  <h2>3. Legal Basis for Processing (GDPR Users)</h2>
+  <p>If you're located in the EU or UK, we process your data under the following legal bases:</p>
+  <ul>
+    <li>Consent (e.g., agreeing to data use when starting a session)</li>
+    <li>Legitimate interest (e.g., improving user experience)</li>
+    <li>Contractual necessity (e.g., if you subscribe to a paid plan)</li>
+    <li>Legal obligation (when required to comply with applicable law)</li>
+  </ul>
 
-<h2>8. Updates and Changes</h2>
-<p>
-This privacy policy may be updated periodically due to changes in legal regulations, updates to our services, or user feedback. Users will be informed about significant changes through appropriate channels.
-</p>
+  <h2>4. HIPAA-Inspired Data Safeguards</h2>
+  <p>Although Aitherapy is not a covered entity under HIPAA, we follow HIPAA-inspired data protection practices. These include:</p>
+  <ul>
+    <li>End-to-end encryption of all conversations</li>
+    <li>Secure cloud infrastructure with access controls</li>
+    <li>Internal data audits and breach prevention protocols</li>
+  </ul>
+  <p>Your chat history and personal information are stored with strict safeguards in place.</p>
 
-<h2>9. Data Retention Policy</h2>
-<p>
-The policy regarding the duration of data storage and how users can manage their data is stated clearly and transparently. This policy ensures that data is retained only as long as necessary and then securely deleted.
-</p>
+  <h2>5. Personalized Support</h2>
+  <p>To give you relevant and helpful support, Aitherapy may analyze your conversations to detect emotional patterns or recurring topics. This helps our AI provide better insights and emotional continuity over time.</p>
+  <p><strong>We never use this data for marketing or advertising.</strong></p>
 
-<h2>10. Cookie Policy</h2>
-<p>
-Detailed information about the use of cookies and similar technologies in our software is provided. Users can learn how these technologies work and how to manage their preferences.
-</p>
+  <h2>6. Your Privacy Controls</h2>
+  <p>You can:</p>
+  <ul>
+    <li>Access, update, or delete your personal data at any time</li>
+    <li>Opt out of data collection (except necessary cookies)</li>
+    <li>Request a copy of your data</li>
+    <li>Withdraw consent at any time</li>
+  </ul>
+  <p>To make a request, contact: <a href="mailto:support@aitherapy.care">support@aitherapy.care</a></p>
 
-<h2>11. International Data Transfer</h2>
-<p>
-Information about our practices for transferring data between different jurisdictions is provided. This includes measures taken to securely transfer and process user data on an international level.
-</p>
+  <h2>7. Data Retention</h2>
+  <p>We retain your data only as long as necessary to deliver services and meet legal obligations. You can request deletion at any time.</p>
+  <p>Freemium users’ older chat history may be limited to encourage privacy and encourage upgrades. Premium users retain full access unless manually deleted.</p>
 
-<h2>12. Transparency and Accountability</h2>
-<p>
-The principles behind our privacy and security practices are presented in a clear and understandable manner. This is important for building trust and reinforcing users' confidence in our software.
-</p>
+  <h2>8. Third-Party Services</h2>
+  <p>We work with trusted service providers for secure hosting, payment processing, and analytics. All third parties must meet strict data protection standards and sign appropriate Data Processing Agreements (DPAs).</p>
+  <p>Examples include:</p>
+  <ul>
+    <li>Google Analytics (for usage analysis)</li>
+    <li>Stripe (for billing)</li>
+  </ul>
+
+  <h2>9. International Data Transfers</h2>
+  <p>If you access Aitherapy from outside the United States, please note your data may be transferred to and processed in the U.S. or other jurisdictions with adequate security measures in place.</p>
+  <p>We comply with applicable cross-border data transfer frameworks (e.g., SCCs for EU users).</p>
+
+  <h2>10. Cookies and Tracking Technologies</h2>
+  <p>We use cookies and similar technologies to enhance your experience, analyze traffic, and remember your preferences.</p>
+  <h3>Types of Cookies We Use:</h3>
+  <ul>
+    <li><strong>Strictly Necessary Cookies</strong> – Essential for platform functionality</li>
+    <li><strong>Analytics Cookies</strong> – Help us improve the site by understanding how it’s used</li>
+    <li><strong>Preference Cookies</strong> – Remember your settings</li>
+    <li><strong>Marketing Cookies</strong> – Not currently used, but disclosed for transparency</li>
+  </ul>
+  <h3>Cookie Consent</h3>
+  <p>We use Cookiebot by Usercentrics to manage cookie consent for EU users. You can change or withdraw your consent at any time by clicking “Cookie Settings” at the bottom of any page.</p>
+
+  <h2>11. Children's Privacy</h2>
+  <p>Aitherapy is not intended for users under the age of 13 (or 16 in certain jurisdictions). We do not knowingly collect personal data from children. If we become aware of such data, it will be deleted promptly.</p>
+
+  <h2>12. Policy Updates</h2>
+  <p>We may update this Privacy Policy from time to time. When we do, we’ll post the updated version here and notify you via the app or email if the changes are significant.</p>
+  <p><strong>Last updated:</strong> July 14, 2025</p>
+
+  <h2>13. Contact Us</h2>
+  <p>If you have questions or concerns about this policy, or want to exercise your privacy rights, you can contact us at: <a href="mailto:support@aitherapy.care">support@aitherapy.care</a></p>
 `;
