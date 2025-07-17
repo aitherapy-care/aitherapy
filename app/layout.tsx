@@ -142,7 +142,9 @@ export default function RootLayout({
           name="viewport"
           content="width=device-width, initial-scale=1, maximum-scale=1"
         />
-        <script
+        <Script
+          id="structured-data"
+          nonce={nonce}
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify(faqStructuredData),
@@ -169,7 +171,7 @@ export default function RootLayout({
             gtag('config', 'G-K77S6ZNEBK');
           `}
         </Script>
-        <Script id="google-tag">
+        <Script id="google-tag" nonce={nonce}>
           {`
             (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
             new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
