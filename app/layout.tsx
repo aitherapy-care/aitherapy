@@ -114,7 +114,7 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const nonce = headers().get('x-nonce') || '';
+  const nonce = headers().get('x-nonce')?.toString() || '';
 
   return (
     <html lang="en" data-theme="aitherapy">
@@ -149,6 +149,14 @@ export default function RootLayout({
           }}
         />
         <Script
+          id="Cookiebot"
+          src="https://consent.cookiebot.com/uc.js"
+          data-cbid="2202d3e4-ba1e-47bf-8d8f-1452d4ba032f"
+          data-blockingmode="auto"
+          nonce={nonce}
+          type="text/javascript"
+        />
+        <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-K77S6ZNEBK"
           nonce={nonce}
         />
@@ -170,18 +178,6 @@ export default function RootLayout({
             })(window,document,'script','dataLayer','GTM-M9WTHNJW');
           `}
         </Script>
-        <Script id="first-promoter">
-          {`
-            (function(w){w.fpr=w.fpr||function(){w.fpr.q = w.fpr.q||[];w.fpr.q[arguments[0]=='set'?'unshift':'push'](arguments);};})(window);
-            fpr("init", {cid:"4kc532es"}); 
-            fpr("click");
-          `}
-        </Script>
-        <Script
-          id="first-promoter-cdn"
-          src="https://cdn.firstpromoter.com/fpr.js"
-          async
-        />
       </head>
       <body className={`${poppins.variable} font-sans`}>{children}</body>
     </html>
