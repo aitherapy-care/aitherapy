@@ -12,7 +12,7 @@ const Footer = () => {
     <section className="mt-[6rem] w-screen bg-primary px-4 py-16 md:px-[4.75rem] md:py-32 lg:mt-[8.25rem] lg:py-40">
       <div className="mb-10 flex w-full flex-col items-start justify-start border-b-[1px] border-[#414141] pb-10 md:mb-20 md:gap-[3.75rem] md:pb-20">
         <div className="mb-4 flex w-full flex-col items-start justify-between md:flex-row">
-          <div className="mb-6 flex flex-col items-start justify-between gap-8">
+          <div className="mb-2 md:mb-6 flex flex-col items-start justify-between gap-8">
             <div className="flex items-center gap-4">
               <Image
                 src={logoLight}
@@ -23,6 +23,13 @@ const Footer = () => {
                 aitherapy
               </h2>
             </div>
+            <Link
+              href="/introverts"
+              aria-label="AI Therapy for Introverts"
+              className="my-auto text-center text-base text-white no-underline transition-all md:leading-6 lg:hover:underline"
+            >
+              AI Therapy for Introverts
+            </Link>
           </div>
           <div className="mb-6 flex flex-col items-start gap-2 md:mb-0">
             <Link
