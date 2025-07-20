@@ -24,6 +24,7 @@ const config: Config = {
       colors: {
         primary: '#3664FD',
         'primary-light': '#E6EFFF',
+        'bg-base': '#E9F6F1',
         secondary: '#22C58B',
         'aitherapy-chat-bg': '#E6EBFF',
         'light-base': '#F4F6FC',

@@ -8,6 +8,7 @@ import FAQ from './sections/FAQ';
 import Hero from './sections/Hero';
 import Info from './sections/Info';
 import UserReviews from './sections/UserReviews';
+import Value from './sections/Value/Value';
 
 const LandingPage = () => {
   return (
@@ -15,6 +16,7 @@ const LandingPage = () => {
       <Topbar />
       <Hero />
       <Info />
+      <Value />
       <UserReviews />
       <FAQ />
       <Link

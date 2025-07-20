@@ -1,0 +1,86 @@
+import Image from 'next/image';
+
+import affordableImage from '@public/landing-page/value/affordable.svg';
+import cbtImage from '@public/landing-page/value/cbt.svg';
+import memoryImage from '@public/landing-page/value/memory.svg';
+import securityImage from '@public/landing-page/value/security.svg';
+
+export default function Value() {
+  return (
+    <section className="bg-bg-base relative mb-[2rem] flex flex-col items-center justify-center gap-5 px-4 py-12 sm:px-global-x-sm md:py-16 lg:mb-[5rem] lg:px-global-x-lg xl:px-global-x-xl">
+      <h2 className="text-center text-balance text-[1.75rem] font-bold text-black">
+        When you have <span className="text-primary">Aitherapy</span> on your
+        side
+      </h2>
+      <p className="text-balance text-center text-base font-normal text-black">
+        Discover the safest way to get mental health support with powerful
+        memory, HIPAA-aligned security, and therapy rooted in evidence-based
+        care
+      </p>
+      <div className="flex-col items-center justify-start lg:items-stretch lg:mt-2 lg:justify-start lg:grid lg:grid-cols-3 lg:grid-rows-4 lg:gap-4">
+        <div className="col-[1_/_span_1] row-[1_/_span_2] rounded-md bg-white p-2">
+          <div className="flex h-full w-full pt-6 flex-col items-center justify-between rounded-md border-[1px] border-black/10 bg-[#f7f6f3]">
+            <div>
+              <h1 className='font-semibold text-lg text-center'>HIPAA-aligned security</h1>
+              <p className='font-medium text-sm text-center'>Your data stays safe and private.</p>
+            </div>
+            <Image
+              className="w-1/2 aspect-auto lg:w-4/5"
+              src={securityImage}
+              alt="lock icon"
+            />
+          </div>
+        </div>
+
+        <div className="col-[2_/_span_1] row-[1_/_span_2] rounded-md bg-white p-2">
+          <div className="flex h-full w-full flex-col pb-3 items-center justify-between rounded-md border-[1px] border-black/10 bg-[#fffbf7]">
+            <Image
+              className="w-1/2 aspect-auto lg:w-4/5"
+              src={memoryImage}
+              alt="brain icon"
+            />
+            <div>
+              <h1 className='font-semibold text-lg text-center'>Powerful memory</h1>
+              <p className='font-medium text-sm text-center'>Remembers what matters to you.</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="col-[3_/_span_1] row-[1_/_span_3] rounded-md bg-white p-2">
+          <div className="flex h-full w-full flex-col pb-3 items-center justify-between rounded-md border-[1px] border-black/10 bg-[#fffbf7]">
+            <Image
+              className="w-1/2 aspect-auto lg:aspect-square lg:w-full"
+              src={affordableImage}
+              alt="wallet icon with a heart on it"
+            />
+            <div>
+              <h1 className='font-semibold text-lg text-center'>Affordable Pricing</h1>
+              <p className='font-medium text-sm text-center'>Therapy that fits your budget.</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="col-[1_/_span_2] row-[3_/_span_2] lg:mt-6 rounded-md bg-white p-2">
+          <div className="flex h-full w-full flex-col pb-3 items-center rounded-md justify-between border-[1px] border-black/10 bg-[#fffefd]">
+            <Image
+              className="w-1/2 aspect-auto lg:w-1/3"
+              src={cbtImage}
+              alt="book with a green check on one of its pages"
+            />
+            <div>
+              <h1 className='font-semibold text-lg text-center'>Trained in Cognitive Behavioral Therapy</h1>
+              <p className='font-medium text-sm text-center'>Backed by real therappeutic methods.</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-4 px-4 py-2 lg:mt-0 lg:py-0 col-[3_/_span_1] row-[4_/_span_2] rounded-md flex lg:px-2 items-center justify-center bg-primary">
+          <p className="text-base text-balance text-center font-medium text-white">
+            We’re just getting started. Even more powerful features are on the
+            way.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}

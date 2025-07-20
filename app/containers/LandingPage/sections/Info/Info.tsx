@@ -51,7 +51,7 @@ const Info = () => {
 
   return (
     <>
-      <section className="relative mb-[2rem] flex flex-col items-center bg-primary px-4 sm:mb-[5rem] sm:h-[calc(20rem+600px)] sm:px-global-x-sm lg:h-[28rem] lg:flex-row lg:gap-[5rem] xl:h-[30rem] 2xl:px-global-x-xl">
+      <section className="relative mb-[2rem] flex flex-col items-center bg-primary px-4 sm:mb-[5rem] sm:h-[calc(20rem+600px)] sm:px-global-x-sm md:mb-0 lg:h-[28rem] lg:flex-row lg:gap-[5rem] xl:h-[30rem] 2xl:px-global-x-xl">
         <div className="flex max-w-full flex-col lg:items-start gap-6 lg:max-w-[40%] lg:ml-[5%]">
           <div className="mt-10 flex flex-wrap items-center justify-center lg:justify-start gap-2">
             <span className="text-lg text-light-base sm:text-xl xl:text-2xl">
@@ -103,9 +103,6 @@ const Info = () => {
         />
         Your browser does not support the video tag.
       </video>
-      <p className="px-global-x-sm text-2xl font-bold lg:px-global-x-lg 2xl:px-global-x-xl">
-        Trusted by 10K+ users
-      </p>
     </>
   );
 };

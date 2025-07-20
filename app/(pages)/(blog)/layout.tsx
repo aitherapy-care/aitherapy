@@ -43,9 +43,6 @@ export default function BlogLayout({ children }: { children: ReactNode }) {
             <p>No Signup Required to Try!</p>
           </div>
         </section>
-        <p className="px-4 text-2xl font-bold sm:px-global-x-sm lg:px-global-x-lg 2xl:px-global-x-xl">
-          Trusted by 10K+ users
-        </p>
         <UserReviews />
         <FAQ />
         <Footer />
