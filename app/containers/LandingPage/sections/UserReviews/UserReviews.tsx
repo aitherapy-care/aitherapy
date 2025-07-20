@@ -57,7 +57,7 @@ const UserReviews = () => {
       <section className="relative my-[2rem] flex flex-row items-center gap-[2.5rem] px-4 sm:px-global-x-sm lg:my-[5rem] xl:gap-[4.5rem] 2xl:px-global-x-xl">
         <Swiper
           modules={[Autoplay, Navigation]}
-          autoplay={{ delay: 1000 }}
+          autoplay={{ delay: 4000 }}
           speed={1000}
           loop
           slidesPerView={isLargeScreen ? 3 : isMediumScreen ? 2 : 1}
