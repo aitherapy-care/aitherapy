@@ -87,7 +87,12 @@ const nextConfig = {
       },
       {
         source: '/ai-therapy-blog/why-we-started-aitherapy-free-ai-therapist',
-        destination: '/about ',
+        destination: '/about',
+        permanent: true,
+      },
+      {
+        source: '/online-therapy/why-we-started-aitherapy-free-ai-therapist',
+        destination: '/about',
         permanent: true,
       },
       {
