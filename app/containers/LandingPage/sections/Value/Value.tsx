@@ -7,8 +7,8 @@ import securityImage from '@public/landing-page/value/security.svg';
 
 export default function Value() {
   return (
-    <section className="bg-bg-base relative mb-[2rem] flex flex-col items-center justify-center gap-5 px-4 py-12 sm:px-global-x-sm md:py-16 lg:mb-[5rem] lg:px-global-x-lg xl:px-global-x-xl">
-      <h2 className="text-center text-balance text-[1.75rem] font-bold text-black">
+    <section className="bg-white relative mb-[2rem] flex flex-col items-center justify-center gap-5 px-4 py-12 sm:px-global-x-sm md:py-16 lg:mb-[5rem] lg:px-global-x-lg xl:px-global-x-xl">
+      <h2 className="text-center text-balance text-[2.25rem] font-bold leading-[4rem] md:text-[3rem] lg:text-[3.5rem] text-black">
         When you have <span className="text-primary">Aitherapy</span> on your
         side
       </h2>
@@ -60,7 +60,7 @@ export default function Value() {
           </div>
         </div>
 
-        <div className="col-[1_/_span_2] row-[3_/_span_2] lg:mt-6 rounded-md bg-white p-2">
+        <div className="col-[1_/_span_2] row-[3_/_span_2] rounded-md bg-white p-2 lg:p-0">
           <div className="flex h-full w-full flex-col pb-3 items-center rounded-md justify-between border-[1px] border-black/10 bg-[#fffefd]">
             <Image
               className="w-1/2 aspect-auto lg:w-1/3"
@@ -74,7 +74,7 @@ export default function Value() {
           </div>
         </div>
 
-        <div className="mt-4 px-4 py-2 lg:mt-0 lg:py-0 col-[3_/_span_1] row-[4_/_span_2] rounded-md flex lg:px-2 items-center justify-center bg-primary">
+        <div className="mt-4 px-4 py-2 lg:mt-0 lg:py-0 col-[3_/_span_1] row-[4_/_span_1] rounded-md flex lg:px-2 items-center justify-center bg-primary">
           <p className="text-base text-balance text-center font-medium text-white">
             We’re just getting started. Even more powerful features are on the
             way.

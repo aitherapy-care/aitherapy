@@ -18,7 +18,27 @@ const FAQ = () => {
       <Accordion.Root
         type="multiple"
         className="relative mt-8 w-full lg:mt-[6rem]"
-        defaultValue={['aitherapy-definition', 'aitherapy-help']}
+        defaultValue={[
+          'aitherapy-definition',
+          'aitherapy-help',
+          'aitherapy-definition',
+          'aitherapy-help',
+          'aitherapy-reasons',
+          'aitherapy-effective',
+          'aitherapy-customization',
+          'data-safety',
+          'multilingual',
+          'pricing',
+          'different-than-human',
+          'understand-emotions',
+          'safe-for-mental-health',
+          'topics-to-talk',
+          'good-for-anxiety',
+          'compare-to-others',
+          'trustworthy',
+          'helpful-for-men',
+          'alongside-human-therapy',
+        ]}
       >
         <Accordion.Item
           value="aitherapy-definition"
@@ -134,7 +154,7 @@ const FAQ = () => {
           </Accordion.Header>
           <Accordion.Content
             id="aitherapy-reasons-content"
-            className="text-sm [&_a]:text-blue-500 leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8"
+            className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8 [&_a]:text-blue-500"
           >
             People choose AI therapy for many reasons:
             <ul className="list-disc [&>li]:my-2 [&>li]:ml-8">
@@ -161,11 +181,9 @@ const FAQ = () => {
               </li>
               <li>
                 <b>Affordable and accessible:</b> Aitherapy is a fraction of the{' '}
-                <Link href="/pricing">
-                  cost of traditional therapy
-                </Link>
-                , making mental health support available to more people,
-                regardless of income or location.
+                <Link href="/pricing">cost of traditional therapy</Link>, making
+                mental health support available to more people, regardless of
+                income or location.
               </li>
               <li>
                 <b>Zero judgment, zero pressure:</b> AI therapy creates space
@@ -366,12 +384,11 @@ const FAQ = () => {
             id="pricing-content"
             className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8 [&>a]:text-blue-500"
           >
-            Yes, Aitherapy offers a{' '}
-            <Link href="/pricing">free plan</Link> where you can send
-            up to 20 messages per day without paying, and there&apos;s no credit
-            card needed to sign up. This allows you to try the experience and
-            see how helpful it is before deciding whether to upgrade. Our{' '}
-            <Link href="/pricing">premium plan</Link> unlocks
+            Yes, Aitherapy offers a <Link href="/pricing">free plan</Link> where
+            you can send up to 20 messages per day without paying, and
+            there&apos;s no credit card needed to sign up. This allows you to
+            try the experience and see how helpful it is before deciding whether
+            to upgrade. Our <Link href="/pricing">premium plan</Link> unlocks
             unlimited message, giving you more freedom to explore your thoughts
             and emotions without limits.
           </Accordion.Content>
