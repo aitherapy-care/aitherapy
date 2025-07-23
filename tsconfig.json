@@ -22,6 +22,7 @@
     ],
     "paths": {
       "@/*": ["./*"],
+      "@ait-convex/*": ["./convex/*"],
       "@ait-types/*": ["./app/types/*"],
       "@aitherapy/types": ["./app/types/global.ts"],
       "@app/*": ["./app/*"],

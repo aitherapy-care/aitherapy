@@ -34,11 +34,7 @@ const getTokenFromHeader = (req: NextRequest) => {
 const verifyFirebaseToken = async (token: string) => {
   try {
     await initAdmin();
-    const decodedToken = await getAuth().verifyIdToken(token);
-
-    return {
-      uid: decodedToken.uid,
-    };
+    return await getAuth().verifyIdToken(token);
   } catch (error) {
     console.error('Error verifying Firebase token: ', error);
     return null;
@@ -46,6 +42,7 @@ const verifyFirebaseToken = async (token: string) => {
 };
 
 export const getAuthenticatedUser = async (req: NextRequest, uid: string) => {
+  console.log('req.cookies :>> ', req.cookies);
   const tokens = await getTokens(req.cookies, {
     apiKey: clientConfig.apiKey,
     cookieName: serverConfig.cookieName,
@@ -54,13 +51,25 @@ export const getAuthenticatedUser = async (req: NextRequest, uid: string) => {
   });
 
   if (tokens && tokens.decodedToken.uid === uid) {
-    return tokens.decodedToken;
+    return {
+      uid: tokens.decodedToken.uid,
+      email: tokens.decodedToken.email,
+      name: tokens.decodedToken.name,
+      token: tokens.token,
+    };
   }
 
   const token = getTokenFromHeader(req);
 
   if (token) {
-    return await verifyFirebaseToken(token);
+    const verifiedToken = await verifyFirebaseToken(token);
+    if (verifiedToken?.uid === uid) {
+      return {
+        uid: verifiedToken.uid,
+        email: verifiedToken.email,
+        token,
+      };
+    }
   }
 
   return null;

@@ -36,7 +36,7 @@ export async function POST(req: NextRequest, { params }: Context) {
 
   const user = await getAuthenticatedUser(req, uid);
 
-  if (!user) {
+  if (!user?.token) {
     return new Response(JSON.stringify('Access denied'), { status: 401 });
   }
 

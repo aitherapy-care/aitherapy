@@ -1,14 +1,19 @@
 import type { Metadata } from 'next';
 import { Poppins } from 'next/font/google';
-import { headers } from 'next/headers';
+import { cookies, headers } from 'next/headers';
 import Script from 'next/script';
 
 import { config } from '@fortawesome/fontawesome-svg-core';
 
 import type { FAQStructuredData } from '@ait-types/seo';
 
+import { ConvexClientProvider } from '@providers/convexClientProvider';
+
 import './globals.css';
 import '@fortawesome/fontawesome-svg-core/styles.css';
+import { getAuthenticatedUser } from './lib/authUtils';
+import { getTokens } from 'next-firebase-auth-edge';
+import { clientConfig, serverConfig } from './lib/firebase';
 
 const faqStructuredData: FAQStructuredData = {
   '@context': 'https://schema.org',
@@ -109,12 +114,36 @@ export const metadata: Metadata = {
   },
 };
 
+async function getauthenticatedUser() {
+  try {
+    const tokens = await getTokens(
+      cookies(),
+      {
+        apiKey: clientConfig.apiKey,
+        cookieName: serverConfig.cookieName,
+        cookieSignatureKeys: serverConfig.cookieSignatureKeys,
+        serviceAccount: serverConfig.serviceAccount,
+      }
+    );
+
+    if (!tokens) {
+      return null;
+    }
+
+    return {
+      
+    }
+  }
+}
+
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   const nonce = headers().get('x-nonce')?.toString() || '';
+
+  const user = await getAuthenticatedUser();
 
   return (
     <html lang="en" data-theme="aitherapy">
@@ -181,7 +210,9 @@ export default function RootLayout({
           `}
         </Script>
       </head>
-      <body className={`${poppins.variable} font-sans`}>{children}</body>
+      <body className={`${poppins.variable} font-sans`}>
+        <ConvexClientProvider>{children}</ConvexClientProvider>
+      </body>
     </html>
   );
 }
