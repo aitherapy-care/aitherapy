@@ -150,14 +150,14 @@ export default function RootLayout({
             __html: JSON.stringify(faqStructuredData),
           }}
         />
-        <Script
+        {/* <Script
           id="Cookiebot"
           src="https://consent.cookiebot.com/uc.js"
           data-cbid="2202d3e4-ba1e-47bf-8d8f-1452d4ba032f"
           data-blockingmode="auto"
           nonce={nonce}
           type="text/javascript"
-        />
+        /> */}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-K77S6ZNEBK"
           nonce={nonce}
