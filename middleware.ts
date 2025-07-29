@@ -44,9 +44,12 @@ export async function middleware(request: NextRequest) {
   return authMiddleware(request, {
     loginPath: '/api/login',
     logoutPath: '/api/logout',
+    refreshTokenPath: '/api/refresh-token',
     ...commonOptions,
-    handleValidToken: async () => {
+    handleValidToken: async ({ decodedToken }) => {
       let response = NextResponse.next({ headers: request.headers });
+
+      console.log('decodedToken :>> ', decodedToken);
 
       if (
         PUBLIC_PATHS.includes(request.nextUrl.pathname) ||
@@ -86,5 +89,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/', '/((?!_next|api|.*\\.).*)', '/api/login', '/api/logout'],
+  matcher: ['/', '/((?!_next|api|.*\\.).*)', '/api/login', '/api/logout', '/api/refresh-token'],
 };

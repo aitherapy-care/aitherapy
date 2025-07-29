@@ -2,9 +2,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { useSearchParams } from 'next/navigation';
-import { UserRecord } from 'next-firebase-auth-edge/lib/auth/user-record';
 
 import Loading from '@app/loading';
+import { useMutation } from 'convex/react';
+import type { UserRecord } from 'firebase-admin/auth';
 
 import { getUserDocumentByUserId } from '@lib/firebase/firestore';
 
@@ -18,6 +19,7 @@ import { MAX_ALLOWED_FREE_MESSAGE_COUNT } from '@config/freemium';
 
 import ChatView from './ChatView';
 import HomeHeader from './HomeHeader';
+import { api } from '@/convex/_generated/api';
 
 type HomeProps = {
   user: UserRecord;
@@ -39,6 +41,8 @@ const Home = ({
   const { todaysMessages: todaysMessagesInStore, setTodaysMessages } =
     useUserStore(state => state);
 
+  const createOrGetThread = useMutation(api.chat.createOrGetUserThread);
+
   const searchParams = useSearchParams();
   const checkoutSuccess = searchParams.get('checkoutSuccess');
 
@@ -46,7 +50,14 @@ const Home = ({
 
   const [showSubscribe, setShowSubscribe] = useState(false);
   const [showSpinner, setShowSpinner] = useState(checkoutSuccess === 'true');
+  console.log('showSpinner :>> ', showSpinner);
   const [subscriptionRequired, setSubscriptionRequired] = useState(false);
+  const [threadId, setThreadId] = useState<string>('');
+
+  const getThreadIdAndSet = useCallback(async () => {
+    const { threadId } = await createOrGetThread();
+    setThreadId(threadId);
+  }, [createOrGetThread]);
 
   const checkUserSubscribed = () => {
     getUserDocumentByUserId(user.uid).then(doc => {
@@ -62,6 +73,10 @@ const Home = ({
       setTimeout(checkUserSubscribed, 1000);
     });
   };
+
+  useEffect(() => {
+    getThreadIdAndSet();
+  }, [getThreadIdAndSet]);
 
   useEffect(() => {
     if (!showSubscribe) return;
@@ -119,15 +134,18 @@ const Home = ({
           recordedUserName={recordedUserName}
         />
         {!subscribeShown.current && <WelcomeAnimation removeBackground />}
-        <ChatView
-          uid={user.uid}
-          userName={recordedUserName || (user.displayName as string)}
-          userHistory={userHistory}
-          authCookie={authCookie}
-          subscriptionRequired={subscriptionRequired}
-          setShowSubscribe={setShowSubscribe}
-          isSubscriber={isUserSubscriber}
-        />
+        {threadId ? (
+          <ChatView
+            uid={user.uid}
+            userName={recordedUserName || (user.displayName as string)}
+            userHistory={userHistory}
+            authCookie={authCookie}
+            subscriptionRequired={subscriptionRequired}
+            setShowSubscribe={setShowSubscribe}
+            isSubscriber={isUserSubscriber}
+            threadId={threadId}
+          />
+        ) : null}
       </main>
     </>
   );

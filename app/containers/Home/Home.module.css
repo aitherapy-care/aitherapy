@@ -15,7 +15,6 @@
   .customScrollbar::-webkit-scrollbar {
     width: 6px;
     height: 12px;
-    color: red;
   }
 
   .customScrollbar::-webkit-scrollbar-track {

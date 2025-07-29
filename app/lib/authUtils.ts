@@ -42,7 +42,6 @@ const verifyFirebaseToken = async (token: string) => {
 };
 
 export const getAuthenticatedUser = async (req: NextRequest, uid: string) => {
-  console.log('req.cookies :>> ', req.cookies);
   const tokens = await getTokens(req.cookies, {
     apiKey: clientConfig.apiKey,
     cookieName: serverConfig.cookieName,

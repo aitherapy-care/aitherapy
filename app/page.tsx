@@ -1,6 +1,7 @@
 import { cookies } from 'next/headers';
 import { getFirebaseAuth, getTokens } from 'next-firebase-auth-edge';
-import { UserRecord } from 'next-firebase-auth-edge/lib/auth/user-record';
+
+import type { UserRecord } from 'firebase-admin/auth';
 
 import { UserStats, UserSummary } from '@ait-types/user';
 
@@ -28,6 +29,8 @@ export default async function Root() {
     cookieSignatureKeys: serverConfig.cookieSignatureKeys,
     serviceAccount: serverConfig.serviceAccount,
   });
+
+  console.log('tokens in page :>> ', tokens);
 
   if (!tokens) {
     return <LandingPage />;
@@ -71,6 +74,8 @@ export default async function Root() {
     cache: 'no-cache',
   }).then(res => res.json())) as UserSummary;
   const userHistory = userSummaryData?.userHistory;
+
+  console.log('userHistory :>> ', userHistory);
 
   return (
     <UserStoreProvider messageCount={stats?.lastDayMessages || 0}>

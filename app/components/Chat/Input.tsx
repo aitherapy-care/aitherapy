@@ -11,18 +11,18 @@ import sendIconDisabled from '@public/home/send-chat-disabled.svg';
 
 type InputProps = {
   onSubmit: (e: React.FormEvent<HTMLFormElement>) => void;
-  onChange: (
+  onChange?: (
     e:
       | React.ChangeEvent<HTMLInputElement>
       | React.ChangeEvent<HTMLTextAreaElement>,
   ) => void;
-  input: string;
   isDisabled?: boolean;
 };
 
 const Input = forwardRef<HTMLTextAreaElement, InputProps>(
-  ({ onChange, onSubmit, input, isDisabled }, ref) => {
+  ({ onChange, onSubmit, isDisabled }, ref) => {
     const [isButtonDisabled, setIsButtonDisabled] = useState(true);
+    const [input, setInput] = useState('');
 
     const formRef = useRef<HTMLFormElement>(null);
 
@@ -35,7 +35,9 @@ const Input = forwardRef<HTMLTextAreaElement, InputProps>(
     }, [input, isDisabled]);
 
     const handleInput = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
-      onChange(event);
+      console.log('event :>> ', event);
+      setInput(event.currentTarget.value);
+      onChange?.(event);
       event.currentTarget.style.height = '1px';
       event.currentTarget.style.height =
         (isLargeScreen ? 18 : 4) + event.currentTarget.scrollHeight + 'px';
@@ -55,8 +57,17 @@ const Input = forwardRef<HTMLTextAreaElement, InputProps>(
       formRef.current?.requestSubmit();
     };
 
+    const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+      if (isDisabled) return;
+
+      event.preventDefault();
+      onSubmit(event);
+
+      setInput('');
+    };
+
     return (
-      <form ref={formRef} onSubmit={onSubmit} className="w-full">
+      <form ref={formRef} onSubmit={handleSubmit} className="w-full">
         <div className="relative h-full w-full ">
           <textarea
             ref={ref}

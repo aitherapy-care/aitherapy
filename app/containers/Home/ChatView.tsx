@@ -2,15 +2,22 @@
 
 import { Dispatch, SetStateAction, useEffect, useRef } from 'react';
 
-import { createMessage, getInitialMessages } from '@utils';
+import {
+  optimisticallySendMessage,
+  toUIMessages,
+  UIMessage,
+  useThreadMessages,
+} from '@convex-dev/agent/react';
+import { createMessage } from '@utils';
 import type { Message } from 'ai';
-import { useChat } from 'ai/react';
+import { useAction, useMutation } from 'convex/react';
 
 import { useUserStore } from '@providers/userStoreProvider';
 
 import { ChatMessage, Input } from '@components/Chat';
 
 import styles from './Home.module.css';
+import { api } from '@/convex/_generated/api';
 
 type ChatViewProps = {
   uid: string;
@@ -20,6 +27,7 @@ type ChatViewProps = {
   subscriptionRequired: boolean;
   setShowSubscribe: Dispatch<SetStateAction<boolean>>;
   isSubscriber: boolean;
+  threadId: string;
 };
 
 export default function ChatView({
@@ -29,7 +37,7 @@ export default function ChatView({
   authCookie,
   subscriptionRequired,
   setShowSubscribe,
-  isSubscriber
+  threadId,
 }: ChatViewProps) {
   const {
     userPlaygroundMessages,
@@ -37,6 +45,19 @@ export default function ChatView({
     receiveAitMessage,
     clearPlaygroundMessages,
   } = useUserStore(state => state);
+
+  const sendMessage = useMutation(api.chat.sendMessage);
+
+  const messagesResult = useThreadMessages(
+    api.chat.listChatMessages,
+    { threadId },
+    {
+      stream: true,
+      initialNumItems: 10000,
+    },
+  );
+
+  const uiMessages = toUIMessages(messagesResult.results);
 
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const messageAreaRef = useRef<HTMLElement>(null);
@@ -80,50 +101,35 @@ export default function ChatView({
     }
   };
 
-  const {
-    input,
-    isLoading,
-    messages,
-    handleInputChange,
-    handleSubmit,
-    setInput,
-    setMessages,
-    stop,
-  } = useChat({
-    api: '/api/chat',
-    body: {
-      userName,
-      userHistory,
-    },
-    onFinish,
-    initialMessages: getInitialMessages(
-      userPlaygroundMessages,
-      aitPlaygroundMessages,
-    ),
-  });
-
   const handleMessageSubmit = (event: React.FormEvent<HTMLFormElement>) => {
-    if (subscriptionRequired) return;
+    if (subscriptionRequired || !event.currentTarget.textContent?.trim().length)
+      return;
 
-    handleSubmit(event);
-    handleSetNewHistory(createMessage({ content: input, role: 'user' }));
-    setInput('');
+    event.preventDefault();
+
+    console.log('event in submit :>> ', event);
+    console.log(
+      'event.currentTarget.textContent.trim() :>> ',
+      event.currentTarget.textContent.trim(),
+    );
+
+    sendMessage({
+      message: event.currentTarget.textContent.trim(),
+      threadId: threadId,
+      userName,
+    });
+
+    // handleSetNewHistory(createMessage({ content: input, role: 'user' }));
+    // setInput('');
 
     if (inputRef.current) {
       inputRef.current.style.height = '64px';
     }
   };
 
-  const filteredMessages = messages.filter(
-    message =>
-      !(message.role === 'system') &&
-      message.content.length > 0 &&
-      !message.data,
-  );
-
-  const mapMessagesToUI = (messagesToMap: Message[]) =>
-    messagesToMap.map(({ content, id, role }) => (
-      <ChatMessage content={content} role={role} key={id} />
+  const mapMessagesToUI = (messagesToMap: UIMessage[]) =>
+    messagesToMap.map(message => (
+      <ChatMessage key={message.id} message={message} />
     ));
 
   const clearMessages = () => {
@@ -131,20 +137,20 @@ export default function ChatView({
   };
 
   useEffect(() => {
-    if (!messages.length || !messageAreaRef.current) return;
+    if (!messagesResult.results.length || !messageAreaRef.current) return;
 
     messageAreaRef.current.scrollTo(0, messageAreaRef.current.scrollHeight);
-  }, [messages]);
+  }, [messagesResult]);
 
   useEffect(() => {
     if (!subscriptionRequired) return;
 
     stop();
 
-    if (messages.length === 1) {
-      setMessages([]);
+    if (messagesResult.results.length === 1) {
+      // setMessages([]);
     }
-  }, [messages, setMessages, stop, subscriptionRequired]);
+  }, [messagesResult, subscriptionRequired]);
 
   useEffect(() => {
     if (userPlaygroundMessages.length || aitPlaygroundMessages.length) {
@@ -156,9 +162,9 @@ export default function ChatView({
       );
     }
 
-    const lastMessageRole = messages.at(-1)?.role;
+    const lastMessageRole = messagesResult.results.at(-1)?.message?.role;
     if (lastMessageRole !== 'assistant' && !subscriptionRequired)
-      handleSubmit({ preventDefault() {} }, { allowEmptySubmit: true });
+      sendMessage({ threadId, message: '', userName });
 
     if (inputRef.current) {
       inputRef.current.focus();
@@ -178,10 +184,12 @@ export default function ChatView({
         className={`${styles.customScrollbar} mt-24 flex h-full w-full flex-col gap-y-5 overflow-y-auto overflow-x-hidden px-4 py-4 sm:px-16 md:px-20 lg:w-[70vw] 3xl:w-[55vw] [&>*:first-child]:mt-auto`}
         ref={messageAreaRef}
       >
-        {mapMessagesToUI(filteredMessages)}
+        {mapMessagesToUI(uiMessages)}
       </section>
-      <section className="flex flex-col gap-2 mb-6 h-[20vh] max-h-[20vh] w-full items-center justify-center pt-1 sm:px-16 md:px-20 lg:w-[60vw] 3xl:w-[45vw]">
-      {isLoading ? <span className='loading loading-dots loading-sm text-primary self-start'></span> : null}
+      <section className="mb-6 flex h-[20vh] max-h-[20vh] w-full flex-col items-center justify-center gap-2 pt-1 sm:px-16 md:px-20 lg:w-[60vw] 3xl:w-[45vw]">
+        {messagesResult.results.at(-1)?.status === 'pending' ? (
+          <span className="loading loading-dots loading-sm self-start text-primary"></span>
+        ) : null}
         {subscriptionRequired ? (
           <button
             className="btn btn-primary text-xl text-white"
@@ -191,8 +199,6 @@ export default function ChatView({
           </button>
         ) : (
           <Input
-            input={input}
-            onChange={handleInputChange}
             onSubmit={handleMessageSubmit}
             ref={inputRef}
             isDisabled={subscriptionRequired}

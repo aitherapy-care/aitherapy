@@ -2,18 +2,19 @@ import type { Metadata } from 'next';
 import { Poppins } from 'next/font/google';
 import { cookies, headers } from 'next/headers';
 import Script from 'next/script';
+import { getTokens } from 'next-firebase-auth-edge';
 
 import { config } from '@fortawesome/fontawesome-svg-core';
 
 import type { FAQStructuredData } from '@ait-types/seo';
 
+import { clientConfig, serverConfig } from '@lib/firebase';
+
+import { AuthProvider } from '@providers/authProvider';
 import { ConvexClientProvider } from '@providers/convexClientProvider';
 
 import './globals.css';
 import '@fortawesome/fontawesome-svg-core/styles.css';
-import { getAuthenticatedUser } from './lib/authUtils';
-import { getTokens } from 'next-firebase-auth-edge';
-import { clientConfig, serverConfig } from './lib/firebase';
 
 const faqStructuredData: FAQStructuredData = {
   '@context': 'https://schema.org',
@@ -114,29 +115,34 @@ export const metadata: Metadata = {
   },
 };
 
-async function getauthenticatedUser() {
+async function getAuthenticatedUser() {
   try {
-    const tokens = await getTokens(
-      cookies(),
-      {
-        apiKey: clientConfig.apiKey,
-        cookieName: serverConfig.cookieName,
-        cookieSignatureKeys: serverConfig.cookieSignatureKeys,
-        serviceAccount: serverConfig.serviceAccount,
-      }
-    );
+    // console.log('cookies() :>> ', cookies());
+    const tokens = await getTokens(cookies(), {
+      apiKey: clientConfig.apiKey,
+      cookieName: serverConfig.cookieName,
+      cookieSignatureKeys: serverConfig.cookieSignatureKeys,
+      serviceAccount: serverConfig.serviceAccount,
+    });
+
+    // console.log('tokens :>> ', tokens);
 
     if (!tokens) {
       return null;
     }
 
     return {
-      
-    }
+      uid: tokens.decodedToken.uid,
+      email: tokens.decodedToken.email,
+      name: tokens.decodedToken.name,
+      token: tokens.token, // This is the Firebase ID token we need for Convex
+    };
+  } catch (error) {
+    console.error(error);
   }
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
@@ -211,7 +217,9 @@ export default function RootLayout({
         </Script>
       </head>
       <body className={`${poppins.variable} font-sans`}>
-        <ConvexClientProvider>{children}</ConvexClientProvider>
+        <AuthProvider serverIdToken={user?.token} uid={user?.uid}>
+          <ConvexClientProvider>{children}</ConvexClientProvider>
+        </AuthProvider>
       </body>
     </html>
   );
