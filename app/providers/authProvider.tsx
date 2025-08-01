@@ -53,22 +53,15 @@ export const AuthProvider: FunctionComponent<AuthProviderProps> = ({
 }) => {
   const [isLoading, setIsLoading] = useState(false);
 
-  console.log('serverIdToken :>> ', serverIdToken);
-
   const fetchAccessToken = useCallback(
     async ({ forceRefreshToken }: { forceRefreshToken: boolean }) => {
-      console.log('here');
       if (!serverIdToken) return null;
-
-      console.log('forceRefreshToken :>> ', forceRefreshToken);
 
       if (forceRefreshToken) {
         const idToken = await getValidIdToken({
           serverIdToken,
           refreshTokenUrl: '/api/refresh-token',
         });
-
-        console.log('idToken :>> ', idToken);
 
         return idToken;
       }

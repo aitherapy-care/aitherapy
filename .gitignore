@@ -46,4 +46,4 @@ next-env.d.ts
 desktop.ini
 
 # secret keys
-/secret
+./app/secret

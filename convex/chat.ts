@@ -1,13 +1,15 @@
 import { createAnthropic } from '@ai-sdk/anthropic';
-import { Agent, vStreamArgs } from '@convex-dev/agent';
+import { Agent, createTool, vStreamArgs } from '@convex-dev/agent';
 import { WorkflowManager } from '@convex-dev/workflow';
 import { paginationOptsValidator } from 'convex/server';
 import { ConvexError, v } from 'convex/values';
+import z from 'zod';
+
+import { getTimeAgo } from './utils';
 
 import { prompts } from '../prompts';
-import { api, components, internal } from './_generated/api';
+import { components, internal } from './_generated/api';
 import { action, internalAction, mutation, query } from './_generated/server';
-import { summarizer, summaryThreadTitle } from './summary';
 
 export const addValuesToJSONString = (
   jsonString: string,
@@ -29,7 +31,7 @@ const anthropic = createAnthropic({
 const aitherapy = new Agent(components.agent, {
   name: 'Aitherapy',
   chat: anthropic('claude-3-5-haiku-latest'),
-  // instructions: prompts.initialPrompt,
+  maxSteps: 10,
 });
 
 export const createPlaygroundThread = mutation({
@@ -41,8 +43,6 @@ export const createPlaygroundThread = mutation({
 export const createOrGetUserThread = mutation({
   handler: async (ctx): Promise<{ threadId: string }> => {
     const identity = await ctx.auth.getUserIdentity();
-
-    console.log('identity.subject :>> ', identity?.subject);
 
     if (!identity) {
       throw new ConvexError('No user identity found');
@@ -58,11 +58,8 @@ export const createOrGetUserThread = mutation({
     const chatThread = activeThreads.find(
       thread => thread.title === chatThreadTitle,
     );
-    const summaryThread = activeThreads.find(
-      thread => thread.title === summaryThreadTitle,
-    );
 
-    if (chatThread && summaryThread) {
+    if (chatThread) {
       return {
         threadId: chatThread._id,
       };
@@ -71,10 +68,6 @@ export const createOrGetUserThread = mutation({
     const { threadId } = await aitherapy.createThread(ctx, {
       userId: identity.subject,
       title: chatThreadTitle,
-    });
-    await summarizer.createThread(ctx, {
-      userId: identity.subject,
-      title: summaryThreadTitle,
     });
 
     return {
@@ -91,7 +84,30 @@ export const streamAitResponse = internalAction({
     userName: v.string(),
   },
   handler: async (ctx, { message, threadId, userId, userName }) => {
-    const { thread } = await aitherapy.continueThread(ctx, { threadId });
+    const { thread } = await aitherapy.continueThread(ctx, {
+      threadId,
+      tools: {
+        getMessageDateApproximationTool: createTool({
+          description:
+            'gets an approximation of how much time have passed since a message',
+          args: z.object({
+            message: z.string().describe('the message text'),
+          }),
+          handler: async (ctx, { message }): Promise<string> => {
+            const messageData = await ctx.runAction(
+              aitherapy.component.messages.searchMessages,
+              {
+                limit: 1,
+                text: message,
+                threadId,
+              },
+            );
+
+            return getTimeAgo(messageData[0]._creationTime);
+          },
+        }),
+      },
+    });
 
     const metadata = await thread.getMetadata();
 
@@ -99,24 +115,31 @@ export const streamAitResponse = internalAction({
       throw new ConvexError('User does not have access to this thread');
     }
 
-    const userSummaryDocument = await ctx.runQuery(
-      internal.summary.getSummary,
-      { userId },
-    );
-
-    console.log('userSummaryDocument :>> ', userSummaryDocument);
-    console.log('result: ', addValuesToJSONString(prompts.initialPrompt, {
-          name: userName,
-          history:
-            userSummaryDocument?.summary || 'No previous chat history found.',
-        }));
+    const contextMessages = await aitherapy.fetchContextMessages(ctx, {
+      threadId,
+      userId,
+      messages: [{ role: 'user', content: message }],
+      contextOptions: {
+        excludeToolMessages: true,
+        searchOptions: {
+          limit: 100,
+        },
+        recentMessages: 100,
+      },
+    });
 
     const result = await thread.streamText(
       {
-        system: addValuesToJSONString(prompts.initialPrompt, {
+        system: addValuesToJSONString(prompts.aitherapyPrompt, {
           name: userName,
-          history:
-            userSummaryDocument?.summary || 'No previous chat history found.',
+          history: contextMessages
+            .filter(
+              contextMessage =>
+                contextMessage.message?.role === 'user' &&
+                !contextMessage.message.providerOptions?.hidden.value,
+            )
+            .map(contextMessage => contextMessage.message?.content)
+            .join(' '),
         }),
         ...(message.length ? { prompt: message } : {}),
         ...(!message.length
@@ -133,7 +156,17 @@ export const streamAitResponse = internalAction({
             }
           : {}),
       },
-      { saveStreamDeltas: true },
+      {
+        saveStreamDeltas: true,
+        contextOptions: {
+          excludeToolMessages: true,
+          recentMessages: 1000,
+          searchOptions: {
+            limit: 1000,
+            textSearch: true,
+          },
+        },
+      },
     );
 
     await result.consumeStream();
@@ -154,13 +187,7 @@ export const sendMessageWorkflow = workflow.define({
       { retry: true },
     );
 
-    await Promise.all([
-      step.runAction(internal.summary.updateUserSummaryWithMessage, {
-        message,
-        userId,
-      }),
-      step.runAction(internal.stats.handleUpdateUserStats, { userId }),
-    ]);
+    await step.runAction(internal.stats.handleUpdateUserStats, { userId });
   },
 });
 
@@ -172,8 +199,6 @@ export const sendMessage = mutation({
   },
   handler: async (ctx, { message, threadId, userName }) => {
     const identity = await ctx.auth.getUserIdentity();
-
-    console.log('userName :>> ', userName);
 
     if (!identity) {
       throw new ConvexError('Unauthorized');
@@ -238,7 +263,7 @@ export const listChatMessages = query({
   handler: async (ctx, { threadId, paginationOpts, streamArgs }) => {
     const identity = await ctx.auth.getUserIdentity();
 
-    if (!identity || !identity?.user_id) {
+    if (!identity || !identity?.subject) {
       throw new ConvexError('No user identity found');
     }
 
@@ -251,6 +276,7 @@ export const listChatMessages = query({
     const paginated = await aitherapy.listMessages(ctx, {
       threadId,
       paginationOpts,
+      excludeToolMessages: true,
     });
 
     const filteredPage = paginated.page.filter(

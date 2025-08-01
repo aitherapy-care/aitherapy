@@ -1,6 +1,6 @@
 import { ConvexError, v } from 'convex/values';
 
-import { api, internal } from './_generated/api';
+import { api, components, internal } from './_generated/api';
 import { internalAction, internalMutation, query } from './_generated/server';
 
 export const queryUserStats = query({
@@ -39,6 +39,28 @@ export const updateUserStats = internalMutation({
       totalMessages: prevTotalMessages + 1,
       lastUsed: new Date().getTime(),
     });
+  },
+});
+
+export const clearLastDayUsage = internalMutation({
+  handler: async ctx => {
+    const allStats = await ctx.db.query('stats').collect();
+
+    const BATCH_SIZE = 100;
+    let resetCount = 0;
+
+    for (let i = 0; i < allStats.length; i += BATCH_SIZE) {
+      const batch = allStats.slice(i, i + BATCH_SIZE);
+      const updates = batch.map(stat =>
+        ctx.db.patch(stat._id, { lastDayMessages: 0 }),
+      );
+
+      await Promise.all(updates);
+      resetCount += batch.length;
+    }
+
+    console.log(`Reset lastDayUsed for ${resetCount} users`);
+    return { resetCount };
   },
 });
 

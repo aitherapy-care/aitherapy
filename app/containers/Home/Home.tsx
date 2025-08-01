@@ -4,12 +4,10 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 
 import Loading from '@app/loading';
-import { useMutation } from 'convex/react';
+import { useMutation, useQuery } from 'convex/react';
 import type { UserRecord } from 'firebase-admin/auth';
 
 import { getUserDocumentByUserId } from '@lib/firebase/firestore';
-
-import { useUserStore } from '@providers/userStoreProvider';
 
 import Subscribe from '@containers/Subscribe';
 
@@ -25,23 +23,11 @@ type HomeProps = {
   user: UserRecord;
   recordedUserName: string;
   isUserSubscriber: boolean;
-  userHistory: string;
-  authCookie: string;
-  todaysMessages: number;
 };
 
-const Home = ({
-  user,
-  isUserSubscriber,
-  userHistory,
-  recordedUserName,
-  authCookie,
-  todaysMessages,
-}: HomeProps) => {
-  const { todaysMessages: todaysMessagesInStore, setTodaysMessages } =
-    useUserStore(state => state);
-
+const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
   const createOrGetThread = useMutation(api.chat.createOrGetUserThread);
+  const usageStats = useQuery(api.stats.queryUserStats, { userId: user.uid });
 
   const searchParams = useSearchParams();
   const checkoutSuccess = searchParams.get('checkoutSuccess');
@@ -50,7 +36,6 @@ const Home = ({
 
   const [showSubscribe, setShowSubscribe] = useState(false);
   const [showSpinner, setShowSpinner] = useState(checkoutSuccess === 'true');
-  console.log('showSpinner :>> ', showSpinner);
   const [subscriptionRequired, setSubscriptionRequired] = useState(false);
   const [threadId, setThreadId] = useState<string>('');
 
@@ -85,10 +70,6 @@ const Home = ({
   }, [showSubscribe]);
 
   useEffect(() => {
-    setTodaysMessages(todaysMessages);
-  }, [setTodaysMessages, todaysMessages]);
-
-  useEffect(() => {
     if (checkoutSuccess === 'true') {
       checkUserSubscribed();
     }
@@ -96,15 +77,20 @@ const Home = ({
   }, [checkoutSuccess]);
 
   useEffect(() => {
+    if (!usageStats || !usageStats.lastDayMessages) return;
+
     if (
-      todaysMessagesInStore < MAX_ALLOWED_FREE_MESSAGE_COUNT ||
+      usageStats.lastDayMessages < MAX_ALLOWED_FREE_MESSAGE_COUNT ||
       isUserSubscriber
-    )
+    ) {
+      setSubscriptionRequired(false);
+      setShowSubscribe(false);
       return;
+    }
 
     setSubscriptionRequired(true);
     setShowSubscribe(true);
-  }, [isUserSubscriber, todaysMessagesInStore]);
+  }, [isUserSubscriber, usageStats, usageStats?.lastDayMessages]);
 
   return (
     <>
@@ -136,13 +122,9 @@ const Home = ({
         {!subscribeShown.current && <WelcomeAnimation removeBackground />}
         {threadId ? (
           <ChatView
-            uid={user.uid}
             userName={recordedUserName || (user.displayName as string)}
-            userHistory={userHistory}
-            authCookie={authCookie}
             subscriptionRequired={subscriptionRequired}
             setShowSubscribe={setShowSubscribe}
-            isSubscriber={isUserSubscriber}
             threadId={threadId}
           />
         ) : null}

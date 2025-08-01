@@ -9,8 +9,10 @@
  */
 
 import type * as chat from "../chat.js";
+import type * as crons from "../crons.js";
 import type * as stats from "../stats.js";
 import type * as summary from "../summary.js";
+import type * as utils from "../utils.js";
 
 import type {
   ApiFromModules,
@@ -28,8 +30,10 @@ import type {
  */
 declare const fullApi: ApiFromModules<{
   chat: typeof chat;
+  crons: typeof crons;
   stats: typeof stats;
   summary: typeof summary;
+  utils: typeof utils;
 }>;
 declare const fullApiWithMounts: typeof fullApi;
 

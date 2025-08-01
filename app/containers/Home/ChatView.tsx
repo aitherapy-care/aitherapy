@@ -1,105 +1,66 @@
 'use client';
 
-import { Dispatch, SetStateAction, useEffect, useRef } from 'react';
+import {
+  type Dispatch,
+  type SetStateAction,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 
 import {
-  optimisticallySendMessage,
   toUIMessages,
-  UIMessage,
+  type UIMessage,
   useThreadMessages,
 } from '@convex-dev/agent/react';
-import { createMessage } from '@utils';
-import type { Message } from 'ai';
-import { useAction, useMutation } from 'convex/react';
-
-import { useUserStore } from '@providers/userStoreProvider';
+import { useMutation } from 'convex/react';
 
 import { ChatMessage, Input } from '@components/Chat';
+import Spinner from '@components/Spinner';
 
 import styles from './Home.module.css';
 import { api } from '@/convex/_generated/api';
 
 type ChatViewProps = {
-  uid: string;
   userName: string;
-  userHistory: string | null;
-  authCookie: string;
   subscriptionRequired: boolean;
   setShowSubscribe: Dispatch<SetStateAction<boolean>>;
-  isSubscriber: boolean;
   threadId: string;
 };
 
+const FIFTEEN_MINUTES_IN_MILLISECONDS = 900_000;
+const messageCountPerPage = 20;
+
 export default function ChatView({
-  uid,
   userName,
-  userHistory,
-  authCookie,
   subscriptionRequired,
   setShowSubscribe,
   threadId,
 }: ChatViewProps) {
-  const {
-    userPlaygroundMessages,
-    aitPlaygroundMessages,
-    receiveAitMessage,
-    clearPlaygroundMessages,
-  } = useUserStore(state => state);
+  const [isMessagePending, setIsMessagePending] = useState(false);
 
   const sendMessage = useMutation(api.chat.sendMessage);
 
-  const messagesResult = useThreadMessages(
+  const { isLoading, loadMore, results, status } = useThreadMessages(
     api.chat.listChatMessages,
     { threadId },
     {
+      initialNumItems: messageCountPerPage,
       stream: true,
-      initialNumItems: 10000,
     },
   );
 
-  const uiMessages = toUIMessages(messagesResult.results);
+  const uiMessages = toUIMessages(results);
 
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const messageAreaRef = useRef<HTMLElement>(null);
+  const topSentinelRef = useRef<HTMLDivElement>(null);
+  const bottomSentinelRef = useRef<HTMLDivElement>(null);
+  const previousMessageCount = useRef(0);
+  const previousScrollHeight = useRef(0);
+  const isLoadingMore = useRef(false);
 
-  const handleSetNewHistory = async (message: Message) => {
-    const setHistoryEndpoint = `/api/user/${uid}/set-history`;
-    await fetch(setHistoryEndpoint, {
-      method: 'POST',
-      headers: { Cookie: authCookie },
-      body: JSON.stringify({
-        message,
-      }),
-    });
-  };
-
-  const handleSetHistoryFromPlayground = async (messages: Message[]) => {
-    const setHistoryEndpoint = `/api/user/${uid}/set-history`;
-    await fetch(setHistoryEndpoint, {
-      method: 'POST',
-      headers: { Cookie: authCookie },
-      body: JSON.stringify({
-        messages,
-      }),
-    });
-  };
-
-  const updateUserStats = async () => {
-    const updateStatsEndpoint = `/api/user/${uid}/update-stats`;
-    await fetch(updateStatsEndpoint, {
-      headers: { Cookie: authCookie },
-      method: 'POST',
-    });
-  };
-
-  const onFinish = (message: Message) => {
-    if (message.content.length === 0) return;
-
-    if (message.role === 'assistant') {
-      receiveAitMessage();
-      updateUserStats();
-    }
-  };
 
   const handleMessageSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     if (subscriptionRequired || !event.currentTarget.textContent?.trim().length)
@@ -107,20 +68,12 @@ export default function ChatView({
 
     event.preventDefault();
 
-    console.log('event in submit :>> ', event);
-    console.log(
-      'event.currentTarget.textContent.trim() :>> ',
-      event.currentTarget.textContent.trim(),
-    );
-
+    setIsMessagePending(true);
     sendMessage({
       message: event.currentTarget.textContent.trim(),
       threadId: threadId,
       userName,
-    });
-
-    // handleSetNewHistory(createMessage({ content: input, role: 'user' }));
-    // setInput('');
+    }).finally(() => setIsMessagePending(false));
 
     if (inputRef.current) {
       inputRef.current.style.height = '64px';
@@ -132,62 +85,163 @@ export default function ChatView({
       <ChatMessage key={message.id} message={message} />
     ));
 
-  const clearMessages = () => {
-    clearPlaygroundMessages();
+  const scrollToBottom = (behavior?: ScrollBehavior) => {
+    console.log('scrolling to bottom');
+    if (bottomSentinelRef.current) {
+      bottomSentinelRef.current.scrollIntoView({
+        behavior: behavior || 'smooth',
+      });
+    }
   };
 
-  useEffect(() => {
-    if (!messagesResult.results.length || !messageAreaRef.current) return;
+  const handleLoadMore = useCallback(async () => {
+    if (status !== 'CanLoadMore' || isLoadingMore.current) return;
 
-    messageAreaRef.current.scrollTo(0, messageAreaRef.current.scrollHeight);
-  }, [messagesResult]);
+    isLoadingMore.current = true;
 
-  useEffect(() => {
-    if (!subscriptionRequired) return;
-
-    stop();
-
-    if (messagesResult.results.length === 1) {
-      // setMessages([]);
-    }
-  }, [messagesResult, subscriptionRequired]);
-
-  useEffect(() => {
-    if (userPlaygroundMessages.length || aitPlaygroundMessages.length) {
-      messageAreaRef.current?.scrollTo(0, messageAreaRef.current.scrollHeight);
-      handleSetHistoryFromPlayground(
-        userPlaygroundMessages.map(message =>
-          createMessage({ role: 'user', content: message }),
-        ),
-      );
+    if (messageAreaRef.current) {
+      previousScrollHeight.current = messageAreaRef.current.scrollHeight;
     }
 
-    const lastMessageRole = messagesResult.results.at(-1)?.message?.role;
-    if (lastMessageRole !== 'assistant' && !subscriptionRequired)
-      sendMessage({ threadId, message: '', userName });
+    try {
+      loadMore(messageCountPerPage);
+    } finally {
+      isLoadingMore.current = false;
+    }
+  }, [loadMore, status]);
+
+  // Maintain scroll position after loading more messages
+  useEffect(() => {
+    if (
+      !messageAreaRef.current ||
+      previousScrollHeight.current === 0 ||
+      !uiMessages.length ||
+      uiMessages.length - previousMessageCount.current <= 1
+    )
+      return;
+
+    const newScrollHeight = messageAreaRef.current.scrollHeight;
+    const scrollDiff = newScrollHeight - previousScrollHeight.current;
+    console.log('scrollDiff :>> ', scrollDiff);
+
+    if (scrollDiff > 0) {
+      // Adjust scroll position to maintain visual position
+      messageAreaRef.current.scrollTo({
+        behavior: 'instant',
+        left: 0,
+        top: messageAreaRef.current.scrollTop + scrollDiff,
+      });
+      previousScrollHeight.current = 0; // Reset
+    }
+  }, [uiMessages]);
+
+  // scroll to bottom when there is a new message
+  useEffect(() => {
+    if (!uiMessages.length || !messageAreaRef.current) return;
+
+    // Skip if we're loading more messages (not new messages)
+    if (isLoadingMore.current) return;
+
+    console.log('previousMessageCount.current :>> ', previousMessageCount.current);
+    console.log('uiMessages.length :>> ', uiMessages.length);
+
+    if (
+      previousMessageCount.current &&
+      uiMessages.length - previousMessageCount.current > 1
+    ) {
+      previousMessageCount.current = uiMessages.length;
+      return;
+    }
+
+    if (previousMessageCount.current === uiMessages.length) return;
+
+    scrollToBottom();
+    previousMessageCount.current = uiMessages.length;
+  }, [uiMessages]);
+
+  // get a greeting message
+  useEffect(() => {
+    scrollToBottom('instant');
 
     if (inputRef.current) {
       inputRef.current.focus();
     }
 
-    window.addEventListener('beforeunload', clearMessages);
+    const hasNoPreviousMessage = uiMessages.length === 0;
+    const lastMessage = uiMessages.at(-1);
+    const hasFifteenMinutesPassedSinceLastMessage =
+      lastMessage?.createdAt &&
+      Date.now() > lastMessage.createdAt.getTime() + 1;
+    // lastMessage.createdAt.getTime() + FIFTEEN_MINUTES_IN_MILLISECONDS;
+
+    if (
+      (hasNoPreviousMessage || hasFifteenMinutesPassedSinceLastMessage)
+    ) {
+      setIsMessagePending(true);
+      sendMessage({ threadId, message: '', userName }).finally(() => {
+        setIsMessagePending(false);
+      });
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    if (!topSentinelRef.current || !messageAreaRef.current) return;
+
+    const observer = new IntersectionObserver(
+      entries => {
+        const [entry] = entries;
+
+        if (
+          entry.isIntersecting &&
+          status === 'CanLoadMore' &&
+          !isLoadingMore.current
+        ) {
+          handleLoadMore();
+        }
+      },
+      {
+        threshold: 0.1,
+        root: messageAreaRef.current,
+        rootMargin: '50px 0px 0px 0px',
+      },
+    );
+
+    const observed = topSentinelRef.current;
+
+    observer.observe(observed);
 
     return () => {
-      window.removeEventListener('beforeunload', clearMessages);
+      if (observed) {
+        observer.unobserve(observed);
+      }
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [handleLoadMore, isLoading, loadMore, status]);
 
   return (
     <>
       <section
-        className={`${styles.customScrollbar} mt-24 flex h-full w-full flex-col gap-y-5 overflow-y-auto overflow-x-hidden px-4 py-4 sm:px-16 md:px-20 lg:w-[70vw] 3xl:w-[55vw] [&>*:first-child]:mt-auto`}
+        className={`${styles.customScrollbar} relative mt-24 flex h-full w-full flex-col gap-y-5 overflow-y-auto overflow-x-hidden px-4 py-4 sm:px-16 md:px-20 lg:w-[70vw] 3xl:w-[55vw] [&>*:first-child]:mt-auto`}
         ref={messageAreaRef}
       >
+        {status === 'CanLoadMore' && (
+          <div
+            ref={topSentinelRef}
+            className="absolute left-0 right-0 top-0 h-[1px]"
+          />
+        )}
+        {/* {status === 'LoadingMore' && (
+          <div className="flex justify-center py-2 bg-opacity-0">
+            <Spinner />
+          </div>
+        )} */}
         {mapMessagesToUI(uiMessages)}
+        <div className="absolute bottom-0 h-[1px]" ref={bottomSentinelRef} />
       </section>
       <section className="mb-6 flex h-[20vh] max-h-[20vh] w-full flex-col items-center justify-center gap-2 pt-1 sm:px-16 md:px-20 lg:w-[60vw] 3xl:w-[45vw]">
-        {messagesResult.results.at(-1)?.status === 'pending' ? (
+        {results.at(-1)?.status === 'pending' ||
+        isLoading ||
+        isMessagePending ? (
           <span className="loading loading-dots loading-sm self-start text-primary"></span>
         ) : null}
         {subscriptionRequired ? (

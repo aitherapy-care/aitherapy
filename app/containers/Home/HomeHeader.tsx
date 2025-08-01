@@ -5,11 +5,11 @@ import { Dispatch, SetStateAction, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { UserRecord } from 'next-firebase-auth-edge/lib/auth/user-record';
 
 import { faBars, faXmark } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { signoutUser } from '@utils';
+import type { UserRecord } from 'firebase-admin/auth';
 
 import logo from '@public/aitherapy-logo.svg';
 

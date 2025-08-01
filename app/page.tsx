@@ -3,7 +3,7 @@ import { getFirebaseAuth, getTokens } from 'next-firebase-auth-edge';
 
 import type { UserRecord } from 'firebase-admin/auth';
 
-import { UserStats, UserSummary } from '@ait-types/user';
+import { UserStats } from '@ait-types/user';
 
 import { clientConfig, serverConfig } from '@lib/firebase';
 import { getUserDBFieldFromAdmin } from '@lib/firebase/admin/firestore';
@@ -68,24 +68,12 @@ export default async function Root() {
     'name',
   )) as string;
 
-  const getHistoryApiRoute = `${process.env.NEXT_PUBLIC_APP_URL}/api/user/${user.uid}/get-history`;
-  const userSummaryData = (await fetch(getHistoryApiRoute, {
-    headers: { Cookie: authCookie },
-    cache: 'no-cache',
-  }).then(res => res.json())) as UserSummary;
-  const userHistory = userSummaryData?.userHistory;
-
-  console.log('userHistory :>> ', userHistory);
-
   return (
     <UserStoreProvider messageCount={stats?.lastDayMessages || 0}>
       <Home
         user={user.toJSON() as UserRecord}
         isUserSubscriber={!!customClaims?.isSubscriber}
         recordedUserName={userNameInFirestore}
-        userHistory={userHistory}
-        authCookie={authCookie}
-        todaysMessages={stats?.lastDayMessages}
       />
     </UserStoreProvider>
   );
