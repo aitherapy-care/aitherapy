@@ -6,18 +6,12 @@ import {
   useCallback,
   useEffect,
   useRef,
-  useState,
 } from 'react';
 
-import {
-  toUIMessages,
-  type UIMessage,
-  useThreadMessages,
-} from '@convex-dev/agent/react';
+import { toUIMessages, useThreadMessages } from '@convex-dev/agent/react';
 import { useMutation } from 'convex/react';
 
 import { ChatMessage, Input } from '@components/Chat';
-import Spinner from '@components/Spinner';
 
 import styles from './Home.module.css';
 import { api } from '@/convex/_generated/api';
@@ -38,8 +32,6 @@ export default function ChatView({
   setShowSubscribe,
   threadId,
 }: ChatViewProps) {
-  const [isMessagePending, setIsMessagePending] = useState(false);
-
   const sendMessage = useMutation(api.chat.sendMessage);
 
   const { isLoading, loadMore, results, status } = useThreadMessages(
@@ -57,10 +49,10 @@ export default function ChatView({
   const messageAreaRef = useRef<HTMLElement>(null);
   const topSentinelRef = useRef<HTMLDivElement>(null);
   const bottomSentinelRef = useRef<HTMLDivElement>(null);
-  const previousMessageCount = useRef(0);
   const previousScrollHeight = useRef(0);
   const isLoadingMore = useRef(false);
-
+  const isUserScrolling = useRef(false);
+  const isInitialLoad = useRef(true);
 
   const handleMessageSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     if (subscriptionRequired || !event.currentTarget.textContent?.trim().length)
@@ -68,31 +60,35 @@ export default function ChatView({
 
     event.preventDefault();
 
-    setIsMessagePending(true);
     sendMessage({
       message: event.currentTarget.textContent.trim(),
       threadId: threadId,
       userName,
-    }).finally(() => setIsMessagePending(false));
+    });
 
     if (inputRef.current) {
       inputRef.current.style.height = '64px';
     }
   };
 
-  const mapMessagesToUI = (messagesToMap: UIMessage[]) =>
-    messagesToMap.map(message => (
+  const mapMessagesToUI = () =>
+    uiMessages.map(message => (
       <ChatMessage key={message.id} message={message} />
     ));
 
   const scrollToBottom = (behavior?: ScrollBehavior) => {
-    console.log('scrolling to bottom');
     if (bottomSentinelRef.current) {
       bottomSentinelRef.current.scrollIntoView({
         behavior: behavior || 'smooth',
       });
     }
   };
+
+  // const handleStatusChange = (prevStatus: typeof status, nextStatus: typeof status) => {
+  //   switch (prevStatus) {
+  //     case 'LoadingFirstPage'
+  //   }
+  // }
 
   const handleLoadMore = useCallback(async () => {
     if (status !== 'CanLoadMore' || isLoadingMore.current) return;
@@ -103,11 +99,8 @@ export default function ChatView({
       previousScrollHeight.current = messageAreaRef.current.scrollHeight;
     }
 
-    try {
-      loadMore(messageCountPerPage);
-    } finally {
-      isLoadingMore.current = false;
-    }
+    loadMore(messageCountPerPage);
+    isLoadingMore.current = false;
   }, [loadMore, status]);
 
   // Maintain scroll position after loading more messages
@@ -116,13 +109,12 @@ export default function ChatView({
       !messageAreaRef.current ||
       previousScrollHeight.current === 0 ||
       !uiMessages.length ||
-      uiMessages.length - previousMessageCount.current <= 1
+      !isUserScrolling.current
     )
       return;
 
     const newScrollHeight = messageAreaRef.current.scrollHeight;
     const scrollDiff = newScrollHeight - previousScrollHeight.current;
-    console.log('scrollDiff :>> ', scrollDiff);
 
     if (scrollDiff > 0) {
       // Adjust scroll position to maintain visual position
@@ -135,55 +127,39 @@ export default function ChatView({
     }
   }, [uiMessages]);
 
+  const lastMessage = uiMessages.at(-1);
+
   // scroll to bottom when there is a new message
   useEffect(() => {
-    if (!uiMessages.length || !messageAreaRef.current) return;
-
-    // Skip if we're loading more messages (not new messages)
-    if (isLoadingMore.current) return;
-
-    console.log('previousMessageCount.current :>> ', previousMessageCount.current);
-    console.log('uiMessages.length :>> ', uiMessages.length);
-
-    if (
-      previousMessageCount.current &&
-      uiMessages.length - previousMessageCount.current > 1
-    ) {
-      previousMessageCount.current = uiMessages.length;
-      return;
-    }
-
-    if (previousMessageCount.current === uiMessages.length) return;
+    if (!messageAreaRef.current || isLoadingMore.current) return;
 
     scrollToBottom();
-    previousMessageCount.current = uiMessages.length;
-  }, [uiMessages]);
+  }, [lastMessage?.id]);
 
   // get a greeting message
   useEffect(() => {
-    scrollToBottom('instant');
-
     if (inputRef.current) {
       inputRef.current.focus();
     }
 
-    const hasNoPreviousMessage = uiMessages.length === 0;
-    const lastMessage = uiMessages.at(-1);
-    const hasFifteenMinutesPassedSinceLastMessage =
-      lastMessage?.createdAt &&
-      Date.now() > lastMessage.createdAt.getTime() + 1;
-    // lastMessage.createdAt.getTime() + FIFTEEN_MINUTES_IN_MILLISECONDS;
+    if (!lastMessage || !isInitialLoad.current) return;
 
-    if (
-      (hasNoPreviousMessage || hasFifteenMinutesPassedSinceLastMessage)
-    ) {
-      setIsMessagePending(true);
-      sendMessage({ threadId, message: '', userName }).finally(() => {
-        setIsMessagePending(false);
-      });
+    const hasFifteenMinutesPassedSinceLastMessage =
+      lastMessage.createdAt && Date.now() > lastMessage.createdAt.getTime() + 1;
+    // lastMessage.createdAt.getTime() + FIFTEEN_MINUTES_IN_MILLISECONDS;
+    console.log(
+      'hasFifteenMinutesPassedSinceLastMessage :>> ',
+      hasFifteenMinutesPassedSinceLastMessage,
+    );
+
+    if (hasFifteenMinutesPassedSinceLastMessage && !subscriptionRequired) {
+      scrollToBottom();
+      sendMessage({ threadId, message: '', userName });
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+
+    isInitialLoad.current = false;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lastMessage?.id]);
 
   useEffect(() => {
     if (!topSentinelRef.current || !messageAreaRef.current) return;
@@ -218,11 +194,16 @@ export default function ChatView({
     };
   }, [handleLoadMore, isLoading, loadMore, status]);
 
+  console.log('results.at(-1)?.status :>> ', results.at(-1)?.status);
+  console.log('isLoading :>> ', isLoading);
+  console.log('uiMessages.at(-1) :>> ', uiMessages.at(-1)?.status);
+
   return (
     <>
       <section
         className={`${styles.customScrollbar} relative mt-24 flex h-full w-full flex-col gap-y-5 overflow-y-auto overflow-x-hidden px-4 py-4 sm:px-16 md:px-20 lg:w-[70vw] 3xl:w-[55vw] [&>*:first-child]:mt-auto`}
         ref={messageAreaRef}
+        onScroll={() => (isUserScrolling.current = true)}
       >
         {status === 'CanLoadMore' && (
           <div
@@ -235,13 +216,13 @@ export default function ChatView({
             <Spinner />
           </div>
         )} */}
-        {mapMessagesToUI(uiMessages)}
-        <div className="absolute bottom-0 h-[1px]" ref={bottomSentinelRef} />
+        {mapMessagesToUI()}
+        <div className="h-[1px]" ref={bottomSentinelRef} />
       </section>
       <section className="mb-6 flex h-[20vh] max-h-[20vh] w-full flex-col items-center justify-center gap-2 pt-1 sm:px-16 md:px-20 lg:w-[60vw] 3xl:w-[45vw]">
         {results.at(-1)?.status === 'pending' ||
         isLoading ||
-        isMessagePending ? (
+        isInitialLoad.current ? (
           <span className="loading loading-dots loading-sm self-start text-primary"></span>
         ) : null}
         {subscriptionRequired ? (
