@@ -1,5 +1,5 @@
 import { createAnthropic } from '@ai-sdk/anthropic';
-import { Agent, createTool, vStreamArgs } from '@convex-dev/agent';
+import { Agent, createTool, MessageDoc, vStreamArgs } from '@convex-dev/agent';
 import { WorkflowManager } from '@convex-dev/workflow';
 import { paginationOptsValidator } from 'convex/server';
 import { ConvexError, v } from 'convex/values';
@@ -43,6 +43,8 @@ export const createPlaygroundThread = mutation({
 export const createOrGetUserThread = mutation({
   handler: async (ctx): Promise<{ threadId: string }> => {
     const identity = await ctx.auth.getUserIdentity();
+
+    console.log('identity :>> ', identity);
 
     if (!identity) {
       throw new ConvexError('No user identity found');
@@ -204,6 +206,8 @@ export const sendMessage = mutation({
       throw new ConvexError('Unauthorized');
     }
 
+    console.log('identity :>> ', identity);
+
     await workflow.start(ctx, internal.chat.sendMessageWorkflow, {
       message,
       threadId,
@@ -273,20 +277,52 @@ export const listChatMessages = query({
       throw new ConvexError('User does not have access to this thread');
     }
 
-    const paginated = await aitherapy.listMessages(ctx, {
-      threadId,
-      paginationOpts,
-      excludeToolMessages: true,
-    });
+    const targetNumItems = paginationOpts.numItems;
+    let filteredMessages: MessageDoc[] = [];
+    let currentCursor = paginationOpts.cursor;
+    let isDone = false;
+    let continueCursor = null;
 
-    const filteredPage = paginated.page.filter(
-      messageWrapper => !messageWrapper.message?.providerOptions?.hidden.value,
-    );
-    paginated.page = filteredPage;
+    while (filteredMessages.length < targetNumItems && !isDone) {
+      const paginated = await aitherapy.listMessages(ctx, {
+        threadId,
+        paginationOpts: {
+          numItems: targetNumItems * 2,
+          cursor: currentCursor,
+        },
+        excludeToolMessages: true,
+      });
+
+      const batchFiltered = paginated.page.filter(
+        messageWrapper =>
+          !messageWrapper.message?.providerOptions?.hidden.value,
+      );
+
+      filteredMessages = [...filteredMessages, ...batchFiltered];
+
+      currentCursor = paginated.continueCursor;
+
+      if (continueCursor === null) {
+        continueCursor = paginated.continueCursor;
+      }
+
+      isDone = paginated.isDone || !paginated.continueCursor;
+    }
+
+    const finalMessages = filteredMessages.slice(0, targetNumItems);
+
+    const result = {
+      page: finalMessages,
+      isDone: isDone && finalMessages.length < targetNumItems,
+      continueCursor:
+        finalMessages.length < targetNumItems || !continueCursor
+          ? ''
+          : continueCursor,
+    };
 
     const streams = await aitherapy.syncStreams(ctx, { threadId, streamArgs });
 
-    return { ...paginated, streams };
+    return { ...result, streams };
   },
 });
 

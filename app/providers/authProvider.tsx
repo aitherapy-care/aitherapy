@@ -11,29 +11,25 @@ import {
   useState,
 } from 'react';
 
-import type { Claims } from 'next-firebase-auth-edge/lib/auth/claims';
+import { Tokens } from 'next-firebase-auth-edge';
 import { getValidIdToken } from 'next-firebase-auth-edge/lib/next/client';
 
-import type { UserInfo } from 'firebase/auth';
-
-export type User = {
-  emailVerified: boolean;
-  customClaims: Claims;
-} & UserInfo;
+import type { UserRecord } from 'firebase-admin/auth';
 
 export type AuthContextValue = {
   isLoading: boolean;
   setIsLoading: Dispatch<SetStateAction<boolean>>;
   isAuthenticated: boolean;
-  uid?: string;
   fetchAccessToken: (args: {
     forceRefreshToken: boolean;
   }) => Promise<string | null>;
+  uid?: string;
+  user: UserRecord | null;
 };
 
 export type AuthProviderProps = {
-  serverIdToken?: string;
-  uid?: string;
+  user: UserRecord | null;
+  tokens: Tokens | null;
   children: ReactNode;
 };
 
@@ -42,19 +38,24 @@ export const AuthContext = createContext<AuthContextValue>({
   setIsLoading: () => {},
   isAuthenticated: false,
   fetchAccessToken: async () => null,
+  user: null,
 });
 
 export const useAuth = () => useContext(AuthContext);
 
 export const AuthProvider: FunctionComponent<AuthProviderProps> = ({
-  serverIdToken,
-  uid,
+  tokens,
+  user,
   children,
 }) => {
   const [isLoading, setIsLoading] = useState(false);
 
   const fetchAccessToken = useCallback(
     async ({ forceRefreshToken }: { forceRefreshToken: boolean }) => {
+      if (!tokens) return null;
+
+      const { token: serverIdToken } = tokens;
+
       if (!serverIdToken) return null;
 
       if (forceRefreshToken) {
@@ -68,7 +69,7 @@ export const AuthProvider: FunctionComponent<AuthProviderProps> = ({
 
       return serverIdToken;
     },
-    [serverIdToken],
+    [tokens],
   );
 
   return (
@@ -77,8 +78,9 @@ export const AuthProvider: FunctionComponent<AuthProviderProps> = ({
         fetchAccessToken,
         isLoading,
         setIsLoading,
-        isAuthenticated: !!serverIdToken || false,
-        uid,
+        isAuthenticated: !!tokens?.token,
+        uid: tokens?.decodedToken.uid || user?.uid,
+        user,
       }}
     >
       {children}

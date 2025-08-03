@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 
 import Loading from '@app/loading';
-import { useMutation, useQuery } from 'convex/react';
+import { Authenticated, useMutation, useQuery } from 'convex/react';
 import type { UserRecord } from 'firebase-admin/auth';
 
 import { getUserDocumentByUserId } from '@lib/firebase/firestore';
@@ -26,36 +26,63 @@ type HomeProps = {
 };
 
 const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
+  const [showSubscribe, setShowSubscribe] = useState(false);
+  const [subscriptionRequired, setSubscriptionRequired] = useState(false);
+  const [threadId, setThreadId] = useState<string>('');
+  const [isSubscriber, setIsSubscriber] = useState(isUserSubscriber);
+  const [isFirstSession, setIsFirstSession] = useState(true);
+
+  const subscribeShown = useRef(false);
+  const initialLoad = useRef(true);
+
   const createOrGetThread = useMutation(api.chat.createOrGetUserThread);
   const usageStats = useQuery(api.stats.queryUserStats, { userId: user.uid });
 
   const searchParams = useSearchParams();
   const checkoutSuccess = searchParams.get('checkoutSuccess');
-
-  const subscribeShown = useRef(false);
-
-  const [showSubscribe, setShowSubscribe] = useState(false);
   const [showSpinner, setShowSpinner] = useState(checkoutSuccess === 'true');
-  const [subscriptionRequired, setSubscriptionRequired] = useState(false);
-  const [threadId, setThreadId] = useState<string>('');
 
   const getThreadIdAndSet = useCallback(async () => {
     const { threadId } = await createOrGetThread();
     setThreadId(threadId);
   }, [createOrGetThread]);
 
-  const checkUserSubscribed = () => {
-    getUserDocumentByUserId(user.uid).then(doc => {
-      const userData = doc.data();
+  const checkUserSubscribed = (maxAttempts: number, intervalMs: number) => {
+    return new Promise((resolve, reject) => {
+      let attempts = 0;
 
-      if (userData?.isSubscriptionActive && window) {
-        setShowSpinner(false);
-        window.history.replaceState(null, '', '/');
+      const checkDB = async () => {
+        try {
+          attempts++;
 
-        return;
-      }
+          if (!user) {
+            reject(new Error('User is not authenticated'));
+            return;
+          }
 
-      setTimeout(checkUserSubscribed, 1000);
+          const userDoc = await getUserDocumentByUserId(user.uid);
+          const userData = userDoc.data();
+
+          if (userData?.isSubscriptionActive && window) {
+            window.history.replaceState(null, '', '/');
+            setIsSubscriber(true);
+            resolve(true);
+
+            return;
+          }
+
+          if (attempts >= maxAttempts) {
+            resolve(false);
+            return;
+          }
+
+          setTimeout(checkDB, intervalMs);
+        } catch (error) {
+          reject(error);
+        }
+      };
+
+      checkDB();
     });
   };
 
@@ -70,14 +97,30 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
   }, [showSubscribe]);
 
   useEffect(() => {
-    if (checkoutSuccess === 'true') {
-      checkUserSubscribed();
-    }
+    if (!checkoutSuccess) return;
+
+    const updateSubscriberStatus = async () => {
+      try {
+        await checkUserSubscribed(30, 1000);
+      } catch (err) {
+        console.error('Error: ', err);
+      } finally {
+        setShowSpinner(false);
+      }
+    };
+
+    updateSubscriberStatus();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [checkoutSuccess]);
 
   useEffect(() => {
     if (!usageStats || !usageStats.lastDayMessages) return;
+
+    if (initialLoad.current && usageStats.totalMessages > 1) {
+      setIsFirstSession(false);
+    }
+
+    initialLoad.current = false;
 
     if (
       usageStats.lastDayMessages < MAX_ALLOWED_FREE_MESSAGE_COUNT ||
@@ -115,18 +158,22 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
         ) : null}
         <HomeHeader
           user={user}
-          isSubscriber={isUserSubscriber}
+          isSubscriber={isSubscriber}
           setShowSubscribe={setShowSubscribe}
           recordedUserName={recordedUserName}
         />
         {!subscribeShown.current && <WelcomeAnimation removeBackground />}
         {threadId ? (
-          <ChatView
-            userName={recordedUserName || (user.displayName as string)}
-            subscriptionRequired={subscriptionRequired}
-            setShowSubscribe={setShowSubscribe}
-            threadId={threadId}
-          />
+          <Authenticated>
+            <ChatView
+              userName={recordedUserName || (user.displayName as string)}
+              subscriptionRequired={subscriptionRequired}
+              setShowSubscribe={setShowSubscribe}
+              isUserSubscriber={isSubscriber}
+              threadId={threadId}
+              isFirstSession={isFirstSession}
+            />
+          </Authenticated>
         ) : null}
       </main>
     </>

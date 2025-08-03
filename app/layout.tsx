@@ -2,9 +2,14 @@ import type { Metadata } from 'next';
 import { Poppins } from 'next/font/google';
 import { cookies, headers } from 'next/headers';
 import Script from 'next/script';
-import { getTokens } from 'next-firebase-auth-edge';
+import {
+  getFirebaseAuth,
+  getTokens,
+  type Tokens,
+} from 'next-firebase-auth-edge';
 
 import { config } from '@fortawesome/fontawesome-svg-core';
+import type { UserRecord } from 'firebase-admin/auth';
 
 import type { FAQStructuredData } from '@ait-types/seo';
 
@@ -115,9 +120,12 @@ export const metadata: Metadata = {
   },
 };
 
-async function getAuthenticatedUser() {
+async function getAuthenticatedUserData(): Promise<{
+  user: UserRecord | null;
+  tokens: Tokens | null;
+}> {
   try {
-    // console.log('cookies() :>> ', cookies());
+    // In Next.js 15 `cookies` function returns a Promise, so we need to precede it with `await` when bumping up Next.js version.
     const tokens = await getTokens(cookies(), {
       apiKey: clientConfig.apiKey,
       cookieName: serverConfig.cookieName,
@@ -125,21 +133,27 @@ async function getAuthenticatedUser() {
       serviceAccount: serverConfig.serviceAccount,
     });
 
-    // console.log('tokens :>> ', tokens);
-
     if (!tokens) {
-      return null;
+      return { tokens: null, user: null };
     }
 
+    const { getUser } = getFirebaseAuth({
+      apiKey: clientConfig.apiKey,
+      serviceAccount: serverConfig.serviceAccount,
+    });
+
+    const userRecord = await getUser(tokens.decodedToken.uid);
+    const user = userRecord?.toJSON() as UserRecord;
+
     return {
-      uid: tokens.decodedToken.uid,
-      email: tokens.decodedToken.email,
-      name: tokens.decodedToken.name,
-      token: tokens.token, // This is the Firebase ID token we need for Convex
+      tokens,
+      user,
     };
   } catch (error) {
     console.error(error);
   }
+
+  return { tokens: null, user: null };
 }
 
 export default async function RootLayout({
@@ -149,7 +163,7 @@ export default async function RootLayout({
 }) {
   const nonce = headers().get('x-nonce')?.toString() || '';
 
-  const user = await getAuthenticatedUser();
+  const { tokens, user } = await getAuthenticatedUserData();
 
   return (
     <html lang="en" data-theme="aitherapy">
@@ -217,7 +231,7 @@ export default async function RootLayout({
         </Script>
       </head>
       <body className={`${poppins.variable} font-sans`}>
-        <AuthProvider serverIdToken={user?.token} uid={user?.uid}>
+        <AuthProvider user={user} tokens={tokens}>
           <ConvexClientProvider>{children}</ConvexClientProvider>
         </AuthProvider>
       </body>

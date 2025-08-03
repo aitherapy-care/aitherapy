@@ -4,6 +4,7 @@ import {
   redirectToHome,
   redirectToLogin,
 } from 'next-firebase-auth-edge';
+import { refreshCredentials } from 'next-firebase-auth-edge/lib/next/cookies';
 
 import { clientConfig, serverConfig } from '@lib/firebase';
 
@@ -58,6 +59,14 @@ export async function middleware(request: NextRequest) {
         response = redirectToHome(request);
       }
 
+      if (request.nextUrl.searchParams.get('checkoutSuccess') === 'true') {
+        return refreshCredentials(request, commonOptions, ({ headers }) => {
+          const response = NextResponse.next({ headers });
+
+          return setCSPHeadersToResponse(response);
+        });
+      }
+
       return setCSPHeadersToResponse(response);
     },
     handleInvalidToken: async reason => {
@@ -89,5 +98,11 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/', '/((?!_next|api|.*\\.).*)', '/api/login', '/api/logout', '/api/refresh-token'],
+  matcher: [
+    '/',
+    '/((?!_next|api|.*\\.).*)',
+    '/api/login',
+    '/api/logout',
+    '/api/refresh-token',
+  ],
 };
