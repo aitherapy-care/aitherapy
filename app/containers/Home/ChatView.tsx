@@ -66,7 +66,7 @@ export default function ChatView({
     api.chat.listChatMessages,
     { threadId },
     {
-      initialNumItems: isUserSubscriber
+      initialNumItems: isUserSubscriber || isFirstSession
         ? messageCountPerPage
         : sessionMessageCount,
       stream: true,
@@ -295,7 +295,7 @@ export default function ChatView({
   );
 
   const showIndicator =
-    isAgentReplying || results.at(-1)?.status === 'pending' || isLoading;
+    isAgentReplying || results.at(-1)?.status === 'pending';
 
   return (
     <>
@@ -319,7 +319,7 @@ export default function ChatView({
         )}
         {showUnlockHistory ? (
           <section
-            style={{ minHeight: firstMessageHeight }}
+            style={{ minHeight: Math.max(firstMessageHeight, 250) }}
             className="my-5 grid"
           >
             <div
@@ -333,7 +333,7 @@ export default function ChatView({
                 data-message-id={uiMessages[0].id}
               />
             </div>
-            <div className="z-10 col-start-1 row-start-1 flex flex-col items-center justify-center gap-12 py-4">
+            <div className="z-0 col-start-1 row-start-1 flex flex-col items-center justify-center gap-12 py-4">
               <p className="text-2xl font-medium">Unlock full chat history.</p>
               <button
                 className="rounded-lg border-2 border-primary bg-primary px-1 py-2 text-center text-xs font-semibold text-white transition duration-300 ease-in-out hover:brightness-90 xsm:px-2 xsm:text-sm md:px-4 md:text-base"

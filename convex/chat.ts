@@ -347,7 +347,7 @@ export const listChatMessages = query({
   },
 });
 
-export const listPlaygroundMessages = query({
+export const listPlaygroundChatMessages = query({
   args: {
     threadId: v.string(),
     paginationOpts: paginationOptsValidator,
@@ -357,18 +357,54 @@ export const listPlaygroundMessages = query({
     const identity = await ctx.auth.getUserIdentity();
 
     if (identity) {
-      throw new ConvexError(
-        "User is logged in - can't read playground messages",
-      );
+      throw new ConvexError('User is logged in');
     }
+
+    const targetNumItems = paginationOpts.numItems;
+    let filteredMessages: MessageDoc[] = [];
+    let currentCursor = paginationOpts.cursor;
+    let isDone = false;
+    let continueCursor = null;
+
+    while (filteredMessages.length < targetNumItems && !isDone) {
+      const paginated = await aitherapy.listMessages(ctx, {
+        threadId,
+        paginationOpts: {
+          numItems: targetNumItems * 2,
+          cursor: currentCursor,
+        },
+        excludeToolMessages: true,
+      });
+
+      const batchFiltered = paginated.page.filter(
+        messageWrapper =>
+          !messageWrapper.message?.providerOptions?.hidden.value,
+      );
+
+      filteredMessages = [...filteredMessages, ...batchFiltered];
+
+      currentCursor = paginated.continueCursor;
+
+      if (continueCursor === null) {
+        continueCursor = paginated.continueCursor;
+      }
+
+      isDone = paginated.isDone || !paginated.continueCursor;
+    }
+
+    const finalMessages = filteredMessages.slice(0, targetNumItems);
+
+    const result = {
+      page: finalMessages,
+      isDone: isDone && finalMessages.length < targetNumItems,
+      continueCursor:
+        finalMessages.length < targetNumItems || !continueCursor
+          ? ''
+          : continueCursor,
+    };
 
     const streams = await aitherapy.syncStreams(ctx, { threadId, streamArgs });
 
-    const paginated = await aitherapy.listMessages(ctx, {
-      threadId,
-      paginationOpts,
-    });
-
-    return { ...paginated, streams };
+    return { ...result, streams };
   },
 });

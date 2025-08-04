@@ -31,14 +31,16 @@ export default function FreeChatView({ threadId }: FreeChatViewProps) {
 
   const sendMessage = useAction(api.chat.sendPlaygroundMessage);
 
-  const { results } = useThreadMessages(
-    api.chat.listPlaygroundMessages,
+  const { results, isLoading } = useThreadMessages(
+    api.chat.listPlaygroundChatMessages,
     { threadId },
     {
       initialNumItems: playgroundMaxMessageCount,
       stream: true,
     },
   );
+
+  console.log('isLoading :>> ', isLoading);
 
   const uiMessages = toUIMessages(results);
 
