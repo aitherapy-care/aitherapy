@@ -5,7 +5,7 @@ import {
   type Tokens,
 } from 'next-firebase-auth-edge';
 
-import { useQuery } from 'convex/react';
+import { ConvexHttpClient } from 'convex/browser';
 import type { UserRecord } from 'firebase-admin/auth';
 
 import { clientConfig, serverConfig } from '@lib/firebase';
@@ -58,9 +58,14 @@ async function getAuthenticatedUserData(): Promise<{
   return { tokens: null, user: null };
 }
 
+const convex = new ConvexHttpClient(process.env.NEXT_PUBLIC_CONVEX_URL!);
+
 export default async function Root() {
   const { tokens, user } = await getAuthenticatedUserData();
-  const stats = useQuery(api.stats.queryUserStats, { userId: user?.uid });
+  convex.setAuth(tokens?.token || '');
+  const stats = await convex.query(api.stats.queryUserStats, {
+    userId: user?.uid,
+  });
 
   if (!tokens) {
     return <LandingPage />;
