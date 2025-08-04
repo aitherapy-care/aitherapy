@@ -267,7 +267,7 @@ export const sendPlaygroundMessage = action({
         ? {
             messages: [
               {
-                content: prompts.greetingPrompt,
+                content: prompts.playgroundGreetingPrompt,
                 role: 'user',
                 providerOptions: {
                   hidden: { value: true },
