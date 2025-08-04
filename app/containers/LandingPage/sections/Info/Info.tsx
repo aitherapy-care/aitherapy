@@ -52,14 +52,14 @@ const Info = () => {
   return (
     <>
       <section className="relative mb-[2rem] flex flex-col items-center bg-primary px-4 sm:mb-[5rem] sm:h-[calc(20rem+600px)] sm:px-global-x-sm md:mb-0 lg:h-[28rem] lg:flex-row lg:gap-[5rem] xl:h-[30rem] 2xl:px-global-x-xl">
-        <div className="flex max-w-full flex-col lg:items-start gap-6 lg:max-w-[40%] lg:ml-[5%]">
-          <div className="mt-10 flex flex-wrap items-center justify-center lg:justify-start gap-2">
+        <div className="flex max-w-full flex-col gap-6 lg:ml-[5%] lg:max-w-[40%] lg:items-start">
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-2 lg:justify-start">
             <span className="text-lg text-light-base sm:text-xl xl:text-2xl">
               No amount of
             </span>
             {problems.map(({ slug, title }) => (
               <button
-                className={`z-10 mr-1 xl:m-1 rounded-2xl border-[1px] border-white bg-primary px-4 py-[6px] text-base text-white transition-all hover:bg-white hover:text-black sm:text-lg xl:text-xl`}
+                className={`z-10 mr-1 rounded-2xl border-[1px] border-white bg-primary px-4 py-[6px] text-base text-white transition-all hover:bg-white hover:text-black sm:text-lg xl:m-1 xl:text-xl`}
                 key={slug}
                 onClick={() => {}}
               >
@@ -70,7 +70,7 @@ const Info = () => {
               can hurt your feelings
             </span>
           </div>
-          <p className="text-gray-link border-t-[1px] text-sm xl:text-base border-gray-link text-balance text-center lg:text-wrap lg:text-left py-6">
+          <p className="text-balance border-t-[1px] border-gray-link py-6 text-center text-sm text-gray-link lg:text-wrap lg:text-left xl:text-base">
             We continuously study global therapy research and proven techniques,
             avoiding anything harmful to build the safest most effective model.
             We&apos;re here to support you with care and compassion.

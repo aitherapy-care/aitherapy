@@ -9,11 +9,7 @@ import { motion } from 'framer-motion';
 
 import logo from '@public/aitherapy-logo.svg';
 
-import {
-  headers,
-  monthlyPrice,
-  yearlyPrice,
-} from './config';
+import { headers, monthlyPrice, yearlyPrice } from './config';
 
 const Header = ({
   usedAllFreeMessagesBefore,

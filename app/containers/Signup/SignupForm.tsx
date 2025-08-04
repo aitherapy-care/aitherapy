@@ -61,7 +61,7 @@ export default function SignupForm({ center = false }: SignupFormProps) {
         emailValue,
         passwordValue,
         nameValue,
-        playgroundThreadId
+        playgroundThreadId,
       );
 
       await loginUserWithIdToken(idToken || '');
@@ -123,7 +123,7 @@ export default function SignupForm({ center = false }: SignupFormProps) {
           required
         />
         <button
-          className="btn btn-primary mb-3 text-base text-white overlay-signup-button"
+          className="overlay-signup-button btn btn-primary mb-3 text-base text-white"
           aria-label="Sign Up"
         >
           Sign Up

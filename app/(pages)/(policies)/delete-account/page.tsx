@@ -14,9 +14,8 @@ export default function DeleteAccountPage() {
         If you would like to delete your account and all associated data from
         our systems, please send an email to{' '}
         <a href="mailto:support@aitherapy.care">support@aitherapy.care</a> with
-        the subject line{' '}
-        <strong>&quot;Delete My Account&quot;</strong> from the email address
-        associated with your account.
+        the subject line <strong>&quot;Delete My Account&quot;</strong> from the
+        email address associated with your account.
       </p>
 
       <p>

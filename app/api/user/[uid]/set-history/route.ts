@@ -63,11 +63,15 @@ export async function POST(req: NextRequest, { params }: Context) {
         { upsert: true },
       ).exec();
 
-      return new NextResponse(JSON.stringify({ message: 'Success' }), { status: 200 });
+      return new NextResponse(JSON.stringify({ message: 'Success' }), {
+        status: 200,
+      });
     }
 
     if (message.content.length === 0)
-      return new NextResponse(JSON.stringify({ message: 'Empty message' }), { status: 400 });
+      return new NextResponse(JSON.stringify({ message: 'Empty message' }), {
+        status: 400,
+      });
 
     let summaryPrompt = prompts.summaryPrompt;
 
@@ -83,7 +87,9 @@ export async function POST(req: NextRequest, { params }: Context) {
       { upsert: true },
     ).exec();
 
-    return new NextResponse(JSON.stringify({ message: 'Success' }), { status: 200 });
+    return new NextResponse(JSON.stringify({ message: 'Success' }), {
+      status: 200,
+    });
   } catch (err: unknown) {
     return new NextResponse(JSON.stringify({ error: err }), { status: 401 });
   }
