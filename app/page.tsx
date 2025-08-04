@@ -5,9 +5,8 @@ import {
   type Tokens,
 } from 'next-firebase-auth-edge';
 
+import { useQuery } from 'convex/react';
 import type { UserRecord } from 'firebase-admin/auth';
-
-import { UserStats } from '@ait-types/user';
 
 import { clientConfig, serverConfig } from '@lib/firebase';
 import { getUserDBFieldFromAdmin } from '@lib/firebase/admin/firestore';
@@ -20,11 +19,7 @@ import Home from '@containers/Home';
 import LandingPage from '@containers/LandingPage';
 import SetPassword from '@containers/SetPassword';
 
-const getAuthCookieString = async () => {
-  const authCookie = cookies().get(serverConfig.cookieName)?.value ?? '';
-
-  return `${serverConfig.cookieName}=${authCookie}`;
-};
+import { api } from '@/convex/_generated/api';
 
 async function getAuthenticatedUserData(): Promise<{
   user: UserRecord | null;
@@ -43,7 +38,7 @@ async function getAuthenticatedUserData(): Promise<{
       return { tokens: null, user: null };
     }
 
-    const { getUser, getUserByEmail } = getFirebaseAuth({
+    const { getUser } = getFirebaseAuth({
       apiKey: clientConfig.apiKey,
       serviceAccount: serverConfig.serviceAccount,
     });
@@ -65,6 +60,7 @@ async function getAuthenticatedUserData(): Promise<{
 
 export default async function Root() {
   const { tokens, user } = await getAuthenticatedUserData();
+  const stats = useQuery(api.stats.queryUserStats, { userId: user?.uid });
 
   if (!tokens) {
     return <LandingPage />;
@@ -80,18 +76,6 @@ export default async function Root() {
   }
 
   const isUserSubscriber = user.customClaims?.isSubscriber;
-
-  console.log('user :>> ', user);
-  console.log('tokens.decodedToken :>> ', tokens.decodedToken);
-
-  const authCookie = await getAuthCookieString();
-
-  const statsApiRoute = `${process.env.NEXT_PUBLIC_APP_URL}/api/user/${user.uid}/get-stats`;
-  const stats = (await fetch(statsApiRoute, {
-    headers: { Cookie: authCookie },
-  })
-    .then(res => res.json())
-    .catch(console.log)) as UserStats;
 
   const userNameInFirestore = (await getUserDBFieldFromAdmin(
     user.uid,

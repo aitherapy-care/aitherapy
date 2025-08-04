@@ -151,6 +151,8 @@ export const streamAitResponse = internalAction({
       },
     });
 
+    const summary = await ctx.runQuery(internal.summary.getSummary, { userId });
+
     const result = await thread.streamText(
       {
         system: addValuesToJSONString(prompts.aitherapyPrompt, {
@@ -163,6 +165,7 @@ export const streamAitResponse = internalAction({
             )
             .map(contextMessage => contextMessage.message?.content)
             .join(' '),
+          summary: summary?.summary || '',
         }),
         ...(message.length ? { prompt: message } : {}),
         ...(!message.length

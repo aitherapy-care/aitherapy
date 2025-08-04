@@ -4,8 +4,10 @@ import { api, components, internal } from './_generated/api';
 import { internalAction, internalMutation, query } from './_generated/server';
 
 export const queryUserStats = query({
-  args: { userId: v.string() },
+  args: { userId: v.optional(v.string()) },
   handler: async (ctx, { userId }) => {
+    if (!userId) return;
+    
     const userStats = await ctx.db
       .query('stats')
       .withIndex('by_user', q => q.eq('userId', userId))
