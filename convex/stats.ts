@@ -7,7 +7,7 @@ export const queryUserStats = query({
   args: { userId: v.optional(v.string()) },
   handler: async (ctx, { userId }) => {
     if (!userId) return;
-    
+
     const userStats = await ctx.db
       .query('stats')
       .withIndex('by_user', q => q.eq('userId', userId))

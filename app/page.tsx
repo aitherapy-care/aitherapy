@@ -68,11 +68,19 @@ export default async function Root() {
   });
 
   if (!tokens) {
-    return <LandingPage />;
+    return (
+      <UserStoreProvider>
+        <LandingPage />
+      </UserStoreProvider>
+    );
   }
 
   if (!user || !user.email) {
-    return <LandingPage />;
+    return (
+      <UserStoreProvider>
+        <LandingPage />
+      </UserStoreProvider>
+    );
   }
 
   // for legacy users without a set password for their accounts

@@ -66,9 +66,10 @@ export default function ChatView({
     api.chat.listChatMessages,
     { threadId },
     {
-      initialNumItems: isUserSubscriber || isFirstSession
-        ? messageCountPerPage
-        : sessionMessageCount,
+      initialNumItems:
+        isUserSubscriber || isFirstSession
+          ? messageCountPerPage
+          : sessionMessageCount,
       stream: true,
     },
   );
@@ -294,8 +295,7 @@ export default function ChatView({
     firstMessageRef.current?.getBoundingClientRect().height,
   );
 
-  const showIndicator =
-    isAgentReplying || results.at(-1)?.status === 'pending';
+  const showIndicator = isAgentReplying || results.at(-1)?.status === 'pending';
 
   return (
     <>
