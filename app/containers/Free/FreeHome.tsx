@@ -1,6 +1,8 @@
 'use client';
 import { useCallback, useEffect, useState } from 'react';
 
+import { api } from '@ait-convex/_generated/api';
+import Loading from '@app/loading';
 import { useMutation } from 'convex/react';
 import { motion } from 'framer-motion';
 
@@ -12,13 +14,13 @@ import Login from '../Login/Login';
 import Signup from '../Signup/Signup';
 import FreeChatView from './FreeChatView';
 import FreeHeader from './FreeHeader';
-import { api } from '@/convex/_generated/api';
 
 type PlaygroundMode = 'playground' | 'signup' | 'login';
 
 const FreeHome = () => {
   const [mode, setMode] = useState<PlaygroundMode>('playground');
   const [threadId, setThreadId] = useState('');
+  const [showSpinner, setShowSpinner] = useState(true);
 
   const createPlaygroundThread = useMutation(api.chat.createPlaygroundThread);
 
@@ -29,6 +31,7 @@ const FreeHome = () => {
     const { threadId } = await createPlaygroundThread();
     setThreadId(threadId);
     setPlaygroundThreadId(threadId);
+    setShowSpinner(false);
   }, [createPlaygroundThread, setPlaygroundThreadId]);
 
   useEffect(() => {
@@ -55,6 +58,7 @@ const FreeHome = () => {
 
   return (
     <main className="flex h-[100svh] w-screen flex-col items-center justify-between overflow-hidden bg-light-base bg-chat-bg bg-cover bg-top bg-no-repeat px-2 sm:px-6 md:bg-center">
+      {showSpinner && <Loading />}
       {mode === 'login' && (
         <motion.div
           initial={{ opacity: 0.6 }}
@@ -76,7 +80,7 @@ const FreeHome = () => {
         </motion.div>
       )}
       <FreeHeader />
-      {threadId ? (
+      {threadId && !showSpinner ? (
         <FreeChatView
           threadId={playgroundThreadId}
           isDisabled={mode !== 'playground'}
