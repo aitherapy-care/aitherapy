@@ -1,6 +1,10 @@
+'use client';
+
 import { Dispatch, SetStateAction } from 'react';
 
 import { checkEmbeddedBrowser } from '@utils';
+
+import { UserStoreProvider } from '@providers/userStoreProvider';
 
 import AppleAuthButton from '@components/AppleAuthButton';
 import GoogleAuthButton from '@components/GoogleAuthButton';
@@ -21,8 +25,10 @@ const HeroSSO = ({ userAgent, setIsPending }: HeroSSOProps) => {
         or
       </div>
       <div className="flex flex-col items-center gap-4 self-start">
-        <GoogleAuthButton setIsPending={setIsPending} />
-        <AppleAuthButton setIsPending={setIsPending} />
+        <UserStoreProvider>
+          <GoogleAuthButton setIsPending={setIsPending} />
+          <AppleAuthButton setIsPending={setIsPending} />
+        </UserStoreProvider>
       </div>
     </div>
   );
