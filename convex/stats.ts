@@ -1,6 +1,6 @@
-import { ConvexError, v } from 'convex/values';
+import { v } from 'convex/values';
 
-import { api, components, internal } from './_generated/api';
+import { api, internal } from './_generated/api';
 import { internalAction, internalMutation, query } from './_generated/server';
 
 export const queryUserStats = query({
@@ -61,7 +61,6 @@ export const clearLastDayUsage = internalMutation({
       resetCount += batch.length;
     }
 
-    console.log(`Reset lastDayUsed for ${resetCount} users`);
     return { resetCount };
   },
 });

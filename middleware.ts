@@ -50,8 +50,6 @@ export async function middleware(request: NextRequest) {
     handleValidToken: async ({ decodedToken }) => {
       let response = NextResponse.next({ headers: request.headers });
 
-      console.log('decodedToken :>> ', decodedToken);
-
       if (
         PUBLIC_PATHS.includes(request.nextUrl.pathname) ||
         request.nextUrl.pathname === '/free'

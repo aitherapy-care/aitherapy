@@ -35,7 +35,6 @@ const Input = forwardRef<HTMLTextAreaElement, InputProps>(
     }, [input, isDisabled]);
 
     const handleInput = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
-      console.log('event :>> ', event);
       setInput(event.currentTarget.value);
       onChange?.(event);
       event.currentTarget.style.height = '1px';

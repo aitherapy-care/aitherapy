@@ -77,7 +77,9 @@ export const createOrGetUserThread = mutation({
       title: chatThreadTitle,
     });
 
-    if (playgroundThreadId) {
+    const summary = await ctx.runQuery(internal.summary.getSummary, { userId: identity.subject });
+
+    if (playgroundThreadId && !summary) {
       const paginated = await aitherapy.listMessages(ctx, {
         threadId: playgroundThreadId,
         paginationOpts: { cursor: null, numItems: 20 },
@@ -90,7 +92,7 @@ export const createOrGetUserThread = mutation({
         )
         .map(({ message }) => message) as CoreMessage[];
 
-      await aitherapy.saveMessages(ctx, { threadId, messages: filtered });
+      await aitherapy.saveMessages(ctx, { threadId, messages: filtered.reverse() });
     }
 
     return {
@@ -166,6 +168,10 @@ export const streamAitResponse = internalAction({
             .map(contextMessage => contextMessage.message?.content)
             .join(' '),
           summary: summary?.summary || '',
+          lastMessage:
+            contextMessages.filter(
+              contextMessage => contextMessage.message?.role === 'assistant',
+            )[-1].text || '',
         }),
         ...(message.length ? { prompt: message } : {}),
         ...(!message.length
@@ -221,7 +227,7 @@ export const sendMessage = mutation({
   args: {
     threadId: v.string(),
     message: v.string(),
-    userName: v.string(),
+    userName: v.optional(v.string()),
   },
   handler: async (ctx, { message, threadId, userName }) => {
     const identity = await ctx.auth.getUserIdentity();
@@ -230,13 +236,11 @@ export const sendMessage = mutation({
       throw new ConvexError('Unauthorized');
     }
 
-    console.log('identity :>> ', identity);
-
     await workflow.start(ctx, internal.chat.sendMessageWorkflow, {
       message,
       threadId,
       userId: identity?.subject,
-      userName,
+      userName: userName || '',
     });
   },
 });

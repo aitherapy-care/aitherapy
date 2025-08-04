@@ -40,8 +40,6 @@ export default function FreeChatView({ threadId }: FreeChatViewProps) {
     },
   );
 
-  console.log('isLoading :>> ', isLoading);
-
   const uiMessages = toUIMessages(results);
 
   const handleMessageSubmit = (event: React.FormEvent<HTMLFormElement>) => {

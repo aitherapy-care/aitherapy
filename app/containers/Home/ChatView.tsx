@@ -60,8 +60,6 @@ export default function ChatView({
 
   const sendMessage = useMutation(api.chat.sendMessage);
 
-  console.log('isUserSubscriber :>> ', isUserSubscriber);
-
   const { isLoading, loadMore, results, status } = useThreadMessages(
     api.chat.listChatMessages,
     { threadId },
@@ -75,8 +73,6 @@ export default function ChatView({
   );
 
   const uiMessages = toUIMessages(results);
-
-  console.log('uiMessages.length :>> ', uiMessages.length);
 
   const handleMessageSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     if (subscriptionRequired || !event.currentTarget.textContent?.trim().length)
@@ -183,8 +179,6 @@ export default function ChatView({
   // Update the query when sessionMessageCount changes for non-subscribers
   useEffect(() => {
     if (!isUserSubscriber && sessionMessageCount > freemiumMessageCount) {
-      console.log('sessionMessageCount :>> ', sessionMessageCount);
-      console.log('freemiumMessageCount :>> ', freemiumMessageCount);
       loadMore(sessionMessageCount - uiMessages.length);
     }
   }, [sessionMessageCount, isUserSubscriber, loadMore, uiMessages.length]);
