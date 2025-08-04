@@ -1,6 +1,7 @@
 import { createAnthropic } from '@ai-sdk/anthropic';
 import { Agent, createTool, MessageDoc, vStreamArgs } from '@convex-dev/agent';
 import { WorkflowManager } from '@convex-dev/workflow';
+import { CoreMessage } from 'ai';
 import { paginationOptsValidator } from 'convex/server';
 import { ConvexError, v } from 'convex/values';
 import z from 'zod';
@@ -35,16 +36,20 @@ const aitherapy = new Agent(components.agent, {
 });
 
 export const createPlaygroundThread = mutation({
-  handler: async ctx => {
-    const {} = await aitherapy.createThread(ctx);
+  handler: async (ctx): Promise<{ threadId: string }> => {
+    const { threadId } = await aitherapy.createThread(ctx);
+
+    return { threadId };
   },
 });
 
 export const createOrGetUserThread = mutation({
-  handler: async (ctx): Promise<{ threadId: string }> => {
+  args: { playgroundThreadId: v.string() },
+  handler: async (
+    ctx,
+    { playgroundThreadId },
+  ): Promise<{ threadId: string }> => {
     const identity = await ctx.auth.getUserIdentity();
-
-    console.log('identity :>> ', identity);
 
     if (!identity) {
       throw new ConvexError('No user identity found');
@@ -71,6 +76,22 @@ export const createOrGetUserThread = mutation({
       userId: identity.subject,
       title: chatThreadTitle,
     });
+
+    if (playgroundThreadId) {
+      const paginated = await aitherapy.listMessages(ctx, {
+        threadId: playgroundThreadId,
+        paginationOpts: { cursor: null, numItems: 20 },
+      });
+
+      const filtered = paginated.page
+        .filter(
+          messageWrapper =>
+            !messageWrapper.message?.providerOptions?.hidden.value,
+        )
+        .map(({ message }) => message) as CoreMessage[];
+
+      await aitherapy.saveMessages(ctx, { threadId, messages: filtered });
+    }
 
     return {
       threadId,
@@ -327,8 +348,12 @@ export const listChatMessages = query({
 });
 
 export const listPlaygroundMessages = query({
-  args: { threadId: v.string(), paginationOpts: paginationOptsValidator },
-  handler: async (ctx, { threadId, paginationOpts }) => {
+  args: {
+    threadId: v.string(),
+    paginationOpts: paginationOptsValidator,
+    streamArgs: vStreamArgs,
+  },
+  handler: async (ctx, { threadId, paginationOpts, streamArgs }) => {
     const identity = await ctx.auth.getUserIdentity();
 
     if (identity) {
@@ -337,6 +362,13 @@ export const listPlaygroundMessages = query({
       );
     }
 
-    return await aitherapy.listMessages(ctx, { threadId, paginationOpts });
+    const streams = await aitherapy.syncStreams(ctx, { threadId, streamArgs });
+
+    const paginated = await aitherapy.listMessages(ctx, {
+      threadId,
+      paginationOpts,
+    });
+
+    return { ...paginated, streams };
   },
 });

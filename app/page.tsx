@@ -47,7 +47,7 @@ async function getAuthenticatedUserData(): Promise<{
       apiKey: clientConfig.apiKey,
       serviceAccount: serverConfig.serviceAccount,
     });
-    
+
     const userRecord = await getUser(tokens.decodedToken.uid);
 
     const user = userRecord?.toJSON() as UserRecord;

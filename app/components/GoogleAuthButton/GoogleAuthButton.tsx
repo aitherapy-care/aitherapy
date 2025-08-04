@@ -9,6 +9,8 @@ import { loginUserWithIdToken } from '@utils';
 
 import { signInWithGoogle } from '@lib/firebase/auth';
 
+import { useUserStore } from '@providers/userStoreProvider';
+
 import googleIcon from '@public/auth/google-icon.svg';
 
 type GoogleAuthButtonProps = {
@@ -20,6 +22,7 @@ const GoogleAuthButton = ({
   type = 'wide',
   setIsPending,
 }: GoogleAuthButtonProps) => {
+  const playgroundThreadId = useUserStore(state => state.playgroundThreadId);
   const router = useRouter();
   const pathname = usePathname();
 
@@ -27,7 +30,7 @@ const GoogleAuthButton = ({
     setIsPending(true);
 
     try {
-      const idToken = await signInWithGoogle();
+      const idToken = await signInWithGoogle(playgroundThreadId);
 
       await loginUserWithIdToken(idToken || '');
 

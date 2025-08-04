@@ -70,6 +70,7 @@ export async function signUpUserWithEmailAndPassword(
   email: string,
   password: string,
   name: string,
+  playgroundThreadId: string,
 ) {
   if (!email || !password) throw new Error('Email and password are required');
 
@@ -87,6 +88,7 @@ export async function signUpUserWithEmailAndPassword(
       isSubscriptionActive: false,
       signupDate: serverTimestamp(),
       signupMethods: arrayUnion('emailAndPassword'),
+      playgroundThreadId,
     });
 
     return idToken;
@@ -95,7 +97,7 @@ export async function signUpUserWithEmailAndPassword(
   }
 }
 
-export async function signInWithGoogle() {
+export async function signInWithGoogle(playgroundThreadId: string) {
   const provider = new GoogleAuthProvider();
 
   try {
@@ -118,6 +120,7 @@ export async function signInWithGoogle() {
         ? userSnapshot.data().lastLogin
         : serverTimestamp(),
       signupMethods: userSnapshot.exists() ? arrayUnion('google') : ['google'],
+      playgroundThreadId,
     });
 
     return idToken;
@@ -126,7 +129,7 @@ export async function signInWithGoogle() {
   }
 }
 
-export async function signInWithApple() {
+export async function signInWithApple(playgroundThreadId: string) {
   const provider = new OAuthProvider('apple.com');
   provider.addScope('email');
   provider.addScope('name');
@@ -151,6 +154,7 @@ export async function signInWithApple() {
         ? userSnapshot.data().lastLogin
         : serverTimestamp(),
       signupMethods: userSnapshot.exists() ? arrayUnion('apple') : ['apple'],
+      playgroundThreadId,
     });
 
     return idToken;

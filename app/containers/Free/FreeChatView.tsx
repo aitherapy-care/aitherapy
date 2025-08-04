@@ -1,91 +1,118 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
-import type { Message } from 'ai';
-import { useChat } from 'ai/react';
-
-import { useUserStore } from '@providers/userStoreProvider';
+import { toUIMessages, useThreadMessages } from '@convex-dev/agent/react';
+import { useAction } from 'convex/react';
 
 import { ChatMessage, Input } from '@components/Chat';
 
 import styles from './FreeHome.module.css';
+import { useUserStore } from '@/app/providers/userStoreProvider';
+import { api } from '@/convex/_generated/api';
 
 type FreeChatViewProps = {
   isDisabled: boolean;
+  threadId: string;
 };
 
-export default function FreeChatView({ isDisabled }: FreeChatViewProps) {
-  const {
-    aitPlaygroundMessages,
-    userPlaygroundMessages,
-    receiveAitPlaygroundMessage,
-    receiveUserPlaygroundMessage,
-  } = useUserStore(state => state);
+const playgroundMaxMessageCount = 10;
 
+export default function FreeChatView({ threadId }: FreeChatViewProps) {
+  const [isAgentReplying, setIsAgentReplying] = useState(false);
+
+  const bottomSentinelRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const messageAreaRef = useRef<HTMLElement>(null);
+  const isInitialLoadRef = useRef(true);
 
-  const onFinish = (message: Message) => {
-    if (message.content.length === 0) return;
+  const { receiveAitPlaygroundMessage, receiveUserPlaygroundMessage } =
+    useUserStore(state => state);
 
-    switch (message.role) {
-      case 'user':
-        receiveUserPlaygroundMessage(message.content);
-        break;
-      case 'assistant':
-        receiveAitPlaygroundMessage(message.content);
-        break;
-      default:
-        break;
-    }
-  };
+  const sendMessage = useAction(api.chat.sendPlaygroundMessage);
 
-  const { input, isLoading, messages, handleInputChange, handleSubmit, setInput } =
-    useChat({
-      api: '/api/chat',
-      body: {
-        freeMessageLength: aitPlaygroundMessages.length,
-        userPlaygroundMessages,
-      },
-      onFinish,
-    });
+  const { results } = useThreadMessages(
+    api.chat.listPlaygroundMessages,
+    { threadId },
+    {
+      initialNumItems: playgroundMaxMessageCount,
+      stream: true,
+    },
+  );
+
+  const uiMessages = toUIMessages(results);
 
   const handleMessageSubmit = (event: React.FormEvent<HTMLFormElement>) => {
-    handleSubmit(event);
-    receiveUserPlaygroundMessage(input);
-    setInput('');
+    if (!event.currentTarget.textContent?.trim().length) return;
+
+    event.preventDefault();
+
+    setIsAgentReplying(true);
+    sendMessage({
+      message: event.currentTarget.textContent.trim(),
+      threadId: threadId,
+    });
 
     if (inputRef.current) {
       inputRef.current.style.height = '64px';
     }
   };
 
-  const filteredMessages = messages.filter(
-    message =>
-      !(message.role === 'system') &&
-      message.content.length > 0 &&
-      !message.data,
-  );
+  const scrollToBottom = (behavior?: ScrollBehavior) => {
+    if (bottomSentinelRef.current) {
+      bottomSentinelRef.current.scrollIntoView({
+        behavior: behavior || 'smooth',
+      });
+    }
+  };
 
-  const mapMessagesToUI = (messagesToMap: Message[]) =>
-    messagesToMap.map(({ content, id, role }) => (
-      <ChatMessage content={content} role={role} key={id} />
+  const mapMessagesToUI = () =>
+    uiMessages.map(message => (
+      <ChatMessage key={message.id} message={message} />
     ));
+  const lastMessage = uiMessages.at(-1);
+
+  // scroll to bottom when there is a new message
+  useEffect(() => {
+    if (!messageAreaRef.current) return;
+
+    scrollToBottom();
+
+    if (lastMessage?.role === 'assistant') {
+      receiveAitPlaygroundMessage(lastMessage.content);
+    } else if (lastMessage?.role === 'user') {
+      receiveUserPlaygroundMessage(lastMessage.content);
+    }
+  }, [
+    lastMessage?.content,
+    lastMessage?.id,
+    lastMessage?.role,
+    receiveAitPlaygroundMessage,
+    receiveUserPlaygroundMessage,
+  ]);
 
   useEffect(() => {
-    if (!messages.length || !messageAreaRef.current) return;
+    if (!isInitialLoadRef.current) return;
 
-    messageAreaRef.current.scrollTo(0, messageAreaRef.current.scrollHeight);
-  }, [messages]);
-
-  useEffect(() => {
-    handleSubmit({ preventDefault() {} }, { allowEmptySubmit: true });
     if (inputRef.current) {
       inputRef.current.focus();
     }
+
+    scrollToBottom();
+    setIsAgentReplying(true);
+    sendMessage({ threadId, message: '' });
+
+    isInitialLoadRef.current = false;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  useEffect(() => {
+    if (lastMessage?.status !== 'pending') {
+      setIsAgentReplying(false);
+    }
+  }, [lastMessage]);
+
+  const showIndicator = isAgentReplying || results.at(-1)?.status === 'pending';
 
   return (
     <>
@@ -93,16 +120,17 @@ export default function FreeChatView({ isDisabled }: FreeChatViewProps) {
         className={`${styles.customScrollbar} mt-24 flex h-full w-full flex-col gap-y-5 overflow-y-auto overflow-x-hidden px-4 py-4 sm:px-16 md:px-20 lg:w-[70vw] 3xl:w-[55vw] [&>*:first-child]:mt-auto`}
         ref={messageAreaRef}
       >
-        {mapMessagesToUI(filteredMessages)}
+        {mapMessagesToUI()}
+        <div className="h-[1px]" ref={bottomSentinelRef} />
       </section>
-      <section className="flex flex-col gap-2 mb-6 h-[20vh] max-h-[20vh] w-full pt-1 sm:px-16 md:px-20 lg:w-[60vw] 3xl:w-[45vw]">
-        {isLoading ? <span className='loading loading-dots loading-sm text-primary'></span> : null}
+      <section className="mb-6 flex h-[20vh] max-h-[20vh] w-full flex-col gap-2 pt-1 sm:px-16 md:px-20 lg:w-[60vw] 3xl:w-[45vw]">
+        {showIndicator ? (
+          <span className="loading loading-dots loading-sm text-primary"></span>
+        ) : null}
         <Input
-          isDisabled={isDisabled}
-          input={input}
-          onChange={handleInputChange}
           onSubmit={handleMessageSubmit}
           ref={inputRef}
+          isDisabled={showIndicator}
         />
       </section>
     </>

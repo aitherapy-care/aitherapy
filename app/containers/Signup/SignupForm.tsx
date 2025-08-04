@@ -8,6 +8,8 @@ import { loginUserWithIdToken } from '@utils';
 
 import { signUpUserWithEmailAndPassword } from '@lib/firebase/auth';
 
+import { useUserStore } from '@providers/userStoreProvider';
+
 import useEmbeddedBrowsers from '@hooks/useEmbeddedBrowsers';
 
 import AppleAuthButton from '@components/AppleAuthButton';
@@ -27,6 +29,8 @@ export default function SignupForm({ center = false }: SignupFormProps) {
   const nameRef = useRef<TextInputHandle>(null);
   const emailRef = useRef<TextInputHandle>(null);
   const passwordRef = useRef<TextInputHandle>(null);
+
+  const playgroundThreadId = useUserStore(state => state.playgroundThreadId);
 
   const { isEmbeddedBrowser } = useEmbeddedBrowsers();
 
@@ -57,6 +61,7 @@ export default function SignupForm({ center = false }: SignupFormProps) {
         emailValue,
         passwordValue,
         nameValue,
+        playgroundThreadId
       );
 
       await loginUserWithIdToken(idToken || '');

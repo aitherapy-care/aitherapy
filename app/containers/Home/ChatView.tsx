@@ -15,6 +15,7 @@ import { useMutation } from 'convex/react';
 import { ChatMessage, Input } from '@components/Chat';
 
 import styles from './Home.module.css';
+import { formatDate } from '@/app/lib/utils';
 import { api } from '@/convex/_generated/api';
 
 type ChatViewProps = {
@@ -41,6 +42,8 @@ export default function ChatView({
   const [isAgentReplying, setIsAgentReplying] = useState(false);
   const [sessionMessageCount, setSessionMessageCount] =
     useState(freemiumMessageCount);
+  const [visibleDate, setVisibleDate] = useState('');
+  const [isDateVisible, setIsDateVisible] = useState(false);
 
   // element references
   const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -48,6 +51,7 @@ export default function ChatView({
   const topSentinelRef = useRef<HTMLDivElement>(null);
   const bottomSentinelRef = useRef<HTMLDivElement>(null);
   const firstMessageRef = useRef<HTMLElement>(null);
+  const scrollTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   // behaviour tracking
   const previousScrollHeightRef = useRef(0);
   const isLoadingMoreRef = useRef(false);
@@ -100,8 +104,54 @@ export default function ChatView({
     uiMessages.map((message, idx) => {
       if (showUnlockHistory && idx === 0) return;
 
-      return <ChatMessage key={message.id} message={message} />;
+      return (
+        <ChatMessage
+          key={message.id}
+          message={message}
+          data-message-id={message.id}
+        />
+      );
     });
+
+  const handleScroll = () => {
+    if (!messageAreaRef.current) return;
+
+    isUserScrollingRef.current = true;
+
+    if (scrollTimeoutRef.current) {
+      clearTimeout(scrollTimeoutRef.current);
+    }
+
+    scrollTimeoutRef.current = setTimeout(() => {
+      setIsDateVisible(false);
+    }, 1500);
+
+    const container = messageAreaRef.current;
+    const containerRect = container.getBoundingClientRect();
+    const messageElements = container.querySelectorAll('[data-message-id]');
+
+    let topVisibleMessageId: string | undefined;
+
+    for (const messageElement of Array.from(messageElements)) {
+      const messageRect = messageElement.getBoundingClientRect();
+      if (
+        messageRect.bottom > containerRect.top &&
+        messageRect.top < containerRect.bottom
+      ) {
+        topVisibleMessageId = (messageElement as HTMLElement).dataset.messageId;
+        break;
+      }
+    }
+
+    if (topVisibleMessageId) {
+      const message = uiMessages.find(m => m.id === topVisibleMessageId);
+      if (message?.createdAt) {
+        const newDate = formatDate(new Date(message.createdAt));
+        setVisibleDate(newDate);
+        setIsDateVisible(true);
+      }
+    }
+  };
 
   const scrollToBottom = (behavior?: ScrollBehavior) => {
     if (bottomSentinelRef.current) {
@@ -175,6 +225,7 @@ export default function ChatView({
     if (status === 'LoadingFirstPage' || !isInitialLoadRef.current) {
       return;
     }
+
     if (inputRef.current) {
       inputRef.current.focus();
     }
@@ -189,7 +240,6 @@ export default function ChatView({
       scrollToBottom();
       setIsAgentReplying(true);
       sendMessage({ threadId, message: '', userName });
-      console.log('sent message for greeting');
     }
 
     isInitialLoadRef.current = false;
@@ -197,10 +247,7 @@ export default function ChatView({
   }, [status, lastMessage]);
 
   useEffect(() => {
-    if (
-      lastMessage?.role === 'assistant' &&
-      lastMessage?.status !== 'pending'
-    ) {
+    if (lastMessage?.status !== 'pending') {
       setIsAgentReplying(false);
     }
   }, [lastMessage]);
@@ -248,17 +295,22 @@ export default function ChatView({
   );
 
   const showIndicator =
-    isAgentReplying ||
-    results.at(-1)?.status === 'pending' ||
-    (isUserSubscriber && isLoading);
+    isAgentReplying || results.at(-1)?.status === 'pending' || isLoading;
 
   return (
     <>
       <section
         className={`${styles.customScrollbar} relative mt-24 flex h-full w-full flex-col gap-y-5 overflow-y-auto overflow-x-hidden px-4 py-4 sm:px-16 md:px-20 lg:w-[70vw] 3xl:w-[55vw] [&>*:first-child]:mt-auto`}
         ref={messageAreaRef}
-        onScroll={event => (isUserScrollingRef.current = true)}
+        onScroll={handleScroll}
       >
+        <div
+          className={`fixed left-1/2 top-20 z-20 -translate-x-1/2 rounded-full bg-primary-light/80 px-3 py-1 text-sm text-neutral-700 backdrop-blur-sm transition-opacity duration-300 ${
+            isDateVisible ? 'opacity-100' : 'opacity-0'
+          }`}
+        >
+          {visibleDate}
+        </div>
         {status === 'CanLoadMore' && (
           <div
             ref={topSentinelRef}
@@ -278,6 +330,7 @@ export default function ChatView({
                 className={`opacity-5 ${uiMessages[0].role === 'user' ? 'place-self-end' : 'place-self-start'}`}
                 ref={firstMessageRef}
                 message={uiMessages[0]}
+                data-message-id={uiMessages[0].id}
               />
             </div>
             <div className="z-10 col-start-1 row-start-1 flex flex-col items-center justify-center gap-12 py-4">
@@ -309,7 +362,7 @@ export default function ChatView({
           <Input
             onSubmit={handleMessageSubmit}
             ref={inputRef}
-            isDisabled={subscriptionRequired}
+            isDisabled={subscriptionRequired || showIndicator}
           />
         )}
       </section>

@@ -5,10 +5,12 @@ export type UserState = {
   todaysMessages: number;
   aitPlaygroundMessages: string[];
   userPlaygroundMessages: string[];
+  playgroundThreadId: string;
 };
 
 export type UserActions = {
   receiveAitMessage: () => void;
+  setPlaygroundThreadId: (threadId: string) => void;
   receiveAitPlaygroundMessage: (message: string) => void;
   receiveUserPlaygroundMessage: (message: string) => void;
   clearPlaygroundMessages: () => void;
@@ -22,6 +24,7 @@ export const initUserStore = (messageCount?: number): UserState => {
     todaysMessages: messageCount || 0,
     aitPlaygroundMessages: [],
     userPlaygroundMessages: [],
+    playgroundThreadId: '',
   };
 };
 
@@ -29,6 +32,7 @@ export const defaultInitState: UserState = {
   todaysMessages: 0,
   aitPlaygroundMessages: [],
   userPlaygroundMessages: [],
+  playgroundThreadId: '',
 };
 
 export const createUserStore = (initState: UserState = defaultInitState) => {
@@ -54,6 +58,10 @@ export const createUserStore = (initState: UserState = defaultInitState) => {
           set(() => ({
             aitPlaygroundMessages: [],
             userPlaygroundMessages: [],
+          })),
+        setPlaygroundThreadId: (threadId: string) =>
+          set(() => ({
+            playgroundThreadId: threadId,
           })),
       }),
       { name: 'user-storage' },

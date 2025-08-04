@@ -14,6 +14,8 @@ export interface FirebaseUser {
   signupDate: FieldValue | Date;
   lastLogin: FieldValue | Date;
   signupMethods: SignupMethod[] | FieldValue;
+  playgroundThreadId: string;
+  mainChatThreadId: string;
 }
 
 export interface FirebaseAdminAppParams {

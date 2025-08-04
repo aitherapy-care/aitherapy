@@ -9,6 +9,8 @@ import type { UserRecord } from 'firebase-admin/auth';
 
 import { getUserDocumentByUserId } from '@lib/firebase/firestore';
 
+import { useUserStore } from '@providers/userStoreProvider';
+
 import Subscribe from '@containers/Subscribe';
 
 import WelcomeAnimation from '@components/WelcomeAnimation';
@@ -28,12 +30,14 @@ type HomeProps = {
 const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
   const [showSubscribe, setShowSubscribe] = useState(false);
   const [subscriptionRequired, setSubscriptionRequired] = useState(false);
-  const [threadId, setThreadId] = useState<string>('');
+  const [threadId, setThreadId] = useState('');
   const [isSubscriber, setIsSubscriber] = useState(isUserSubscriber);
   const [isFirstSession, setIsFirstSession] = useState(true);
 
   const subscribeShown = useRef(false);
   const initialLoad = useRef(true);
+
+  const playgroundThreadId = useUserStore(state => state.playgroundThreadId);
 
   const createOrGetThread = useMutation(api.chat.createOrGetUserThread);
   const usageStats = useQuery(api.stats.queryUserStats, { userId: user.uid });
@@ -43,9 +47,9 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
   const [showSpinner, setShowSpinner] = useState(checkoutSuccess === 'true');
 
   const getThreadIdAndSet = useCallback(async () => {
-    const { threadId } = await createOrGetThread();
+    const { threadId } = await createOrGetThread({ playgroundThreadId });
     setThreadId(threadId);
-  }, [createOrGetThread]);
+  }, [createOrGetThread, playgroundThreadId]);
 
   const checkUserSubscribed = (maxAttempts: number, intervalMs: number) => {
     return new Promise((resolve, reject) => {

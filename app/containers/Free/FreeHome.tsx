@@ -1,6 +1,7 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 
+import { useMutation } from 'convex/react';
 import { motion } from 'framer-motion';
 
 import { useUserStore } from '@providers/userStoreProvider';
@@ -11,23 +12,38 @@ import Login from '../Login/Login';
 import Signup from '../Signup/Signup';
 import FreeChatView from './FreeChatView';
 import FreeHeader from './FreeHeader';
+import { api } from '@/convex/_generated/api';
 
 type PlaygroundMode = 'playground' | 'signup' | 'login';
 
 const FreeHome = () => {
   const [mode, setMode] = useState<PlaygroundMode>('playground');
+  const [threadId, setThreadId] = useState('');
 
-  const freeMessageCount = useUserStore(
-    state => state.aitPlaygroundMessages.length,
-  );
+  const createPlaygroundThread = useMutation(api.chat.createPlaygroundThread);
+
+  const { aitPlaygroundMessages, setPlaygroundThreadId, playgroundThreadId } =
+    useUserStore(state => state);
+
+  const getThreadIdAndSet = useCallback(async () => {
+    const { threadId } = await createPlaygroundThread();
+    setThreadId(threadId);
+    setPlaygroundThreadId(threadId);
+  }, [createPlaygroundThread, setPlaygroundThreadId]);
 
   useEffect(() => {
-    if (freeMessageCount < MAX_ALLOWED_PLAYGROUND_MESSAGE_COUNT) {
+    if (aitPlaygroundMessages.length < MAX_ALLOWED_PLAYGROUND_MESSAGE_COUNT) {
       return;
     }
 
     setMode('signup');
-  }, [freeMessageCount]);
+  }, [aitPlaygroundMessages.length]);
+
+  useEffect(() => {
+    if (playgroundThreadId) return;
+
+    getThreadIdAndSet();
+  }, [getThreadIdAndSet, playgroundThreadId]);
 
   const setLoginMode = () => {
     setMode('login');
@@ -60,7 +76,12 @@ const FreeHome = () => {
         </motion.div>
       )}
       <FreeHeader />
-      <FreeChatView isDisabled={mode !== 'playground'} />
+      {threadId ? (
+        <FreeChatView
+          threadId={playgroundThreadId}
+          isDisabled={mode !== 'playground'}
+        />
+      ) : null}
     </main>
   );
 };

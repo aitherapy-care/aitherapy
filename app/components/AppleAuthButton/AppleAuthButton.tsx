@@ -9,6 +9,8 @@ import { loginUserWithIdToken } from '@utils';
 
 import { signInWithApple } from '@lib/firebase/auth';
 
+import { useUserStore } from '@providers/userStoreProvider';
+
 import appleLogo from '@public/auth/apple-logo.svg';
 
 type AppleAuthButtonProps = {
@@ -20,6 +22,7 @@ const AppleAuthButton = ({
   type = 'wide',
   setIsPending,
 }: AppleAuthButtonProps) => {
+  const playgroundThreadId = useUserStore(state => state.playgroundThreadId);
   const router = useRouter();
   const pathname = usePathname();
 
@@ -27,7 +30,7 @@ const AppleAuthButton = ({
     setIsPending(true);
 
     try {
-      const idToken = await signInWithApple();
+      const idToken = await signInWithApple(playgroundThreadId);
 
       await loginUserWithIdToken(idToken || '');
 
