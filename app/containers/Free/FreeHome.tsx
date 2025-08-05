@@ -43,7 +43,10 @@ const FreeHome = () => {
   }, [aitPlaygroundMessages.length]);
 
   useEffect(() => {
-    if (playgroundThreadId) return;
+    if (playgroundThreadId) {
+      setShowSpinner(false);
+      return;
+    }
 
     getThreadIdAndSet();
   }, [getThreadIdAndSet, playgroundThreadId]);
