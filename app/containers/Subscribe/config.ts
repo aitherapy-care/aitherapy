@@ -5,6 +5,6 @@ export const discountedYearlyPrice = 37.47;
 
 export const headers = {
   limitHeader: 'You have reached 20 messages a day limit',
-  subscribeHeader: 'Get Unlimited Messaging with Aitherapy Premium!',
+  subscribeHeader: 'Unlock Full Support: Unlimited Messages + Full Chat History',
   subheader: '75% Off Aitherapy Premium - Ends Tuesday!',
 };
