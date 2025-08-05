@@ -19,13 +19,13 @@ type PlaygroundMode = 'playground' | 'signup' | 'login';
 
 const FreeHome = () => {
   const [mode, setMode] = useState<PlaygroundMode>('playground');
-  const [threadId, setThreadId] = useState('');
   const [showSpinner, setShowSpinner] = useState(true);
-
+  
   const createPlaygroundThread = useMutation(api.chat.createPlaygroundThread);
-
+  
   const { aitPlaygroundMessages, setPlaygroundThreadId, playgroundThreadId } =
-    useUserStore(state => state);
+  useUserStore(state => state);
+  const [threadId, setThreadId] = useState(playgroundThreadId);
 
   const getThreadIdAndSet = useCallback(async () => {
     const { threadId } = await createPlaygroundThread();
