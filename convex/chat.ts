@@ -77,7 +77,9 @@ export const createOrGetUserThread = mutation({
       title: chatThreadTitle,
     });
 
-    const summary = await ctx.runQuery(internal.summary.getSummary, { userId: identity.subject });
+    const summary = await ctx.runQuery(internal.summary.getSummary, {
+      userId: identity.subject,
+    });
 
     if (playgroundThreadId && !summary) {
       const paginated = await aitherapy.listMessages(ctx, {
@@ -92,7 +94,10 @@ export const createOrGetUserThread = mutation({
         )
         .map(({ message }) => message) as CoreMessage[];
 
-      await aitherapy.saveMessages(ctx, { threadId, messages: filtered.reverse() });
+      await aitherapy.saveMessages(ctx, {
+        threadId,
+        messages: filtered.reverse(),
+      });
     }
 
     return {
@@ -140,6 +145,21 @@ export const streamAitResponse = internalAction({
       throw new ConvexError('User does not have access to this thread');
     }
 
+    const prevMessages = await ctx.runQuery(
+      aitherapy.component.messages.listMessagesByThreadId,
+      {
+        threadId,
+        order: 'desc',
+        excludeToolMessages: true,
+        paginationOpts: { cursor: null, numItems: 5 },
+      },
+    );
+
+    const lastAitMessage =
+      prevMessages.page.filter(
+        ({ message }) => message?.role === 'assistant',
+      )[0]?.text || '';
+
     const contextMessages = await aitherapy.fetchContextMessages(ctx, {
       threadId,
       userId,
@@ -168,10 +188,7 @@ export const streamAitResponse = internalAction({
             .map(contextMessage => contextMessage.message?.content)
             .join(' '),
           summary: summary?.summary || '',
-          lastMessage:
-            contextMessages.filter(
-              contextMessage => contextMessage.message?.role === 'assistant',
-            )[-1].text || '',
+          lastMessage: lastAitMessage,
         }),
         ...(message.length ? { prompt: message } : {}),
         ...(!message.length
