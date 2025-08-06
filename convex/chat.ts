@@ -112,8 +112,13 @@ export const streamAitResponse = internalAction({
     message: v.string(),
     userId: v.string(),
     userName: v.string(),
+    userTimezoneOffset: v.number(),
   },
-  handler: async (ctx, { message, threadId, userId, userName }) => {
+  handler: async (
+    ctx,
+    { message, threadId, userId, userName, userTimezoneOffset },
+  ) => {
+    const offsetMiliseconds = userTimezoneOffset * 60 * 60 * 1000;
     const { thread } = await aitherapy.continueThread(ctx, {
       threadId,
       tools: {
@@ -129,11 +134,14 @@ export const streamAitResponse = internalAction({
               {
                 limit: 1,
                 text: message,
-                threadId,
+                threadId: ctx.threadId,
               },
             );
 
-            return getTimeAgo(messageData[0]._creationTime);
+            return getTimeAgo(
+              messageData[0]._creationTime - offsetMiliseconds,
+              Date.now() - offsetMiliseconds,
+            );
           },
         }),
       },
@@ -228,11 +236,15 @@ export const sendMessageWorkflow = workflow.define({
     threadId: v.string(),
     userId: v.string(),
     userName: v.string(),
+    userTimezoneOffset: v.number(),
   },
-  handler: async (step, { message, threadId, userId, userName }) => {
+  handler: async (
+    step,
+    { message, threadId, userId, userName, userTimezoneOffset },
+  ) => {
     await step.runAction(
       internal.chat.streamAitResponse,
-      { message, threadId, userId, userName },
+      { message, threadId, userId, userName, userTimezoneOffset },
       { retry: true },
     );
 
@@ -245,8 +257,9 @@ export const sendMessage = mutation({
     threadId: v.string(),
     message: v.string(),
     userName: v.optional(v.string()),
+    userTimezoneOffset: v.number(),
   },
-  handler: async (ctx, { message, threadId, userName }) => {
+  handler: async (ctx, { message, threadId, userName, userTimezoneOffset }) => {
     const identity = await ctx.auth.getUserIdentity();
 
     if (!identity) {
@@ -258,6 +271,7 @@ export const sendMessage = mutation({
       threadId,
       userId: identity?.subject,
       userName: userName || '',
+      userTimezoneOffset,
     });
   },
 });
@@ -281,23 +295,26 @@ export const sendPlaygroundMessage = action({
       throw new ConvexError('This is a private conversation');
     }
 
-    const result = await thread.streamText({
-      system: prompts.initialPrompt,
-      ...(message.length ? { prompt: message } : {}),
-      ...(!message.length
-        ? {
-            messages: [
-              {
-                content: prompts.playgroundGreetingPrompt,
-                role: 'user',
-                providerOptions: {
-                  hidden: { value: true },
+    const result = await thread.streamText(
+      {
+        system: prompts.initialPrompt,
+        ...(message.length ? { prompt: message } : {}),
+        ...(!message.length
+          ? {
+              messages: [
+                {
+                  content: prompts.playgroundGreetingPrompt,
+                  role: 'user',
+                  providerOptions: {
+                    hidden: { value: true },
+                  },
                 },
-              },
-            ],
-          }
-        : {}),
-    });
+              ],
+            }
+          : {}),
+      },
+      { saveStreamDeltas: true },
+    );
 
     await result.consumeStream();
   },
@@ -384,51 +401,20 @@ export const listPlaygroundChatMessages = query({
       throw new ConvexError('User is logged in');
     }
 
-    const targetNumItems = paginationOpts.numItems;
-    let filteredMessages: MessageDoc[] = [];
-    let currentCursor = paginationOpts.cursor;
-    let isDone = false;
-    let continueCursor = null;
+    const paginated = await aitherapy.listMessages(ctx, {
+      threadId,
+      paginationOpts,
+      excludeToolMessages: true,
+    });
 
-    while (filteredMessages.length < targetNumItems && !isDone) {
-      const paginated = await aitherapy.listMessages(ctx, {
-        threadId,
-        paginationOpts: {
-          numItems: targetNumItems * 2,
-          cursor: currentCursor,
-        },
-        excludeToolMessages: true,
-      });
+    const filtered = paginated.page.filter(
+      messageWrapper => !messageWrapper.message?.providerOptions?.hidden.value,
+    );
 
-      const batchFiltered = paginated.page.filter(
-        messageWrapper =>
-          !messageWrapper.message?.providerOptions?.hidden.value,
-      );
-
-      filteredMessages = [...filteredMessages, ...batchFiltered];
-
-      currentCursor = paginated.continueCursor;
-
-      if (continueCursor === null) {
-        continueCursor = paginated.continueCursor;
-      }
-
-      isDone = paginated.isDone || !paginated.continueCursor;
-    }
-
-    const finalMessages = filteredMessages.slice(0, targetNumItems);
-
-    const result = {
-      page: finalMessages,
-      isDone: isDone && finalMessages.length < targetNumItems,
-      continueCursor:
-        finalMessages.length < targetNumItems || !continueCursor
-          ? ''
-          : continueCursor,
-    };
+    paginated.page = filtered;
 
     const streams = await aitherapy.syncStreams(ctx, { threadId, streamArgs });
 
-    return { ...result, streams };
+    return { ...paginated, streams };
   },
 });

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 
+import { api } from '@ait-convex/_generated/api';
 import { toUIMessages, useThreadMessages } from '@convex-dev/agent/react';
 import { useAction } from 'convex/react';
 
@@ -9,14 +10,13 @@ import { ChatMessage, Input } from '@components/Chat';
 
 import styles from './FreeHome.module.css';
 import { useUserStore } from '@/app/providers/userStoreProvider';
-import { api } from '@/convex/_generated/api';
 
 type FreeChatViewProps = {
   isDisabled: boolean;
   threadId: string;
 };
 
-const playgroundMaxMessageCount = 10;
+const playgroundMaxMessageCount = 20;
 
 export default function FreeChatView({ threadId }: FreeChatViewProps) {
   const [isAgentReplying, setIsAgentReplying] = useState(false);
@@ -29,7 +29,7 @@ export default function FreeChatView({ threadId }: FreeChatViewProps) {
   const { receiveAitPlaygroundMessage, receiveUserPlaygroundMessage } =
     useUserStore(state => state);
 
-  const sendMessage = useAction(api.chat.sendPlaygroundMessage);
+  const sendPlaygroundMessage = useAction(api.chat.sendPlaygroundMessage);
 
   const { results, isLoading } = useThreadMessages(
     api.chat.listPlaygroundChatMessages,
@@ -48,7 +48,7 @@ export default function FreeChatView({ threadId }: FreeChatViewProps) {
     event.preventDefault();
 
     setIsAgentReplying(true);
-    sendMessage({
+    sendPlaygroundMessage({
       message: event.currentTarget.textContent.trim(),
       threadId: threadId,
     });
@@ -70,6 +70,7 @@ export default function FreeChatView({ threadId }: FreeChatViewProps) {
     uiMessages.map(message => (
       <ChatMessage key={message.id} message={message} />
     ));
+
   const lastMessage = uiMessages.at(-1);
 
   // scroll to bottom when there is a new message
@@ -100,7 +101,7 @@ export default function FreeChatView({ threadId }: FreeChatViewProps) {
 
     scrollToBottom();
     setIsAgentReplying(true);
-    sendMessage({ threadId, message: '' });
+    sendPlaygroundMessage({ threadId, message: '' });
 
     isInitialLoadRef.current = false;
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -112,7 +113,8 @@ export default function FreeChatView({ threadId }: FreeChatViewProps) {
     }
   }, [lastMessage]);
 
-  const showIndicator = isAgentReplying || results.at(-1)?.status === 'pending';
+  const showIndicator =
+    isAgentReplying || results.at(-1)?.status === 'pending' || isLoading;
 
   return (
     <>

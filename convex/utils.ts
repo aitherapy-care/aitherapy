@@ -4,7 +4,6 @@ export function getTimeAgo(
 ): string {
   const secondsAgo = Math.floor((currentTimestamp - pastTimestamp) / 1000);
 
-  // Handle future timestamps
   if (secondsAgo < 0) {
     return 'in the future';
   }

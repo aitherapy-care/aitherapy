@@ -9,6 +9,7 @@ import {
   useState,
 } from 'react';
 
+import { api } from '@ait-convex/_generated/api';
 import { toUIMessages, useThreadMessages } from '@convex-dev/agent/react';
 import { useMutation } from 'convex/react';
 
@@ -16,7 +17,6 @@ import { ChatMessage, Input } from '@components/Chat';
 
 import styles from './Home.module.css';
 import { formatDate } from '@/app/lib/utils';
-import { api } from '@/convex/_generated/api';
 
 type ChatViewProps = {
   userName: string;
@@ -58,6 +58,8 @@ export default function ChatView({
   const isUserScrollingRef = useRef(false);
   const isInitialLoadRef = useRef(true);
 
+  const userTimezoneOffset = new Date().getTimezoneOffset() / 60;
+
   const sendMessage = useMutation(api.chat.sendMessage);
 
   const { isLoading, loadMore, results, status } = useThreadMessages(
@@ -73,6 +75,10 @@ export default function ChatView({
   );
 
   const uiMessages = toUIMessages(results);
+
+  const timestamps = uiMessages.map(
+    msg => new Date(msg.createdAt?.toLocaleString('tr-TR') || ''),
+  );
 
   const handleMessageSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     if (subscriptionRequired || !event.currentTarget.textContent?.trim().length)
@@ -90,6 +96,7 @@ export default function ChatView({
       message: event.currentTarget.textContent.trim(),
       threadId: threadId,
       userName,
+      userTimezoneOffset,
     });
 
     if (inputRef.current) {
@@ -234,7 +241,7 @@ export default function ChatView({
     if (shouldSendGreeting && !subscriptionRequired) {
       scrollToBottom();
       setIsAgentReplying(true);
-      sendMessage({ threadId, message: '', userName });
+      sendMessage({ threadId, message: '', userName, userTimezoneOffset });
     }
 
     isInitialLoadRef.current = false;
