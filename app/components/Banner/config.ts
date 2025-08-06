@@ -1,5 +1,6 @@
 export const bannerConfig = {
-  text: 'Get 90% Discount! Ends August 5th!',
-  linkText: 'Start Free Trial!',
+  text: 'Back to School Special: 30% Off Premium with BTS30 — Limited Time',
+  mobileText: 'Get 30% Off Premium with BTS30',
+  linkText: 'Start Talking!',
   linkUrl: '/signup',
 };
