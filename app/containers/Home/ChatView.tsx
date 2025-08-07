@@ -76,10 +76,6 @@ export default function ChatView({
 
   const uiMessages = toUIMessages(results);
 
-  const timestamps = uiMessages.map(
-    msg => new Date(msg.createdAt?.toLocaleString('tr-TR') || ''),
-  );
-
   const handleMessageSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     if (subscriptionRequired || !event.currentTarget.textContent?.trim().length)
       return;
@@ -108,12 +104,25 @@ export default function ChatView({
     uiMessages.map((message, idx) => {
       if (showUnlockHistory && idx === 0) return;
 
+      const addDayIndicator =
+        idx === 0 ||
+        (uiMessages[idx - 1] &&
+          message.createdAt?.getDay() !==
+            uiMessages[idx - 1].createdAt?.getDay());
+
       return (
-        <ChatMessage
-          key={message.id}
-          message={message}
-          data-message-id={message.id}
-        />
+        <>
+          {addDayIndicator && message?.createdAt ? (
+            <div className="max-w-fit self-center rounded-full bg-neutral-50 px-3 py-1 font-semibold text-xs md:text-sm text-neutral-700 backdrop-blur-sm transition-opacity duration-300">
+              {formatDate(new Date(message.createdAt))}
+            </div>
+          ) : null}
+          <ChatMessage
+            key={message.id}
+            message={message}
+            data-message-id={message.id}
+          />
+        </>
       );
     });
 
