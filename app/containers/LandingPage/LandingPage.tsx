@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 
+import Banner from '@components/Banner';
 import Footer from '@components/Footer';
 import Topbar from '@components/Topbar';
 
@@ -14,6 +15,7 @@ const LandingPage = () => {
   return (
     <div className="max-w-screen relative flex flex-col scroll-smooth">
       <Topbar />
+      <Banner />
       <Hero />
       <Info />
       <Value />
