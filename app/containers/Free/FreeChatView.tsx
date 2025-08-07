@@ -79,7 +79,7 @@ export default function FreeChatView({ threadId }: FreeChatViewProps) {
 
     scrollToBottom();
 
-    if (lastMessage?.role === 'assistant') {
+    if (lastMessage?.role === 'assistant' && lastMessage.status === 'success') {
       receiveAitPlaygroundMessage(lastMessage.content);
     } else if (lastMessage?.role === 'user') {
       receiveUserPlaygroundMessage(lastMessage.content);
@@ -88,6 +88,7 @@ export default function FreeChatView({ threadId }: FreeChatViewProps) {
     lastMessage?.content,
     lastMessage?.id,
     lastMessage?.role,
+    lastMessage?.status,
     receiveAitPlaygroundMessage,
     receiveUserPlaygroundMessage,
   ]);
