@@ -102,7 +102,7 @@ export default function ChatView({
 
   const mapMessagesToUI = (showUnlockHistory: boolean) =>
     uiMessages.map((message, idx) => {
-      if (showUnlockHistory && idx === 0) return;
+      if ((showUnlockHistory && idx === 0) || !message.createdAt) return;
 
       const addDayIndicator =
         idx === 0 ||
@@ -110,13 +110,26 @@ export default function ChatView({
           message.createdAt?.getDay() !==
             uiMessages[idx - 1].createdAt?.getDay());
 
+      if (!addDayIndicator) {
+        return (
+          <ChatMessage
+            key={message.id}
+            message={message}
+            data-message-id={message.id}
+          />
+        );
+      }
+
+      const formattedDate = formatDate(new Date(message.createdAt));
+
       return (
         <>
-          {addDayIndicator && message?.createdAt ? (
-            <div className="max-w-fit self-center rounded-full bg-neutral-50 px-3 py-1 font-semibold text-xs md:text-sm text-neutral-700 backdrop-blur-sm transition-opacity duration-300">
-              {formatDate(new Date(message.createdAt))}
-            </div>
-          ) : null}
+          <div
+            key={`${formatDate}-indicator`}
+            className="max-w-fit self-center rounded-full bg-neutral-50 px-3 py-1 text-xs font-semibold text-neutral-700 backdrop-blur-sm transition-opacity duration-300 md:text-sm"
+          >
+            {formattedDate}
+          </div>
           <ChatMessage
             key={message.id}
             message={message}
