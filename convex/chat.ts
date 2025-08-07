@@ -8,6 +8,7 @@ import z from 'zod';
 
 import { getTimeAgo } from './utils';
 
+import AitStripe from '../app/lib/stripe';
 import { prompts } from '../prompts';
 import { components, internal } from './_generated/api';
 import { action, internalAction, mutation, query } from './_generated/server';
@@ -103,6 +104,48 @@ export const createOrGetUserThread = mutation({
     return {
       threadId,
     };
+  },
+});
+
+export const deleteAllForUserWorkflow = workflow.define({
+  args: {
+    userEmail: v.string(),
+    userId: v.string(),
+  },
+  handler: async (step, { userEmail, userId }) => {
+    await step.runAction(components.agent.users.deleteAllForUserId, { userId });
+
+    await step.runMutation(internal.deletedUsers.insertDeletedUser, {
+      userId,
+      deletionDate: Date.now(),
+      userEmail,
+    });
+
+    await step.runMutation(internal.stats.deleteUserStats, { userId });
+
+    await step.runMutation(internal.summary.deleteUserSummary, { userId });
+
+    await step.runAction(internal.stripe.cancelUserSubscription, { userEmail });
+  },
+});
+
+export const deleteAllForUserAndCancelSubscription = mutation({
+  args: {
+    userEmail: v.string(),
+  },
+  handler: async (ctx, { userEmail }) => {
+    const identity = await ctx.auth.getUserIdentity();
+
+    if (!identity) {
+      throw new ConvexError('Unauthorized');
+    }
+
+    const userId = (identity.user_id as string) || identity.subject;
+
+    await workflow.start(ctx, internal.chat.deleteAllForUserWorkflow, {
+      userEmail,
+      userId,
+    });
   },
 });
 

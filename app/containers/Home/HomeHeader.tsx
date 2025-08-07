@@ -13,7 +13,7 @@ import type { UserRecord } from 'firebase-admin/auth';
 
 import logo from '@public/aitherapy-logo.svg';
 
-import DeleteAccountModal from './DeleteAccountModal';
+import DeleteAccountModal from './DeleteAccount/DeleteAccountModal';
 
 type HomeHeaderProps = {
   user: UserRecord;

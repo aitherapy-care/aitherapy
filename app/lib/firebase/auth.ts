@@ -1,6 +1,7 @@
 import {
   confirmPasswordReset,
   createUserWithEmailAndPassword,
+  deleteUser,
   fetchSignInMethodsForEmail,
   getAuth,
   GoogleAuthProvider,
@@ -188,4 +189,10 @@ export async function confirmResetPassword(
 
 export async function fetchSignInMethods(email: string) {
   return fetchSignInMethodsForEmail(auth, email);
+}
+
+export async function deleteCurrentUser() {
+  if (!auth.currentUser) return;
+
+  return deleteUser(auth.currentUser);
 }

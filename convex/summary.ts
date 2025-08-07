@@ -1,6 +1,7 @@
-import { v } from 'convex/values';
+import { ConvexError, v } from 'convex/values';
 
-import { internalQuery, mutation } from './_generated/server';
+import { internal } from './_generated/api';
+import { internalMutation, internalQuery, mutation } from './_generated/server';
 
 export const getSummary = internalQuery({
   args: { userId: v.string() },
@@ -11,6 +12,17 @@ export const getSummary = internalQuery({
       .unique();
 
     return userSummary;
+  },
+});
+
+export const deleteUserSummary = internalMutation({
+  args: { userId: v.string() },
+  handler: async (ctx, { userId }) => {
+    const summary = await ctx.runQuery(internal.summary.getSummary, { userId });
+
+    if (!summary) return;
+
+    await ctx.db.delete(summary._id);
   },
 });
 

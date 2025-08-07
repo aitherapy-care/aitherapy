@@ -19,4 +19,10 @@ export default defineSchema({
     .index('by_last_used', ['lastUsed'])
     .index('by_last_day_messages', ['lastDayMessages'])
     .index('by_total_messages', ['totalMessages']),
+
+  deletedUsers: defineTable({
+    userId: v.string(),
+    userEmail: v.string(),
+    deletionDate: v.number(),
+  }).index('by_email', ['userEmail']),
 });

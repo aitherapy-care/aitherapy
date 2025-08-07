@@ -17,6 +17,17 @@ export const queryUserStats = query({
   },
 });
 
+export const deleteUserStats = internalMutation({
+  args: { userId: v.string() },
+  handler: async (ctx, { userId }) => {
+    const stats = await ctx.runQuery(api.stats.queryUserStats, { userId });
+
+    if (!stats) return;
+
+    await ctx.db.delete(stats._id);
+  },
+});
+
 export const insertUserStats = internalMutation({
   args: { userId: v.string() },
   handler: async (ctx, { userId }) => {

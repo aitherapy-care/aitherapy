@@ -10,8 +10,10 @@
 
 import type * as chat from "../chat.js";
 import type * as crons from "../crons.js";
+import type * as deletedUsers from "../deletedUsers.js";
 import type * as migrate from "../migrate.js";
 import type * as stats from "../stats.js";
+import type * as stripe from "../stripe.js";
 import type * as summary from "../summary.js";
 import type * as utils from "../utils.js";
 
@@ -32,8 +34,10 @@ import type {
 declare const fullApi: ApiFromModules<{
   chat: typeof chat;
   crons: typeof crons;
+  deletedUsers: typeof deletedUsers;
   migrate: typeof migrate;
   stats: typeof stats;
+  stripe: typeof stripe;
   summary: typeof summary;
   utils: typeof utils;
 }>;
