@@ -39,6 +39,7 @@ export default function PricingAITPage() {
         <li>24/7 access to your AI therapist</li>
         <li>Personalized AI-driven insights</li>
         <li>Secure & confidential conversations</li>
+        <li>Full chat history - Revisit every past conversation anytime</li>
         <li>
           <strong>Price:</strong>
         </li>
