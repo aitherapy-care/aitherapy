@@ -182,6 +182,7 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
             <ChatView
               userName={recordedUserName || (user.displayName as string)}
               subscriptionRequired={subscriptionRequired}
+              showSubscribe={showSubscribe}
               setShowSubscribe={setShowSubscribe}
               isUserSubscriber={isSubscriber}
               threadId={mainChatThreadId}

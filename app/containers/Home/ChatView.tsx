@@ -22,6 +22,7 @@ import { formatDate } from '@/app/lib/utils';
 type ChatViewProps = {
   userName: string;
   subscriptionRequired: boolean;
+  showSubscribe: boolean;
   setShowSubscribe: Dispatch<SetStateAction<boolean>>;
   threadId: string;
   isUserSubscriber: boolean;
@@ -35,6 +36,7 @@ const freemiumMessageCount = 3 + 1; // add 1 to get an extra message to blur for
 export default function ChatView({
   userName,
   subscriptionRequired,
+  showSubscribe,
   setShowSubscribe,
   threadId,
   isUserSubscriber,
@@ -212,6 +214,17 @@ export default function ChatView({
       loadMore(sessionMessageCount - uiMessages.length);
     }
   }, [sessionMessageCount, isUserSubscriber, loadMore, uiMessages.length]);
+
+  useEffect(() => {
+    if (!inputRef.current) return;
+
+    if (showSubscribe) {
+      inputRef.current.blur();
+      return;
+    }
+
+    inputRef.current.focus();
+  }, [showSubscribe]);
 
   // Maintain scroll position after loading more messages
   useEffect(() => {
