@@ -36,8 +36,12 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
   const subscribeShown = useRef(false);
   const initialLoad = useRef(true);
 
-  const { playgroundThreadId, mainChatThreadId, setMainChatThreadId } =
-    useUserStore(state => state);
+  const {
+    playgroundThreadId,
+    mainChatThreadId,
+    setMainChatThreadId,
+    setPlaygroundThreadId,
+  } = useUserStore(state => state);
 
   const createOrGetThread = useMutation(api.chat.createOrGetUserThread);
   const usageStats = useQuery(api.stats.queryUserStats, { userId: user.uid });
@@ -49,7 +53,13 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
   const getThreadIdAndSet = useCallback(async () => {
     const { threadId } = await createOrGetThread({ playgroundThreadId });
     setMainChatThreadId(threadId);
-  }, [createOrGetThread, playgroundThreadId, setMainChatThreadId]);
+    setPlaygroundThreadId('');
+  }, [
+    createOrGetThread,
+    playgroundThreadId,
+    setMainChatThreadId,
+    setPlaygroundThreadId,
+  ]);
 
   const checkUserSubscribed = (maxAttempts: number, intervalMs: number) => {
     return new Promise((resolve, reject) => {

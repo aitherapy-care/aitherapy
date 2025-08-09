@@ -30,7 +30,7 @@ export default function SignupForm({ center = false }: SignupFormProps) {
   const emailRef = useRef<TextInputHandle>(null);
   const passwordRef = useRef<TextInputHandle>(null);
 
-  const { setPlaygroundThreadId, clearPlaygroundMessages, playgroundThreadId } =
+  const { clearPlaygroundMessages, playgroundThreadId } =
     useUserStore(state => state);
 
   const { isEmbeddedBrowser } = useEmbeddedBrowsers();
@@ -68,7 +68,6 @@ export default function SignupForm({ center = false }: SignupFormProps) {
       await loginUserWithIdToken(idToken || '');
 
       clearPlaygroundMessages();
-      setPlaygroundThreadId('');
 
       router.push('/');
       router.refresh();

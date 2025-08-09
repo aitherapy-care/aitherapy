@@ -29,7 +29,7 @@ export default function LoginForm({ center }: LoginFormProps) {
   const emailRef = useRef<TextInputHandle>(null);
   const passwordRef = useRef<TextInputHandle>(null);
 
-  const { clearPlaygroundMessages, setPlaygroundThreadId } = useUserStore(
+  const { clearPlaygroundMessages } = useUserStore(
     state => state,
   );
 
@@ -61,7 +61,6 @@ export default function LoginForm({ center }: LoginFormProps) {
       await loginUserWithIdToken(idToken || '');
 
       clearPlaygroundMessages();
-      setPlaygroundThreadId('');
 
       router.push('/');
       router.refresh();

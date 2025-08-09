@@ -274,6 +274,7 @@ export default function ChatView({
   useEffect(() => {
     if (lastMessage?.status !== 'pending') {
       setIsAgentReplying(false);
+      inputRef.current?.focus();
     }
   }, [lastMessage]);
 

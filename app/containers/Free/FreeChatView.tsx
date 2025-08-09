@@ -111,6 +111,7 @@ export default function FreeChatView({ threadId }: FreeChatViewProps) {
   useEffect(() => {
     if (lastMessage?.status !== 'pending') {
       setIsAgentReplying(false);
+      inputRef.current?.focus();
     }
   }, [lastMessage]);
 

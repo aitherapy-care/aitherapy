@@ -122,9 +122,7 @@ export async function signInWithGoogle(playgroundThreadId: string) {
     await setUserDocument(uid, {
       email,
       lastLogin: serverTimestamp(),
-      signupDate: userSnapshot.exists()
-        ? userSnapshot.data().lastLogin
-        : serverTimestamp(),
+      signupDate: userSnapshot.data()?.lastLogin || serverTimestamp(),
       signupMethods: userSnapshot.exists() ? arrayUnion('google') : ['google'],
       playgroundThreadId,
     });
@@ -156,9 +154,7 @@ export async function signInWithApple(playgroundThreadId: string) {
     await setUserDocument(uid, {
       email,
       lastLogin: serverTimestamp(),
-      signupDate: userSnapshot.exists()
-        ? userSnapshot.data().lastLogin
-        : serverTimestamp(),
+      signupDate: userSnapshot.data()?.lastLogin || serverTimestamp(),
       signupMethods: userSnapshot.exists() ? arrayUnion('apple') : ['apple'],
       playgroundThreadId,
     });
