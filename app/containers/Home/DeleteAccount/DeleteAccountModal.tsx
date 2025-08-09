@@ -51,7 +51,7 @@ function DeleteAccountModal({ setIsPending }: DeleteAccountModalProps) {
   return (
     <>
       <h3 className="text-center text-lg font-bold">Delete Your Account?</h3>
-      <p className="py-4 text-sm md:text-base">
+      <p className="py-4 text-sm text-pretty md:text-base">
         This will permanently delete your Aitherapy account, including all your
         chat history and personal data. If you are a Premium member, your
         subscription will be automatically canceled. Once deleted, your account
@@ -70,7 +70,7 @@ function DeleteAccountModal({ setIsPending }: DeleteAccountModalProps) {
           Delete My Account
         </button>
       </div>
-      <p className="mt-6 text-xs md:text-sm">
+      <p className="mt-6 text-pretty text-xs md:text-sm">
         We&apos;re sad to see you go. If there&apos;s anything we can do to
         improve your experience, please let us know before you leave.
       </p>
