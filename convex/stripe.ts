@@ -11,7 +11,7 @@ const AitStripe = new Stripe(stripeKey, {
 
 export const cancelUserSubscription = internalAction({
   args: { userEmail: v.string() },
-  handler: async (ctx, { userEmail }) => {
+  handler: async (_, { userEmail }) => {
     const stripeCustomerList = await AitStripe.customers.list({
       email: userEmail,
     });
@@ -20,9 +20,18 @@ export const cancelUserSubscription = internalAction({
 
     const stripeCustomer = stripeCustomerList.data[0];
 
-    if (!stripeCustomer.subscriptions?.data.length) return;
+    const subscriptions = await AitStripe.subscriptions.list({
+      customer: stripeCustomer.id,
+      limit: 100,
+      status: 'active',
+    });
 
-    const subscriptionId = stripeCustomer.subscriptions.data[0].id;
-    await AitStripe.subscriptions.cancel(subscriptionId);
+    if (!subscriptions?.data.length) return;
+
+    const deleteSubscriptions = subscriptions.data.map(subscription =>
+      AitStripe.subscriptions.cancel(subscription.id),
+    );
+
+    await Promise.allSettled(deleteSubscriptions);
   },
 });
