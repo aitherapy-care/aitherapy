@@ -11,9 +11,13 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { signoutUser } from '@utils';
 import type { UserRecord } from 'firebase-admin/auth';
 
+import { useUserStore } from '@providers/userStoreProvider';
+
 import logo from '@public/aitherapy-logo.svg';
 
-import DeleteAccountModal from './DeleteAccount/DeleteAccountModal';
+import ReauthenticationModal, {
+  type ProviderId,
+} from './DeleteAccount/ReauthenticationModal';
 
 type HomeHeaderProps = {
   user: UserRecord;
@@ -33,8 +37,10 @@ export default function HomeHeader({
 
   const userName = recordedUserName || user.displayName;
 
+  const setMainChatThreadId = useUserStore(state => state.setMainChatThreadId);
+
   const labelRef = useRef<HTMLLabelElement>(null);
-  const deleteAccountModalRef = useRef<HTMLDialogElement>(null);
+  const reauthenticationModalRef = useRef<HTMLDialogElement>(null);
 
   const router = useRouter();
 
@@ -70,14 +76,15 @@ export default function HomeHeader({
   };
 
   const handleDeleteAcocuntModalClick = () => {
-    if (!deleteAccountModalRef.current) return;
+    if (!reauthenticationModalRef.current) return;
 
     closeDrawer();
-    deleteAccountModalRef.current.showModal();
+    reauthenticationModalRef.current.showModal();
   };
 
   const handleSignoutClick = async () => {
     await signoutUser();
+    setMainChatThreadId('');
     router.refresh();
   };
 
@@ -87,7 +94,10 @@ export default function HomeHeader({
 
   return (
     <>
-      <DeleteAccountModal ref={deleteAccountModalRef} />
+      <ReauthenticationModal
+        ref={reauthenticationModalRef}
+        providers={providerData.map(data => data.providerId as ProviderId)}
+      />
       <header className="drawer drawer-end fixed top-0 z-10 w-screen grow-[1] bg-white px-4 shadow-sm md:px-16">
         <div className="flex items-center justify-between py-6">
           <div className="flex items-center gap-2">

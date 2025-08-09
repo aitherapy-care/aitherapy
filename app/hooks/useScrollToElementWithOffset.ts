@@ -1,13 +1,10 @@
 'use client';
 
-import { RefObject, useCallback } from 'react';
+import { type Ref, useCallback } from 'react';
 
 export default function useScrollToElementWithOffset() {
   const scrollToElementWithOffset = useCallback(
-    <T extends HTMLElement>(
-      reference: RefObject<T> | string,
-      offset: number,
-    ) => {
+    <T extends HTMLElement>(reference: Ref<T> | string, offset: number) => {
       if (typeof reference === 'string') {
         const element = document.querySelector(reference) as HTMLElement;
         if (!element) {
@@ -19,7 +16,8 @@ export default function useScrollToElementWithOffset() {
         return;
       }
 
-      if (!reference.current) return;
+      if (!reference || typeof reference === 'function' || !reference.current)
+        return;
 
       const rect = reference.current.getBoundingClientRect();
       const top = scrollY + rect.top - offset;

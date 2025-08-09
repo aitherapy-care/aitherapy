@@ -30,14 +30,14 @@ type HomeProps = {
 const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
   const [showSubscribe, setShowSubscribe] = useState(false);
   const [subscriptionRequired, setSubscriptionRequired] = useState(false);
-  const [threadId, setThreadId] = useState('');
   const [isSubscriber, setIsSubscriber] = useState(isUserSubscriber);
   const [isFirstSession, setIsFirstSession] = useState(true);
 
   const subscribeShown = useRef(false);
   const initialLoad = useRef(true);
 
-  const playgroundThreadId = useUserStore(state => state.playgroundThreadId);
+  const { playgroundThreadId, mainChatThreadId, setMainChatThreadId } =
+    useUserStore(state => state);
 
   const createOrGetThread = useMutation(api.chat.createOrGetUserThread);
   const usageStats = useQuery(api.stats.queryUserStats, { userId: user.uid });
@@ -48,8 +48,8 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
 
   const getThreadIdAndSet = useCallback(async () => {
     const { threadId } = await createOrGetThread({ playgroundThreadId });
-    setThreadId(threadId);
-  }, [createOrGetThread, playgroundThreadId]);
+    setMainChatThreadId(threadId);
+  }, [createOrGetThread, playgroundThreadId, setMainChatThreadId]);
 
   const checkUserSubscribed = (maxAttempts: number, intervalMs: number) => {
     return new Promise((resolve, reject) => {
@@ -167,14 +167,14 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
           recordedUserName={recordedUserName}
         />
         {!subscribeShown.current && <WelcomeAnimation removeBackground />}
-        {threadId ? (
+        {mainChatThreadId ? (
           <Authenticated>
             <ChatView
               userName={recordedUserName || (user.displayName as string)}
               subscriptionRequired={subscriptionRequired}
               setShowSubscribe={setShowSubscribe}
               isUserSubscriber={isSubscriber}
-              threadId={threadId}
+              threadId={mainChatThreadId}
               isFirstSession={isFirstSession}
             />
           </Authenticated>

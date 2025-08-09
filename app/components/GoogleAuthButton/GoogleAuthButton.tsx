@@ -45,7 +45,7 @@ const GoogleAuthButton = ({
       console.error(error);
       setIsPending(false);
     }
-  }, [pathname, router, setIsPending]);
+  }, [pathname, playgroundThreadId, router, setIsPending]);
 
   return (
     <button

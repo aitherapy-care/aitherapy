@@ -6,15 +6,19 @@ export type UserState = {
   aitPlaygroundMessages: string[];
   userPlaygroundMessages: string[];
   playgroundThreadId: string;
+  mainChatThreadId: string;
+  isAccountDeletedRecently: boolean;
 };
 
 export type UserActions = {
   receiveAitMessage: () => void;
   setPlaygroundThreadId: (threadId: string) => void;
+  setMainChatThreadId: (threadId: string) => void;
   receiveAitPlaygroundMessage: (message: string) => void;
   receiveUserPlaygroundMessage: (message: string) => void;
   clearPlaygroundMessages: () => void;
   setTodaysMessages: (messageCount: number) => void;
+  setAccountDeletedRecently: (isDeletedRecently: boolean) => void;
 };
 
 export type UserStore = UserState & UserActions;
@@ -24,7 +28,9 @@ export const initUserStore = (messageCount?: number): UserState => {
     todaysMessages: messageCount || 0,
     aitPlaygroundMessages: [],
     userPlaygroundMessages: [],
+    mainChatThreadId: '',
     playgroundThreadId: '',
+    isAccountDeletedRecently: false,
   };
 };
 
@@ -33,6 +39,8 @@ export const defaultInitState: UserState = {
   aitPlaygroundMessages: [],
   userPlaygroundMessages: [],
   playgroundThreadId: '',
+  mainChatThreadId: '',
+  isAccountDeletedRecently: false,
 };
 
 export const createUserStore = (initState: UserState = defaultInitState) => {
@@ -62,6 +70,14 @@ export const createUserStore = (initState: UserState = defaultInitState) => {
         setPlaygroundThreadId: (threadId: string) =>
           set(() => ({
             playgroundThreadId: threadId,
+          })),
+        setMainChatThreadId: (threadId: string) =>
+          set(() => ({
+            mainChatThreadId: threadId,
+          })),
+        setAccountDeletedRecently: (isDeletedRecently: boolean) =>
+          set(() => ({
+            isAccountDeletedRecently: isDeletedRecently,
           })),
       }),
       { name: 'user-storage' },

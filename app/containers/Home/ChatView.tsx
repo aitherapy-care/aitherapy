@@ -2,6 +2,7 @@
 
 import {
   type Dispatch,
+  Fragment,
   type SetStateAction,
   useCallback,
   useEffect,
@@ -123,9 +124,9 @@ export default function ChatView({
       const formattedDate = formatDate(new Date(message.createdAt));
 
       return (
-        <>
+        <Fragment key={`${formattedDate}-indicator-container`}>
           <div
-            key={`${formatDate}-indicator`}
+            key={`${formattedDate}-indicator`}
             className="max-w-fit self-center rounded-full bg-neutral-50 px-3 py-1 text-xs font-semibold text-neutral-700 backdrop-blur-sm transition-opacity duration-300 md:text-sm"
           >
             {formattedDate}
@@ -135,7 +136,7 @@ export default function ChatView({
             message={message}
             data-message-id={message.id}
           />
-        </>
+        </Fragment>
       );
     });
 

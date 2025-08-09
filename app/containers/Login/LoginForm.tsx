@@ -29,8 +29,8 @@ export default function LoginForm({ center }: LoginFormProps) {
   const emailRef = useRef<TextInputHandle>(null);
   const passwordRef = useRef<TextInputHandle>(null);
 
-  const clearPlaygroundMessages = useUserStore(
-    state => state.clearPlaygroundMessages,
+  const { clearPlaygroundMessages, setPlaygroundThreadId } = useUserStore(
+    state => state,
   );
 
   const { isEmbeddedBrowser } = useEmbeddedBrowsers();
@@ -61,6 +61,7 @@ export default function LoginForm({ center }: LoginFormProps) {
       await loginUserWithIdToken(idToken || '');
 
       clearPlaygroundMessages();
+      setPlaygroundThreadId('');
 
       router.push('/');
       router.refresh();

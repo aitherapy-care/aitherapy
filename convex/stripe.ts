@@ -1,7 +1,13 @@
 import { v } from 'convex/values';
+import Stripe from 'stripe';
 
-import AitStripe from '../app/lib/stripe';
 import { internalAction } from './_generated/server';
+
+const stripeKey = process.env.STRIPE_SECRET_KEY!;
+
+const AitStripe = new Stripe(stripeKey, {
+  typescript: true,
+});
 
 export const cancelUserSubscription = internalAction({
   args: { userEmail: v.string() },

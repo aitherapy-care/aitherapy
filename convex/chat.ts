@@ -8,12 +8,11 @@ import z from 'zod';
 
 import { getTimeAgo } from './utils';
 
-import AitStripe from '../app/lib/stripe';
-import { prompts } from '../prompts';
 import { components, internal } from './_generated/api';
 import { action, internalAction, mutation, query } from './_generated/server';
+import { prompts } from './prompts';
 
-export const addValuesToJSONString = (
+const addValuesToJSONString = (
   jsonString: string,
   valueObj: Record<string, string>,
 ) => {
@@ -107,29 +106,7 @@ export const createOrGetUserThread = mutation({
   },
 });
 
-export const deleteAllForUserWorkflow = workflow.define({
-  args: {
-    userEmail: v.string(),
-    userId: v.string(),
-  },
-  handler: async (step, { userEmail, userId }) => {
-    await step.runAction(components.agent.users.deleteAllForUserId, { userId });
-
-    await step.runMutation(internal.deletedUsers.insertDeletedUser, {
-      userId,
-      deletionDate: Date.now(),
-      userEmail,
-    });
-
-    await step.runMutation(internal.stats.deleteUserStats, { userId });
-
-    await step.runMutation(internal.summary.deleteUserSummary, { userId });
-
-    await step.runAction(internal.stripe.cancelUserSubscription, { userEmail });
-  },
-});
-
-export const deleteAllForUserAndCancelSubscription = mutation({
+export const deleteAllForUserAndCancelSubscription = action({
   args: {
     userEmail: v.string(),
   },
@@ -142,10 +119,21 @@ export const deleteAllForUserAndCancelSubscription = mutation({
 
     const userId = (identity.user_id as string) || identity.subject;
 
-    await workflow.start(ctx, internal.chat.deleteAllForUserWorkflow, {
-      userEmail,
+    await ctx.runMutation(components.agent.users.deleteAllForUserIdAsync, {
       userId,
     });
+
+    await ctx.runMutation(internal.deletedUsers.insertDeletedUser, {
+      userId,
+      deletionDate: Date.now(),
+      userEmail,
+    });
+
+    await ctx.runMutation(internal.stats.deleteUserStats, { userId });
+
+    await ctx.runMutation(internal.summary.deleteUserSummary, { userId });
+
+    await ctx.runAction(internal.stripe.cancelUserSubscription, { userEmail });
   },
 });
 
@@ -226,18 +214,20 @@ export const streamAitResponse = internalAction({
 
     const summary = await ctx.runQuery(internal.summary.getSummary, { userId });
 
+    const userChatHistory = contextMessages
+      .filter(
+        contextMessage =>
+          contextMessage.message?.role === 'user' &&
+          !contextMessage.message.providerOptions?.hidden.value,
+      )
+      .map(contextMessage => contextMessage.message?.content)
+      .join(' ');
+
     const result = await thread.streamText(
       {
         system: addValuesToJSONString(prompts.aitherapyPrompt, {
           name: userName,
-          history: contextMessages
-            .filter(
-              contextMessage =>
-                contextMessage.message?.role === 'user' &&
-                !contextMessage.message.providerOptions?.hidden.value,
-            )
-            .map(contextMessage => contextMessage.message?.content)
-            .join(' '),
+          history: userChatHistory,
           summary: summary?.summary || '',
           lastMessage: lastAitMessage,
         }),

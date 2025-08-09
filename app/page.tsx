@@ -1,3 +1,5 @@
+import { Toaster } from 'react-hot-toast';
+
 import { cookies } from 'next/headers';
 import {
   getFirebaseAuth,
@@ -70,6 +72,7 @@ export default async function Root() {
   if (!tokens) {
     return (
       <UserStoreProvider>
+        <Toaster />
         <LandingPage />
       </UserStoreProvider>
     );
@@ -78,6 +81,7 @@ export default async function Root() {
   if (!user || !user.email) {
     return (
       <UserStoreProvider>
+        <Toaster />
         <LandingPage />
       </UserStoreProvider>
     );
@@ -99,6 +103,7 @@ export default async function Root() {
     <AuthProvider user={user} tokens={tokens}>
       <ConvexClientProvider>
         <UserStoreProvider messageCount={stats?.lastDayMessages || 0}>
+          <Toaster />
           <Home
             user={user}
             isUserSubscriber={

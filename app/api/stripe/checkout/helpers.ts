@@ -6,9 +6,14 @@ import type {
   PlanDetails,
 } from '@lib/stripe';
 import AitStripe from '@lib/stripe';
-import { getPriceId } from '@lib/utils';
 
 import { currentPromotionCode, returnUrl, successUrl } from './config';
+
+export const getPriceId = (plan: Plan) => {
+  if (plan === 'monthly') return process.env.STRIPE_MONTHLY_PRICE_ID!;
+
+  return process.env.STRIPE_ANNUAL_PRICE_ID!;
+};
 
 const getCustomerId = async (customerEmail: string) => {
   // Check if user exists in Stripe by email.

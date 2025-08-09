@@ -2,10 +2,13 @@ import {
   confirmPasswordReset,
   createUserWithEmailAndPassword,
   deleteUser,
+  EmailAuthProvider,
   fetchSignInMethodsForEmail,
   getAuth,
   GoogleAuthProvider,
   OAuthProvider,
+  reauthenticateWithCredential,
+  reauthenticateWithPopup,
   sendPasswordResetEmail,
   signInWithCustomToken,
   signInWithEmailAndPassword,
@@ -13,6 +16,8 @@ import {
   verifyPasswordResetCode,
 } from 'firebase/auth';
 import { arrayUnion, serverTimestamp } from 'firebase/firestore';
+
+import type { ProviderId } from '@containers/Home/DeleteAccount/ReauthenticationModal';
 
 import { firebaseApp } from './firebase';
 import { getUserDocumentByUserId, setUserDocument } from './firestore';
@@ -189,6 +194,44 @@ export async function confirmResetPassword(
 
 export async function fetchSignInMethods(email: string) {
   return fetchSignInMethodsForEmail(auth, email);
+}
+
+export async function reauthenticateUser(
+  providerId: ProviderId,
+  password?: string,
+) {
+  const auth = getAuth();
+  const user = auth.currentUser;
+
+  if (!user || !user.email) throw new Error('No user signed in');
+
+  try {
+    switch (providerId) {
+      case 'password':
+        if (!password || !password.trim().length) {
+          throw new Error('Password required for email authentication');
+        }
+        const credential = EmailAuthProvider.credential(user.email, password);
+        await reauthenticateWithCredential(user, credential);
+        break;
+
+      case 'google.com':
+        const googleProvider = new GoogleAuthProvider();
+        await reauthenticateWithPopup(user, googleProvider);
+        break;
+
+      case 'apple.com':
+        const appleProvider = new OAuthProvider('apple.com');
+        await reauthenticateWithPopup(user, appleProvider);
+        break;
+
+      default:
+        throw new Error(`Unsupported provider: ${providerId}`);
+    }
+  } catch (error) {
+    console.error('Reauthentication failed:', error);
+    throw error;
+  }
 }
 
 export async function deleteCurrentUser() {

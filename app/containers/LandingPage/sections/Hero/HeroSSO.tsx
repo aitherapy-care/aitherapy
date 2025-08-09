@@ -1,6 +1,10 @@
+'use client';
 import { Dispatch, SetStateAction } from 'react';
+import toast from 'react-hot-toast';
 
 import { checkEmbeddedBrowser } from '@utils';
+
+import { useUserStore } from '@providers/userStoreProvider';
 
 import AppleAuthButton from '@components/AppleAuthButton';
 import GoogleAuthButton from '@components/GoogleAuthButton';
@@ -12,6 +16,17 @@ type HeroSSOProps = {
 
 const HeroSSO = ({ userAgent, setIsPending }: HeroSSOProps) => {
   const isEmbeddedBrowser = checkEmbeddedBrowser(userAgent);
+
+  const { isAccountDeletedRecently, setAccountDeletedRecently } = useUserStore(
+    state => state,
+  );
+
+  if (isAccountDeletedRecently) {
+    toast.success('Account deleted successfully.', {
+      position: 'top-right',
+    });
+    setAccountDeletedRecently(false);
+  }
 
   if (isEmbeddedBrowser) return null;
 
