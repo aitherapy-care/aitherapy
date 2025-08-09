@@ -119,7 +119,7 @@ export const deleteAllForUserAndCancelSubscription = action({
 
     const userId = (identity.user_id as string) || identity.subject;
 
-    await ctx.runMutation(components.agent.users.deleteAllForUserIdAsync, {
+    await ctx.runAction(components.agent.users.deleteAllForUserId, {
       userId,
     });
 

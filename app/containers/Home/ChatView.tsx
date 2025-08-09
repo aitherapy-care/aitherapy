@@ -325,7 +325,7 @@ export default function ChatView({
   return (
     <>
       <section
-        className={`${styles.customScrollbar} relative mt-24 flex h-full w-full flex-col gap-y-5 overflow-y-auto overflow-x-hidden px-4 py-4 sm:px-16 md:px-20 lg:w-[70vw] 3xl:w-[55vw] [&>*:first-child]:mt-auto`}
+        className={`${styles.customScrollbar} relative flex h-full w-full flex-col gap-y-5 overflow-y-auto overflow-x-hidden px-4 py-4 sm:px-16 md:px-20 lg:w-[70vw] 3xl:w-[55vw] [&>*:first-child]:mt-auto`}
         ref={messageAreaRef}
         onScroll={handleScroll}
       >
@@ -372,7 +372,7 @@ export default function ChatView({
         {mapMessagesToUI(showUnlockHistory)}
         <div className="h-[1px]" ref={bottomSentinelRef} />
       </section>
-      <section className="mb-6 flex h-[20vh] max-h-[20vh] w-full flex-col items-center justify-center gap-2 pt-1 sm:px-16 md:px-20 lg:w-[60vw] 3xl:w-[45vw]">
+      <section className="mb-2 flex h-[20vh] max-h-[20vh] w-full flex-col items-center justify-center gap-2 pt-1 sm:px-16 md:px-20 lg:w-[60vw] 3xl:w-[45vw]">
         {showIndicator ? (
           <span className="loading loading-dots loading-sm self-start text-primary"></span>
         ) : null}
