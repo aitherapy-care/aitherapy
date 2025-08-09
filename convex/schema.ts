@@ -13,6 +13,7 @@ export default defineSchema({
     userId: v.string(),
     lastUsed: v.number(),
     lastDayMessages: v.number(),
+    playgroundMessages: v.optional(v.number()),
     totalMessages: v.number(),
   })
     .index('by_user', ['userId'])
