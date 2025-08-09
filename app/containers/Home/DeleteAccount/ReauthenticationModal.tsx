@@ -170,7 +170,7 @@ const ReauthenticationModal = forwardRef<
     <dialog
       ref={ref}
       onClose={handleDialogClose}
-      className="modal modal-middle"
+      className="modal mt-2 items-start md:modal-middle"
     >
       <div className="modal-box sm:max-w-xl">
         {isPending ? <Spinner isOverlay /> : null}
