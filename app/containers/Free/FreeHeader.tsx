@@ -5,7 +5,7 @@ import logo from '@public/aitherapy-logo.svg';
 
 const FreeHeader = () => {
   return (
-    <header className="drawer drawer-end sticky top-0 z-10 w-screen grow-[1] bg-white px-4 shadow-sm md:px-16">
+    <header className="drawer drawer-end fixed top-0 z-10 w-screen grow-[1] bg-white px-4 shadow-sm md:px-16">
       <div className="flex items-center justify-between py-6">
         <Link href="/" className="flex items-center gap-2">
           <Image src={logo} width={24} height={24} alt="aitherapy logo" />
