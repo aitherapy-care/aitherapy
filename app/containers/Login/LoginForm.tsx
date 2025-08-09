@@ -29,9 +29,7 @@ export default function LoginForm({ center }: LoginFormProps) {
   const emailRef = useRef<TextInputHandle>(null);
   const passwordRef = useRef<TextInputHandle>(null);
 
-  const clearPlaygroundMessages = useUserStore(
-    state => state.clearPlaygroundMessages,
-  );
+  const { clearPlaygroundMessages } = useUserStore(state => state);
 
   const { isEmbeddedBrowser } = useEmbeddedBrowsers();
 
@@ -98,6 +96,7 @@ export default function LoginForm({ center }: LoginFormProps) {
       )}
       <form className="flex w-80 flex-col gap-3" onSubmit={handleSubmit}>
         <TextInput
+          autoFocus
           ref={emailRef}
           placeholder="Your Email Address"
           name="Email address"

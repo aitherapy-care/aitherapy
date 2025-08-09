@@ -8,11 +8,11 @@ import z from 'zod';
 
 import { getTimeAgo } from './utils';
 
-import { prompts } from '../prompts';
 import { components, internal } from './_generated/api';
 import { action, internalAction, mutation, query } from './_generated/server';
+import { prompts } from './prompts';
 
-export const addValuesToJSONString = (
+const addValuesToJSONString = (
   jsonString: string,
   valueObj: Record<string, string>,
 ) => {
@@ -106,6 +106,37 @@ export const createOrGetUserThread = mutation({
   },
 });
 
+export const deleteAllForUserAndCancelSubscription = action({
+  args: {
+    userEmail: v.string(),
+  },
+  handler: async (ctx, { userEmail }) => {
+    const identity = await ctx.auth.getUserIdentity();
+
+    if (!identity) {
+      throw new ConvexError('Unauthorized');
+    }
+
+    const userId = (identity.user_id as string) || identity.subject;
+
+    await ctx.runAction(components.agent.users.deleteAllForUserId, {
+      userId,
+    });
+
+    await ctx.runMutation(internal.deletedUsers.insertDeletedUser, {
+      userId,
+      deletionDate: Date.now(),
+      userEmail,
+    });
+
+    await ctx.runMutation(internal.stats.deleteUserStats, { userId });
+
+    await ctx.runMutation(internal.summary.deleteUserSummary, { userId });
+
+    await ctx.runAction(internal.stripe.cancelUserSubscription, { userEmail });
+  },
+});
+
 export const streamAitResponse = internalAction({
   args: {
     threadId: v.string(),
@@ -183,18 +214,20 @@ export const streamAitResponse = internalAction({
 
     const summary = await ctx.runQuery(internal.summary.getSummary, { userId });
 
+    const userChatHistory = contextMessages
+      .filter(
+        contextMessage =>
+          contextMessage.message?.role === 'user' &&
+          !contextMessage.message.providerOptions?.hidden.value,
+      )
+      .map(contextMessage => contextMessage.message?.content)
+      .join(' ');
+
     const result = await thread.streamText(
       {
         system: addValuesToJSONString(prompts.aitherapyPrompt, {
           name: userName,
-          history: contextMessages
-            .filter(
-              contextMessage =>
-                contextMessage.message?.role === 'user' &&
-                !contextMessage.message.providerOptions?.hidden.value,
-            )
-            .map(contextMessage => contextMessage.message?.content)
-            .join(' '),
+          history: userChatHistory,
           summary: summary?.summary || '',
           lastMessage: lastAitMessage,
         }),

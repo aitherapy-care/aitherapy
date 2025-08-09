@@ -30,7 +30,9 @@ export default function SignupForm({ center = false }: SignupFormProps) {
   const emailRef = useRef<TextInputHandle>(null);
   const passwordRef = useRef<TextInputHandle>(null);
 
-  const playgroundThreadId = useUserStore(state => state.playgroundThreadId);
+  const { clearPlaygroundMessages, playgroundThreadId } = useUserStore(
+    state => state,
+  );
 
   const { isEmbeddedBrowser } = useEmbeddedBrowsers();
 
@@ -65,6 +67,8 @@ export default function SignupForm({ center = false }: SignupFormProps) {
       );
 
       await loginUserWithIdToken(idToken || '');
+
+      clearPlaygroundMessages();
 
       router.push('/');
       router.refresh();
@@ -102,6 +106,7 @@ export default function SignupForm({ center = false }: SignupFormProps) {
       <form className="flex w-80 flex-col gap-3" onSubmit={handleSubmit}>
         <TextInput
           ref={nameRef}
+          autoFocus
           placeholder="Preferred Name"
           name="Preferred name"
           type="text"

@@ -2,6 +2,7 @@
 
 import {
   type Dispatch,
+  Fragment,
   type SetStateAction,
   useCallback,
   useEffect,
@@ -21,6 +22,7 @@ import { formatDate } from '@/app/lib/utils';
 type ChatViewProps = {
   userName: string;
   subscriptionRequired: boolean;
+  showSubscribe: boolean;
   setShowSubscribe: Dispatch<SetStateAction<boolean>>;
   threadId: string;
   isUserSubscriber: boolean;
@@ -34,6 +36,7 @@ const freemiumMessageCount = 3 + 1; // add 1 to get an extra message to blur for
 export default function ChatView({
   userName,
   subscriptionRequired,
+  showSubscribe,
   setShowSubscribe,
   threadId,
   isUserSubscriber,
@@ -76,10 +79,6 @@ export default function ChatView({
 
   const uiMessages = toUIMessages(results);
 
-  const timestamps = uiMessages.map(
-    msg => new Date(msg.createdAt?.toLocaleString('tr-TR') || ''),
-  );
-
   const handleMessageSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     if (subscriptionRequired || !event.currentTarget.textContent?.trim().length)
       return;
@@ -106,14 +105,40 @@ export default function ChatView({
 
   const mapMessagesToUI = (showUnlockHistory: boolean) =>
     uiMessages.map((message, idx) => {
-      if (showUnlockHistory && idx === 0) return;
+      if ((showUnlockHistory && idx === 0) || !message.createdAt) return;
+
+      const addDayIndicator =
+        idx === 0 ||
+        (uiMessages[idx - 1] &&
+          message.createdAt?.getDay() !==
+            uiMessages[idx - 1].createdAt?.getDay());
+
+      if (!addDayIndicator) {
+        return (
+          <ChatMessage
+            key={message.id}
+            message={message}
+            data-message-id={message.id}
+          />
+        );
+      }
+
+      const formattedDate = formatDate(new Date(message.createdAt));
 
       return (
-        <ChatMessage
-          key={message.id}
-          message={message}
-          data-message-id={message.id}
-        />
+        <Fragment key={`${formattedDate}-indicator-container`}>
+          <div
+            key={`${formattedDate}-indicator`}
+            className="max-w-fit self-center rounded-full bg-neutral-50 px-3 py-1 text-xs font-semibold text-neutral-700 backdrop-blur-sm transition-opacity duration-300 md:text-sm"
+          >
+            {formattedDate}
+          </div>
+          <ChatMessage
+            key={message.id}
+            message={message}
+            data-message-id={message.id}
+          />
+        </Fragment>
       );
     });
 
@@ -190,6 +215,17 @@ export default function ChatView({
     }
   }, [sessionMessageCount, isUserSubscriber, loadMore, uiMessages.length]);
 
+  useEffect(() => {
+    if (!inputRef.current) return;
+
+    if (showSubscribe) {
+      inputRef.current.blur();
+      return;
+    }
+
+    inputRef.current.focus();
+  }, [showSubscribe]);
+
   // Maintain scroll position after loading more messages
   useEffect(() => {
     if (
@@ -251,6 +287,7 @@ export default function ChatView({
   useEffect(() => {
     if (lastMessage?.status !== 'pending') {
       setIsAgentReplying(false);
+      inputRef.current?.focus();
     }
   }, [lastMessage]);
 
