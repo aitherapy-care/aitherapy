@@ -144,10 +144,11 @@ export const streamAitResponse = internalAction({
     userId: v.string(),
     userName: v.string(),
     userTimezoneOffset: v.number(),
+    isFirstSession: v.optional(v.boolean()),
   },
   handler: async (
     ctx,
-    { message, threadId, userId, userName, userTimezoneOffset },
+    { message, threadId, userId, userName, userTimezoneOffset, isFirstSession },
   ) => {
     const offsetMiliseconds = userTimezoneOffset * 60 * 60 * 1000;
     const { thread } = await aitherapy.continueThread(ctx, {
@@ -225,12 +226,14 @@ export const streamAitResponse = internalAction({
 
     const result = await thread.streamText(
       {
-        system: addValuesToJSONString(prompts.aitherapyPrompt, {
-          name: userName,
-          history: userChatHistory,
-          summary: summary?.summary || '',
-          lastMessage: lastAitMessage,
-        }),
+        system: isFirstSession
+          ? prompts.initialPrompt
+          : addValuesToJSONString(prompts.aitherapyPrompt, {
+              name: userName,
+              history: userChatHistory,
+              summary: summary?.summary || '',
+              lastMessage: lastAitMessage,
+            }),
         ...(message.length ? { prompt: message } : {}),
         ...(!message.length
           ? {
@@ -270,14 +273,22 @@ export const sendMessageWorkflow = workflow.define({
     userId: v.string(),
     userName: v.string(),
     userTimezoneOffset: v.number(),
+    isFirstSession: v.optional(v.boolean()),
   },
   handler: async (
     step,
-    { message, threadId, userId, userName, userTimezoneOffset },
+    { message, threadId, userId, userName, userTimezoneOffset, isFirstSession },
   ) => {
     await step.runAction(
       internal.chat.streamAitResponse,
-      { message, threadId, userId, userName, userTimezoneOffset },
+      {
+        message,
+        threadId,
+        userId,
+        userName,
+        userTimezoneOffset,
+        isFirstSession,
+      },
       { retry: true },
     );
 
@@ -291,8 +302,12 @@ export const sendMessage = mutation({
     message: v.string(),
     userName: v.optional(v.string()),
     userTimezoneOffset: v.number(),
+    isFirstSession: v.optional(v.boolean()),
   },
-  handler: async (ctx, { message, threadId, userName, userTimezoneOffset }) => {
+  handler: async (
+    ctx,
+    { message, threadId, userName, userTimezoneOffset, isFirstSession },
+  ) => {
     const identity = await ctx.auth.getUserIdentity();
 
     if (!identity) {
@@ -305,6 +320,7 @@ export const sendMessage = mutation({
       userId: identity?.subject,
       userName: userName || '',
       userTimezoneOffset,
+      isFirstSession,
     });
   },
 });

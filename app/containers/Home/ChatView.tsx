@@ -277,7 +277,7 @@ export default function ChatView({
     if (shouldSendGreeting && !subscriptionRequired) {
       scrollToBottom();
       setIsAgentReplying(true);
-      sendMessage({ threadId, message: '', userName, userTimezoneOffset });
+      sendMessage({ threadId, message: '', userName, userTimezoneOffset, isFirstSession });
     }
 
     isInitialLoadRef.current = false;

@@ -11,7 +11,7 @@ import {
   useState,
 } from 'react';
 
-import { Tokens } from 'next-firebase-auth-edge';
+import type { Tokens } from 'next-firebase-auth-edge';
 import { getValidIdToken } from 'next-firebase-auth-edge/lib/next/client';
 
 import type { UserRecord } from 'firebase-admin/auth';
