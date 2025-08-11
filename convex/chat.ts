@@ -236,17 +236,29 @@ export const streamAitResponse = internalAction({
             }),
         ...(message.length ? { prompt: message } : {}),
         ...(!message.length
-          ? {
-              messages: [
-                {
-                  content: prompts.greetingPrompt,
-                  role: 'user',
-                  providerOptions: {
-                    hidden: { value: true },
+          ? !isFirstSession
+            ? {
+                messages: [
+                  {
+                    content: prompts.greetingPrompt,
+                    role: 'user',
+                    providerOptions: {
+                      hidden: { value: true },
+                    },
                   },
-                },
-              ],
-            }
+                ],
+              }
+            : {
+                messages: [
+                  {
+                    content: prompts.playgroundGreetingPrompt,
+                    role: 'user',
+                    providerOptions: {
+                      hidden: { value: true },
+                    },
+                  },
+                ],
+              }
           : {}),
       },
       {
