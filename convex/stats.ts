@@ -29,11 +29,11 @@ export const deleteUserStats = internalMutation({
 });
 
 export const insertUserStats = internalMutation({
-  args: { userId: v.string() },
-  handler: async (ctx, { userId }) => {
+  args: { userId: v.string(), lastDayMessages: v.optional(v.number()), totalMessages: v.optional(v.number()) },
+  handler: async (ctx, { userId, lastDayMessages, totalMessages }) => {
     await ctx.db.insert('stats', {
-      lastDayMessages: 1,
-      totalMessages: 1,
+      lastDayMessages: lastDayMessages ?? 1,
+      totalMessages: totalMessages ?? 1,
       userId: userId,
       lastUsed: new Date().getTime(),
     });
