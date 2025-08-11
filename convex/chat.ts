@@ -99,7 +99,9 @@ export const createOrGetUserThread = mutation({
         messages: filtered.reverse(),
       });
 
-      const filteredAitMessages = filtered.filter(message => message.role === 'assistant');
+      const filteredAitMessages = filtered.filter(
+        message => message.role === 'assistant',
+      );
 
       await ctx.runMutation(internal.stats.insertUserStats, {
         userId: identity.subject,
@@ -107,6 +109,12 @@ export const createOrGetUserThread = mutation({
         totalMessages: filteredAitMessages.length,
       });
     }
+
+    await ctx.runMutation(internal.stats.insertUserStats, {
+      userId: identity.subject,
+      lastDayMessages: 0,
+      totalMessages: 0,
+    });
 
     return {
       threadId,

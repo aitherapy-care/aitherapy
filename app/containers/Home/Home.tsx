@@ -1,5 +1,5 @@
 'use client';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, useTransition } from 'react';
 
 import { useSearchParams } from 'next/navigation';
 
@@ -33,8 +33,9 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
   const [isSubscriber, setIsSubscriber] = useState(isUserSubscriber);
   const [isFirstSession, setIsFirstSession] = useState(false);
 
+  const [isPending, startTransition] = useTransition();
+
   const subscribeShown = useRef(false);
-  const initialLoad = useRef(true);
 
   const {
     playgroundThreadId,
@@ -128,13 +129,14 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
   }, [checkoutSuccess]);
 
   useEffect(() => {
+    console.log('usageStats :>> ', usageStats);
     if (!usageStats) return;
 
-    if (initialLoad.current && usageStats.totalMessages > 1) {
-      setIsFirstSession(false);
+    if (usageStats.totalMessages > 1) {
+      startTransition(() => {
+        setIsFirstSession(false);
+      });
     }
-
-    initialLoad.current = false;
 
     if (
       usageStats.lastDayMessages < MAX_ALLOWED_FREE_MESSAGE_COUNT ||
@@ -177,7 +179,7 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
           recordedUserName={recordedUserName}
         />
         {!subscribeShown.current && <WelcomeAnimation removeBackground />}
-        {mainChatThreadId && !initialLoad.current ? (
+        {mainChatThreadId && !isPending ? (
           <Authenticated>
             <ChatView
               userName={recordedUserName || (user.displayName as string)}
