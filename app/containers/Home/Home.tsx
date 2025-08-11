@@ -3,7 +3,6 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { useSearchParams } from 'next/navigation';
 
-import Loading from '@app/loading';
 import { Authenticated, useMutation, useQuery } from 'convex/react';
 import type { UserRecord } from 'firebase-admin/auth';
 
@@ -13,6 +12,7 @@ import { useUserStore } from '@providers/userStoreProvider';
 
 import Subscribe from '@containers/Subscribe';
 
+import Spinner from '@components/Spinner';
 import WelcomeAnimation from '@components/WelcomeAnimation';
 
 import { MAX_ALLOWED_FREE_MESSAGE_COUNT } from '@config/freemium';
@@ -31,7 +31,7 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
   const [showSubscribe, setShowSubscribe] = useState(false);
   const [subscriptionRequired, setSubscriptionRequired] = useState(false);
   const [isSubscriber, setIsSubscriber] = useState(isUserSubscriber);
-  const [isFirstSession, setIsFirstSession] = useState(true);
+  const [isFirstSession, setIsFirstSession] = useState(false);
 
   const subscribeShown = useRef(false);
   const initialLoad = useRef(true);
@@ -128,7 +128,7 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
   }, [checkoutSuccess]);
 
   useEffect(() => {
-    if (!usageStats || !usageStats.lastDayMessages) return;
+    if (!usageStats) return;
 
     if (initialLoad.current && usageStats.totalMessages > 1) {
       setIsFirstSession(false);
@@ -151,8 +151,8 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
 
   return (
     <>
+      {showSpinner && <Spinner fullScreen isOverlay />}
       <main className="relative flex h-svh w-screen flex-col items-center justify-between overflow-hidden bg-light-base bg-chat-bg bg-cover bg-top bg-no-repeat px-2 sm:px-6 md:bg-center">
-        {showSpinner && <Loading />}
         {subscriptionRequired && showSubscribe ? (
           <Subscribe
             userEmail={user.email as string}
@@ -177,7 +177,7 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
           recordedUserName={recordedUserName}
         />
         {!subscribeShown.current && <WelcomeAnimation removeBackground />}
-        {mainChatThreadId ? (
+        {mainChatThreadId && !initialLoad.current ? (
           <Authenticated>
             <ChatView
               userName={recordedUserName || (user.displayName as string)}

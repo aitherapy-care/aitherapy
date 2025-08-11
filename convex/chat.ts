@@ -236,11 +236,11 @@ export const streamAitResponse = internalAction({
             }),
         ...(message.length ? { prompt: message } : {}),
         ...(!message.length
-          ? !isFirstSession
+          ? isFirstSession
             ? {
                 messages: [
                   {
-                    content: prompts.greetingPrompt,
+                    content: prompts.playgroundGreetingPrompt,
                     role: 'user',
                     providerOptions: {
                       hidden: { value: true },
@@ -251,7 +251,7 @@ export const streamAitResponse = internalAction({
             : {
                 messages: [
                   {
-                    content: prompts.playgroundGreetingPrompt,
+                    content: prompts.greetingPrompt,
                     role: 'user',
                     providerOptions: {
                       hidden: { value: true },
@@ -318,7 +318,7 @@ export const sendMessage = mutation({
   },
   handler: async (
     ctx,
-    { message, threadId, userName, userTimezoneOffset, isFirstSession },
+    { message, threadId, userName, userTimezoneOffset, isFirstSession = false },
   ) => {
     const identity = await ctx.auth.getUserIdentity();
 
