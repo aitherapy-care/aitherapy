@@ -31,7 +31,7 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
   const [showSubscribe, setShowSubscribe] = useState(false);
   const [subscriptionRequired, setSubscriptionRequired] = useState(false);
   const [isSubscriber, setIsSubscriber] = useState(isUserSubscriber);
-  const [isFirstSession, setIsFirstSession] = useState(true);
+  const [isFirstSession, setIsFirstSession] = useState(false);
 
   const [isPending, startTransition] = useTransition();
 
@@ -132,9 +132,13 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
   useEffect(() => {
     if (!usageStats) return;
 
-    if (usageStats.totalMessages > 1 && isInitialLoad.current) {
+    if (
+      (usageStats.totalMessages < 2 ||
+        (usageStats.totalMessages < 6 && usageStats.playgroundMessages)) &&
+      isInitialLoad.current
+    ) {
       startTransition(() => {
-        setIsFirstSession(false);
+        setIsFirstSession(true);
       });
     }
 

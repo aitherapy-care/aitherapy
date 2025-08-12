@@ -107,6 +107,7 @@ export const createOrGetUserThread = mutation({
         userId: identity.subject,
         lastDayMessages: filteredAitMessages.length,
         totalMessages: filteredAitMessages.length,
+        playgroundMessages: filteredAitMessages.length,
       });
 
       return {
