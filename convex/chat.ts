@@ -8,7 +8,7 @@ import z from 'zod';
 
 import { getTimeAgo } from './utils';
 
-import { components, internal } from './_generated/api';
+import { api, components, internal } from './_generated/api';
 import { action, internalAction, mutation, query } from './_generated/server';
 import { prompts } from './prompts';
 
@@ -81,6 +81,10 @@ export const createOrGetUserThread = mutation({
       userId: identity.subject,
     });
 
+    const prevStats = await ctx.runQuery(api.stats.queryUserStats, {
+      userId: identity.subject,
+    });
+
     if (playgroundThreadId && !summary) {
       const paginated = await aitherapy.listMessages(ctx, {
         threadId: playgroundThreadId,
@@ -103,23 +107,40 @@ export const createOrGetUserThread = mutation({
         message => message.role === 'assistant',
       );
 
-      await ctx.runMutation(internal.stats.insertUserStats, {
-        userId: identity.subject,
-        lastDayMessages: filteredAitMessages.length,
-        totalMessages: filteredAitMessages.length,
-        playgroundMessages: filteredAitMessages.length,
-      });
+      if (prevStats) {
+        await ctx.runMutation(internal.stats.patchUserStats, {
+          userId: identity.subject,
+          lastDayMessages: filteredAitMessages.length,
+          totalMessages: filteredAitMessages.length,
+          playgroundMessages: filteredAitMessages.length,
+        });
+      } else {
+        await ctx.runMutation(internal.stats.insertUserStats, {
+          userId: identity.subject,
+          lastDayMessages: filteredAitMessages.length,
+          totalMessages: filteredAitMessages.length,
+          playgroundMessages: filteredAitMessages.length,
+        });
+      }
 
       return {
         threadId,
       };
     }
 
-    await ctx.runMutation(internal.stats.insertUserStats, {
-      userId: identity.subject,
-      lastDayMessages: 0,
-      totalMessages: 0,
-    });
+    if (prevStats) {
+      await ctx.runMutation(internal.stats.patchUserStats, {
+        userId: identity.subject,
+        lastDayMessages: 0,
+        totalMessages: 0,
+      });
+    } else {
+      await ctx.runMutation(internal.stats.insertUserStats, {
+        userId: identity.subject,
+        lastDayMessages: 0,
+        totalMessages: 0,
+      });
+    }
 
     return {
       threadId,

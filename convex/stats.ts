@@ -1,4 +1,4 @@
-import { v } from 'convex/values';
+import { ConvexError, v } from 'convex/values';
 
 import { api, internal } from './_generated/api';
 import { internalAction, internalMutation, query } from './_generated/server';
@@ -60,6 +60,33 @@ export const updateUserStats = internalMutation({
       lastDayMessages: prevLastDayMessages + 1,
       totalMessages: prevTotalMessages + 1,
       lastUsed: new Date().getTime(),
+    });
+  },
+});
+
+export const patchUserStats = internalMutation({
+  args: {
+    userId: v.string(),
+    lastDayMessages: v.optional(v.number()),
+    totalMessages: v.optional(v.number()),
+    lastUsed: v.optional(v.number()),
+    playgroundMessages: v.optional(v.number()),
+  },
+  handler: async (
+    ctx,
+    { userId, lastDayMessages, lastUsed, playgroundMessages, totalMessages },
+  ) => {
+    const prevStats = await ctx.runQuery(api.stats.queryUserStats, { userId });
+
+    if (!prevStats) {
+      throw new ConvexError('No previous stats found');
+    }
+
+    await ctx.db.patch(prevStats._id, {
+      lastDayMessages,
+      totalMessages,
+      lastUsed,
+      playgroundMessages,
     });
   },
 });
