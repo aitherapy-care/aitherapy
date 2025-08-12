@@ -11,9 +11,11 @@ export const queryUserStats = query({
     const userStats = await ctx.db
       .query('stats')
       .withIndex('by_user', q => q.eq('userId', userId))
-      .unique();
+      .collect();
+    
+    console.log('userStats :>> ', userStats);
 
-    return userStats;
+    return userStats[0];
   },
 });
 
