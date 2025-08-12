@@ -108,6 +108,10 @@ export const createOrGetUserThread = mutation({
         lastDayMessages: filteredAitMessages.length,
         totalMessages: filteredAitMessages.length,
       });
+
+      return {
+        threadId,
+      };
     }
 
     await ctx.runMutation(internal.stats.insertUserStats, {
