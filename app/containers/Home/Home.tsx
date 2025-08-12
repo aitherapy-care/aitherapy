@@ -36,6 +36,7 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
   const [isPending, startTransition] = useTransition();
 
   const subscribeShown = useRef(false);
+  const isInitialLoad = useRef(true);
 
   const {
     playgroundThreadId,
@@ -131,11 +132,13 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
   useEffect(() => {
     if (!usageStats) return;
 
-    if (usageStats.totalMessages > 1) {
+    if (usageStats.totalMessages > 1 && isInitialLoad.current) {
       startTransition(() => {
         setIsFirstSession(false);
       });
     }
+
+    isInitialLoad.current = false;
 
     if (
       usageStats.lastDayMessages < MAX_ALLOWED_FREE_MESSAGE_COUNT ||
