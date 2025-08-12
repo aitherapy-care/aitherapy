@@ -31,7 +31,7 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
   const [showSubscribe, setShowSubscribe] = useState(false);
   const [subscriptionRequired, setSubscriptionRequired] = useState(false);
   const [isSubscriber, setIsSubscriber] = useState(isUserSubscriber);
-  const [isFirstSession, setIsFirstSession] = useState(false);
+  const [isFirstSession, setIsFirstSession] = useState(true);
 
   const [isPending, startTransition] = useTransition();
 
@@ -129,7 +129,6 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
   }, [checkoutSuccess]);
 
   useEffect(() => {
-    console.log('usageStats :>> ', usageStats);
     if (!usageStats) return;
 
     if (usageStats.totalMessages > 1) {
