@@ -85,7 +85,7 @@ const siteUrl =
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: 'Aitherapy | Talk to a Free AI Therapist Trained in CBT',
+  title: 'AI Therapy (CBT-Based) — Free 24/7 Chat | Aitherapy',
   formatDetection: {
     email: true,
     telephone: false,
@@ -98,24 +98,24 @@ export const metadata: Metadata = {
     title: 'Aitherapy',
   },
   description:
-    'Start feeling better in minutes. Aitherapy is your AI therapist trained in CBT techniques for anxiety, stress, depression and emotional support.',
+    'Talk to a CBT-based AI therapist anytime. Private, secure, and free to start—get instant support 24/7.',
   alternates: {
     canonical: 'https://www.aitherapy.care/',
   },
   openGraph: {
-    title: 'Aitherapy | Talk to a Free AI Therapist Trained in CBT',
+    title: 'AI Therapy (CBT-Based) — Free 24/7 Chat | Aitherapy',
     description:
-      'Start feeling better in minutes. Aitherapy is your AI therapist trained in CBT techniques for anxiety, stress, depression and emotional support.',
+      'Talk to a CBT-based AI therapist anytime. Private, secure, and free to start—get instant support 24/7.',
     url: siteUrl,
     siteName: 'aitherapy',
     locale: 'en-US',
     type: 'website',
   },
   twitter: {
-    title: 'Aitherapy | Talk to a Free AI Therapist Trained in CBT',
+    title: 'AI Therapy (CBT-Based) — Free 24/7 Chat | Aitherapy',
     card: 'summary_large_image',
     description:
-      'Start feeling better in minutes. Aitherapy is your AI therapist trained in CBT techniques for anxiety, stress, depression and emotional support.',
+      'Talk to a CBT-based AI therapist anytime. Private, secure, and free to start—get instant support 24/7.',
     creator: '@aitherapy',
   },
 };
