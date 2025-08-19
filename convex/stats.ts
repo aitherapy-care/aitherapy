@@ -87,7 +87,7 @@ export const patchUserStats = internalMutation({
     await ctx.db.patch(prevStats._id, {
       lastDayMessages,
       totalMessages,
-      lastUsed,
+      lastUsed: lastUsed || new Date().getTime(),
       playgroundMessages,
     });
   },

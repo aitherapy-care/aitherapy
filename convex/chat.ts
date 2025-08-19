@@ -77,15 +77,11 @@ export const createOrGetUserThread = mutation({
       title: chatThreadTitle,
     });
 
-    const summary = await ctx.runQuery(internal.summary.getSummary, {
-      userId: identity.subject,
-    });
-
     const prevStats = await ctx.runQuery(api.stats.queryUserStats, {
       userId: identity.subject,
     });
 
-    if (playgroundThreadId && !summary) {
+    if (playgroundThreadId && !prevStats) {
       const paginated = await aitherapy.listMessages(ctx, {
         threadId: playgroundThreadId,
         paginationOpts: { cursor: null, numItems: 20 },
@@ -107,21 +103,12 @@ export const createOrGetUserThread = mutation({
         message => message.role === 'assistant',
       );
 
-      if (prevStats) {
-        await ctx.runMutation(internal.stats.patchUserStats, {
-          userId: identity.subject,
-          lastDayMessages: filteredAitMessages.length,
-          totalMessages: filteredAitMessages.length,
-          playgroundMessages: filteredAitMessages.length,
-        });
-      } else {
-        await ctx.runMutation(internal.stats.insertUserStats, {
-          userId: identity.subject,
-          lastDayMessages: filteredAitMessages.length,
-          totalMessages: filteredAitMessages.length,
-          playgroundMessages: filteredAitMessages.length,
-        });
-      }
+      await ctx.runMutation(internal.stats.insertUserStats, {
+        userId: identity.subject,
+        lastDayMessages: filteredAitMessages.length,
+        totalMessages: filteredAitMessages.length,
+        playgroundMessages: filteredAitMessages.length,
+      });
 
       return {
         threadId,
