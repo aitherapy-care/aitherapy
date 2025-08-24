@@ -113,6 +113,8 @@ export default function FreeChatView({ threadId }: FreeChatViewProps) {
       setIsAgentReplying(false);
       inputRef.current?.focus();
     }
+
+    scrollToBottom();
   }, [lastMessage]);
 
   const showIndicator =
