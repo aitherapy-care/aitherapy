@@ -677,7 +677,7 @@ const FAQ = () => {
                 className="text-left text-lg font-semibold lg:text-xl"
                 id="helpful-for-men-header"
               >
-                Is Aitherapy Helpful for Men&apos;s Mental Health?
+                Is Aitherapy Helpful for Anyone?
               </h3>
               <Image
                 src={faqPlus}
@@ -695,20 +695,12 @@ const FAQ = () => {
             id="helpful-for-men-content"
             className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8 [&>a]:text-blue-500"
           >
-            Yes, Aitherapy is especially{' '}
-            <a href="https://blog.aitherapy.care/mens-mental-health-month/">
-              supportive for men
-            </a>{' '}
-            who struggle to open up or feel uncomfortable in traditional therapy
-            settings. You can express yourself freely and privately, knowing
-            there&apos;s no judgment or{' '}
-            <Link href="/therapy-without-politics">bias</Link>. The chatbot
-            offers tools for <Link href="/stress">stress</Link>,{' '}
-            <Link href="/burnout">burnout</Link>,{' '}
-            <a href="https://blog.aitherapy.care/relationship-anxiety/">
-              relationship pressure
-            </a>
-            , and emotional regulation, areas many men silently carry.
+            Yes, Aitherapy is supportive for anyone, especially for those who
+            may feel stigmatized. Whether you&apos;re part of the LGBTQ+
+            community and can&apos;t find a specialized expert, someone facing
+            discrimination, or need support around men&apos;s mental health and
+            the difficulty of opening up in traditional therapy, Aitherapy
+            offers a safe and non-judgmental space to express yourself.
           </Accordion.Content>
           <hr className="group-data-[state=open]:mt-8" />
         </Accordion.Item>
