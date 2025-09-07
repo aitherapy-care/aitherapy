@@ -67,7 +67,7 @@ const Info = () => {
               </button>
             ))}
             <span className="text-lg text-light-base sm:text-xl xl:text-2xl">
-              can hurt your feelings
+              can hold you back
             </span>
           </div>
           <p className="text-balance border-t-[1px] border-gray-link py-6 text-center text-sm text-gray-link lg:text-wrap lg:text-left xl:text-base">
