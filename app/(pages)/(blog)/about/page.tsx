@@ -99,12 +99,12 @@ export default function AboutAITPage() {
           />
         </a>
         <a
-          href="https://aitools.inc/tools/aitherapy?toolVerificationChallenge=5febe42e-05f7-4c78-b7a5-6e02af3f1f0d&utm_source=embed-badge-aitherapy&utm_medium=embed&utm_campaign=embed-badge-featured"
+          href="https://startupfa.me/s/aitherapy?utm_source=www.aitherapy.care"
           target="_blank"
         >
           <Image
-            src="https://aitools.inc/tools/aitherapy/embeds/v1/featured-badge.svg?theme=light"
-            alt="Aitherapy | AI Tools"
+            src="https://startupfa.me/badges/featured-badge.webp"
+            alt="Featured on Startup Fame"
             className="h-full w-full"
             width={150}
             height={100}
