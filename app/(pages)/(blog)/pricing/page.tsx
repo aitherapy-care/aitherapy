@@ -25,7 +25,7 @@ export default function PricingAITPage() {
       with our Freemium plan or upgrade to Premium for unlimited messaging.
       <h3>Freemium Plan - Try AI Therapy for Free</h3>
       <ul className="list-disc">
-        <li>20 free messages per day</li>
+        <li>10 free messages per day</li>
         <li>No credit card required</li>
         <li>Instant AI-generated responses</li>
         <li>Secure & confidential conversations</li>
