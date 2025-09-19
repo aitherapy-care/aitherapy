@@ -229,29 +229,29 @@ export const streamAitResponse = internalAction({
         ({ message }) => message?.role === 'assistant',
       )[0]?.text || '';
 
-    const contextMessages = await aitherapy.fetchContextMessages(ctx, {
-      threadId,
-      userId,
-      messages: [{ role: 'user', content: message }],
-      contextOptions: {
-        excludeToolMessages: true,
-        searchOptions: {
-          limit: 50,
-        },
-        recentMessages: 50,
-      },
-    });
+    // const contextMessages = await aitherapy.fetchContextMessages(ctx, {
+    //   threadId,
+    //   userId,
+    //   messages: [{ role: 'user', content: message }],
+    //   contextOptions: {
+    //     excludeToolMessages: true,
+    //     searchOptions: {
+    //       limit: 50,
+    //     },
+    //     recentMessages: 50,
+    //   },
+    // });
 
     const summary = await ctx.runQuery(internal.summary.getSummary, { userId });
 
-    const userChatHistory = contextMessages
-      .filter(
-        contextMessage =>
-          contextMessage.message?.role === 'user' &&
-          !contextMessage.message.providerOptions?.hidden.value,
-      )
-      .map(contextMessage => contextMessage.message?.content)
-      .join(' ');
+    // const userChatHistory = contextMessages
+    //   .filter(
+    //     contextMessage =>
+    //       contextMessage.message?.role === 'user' &&
+    //       !contextMessage.message.providerOptions?.hidden.value,
+    //   )
+    //   .map(contextMessage => contextMessage.message?.content)
+    //   .join(' ');
 
     const result = await thread.streamText(
       {
@@ -259,7 +259,7 @@ export const streamAitResponse = internalAction({
           ? prompts.initialPrompt
           : addValuesToJSONString(prompts.aitherapyPrompt, {
               name: userName,
-              history: userChatHistory,
+              // history: userChatHistory,
               summary: summary?.summary || '',
               lastMessage: lastAitMessage,
             }),
