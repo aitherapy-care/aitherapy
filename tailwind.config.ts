@@ -72,16 +72,16 @@ const config: Config = {
       },
     },
   },
-  plugins: [require('daisyui'), require('@tailwindcss/typography')],
-  daisyui: {
-    themes: [
-      {
-        aitherapy: {
-          primary: '#3664FD',
-          white: '#FFFFFF',
-        },
-      },
-    ],
-  },
+  // plugins: [require('daisyui'), require('@tailwindcss/typography')],
+  // daisyui: {
+  //   themes: [
+  //     {
+  //       aitherapy: {
+  //         primary: '#3664FD',
+  //         white: '#FFFFFF',
+  //       },
+  //     },
+  //   ],
+  // },
 };
 export default config;
