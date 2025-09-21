@@ -134,7 +134,7 @@ export default function SignupForm({ center = false }: SignupFormProps) {
           Sign Up
         </button>
         <p
-          className={`max-w-64 text-xs ${center ? 'text-slate-600' : 'text-slate-400'}`}
+          className={`max-w-64 text-xs ${center ? 'text-slate-600' : 'text-slate-400'} md:max-w-none`}
         >
           By signing up, you agree to the Aitherapy&apos;s&nbsp;
           <Link href="/terms-and-conditions" className="underline">

@@ -185,7 +185,7 @@ export default function HomeHeader({
             <div className="flex flex-col gap-4 px-8">
               <button
                 onClick={handleManageSubscriptionClick}
-                className="rounded-lg border border-slate-200 px-4 py-2 text-start hover:bg-slate-200"
+                className="rounded-lg border border-slate-200 px-4 py-2 text-start hover:bg-slate-200 hover:cursor-pointer"
               >
                 Manage My Subscription
               </button>
@@ -207,7 +207,7 @@ export default function HomeHeader({
               </Link>
               <button
                 onClick={handleDeleteAcocuntModalClick}
-                className="rounded-lg border border-slate-200 px-4 py-2 text-start hover:bg-slate-200"
+                className="rounded-lg border border-slate-200 px-4 py-2 text-start hover:bg-slate-200 hover:cursor-pointer"
               >
                 Delete Account
               </button>
