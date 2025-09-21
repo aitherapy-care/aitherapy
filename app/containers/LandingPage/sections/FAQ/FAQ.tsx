@@ -12,12 +12,12 @@ import faqPlus from '@/public/faq-plus.svg';
 const FAQ = () => {
   return (
     <article className="px-4 py-global-y sm:px-global-x-sm lg:px-global-x-lg 2xl:px-global-x-xl">
-      <h2 className="text-[2.25rem] font-bold leading-[4rem] text-primary md:text-[3rem] lg:text-[3.5rem]">
+      <h2 className="text-[2.25rem] font-bold leading-16 text-primary md:text-[3rem] lg:text-[3.5rem]">
         FAQ
       </h2>
       <Accordion.Root
         type="multiple"
-        className="relative mt-8 w-full lg:mt-[6rem]"
+        className="relative mt-8 w-full lg:mt-24"
         defaultValue={[
           'aitherapy-definition',
           'aitherapy-help',

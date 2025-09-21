@@ -127,7 +127,7 @@ export default function FreeChatView({ threadId }: FreeChatViewProps) {
         ref={messageAreaRef}
       >
         {mapMessagesToUI()}
-        <div className="h-[1px]" ref={bottomSentinelRef} />
+        <div className="h-px" ref={bottomSentinelRef} />
       </section>
       <section className="mb-6 flex h-[20vh] max-h-[20vh] w-full flex-col gap-2 pt-1 sm:px-16 md:px-20 lg:w-[60vw] 3xl:w-[45vw]">
         {showIndicator ? (

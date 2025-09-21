@@ -7,8 +7,8 @@ import securityImage from '@public/landing-page/value/security.svg';
 
 export default function Value() {
   return (
-    <section className="relative mb-[2rem] flex flex-col items-center justify-center gap-5 bg-white px-4 py-12 sm:px-global-x-sm md:py-16 lg:mb-[5rem] lg:px-global-x-lg xl:px-global-x-xl">
-      <h2 className="text-balance text-center text-[2.25rem] font-bold leading-[4rem] text-black md:text-[3rem] lg:text-[3.5rem]">
+    <section className="relative mb-8 flex flex-col items-center justify-center gap-5 bg-white px-4 py-12 sm:px-global-x-sm md:py-16 lg:mb-20 lg:px-global-x-lg xl:px-global-x-xl">
+      <h2 className="text-balance text-center text-[2.25rem] font-bold leading-16 text-black md:text-[3rem] lg:text-[3.5rem]">
         When you have <span className="text-primary">Aitherapy</span> on your
         side
       </h2>
@@ -18,8 +18,8 @@ export default function Value() {
         care
       </p>
       <div className="flex-col items-center justify-start lg:mt-2 lg:grid lg:grid-cols-3 lg:grid-rows-4 lg:items-stretch lg:justify-start lg:gap-4">
-        <div className="col-[1_/_span_1] row-[1_/_span_2] rounded-md bg-white p-2">
-          <div className="flex h-full w-full flex-col items-center justify-between rounded-md border-[1px] border-black/10 bg-[#f7f6f3] pt-6">
+        <div className="col-[1/span_1] row-[1/span_2] rounded-md bg-white p-2">
+          <div className="flex h-full w-full flex-col items-center justify-between rounded-md border border-black/10 bg-[#f7f6f3] pt-6">
             <div>
               <h1 className="text-center text-lg font-semibold">
                 HIPAA-aligned security
@@ -36,8 +36,8 @@ export default function Value() {
           </div>
         </div>
 
-        <div className="col-[2_/_span_1] row-[1_/_span_2] rounded-md bg-white p-2">
-          <div className="flex h-full w-full flex-col items-center justify-between rounded-md border-[1px] border-black/10 bg-[#fffbf7] pb-3">
+        <div className="col-[2/span_1] row-[1/span_2] rounded-md bg-white p-2">
+          <div className="flex h-full w-full flex-col items-center justify-between rounded-md border border-black/10 bg-[#fffbf7] pb-3">
             <Image
               className="aspect-auto w-1/2 lg:w-4/5"
               src={memoryImage}
@@ -54,8 +54,8 @@ export default function Value() {
           </div>
         </div>
 
-        <div className="col-[3_/_span_1] row-[1_/_span_3] rounded-md bg-white p-2">
-          <div className="flex h-full w-full flex-col items-center justify-between rounded-md border-[1px] border-black/10 bg-[#fffbf7] pb-3">
+        <div className="col-[3/span_1] row-[1/span_3] rounded-md bg-white p-2">
+          <div className="flex h-full w-full flex-col items-center justify-between rounded-md border border-black/10 bg-[#fffbf7] pb-3">
             <Image
               className="aspect-auto w-1/2 lg:aspect-square lg:w-full"
               src={affordableImage}
@@ -72,8 +72,8 @@ export default function Value() {
           </div>
         </div>
 
-        <div className="col-[1_/_span_2] row-[3_/_span_2] rounded-md bg-white p-2 lg:p-0">
-          <div className="flex h-full w-full flex-col items-center justify-between rounded-md border-[1px] border-black/10 bg-[#fffefd] pb-3">
+        <div className="col-[1/span_2] row-[3/span_2] rounded-md bg-white p-2 lg:p-0">
+          <div className="flex h-full w-full flex-col items-center justify-between rounded-md border border-black/10 bg-[#fffefd] pb-3">
             <Image
               className="aspect-auto w-1/2 lg:w-1/3"
               src={cbtImage}
@@ -90,7 +90,7 @@ export default function Value() {
           </div>
         </div>
 
-        <div className="col-[3_/_span_1] row-[4_/_span_1] mt-4 flex items-center justify-center rounded-md bg-primary px-4 py-2 lg:mt-0 lg:px-2 lg:py-0">
+        <div className="col-[3/span_1] row-[4/span_1] mt-4 flex items-center justify-center rounded-md bg-primary px-4 py-2 lg:mt-0 lg:px-2 lg:py-0">
           <p className="text-balance text-center text-base font-medium text-white">
             We’re just getting started. Even more powerful features are on the
             way.

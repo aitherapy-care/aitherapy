@@ -25,12 +25,12 @@ const Topbar = ({ boxShadow }: TopbarProps) => {
           width={0}
           className="w-8 lg:h-10 lg:w-10"
         />
-        <span className="text-2xl font-bold xl:text-[2rem] xl:leading-[5.5rem]">
+        <span className="text-2xl font-bold xl:text-[2rem] xl:leading-22">
           <span className="text-primary">ai</span>
           <span>therapy</span>
         </span>
       </Link>
-      <nav className="hidden grow-[2] justify-center gap-12 text-center text-base font-semibold leading-8 lg:flex xl:text-lg">
+      <nav className="hidden grow-2 justify-center gap-12 text-center text-base font-semibold leading-8 lg:flex xl:text-lg">
         <Link
           className="rounded-lg px-2 py-1 hover:bg-slate-200"
           href="https://blog.aitherapy.care"
@@ -62,7 +62,7 @@ const Topbar = ({ boxShadow }: TopbarProps) => {
       <div className="hidden grid-flow-col grid-cols-2 items-center justify-end gap-6 lg:grid lg:gap-4">
         <Link
           href="/login"
-          className="rounded-lg border-[1px] border-primary bg-white px-2 py-2 text-center text-sm font-semibold text-primary transition duration-300 ease-in-out hover:bg-primary hover:text-white xl:px-4 xl:text-base"
+          className="rounded-lg border border-primary bg-white px-2 py-2 text-center text-sm font-semibold text-primary transition duration-300 ease-in-out hover:bg-primary hover:text-white xl:px-4 xl:text-base"
         >
           Log In
         </Link>

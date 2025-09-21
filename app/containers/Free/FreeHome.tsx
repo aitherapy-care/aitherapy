@@ -60,7 +60,7 @@ const FreeHome = () => {
   };
 
   return (
-    <main className="flex h-[100svh] w-screen flex-col items-center justify-between overflow-hidden bg-light-base bg-chat-bg bg-cover bg-top bg-no-repeat px-2 sm:px-6 md:bg-center">
+    <main className="flex h-svh w-screen flex-col items-center justify-between overflow-hidden bg-light-base bg-chat-bg bg-cover bg-top bg-no-repeat px-2 sm:px-6 md:bg-center">
       {showSpinner && <Loading />}
       {mode === 'login' && (
         <motion.div

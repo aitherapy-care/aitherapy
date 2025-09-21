@@ -9,8 +9,8 @@ import xIcon from '@/public/x-icon.svg';
 
 const Footer = () => {
   return (
-    <section className="mt-[6rem] w-screen bg-primary px-4 py-16 md:px-[4.75rem] md:py-32 lg:mt-[8.25rem] lg:py-40">
-      <div className="mb-10 flex w-full flex-col items-start justify-start border-b-[1px] border-[#414141] pb-10 md:mb-20 md:gap-[3.75rem] md:pb-20">
+    <section className="mt-24 w-screen bg-primary px-4 py-16 md:px-19 md:py-32 lg:mt-33 lg:py-40">
+      <div className="mb-10 flex w-full flex-col items-start justify-start border-b border-[#414141] pb-10 md:mb-20 md:gap-15 md:pb-20">
         <div className="mb-4 flex w-full flex-col items-start justify-between md:flex-row">
           <div className="mb-2 flex flex-col items-start justify-between gap-8 md:mb-6">
             <div className="flex items-center gap-4">

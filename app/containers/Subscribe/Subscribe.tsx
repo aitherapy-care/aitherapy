@@ -63,7 +63,7 @@ const Subscribe = ({
     >
       {setShowSubscribe && (
         <FontAwesomeIcon
-          className="absolute right-8 top-8 z-50 !h-6 !w-6 text-xl text-gray-500 hover:cursor-pointer"
+          className="absolute right-16 top-8 z-50 text-2xl text-gray-500 hover:cursor-pointer"
           icon={faClose}
           onClick={() => setShowSubscribe(false)}
         ></FontAwesomeIcon>
@@ -72,7 +72,7 @@ const Subscribe = ({
       <Header usedAllFreeMessagesBefore={usedAllFreeMessagesBefore} />
       <article className="flex flex-col items-center">
         <motion.span
-          className="inline-block text-balance text-center text-2xl font-bold sm:leading-10 md:text-[2rem] md:leading-[4.5rem] lg:text-4xl"
+          className="inline-block text-balance text-center text-2xl font-bold sm:leading-10 md:text-[2rem] md:leading-18 lg:text-4xl"
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.5 + addDelay }}
@@ -80,7 +80,7 @@ const Subscribe = ({
           {header}
         </motion.span>
         <motion.span
-          className={`${isUserInitiated ? 'hidden' : ''} mt-4 gap-2 text-balance text-center !text-lg font-bold leading-10 text-black md:!text-[1.5rem] md:!leading-[3.5rem] lg:mt-4 lg:!text-3xl`}
+          className={`${isUserInitiated ? 'hidden' : ''} mt-4 gap-2 text-balance text-center text-lg! font-bold leading-10 text-black md:text-[1.5rem]! md:leading-14! lg:mt-4 lg:text-3xl!`}
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.8 + addDelay }}
@@ -88,7 +88,7 @@ const Subscribe = ({
           {subheader}
         </motion.span>
       </article>
-      <article className="mt-1 flex w-full max-w-[440px] flex-col items-center justify-center gap-8 px-12 py-4 sm:mt-4 sm:max-w-screen-3xl sm:flex-row sm:gap-12 sm:px-24 lg:w-full lg:max-w-screen-lg lg:items-center lg:px-2">
+      <article className="mt-1 flex w-full max-w-[440px] flex-col items-center justify-center gap-8 px-12 py-4 sm:mt-4 sm:max-w-(--breakpoint-3xl) sm:flex-row sm:gap-12 sm:px-24 lg:w-full lg:max-w-(--breakpoint-lg) lg:items-center lg:px-2">
         <motion.form
           className="flex w-full flex-col rounded-3xl border-2 border-black bg-white md:gap-4"
           action={stripeCheckoutDomain}
@@ -127,7 +127,7 @@ const Subscribe = ({
         >
           <input type="hidden" name="email" value={userEmail} />
           <input type="hidden" name="plan" value="annual" />
-          <div className="absolute -top-1 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border-[1px] border-black bg-white px-2 text-sm font-bold md:text-lg lg:top-0 lg:px-3 lg:text-2xl">
+          <div className="absolute -top-1 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-black bg-white px-2 text-sm font-bold md:text-lg lg:top-0 lg:px-3 lg:text-2xl">
             BEST VALUE
           </div>
           <div className="min-w-full rounded-t-[18px] bg-primary pb-2 pt-4 text-center text-lg font-bold text-white md:text-xl lg:pb-4 lg:pt-8 lg:text-4xl">

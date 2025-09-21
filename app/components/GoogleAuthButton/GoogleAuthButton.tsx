@@ -49,7 +49,7 @@ const GoogleAuthButton = ({
 
   return (
     <button
-      className={`btn btn-circle btn-primary border-primary px-8 ${type === 'wide' ? 'w-80' : 'btn-md !px-0'} justify-evenly text-base text-white`}
+      className={`btn btn-circle btn-primary border-primary px-8 ${type === 'wide' ? 'w-80' : 'btn-md px-0!'} justify-evenly text-base text-white`}
       onClick={handleAuthWithGoogle}
       type="button"
     >

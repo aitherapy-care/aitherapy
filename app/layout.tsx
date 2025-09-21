@@ -75,6 +75,7 @@ const poppins = Poppins({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
   variable: '--font-poppins',
+  preload: true,
 });
 
 const environment = process.env.ENVIRONMENT as Environment;

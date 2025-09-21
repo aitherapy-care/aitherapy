@@ -129,7 +129,7 @@ export default function ChatView({
         <Fragment key={`${formattedDate}-indicator-container`}>
           <div
             key={`${formattedDate}-indicator`}
-            className="max-w-fit self-center rounded-full bg-neutral-50 px-3 py-1 text-xs font-semibold text-neutral-700 backdrop-blur-sm transition-opacity duration-300 md:text-sm"
+            className="max-w-fit self-center rounded-full bg-neutral-50 px-3 py-1 text-xs font-semibold text-neutral-700 backdrop-blur-xs transition-opacity duration-300 md:text-sm"
           >
             {formattedDate}
           </div>
@@ -343,7 +343,7 @@ export default function ChatView({
         onScroll={handleScroll}
       >
         <div
-          className={`fixed left-1/2 top-20 z-20 -translate-x-1/2 rounded-full bg-primary-light/80 px-3 py-1 text-sm text-neutral-700 backdrop-blur-sm transition-opacity duration-300 ${
+          className={`fixed left-1/2 top-20 z-20 -translate-x-1/2 rounded-full bg-primary-light/80 px-3 py-1 text-sm text-neutral-700 backdrop-blur-xs transition-opacity duration-300 ${
             isDateVisible ? 'opacity-100' : 'opacity-0'
           }`}
         >
@@ -352,7 +352,7 @@ export default function ChatView({
         {status === 'CanLoadMore' && (
           <div
             ref={topSentinelRef}
-            className="absolute left-0 right-0 top-0 h-[1px]"
+            className="absolute left-0 right-0 top-0 h-px"
           />
         )}
         {showUnlockHistory ? (
@@ -383,7 +383,7 @@ export default function ChatView({
           </section>
         ) : null}
         {mapMessagesToUI(showUnlockHistory)}
-        <div className="h-[1px]" ref={bottomSentinelRef} />
+        <div className="h-px" ref={bottomSentinelRef} />
       </section>
       <section className="mb-6 flex h-[20vh] max-h-[20vh] w-full flex-col items-center justify-center gap-2 pt-1 sm:px-16 md:px-20 lg:w-[60vw] 3xl:w-[45vw]">
         {showIndicator ? (
@@ -391,7 +391,7 @@ export default function ChatView({
         ) : null}
         {subscriptionRequired ? (
           <button
-            className="btn btn-primary text-xl text-white"
+            className="btn btn-primary rounded-lg btn-lg text-xl text-white"
             onClick={() => setShowSubscribe(true)}
           >
             Get Unlimited Messaging!

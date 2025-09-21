@@ -22,11 +22,16 @@ const Drawer = () => {
 
   return (
     <div className="drawer-side z-50 lg:hidden">
-      <ul className="menu z-50 flex min-h-full min-w-full flex-col justify-start gap-4 overflow-hidden bg-white p-4 text-base text-base-content shadow-inner sm:px-global-x-sm">
+      <ul className="menu text-base-content sm:px-global-x-sm z-50 flex min-h-full min-w-full flex-col justify-start gap-4 overflow-hidden bg-white p-4 py-5 text-base shadow-inner">
         <li className="mb-8 flex list-none flex-row items-center justify-between p-0">
-          <span className="flex flex-1 items-center justify-start gap-2 p-0 sm:gap-4">
-            <Image src={aitherapyLogo} alt="aitherapy logo" />
-            <span className="p-0 text-2xl font-bold">
+          <span className="gap-2 p-0">
+            <Image
+              src={aitherapyLogo}
+              alt="aitherapy logo"
+              width={0}
+              className="w-8 lg:h-10 lg:w-10"
+            />
+            <span className="xl:leading-22 text-2xl font-bold xl:text-[2rem]">
               <span className="text-primary">ai</span>
               <span>therapy</span>
             </span>
@@ -38,7 +43,7 @@ const Drawer = () => {
             ref={labelRef}
           >
             <FontAwesomeIcon
-              className="swap-on text-2xl text-primary hover:cursor-pointer sm:text-3xl"
+              className="swap-on text-primary text-2xl hover:cursor-pointer active:bg-white sm:text-3xl"
               icon={faXmark}
             ></FontAwesomeIcon>
           </label>
@@ -51,7 +56,7 @@ const Drawer = () => {
         <li>
           <Link
             href="/signup"
-            className="w-max text-primary hover:bg-slate-200"
+            className="text-primary w-max hover:bg-slate-200"
           >
             Sign Up
           </Link>

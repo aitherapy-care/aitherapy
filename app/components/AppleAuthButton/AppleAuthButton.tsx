@@ -49,7 +49,7 @@ const AppleAuthButton = ({
 
   return (
     <button
-      className={`btn btn-circle border-black bg-black px-8 ${type === 'wide' ? 'w-80' : 'btn-md !px-0'} justify-evenly text-base text-white hover:!border-black hover:!bg-black hover:!opacity-80`}
+      className={`btn btn-circle border-black bg-black px-8 ${type === 'wide' ? 'w-80' : 'btn-md px-0!'} justify-evenly text-base text-white hover:border-black! hover:bg-black! hover:opacity-80!`}
       onClick={handleAuthWithApple}
       type="button"
     >

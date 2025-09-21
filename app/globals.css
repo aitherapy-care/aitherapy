@@ -1,6 +1,93 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+@plugin "@tailwindcss/typography";
+@plugin 'daisyui' {
+  themes: light --default, dark --prefersdark, aitherapy;
+}
+
+@plugin 'daisyui/theme' {
+  name: 'aitherapy';
+  default: true;
+  prefersdark: false;
+  color-scheme: 'light';
+  --color-primary: #3664FD;
+  --color-white: #FFFFFF;
+}
+
+@theme inline {
+  --font-sans: var(--font-poppins);
+  --font-display: var(--font-poppins);
+}
+
+@theme {
+  --list-style-type-check: var(--check);
+  --list-style-type-cross: var(--cross);
+
+  --breakpoint-xsm: 380px;
+  --breakpoint-3xl: 1920px;
+
+  --color-primary: #3664fd;
+  --color-primary-light: #e6efff;
+  --color-bg-base: #e9f6f1;
+  --color-secondary: #22c58b;
+  --color-aitherapy-chat-bg: #e6ebff;
+  --color-light-base: #f4f6fc;
+  --color-input-bg: #4f80fb08;
+  --color-infobox-bg: #547bfd1a;
+  --color-border-dark: #09162e;
+  --color-dark-text: #2b2a35;
+  --color-light-text: #706e81;
+  --color-card: #f7f7f7;
+  --color-gray-link: #b3b3b3;
+  --color-gray-light: #e2e7f0;
+
+  --padding-global-x-sm: 2rem;
+  --padding-global-x-lg: 5.5rem;
+  --padding-global-x-xl: 10rem;
+  --padding-global-y: 3rem;
+
+  --background-image-auth-decoration: url('/auth-decoration.svg');
+  --background-image-welcome-bg: url('/welcome-bg.svg');
+  --background-image-chat-bg: url('/chat-bg.png');
+
+  @keyframes slideDown {
+    0% {
+      height: 0;
+      opacity: 0;
+    }
+    100% {
+      height: var(--radix-accordion-content-height);
+      opacity: 1;
+    }
+  }
+  @keyframes slideUp {
+    0% {
+      height: var(--radix-accordion-content-height);
+      opacity: 1;
+    }
+    100% {
+      height: 0;
+      opacity: 0;
+    }
+  }
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
 
 :root {
   --primary: #3664fd;

@@ -32,7 +32,7 @@ const HeroSSO = ({ userAgent, setIsPending }: HeroSSOProps) => {
 
   return (
     <div>
-      <div className="divider max-w-80 before:h-[1px] before:bg-[rgba(0,0,0,0.3)] after:h-[1px] after:bg-[rgba(0,0,0,0.3)]">
+      <div className="divider max-w-80 before:h-px before:bg-[rgba(0,0,0,0.3)] after:h-px after:bg-[rgba(0,0,0,0.3)]">
         or
       </div>
       <div className="flex flex-col items-center gap-4 self-start">

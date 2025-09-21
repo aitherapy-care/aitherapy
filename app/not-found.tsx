@@ -11,7 +11,7 @@ export default function NotFound() {
         href="/"
       >
         <Image src={logo} alt="aitherapy logo" />
-        <span className="text-2xl font-bold md:text-[2rem] md:leading-[5.5rem]">
+        <span className="text-2xl font-bold md:text-[2rem] md:leading-22">
           <span className="text-primary">ai</span>
           <span>therapy</span>
         </span>
