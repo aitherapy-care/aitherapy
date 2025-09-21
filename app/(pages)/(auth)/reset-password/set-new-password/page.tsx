@@ -97,10 +97,10 @@ export default function SetNewPassword() {
       return (
         <div className="flex flex-col items-start">
           <Image src={aitLogo} alt="aitherapy logo" width={43} height={35} />
-          <h1 className="text-xl font-medium leading-normal md:text-[1.5rem]">
+          <h1 className="text-xl leading-normal font-medium md:text-[1.5rem]">
             Set Your New Password
           </h1>
-          <h2 className="mb-3 max-w-[20rem] text-[14px] leading-6 -tracking-[0.28px] text-light-text lg:max-w-none">
+          <h2 className="text-light-text mb-3 max-w-[20rem] text-[14px] leading-6 -tracking-[0.28px] lg:max-w-none">
             Please enter your new password.
           </h2>
 
@@ -135,10 +135,10 @@ export default function SetNewPassword() {
       return (
         <>
           <div className="flex flex-col items-start">
-            <h1 className="text-xl font-medium leading-normal md:text-[1.5rem]">
+            <h1 className="text-xl leading-normal font-medium md:text-[1.5rem]">
               Invalid Reset Code
             </h1>
-            <h2 className="max-w-[20rem] text-[14px] leading-6 -tracking-[0.28px] text-light-text lg:max-w-none">
+            <h2 className="text-light-text max-w-[20rem] text-[14px] leading-6 -tracking-[0.28px] lg:max-w-none">
               The reset code is invalid. Please try again.
             </h2>
           </div>

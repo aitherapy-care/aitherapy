@@ -11,8 +11,8 @@ import faqPlus from '@/public/faq-plus.svg';
 
 const FAQ = () => {
   return (
-    <article className="px-4 py-global-y sm:px-global-x-sm lg:px-global-x-lg 2xl:px-global-x-xl">
-      <h2 className="text-[2.25rem] font-bold leading-16 text-primary md:text-[3rem] lg:text-[3.5rem]">
+    <article className="py-global-y sm:px-global-x-sm lg:px-global-x-lg 2xl:px-global-x-xl px-4">
+      <h2 className="text-primary text-[2.25rem] leading-16 font-bold md:text-[3rem] lg:text-[3.5rem]">
         FAQ
       </h2>
       <Accordion.Root
@@ -59,7 +59,7 @@ const FAQ = () => {
                 aria-hidden
               />
               <FontAwesomeIcon
-                className="h-6 w-6 pt-2 text-primary group-data-[state=open]:visible group-data-[state=closed]:hidden"
+                className="text-primary h-6 w-6 pt-2 group-data-[state=closed]:hidden group-data-[state=open]:visible"
                 icon={faMinus}
               ></FontAwesomeIcon>
             </Accordion.Trigger>
@@ -103,7 +103,7 @@ const FAQ = () => {
                 aria-hidden
               />
               <FontAwesomeIcon
-                className="h-6 w-6 pt-2 text-primary group-data-[state=open]:visible group-data-[state=closed]:hidden"
+                className="text-primary h-6 w-6 pt-2 group-data-[state=closed]:hidden group-data-[state=open]:visible"
                 icon={faMinus}
               ></FontAwesomeIcon>
             </Accordion.Trigger>
@@ -147,7 +147,7 @@ const FAQ = () => {
                 aria-hidden
               />
               <FontAwesomeIcon
-                className="h-6 w-6 pt-2 text-primary group-data-[state=open]:visible group-data-[state=closed]:hidden"
+                className="text-primary h-6 w-6 pt-2 group-data-[state=closed]:hidden group-data-[state=open]:visible"
                 icon={faMinus}
               ></FontAwesomeIcon>
             </Accordion.Trigger>
@@ -213,7 +213,7 @@ const FAQ = () => {
                 aria-hidden
               />
               <FontAwesomeIcon
-                className="h-6 w-6 pt-2 text-primary group-data-[state=open]:visible group-data-[state=closed]:hidden"
+                className="text-primary h-6 w-6 pt-2 group-data-[state=closed]:hidden group-data-[state=open]:visible"
                 icon={faMinus}
               ></FontAwesomeIcon>
             </Accordion.Trigger>
@@ -264,7 +264,7 @@ const FAQ = () => {
                 aria-hidden
               />
               <FontAwesomeIcon
-                className="h-6 w-6 pt-2 text-primary group-data-[state=open]:visible group-data-[state=closed]:hidden"
+                className="text-primary h-6 w-6 pt-2 group-data-[state=closed]:hidden group-data-[state=open]:visible"
                 icon={faMinus}
               ></FontAwesomeIcon>
             </Accordion.Trigger>
@@ -300,7 +300,7 @@ const FAQ = () => {
                 aria-hidden
               />
               <FontAwesomeIcon
-                className="h-6 w-6 pt-2 text-primary group-data-[state=open]:visible group-data-[state=closed]:hidden"
+                className="text-primary h-6 w-6 pt-2 group-data-[state=closed]:hidden group-data-[state=open]:visible"
                 icon={faMinus}
               ></FontAwesomeIcon>
             </Accordion.Trigger>
@@ -338,7 +338,7 @@ const FAQ = () => {
                 aria-hidden
               />
               <FontAwesomeIcon
-                className="h-6 w-6 pt-2 text-primary group-data-[state=open]:visible group-data-[state=closed]:hidden"
+                className="text-primary h-6 w-6 pt-2 group-data-[state=closed]:hidden group-data-[state=open]:visible"
                 icon={faMinus}
               ></FontAwesomeIcon>
             </Accordion.Trigger>
@@ -375,7 +375,7 @@ const FAQ = () => {
                 aria-hidden
               />
               <FontAwesomeIcon
-                className="h-6 w-6 pt-2 text-primary group-data-[state=open]:visible group-data-[state=closed]:hidden"
+                className="text-primary h-6 w-6 pt-2 group-data-[state=closed]:hidden group-data-[state=open]:visible"
                 icon={faMinus}
               ></FontAwesomeIcon>
             </Accordion.Trigger>
@@ -413,7 +413,7 @@ const FAQ = () => {
                 aria-hidden
               />
               <FontAwesomeIcon
-                className="h-6 w-6 pt-2 text-primary group-data-[state=open]:visible group-data-[state=closed]:hidden"
+                className="text-primary h-6 w-6 pt-2 group-data-[state=closed]:hidden group-data-[state=open]:visible"
                 icon={faMinus}
               ></FontAwesomeIcon>
             </Accordion.Trigger>
@@ -455,7 +455,7 @@ const FAQ = () => {
                 aria-hidden
               />
               <FontAwesomeIcon
-                className="h-6 w-6 pt-2 text-primary group-data-[state=open]:visible group-data-[state=closed]:hidden"
+                className="text-primary h-6 w-6 pt-2 group-data-[state=closed]:hidden group-data-[state=open]:visible"
                 icon={faMinus}
               ></FontAwesomeIcon>
             </Accordion.Trigger>
@@ -495,7 +495,7 @@ const FAQ = () => {
                 aria-hidden
               />
               <FontAwesomeIcon
-                className="h-6 w-6 pt-2 text-primary group-data-[state=open]:visible group-data-[state=closed]:hidden"
+                className="text-primary h-6 w-6 pt-2 group-data-[state=closed]:hidden group-data-[state=open]:visible"
                 icon={faMinus}
               ></FontAwesomeIcon>
             </Accordion.Trigger>
@@ -530,7 +530,7 @@ const FAQ = () => {
                 aria-hidden
               />
               <FontAwesomeIcon
-                className="h-6 w-6 pt-2 text-primary group-data-[state=open]:visible group-data-[state=closed]:hidden"
+                className="text-primary h-6 w-6 pt-2 group-data-[state=closed]:hidden group-data-[state=open]:visible"
                 icon={faMinus}
               ></FontAwesomeIcon>
             </Accordion.Trigger>
@@ -572,7 +572,7 @@ const FAQ = () => {
                 aria-hidden
               />
               <FontAwesomeIcon
-                className="h-6 w-6 pt-2 text-primary group-data-[state=open]:visible group-data-[state=closed]:hidden"
+                className="text-primary h-6 w-6 pt-2 group-data-[state=closed]:hidden group-data-[state=open]:visible"
                 icon={faMinus}
               ></FontAwesomeIcon>
             </Accordion.Trigger>
@@ -609,7 +609,7 @@ const FAQ = () => {
                 aria-hidden
               />
               <FontAwesomeIcon
-                className="h-6 w-6 pt-2 text-primary group-data-[state=open]:visible group-data-[state=closed]:hidden"
+                className="text-primary h-6 w-6 pt-2 group-data-[state=closed]:hidden group-data-[state=open]:visible"
                 icon={faMinus}
               ></FontAwesomeIcon>
             </Accordion.Trigger>
@@ -648,7 +648,7 @@ const FAQ = () => {
                 aria-hidden
               />
               <FontAwesomeIcon
-                className="h-6 w-6 pt-2 text-primary group-data-[state=open]:visible group-data-[state=closed]:hidden"
+                className="text-primary h-6 w-6 pt-2 group-data-[state=closed]:hidden group-data-[state=open]:visible"
                 icon={faMinus}
               ></FontAwesomeIcon>
             </Accordion.Trigger>
@@ -686,7 +686,7 @@ const FAQ = () => {
                 aria-hidden
               />
               <FontAwesomeIcon
-                className="h-6 w-6 pt-2 text-primary group-data-[state=open]:visible group-data-[state=closed]:hidden"
+                className="text-primary h-6 w-6 pt-2 group-data-[state=closed]:hidden group-data-[state=open]:visible"
                 icon={faMinus}
               ></FontAwesomeIcon>
             </Accordion.Trigger>
@@ -723,7 +723,7 @@ const FAQ = () => {
                 aria-hidden
               />
               <FontAwesomeIcon
-                className="h-6 w-6 pt-2 text-primary group-data-[state=open]:visible group-data-[state=closed]:hidden"
+                className="text-primary h-6 w-6 pt-2 group-data-[state=closed]:hidden group-data-[state=open]:visible"
                 icon={faMinus}
               ></FontAwesomeIcon>
             </Accordion.Trigger>

@@ -11,7 +11,7 @@ export default function BlogCard({ title, author, date, slug }: BlogCardProps) {
   return (
     <Link
       href={`/ai-therapy-blog/${slug}`}
-      className="flex flex-col justify-between gap-4 rounded-3xl bg-primary bg-opacity-10 px-4 py-4 no-underline"
+      className="bg-primary bg-opacity-10 flex flex-col justify-between gap-4 rounded-3xl px-4 py-4 no-underline"
     >
       <span className="text-base font-semibold text-black md:text-[20px]">
         {title}

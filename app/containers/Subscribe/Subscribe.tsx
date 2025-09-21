@@ -56,14 +56,14 @@ const Subscribe = ({
 
   return (
     <motion.div
-      className="absolute inset-0 z-20 flex h-full min-h-svh w-screen flex-col items-center justify-start gap-4 overflow-auto bg-light-base bg-chat-bg bg-cover bg-top bg-no-repeat py-8 sm:justify-center sm:py-12 md:overflow-y-hidden lg:gap-12"
+      className="bg-light-base bg-chat-bg absolute inset-0 z-20 flex h-full min-h-svh w-screen flex-col items-center justify-start gap-4 overflow-auto bg-cover bg-top bg-no-repeat py-8 sm:justify-center sm:py-12 md:overflow-y-hidden lg:gap-12"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 1, delay: 0 }}
     >
       {setShowSubscribe && (
         <FontAwesomeIcon
-          className="absolute right-16 top-8 z-50 text-2xl text-gray-500 hover:cursor-pointer"
+          className="absolute top-8 right-16 z-50 text-2xl text-gray-500 hover:cursor-pointer"
           icon={faClose}
           onClick={() => setShowSubscribe(false)}
         ></FontAwesomeIcon>
@@ -72,7 +72,7 @@ const Subscribe = ({
       <Header usedAllFreeMessagesBefore={usedAllFreeMessagesBefore} />
       <article className="flex flex-col items-center">
         <motion.span
-          className="inline-block text-balance text-center text-2xl font-bold sm:leading-10 md:text-[2rem] md:leading-18 lg:text-4xl"
+          className="inline-block text-center text-2xl font-bold text-balance sm:leading-10 md:text-[2rem] md:leading-18 lg:text-4xl"
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.5 + addDelay }}
@@ -80,7 +80,7 @@ const Subscribe = ({
           {header}
         </motion.span>
         <motion.span
-          className={`${isUserInitiated ? 'hidden' : ''} mt-4 gap-2 text-balance text-center text-lg! font-bold leading-10 text-black md:text-[1.5rem]! md:leading-14! lg:mt-4 lg:text-3xl!`}
+          className={`${isUserInitiated ? 'hidden' : ''} mt-4 gap-2 text-center text-lg! leading-10 font-bold text-balance text-black md:text-[1.5rem]! md:leading-14! lg:mt-4 lg:text-3xl!`}
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.8 + addDelay }}
@@ -118,7 +118,7 @@ const Subscribe = ({
           </div>
         </motion.form>
         <motion.form
-          className="relative w-full rounded-3xl border-2 border-primary bg-white"
+          className="border-primary relative w-full rounded-3xl border-2 bg-white"
           action={stripeCheckoutDomain}
           method="POST"
           initial={{ opacity: 0, y: 50 }}
@@ -130,7 +130,7 @@ const Subscribe = ({
           <div className="absolute -top-1 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-black bg-white px-2 text-sm font-bold md:text-lg lg:top-0 lg:px-3 lg:text-2xl">
             BEST VALUE
           </div>
-          <div className="min-w-full rounded-t-[18px] bg-primary pb-2 pt-4 text-center text-lg font-bold text-white md:text-xl lg:pb-4 lg:pt-8 lg:text-4xl">
+          <div className="bg-primary min-w-full rounded-t-[18px] pt-4 pb-2 text-center text-lg font-bold text-white md:text-xl lg:pt-8 lg:pb-4 lg:text-4xl">
             2 Months Free
           </div>
           <div className="flex flex-col gap-1 px-1 py-3 md:gap-4 md:px-4 md:py-6 lg:gap-8 lg:px-8 lg:py-8">

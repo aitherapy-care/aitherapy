@@ -12,7 +12,7 @@ type TopbarProps = {
 const Topbar = ({ boxShadow }: TopbarProps) => {
   return (
     <header
-      className="max-w-screen drawer drawer-end fixed top-0 z-50 flex w-screen items-center justify-between bg-white p-4 sm:px-global-x-sm lg:px-global-x-sm 2xl:px-global-x-xl"
+      className="drawer drawer-end sm:px-global-x-sm lg:px-global-x-sm 2xl:px-global-x-xl fixed top-0 z-50 flex w-screen max-w-screen items-center justify-between bg-white p-4"
       style={{ boxShadow }}
     >
       <Link
@@ -30,7 +30,7 @@ const Topbar = ({ boxShadow }: TopbarProps) => {
           <span>therapy</span>
         </span>
       </Link>
-      <nav className="hidden grow-2 justify-center gap-12 text-center text-base font-semibold leading-8 lg:flex xl:text-lg">
+      <nav className="hidden grow-2 justify-center gap-12 text-center text-base leading-8 font-semibold lg:flex xl:text-lg">
         <Link
           className="rounded-lg px-2 py-1 hover:bg-slate-200"
           href="https://blog.aitherapy.care"
@@ -55,20 +55,20 @@ const Topbar = ({ boxShadow }: TopbarProps) => {
       </nav>
       <Link
         href="/free"
-        className="mr-4 rounded-lg border-2 border-primary bg-primary px-2 py-2 text-center text-sm font-semibold text-white transition duration-300 ease-in-out hover:brightness-90 xl:mr-8 xl:px-4 xl:text-base"
+        className="border-primary bg-primary mr-4 rounded-lg border-2 px-2 py-2 text-center text-sm font-semibold text-white transition duration-300 ease-in-out hover:brightness-90 xl:mr-8 xl:px-4 xl:text-base"
       >
         Start Talking!
       </Link>
       <div className="hidden grid-flow-col grid-cols-2 items-center justify-end gap-6 lg:grid lg:gap-4">
         <Link
           href="/login"
-          className="rounded-lg border border-primary bg-white px-2 py-2 text-center text-sm font-semibold text-primary transition duration-300 ease-in-out hover:bg-primary hover:text-white xl:px-4 xl:text-base"
+          className="border-primary text-primary hover:bg-primary rounded-lg border bg-white px-2 py-2 text-center text-sm font-semibold transition duration-300 ease-in-out hover:text-white xl:px-4 xl:text-base"
         >
           Log In
         </Link>
         <Link
           href="/signup"
-          className="rounded-lg border-2 border-primary bg-primary px-2 py-2 text-center text-sm font-semibold text-white transition duration-300 ease-in-out hover:brightness-90 xl:px-4 xl:text-base"
+          className="border-primary bg-primary rounded-lg border-2 px-2 py-2 text-center text-sm font-semibold text-white transition duration-300 ease-in-out hover:brightness-90 xl:px-4 xl:text-base"
         >
           Sign Up
         </Link>

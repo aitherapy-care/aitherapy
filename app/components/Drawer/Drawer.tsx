@@ -31,7 +31,7 @@ const Drawer = () => {
               width={0}
               className="w-8 lg:h-10 lg:w-10"
             />
-            <span className="xl:leading-22 text-2xl font-bold xl:text-[2rem]">
+            <span className="text-2xl font-bold xl:text-[2rem] xl:leading-22">
               <span className="text-primary">ai</span>
               <span>therapy</span>
             </span>
@@ -108,7 +108,7 @@ const Drawer = () => {
                 width={18}
                 height={18}
               />
-              <span className="text-[1rem] font-bold leading-4">
+              <span className="text-[1rem] leading-4 font-bold">
                 <span className="text-primary">ai</span>therapy
               </span>
             </div>

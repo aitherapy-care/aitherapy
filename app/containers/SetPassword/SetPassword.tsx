@@ -107,10 +107,10 @@ const SetPassword = ({ userId, email }: SetPasswordProps) => {
       ) : (
         <>
           <div className="flex flex-col items-start">
-            <h1 className="text-xl font-medium leading-normal md:text-[1.5rem]">
+            <h1 className="text-xl leading-normal font-medium md:text-[1.5rem]">
               Complete Your Account
             </h1>
-            <h2 className="max-w-[20rem] text-[14px] leading-6 -tracking-[0.28px] text-light-text lg:max-w-none">
+            <h2 className="text-light-text max-w-[20rem] text-[14px] leading-6 -tracking-[0.28px] lg:max-w-none">
               Please enter your name and password.
             </h2>
           </div>

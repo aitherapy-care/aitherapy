@@ -13,7 +13,7 @@ import Value from './sections/Value/Value';
 
 const LandingPage = () => {
   return (
-    <div className="max-w-screen relative flex flex-col scroll-smooth">
+    <div className="relative flex max-w-screen flex-col scroll-smooth">
       <Topbar />
       {/* <Banner /> */}
       <Hero />

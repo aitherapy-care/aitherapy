@@ -51,10 +51,10 @@ const UserReviews = () => {
 
   return (
     <>
-      <p className="px-4 text-2xl font-bold sm:px-global-x-sm lg:px-global-x-lg 2xl:px-global-x-xl">
+      <p className="sm:px-global-x-sm lg:px-global-x-lg 2xl:px-global-x-xl px-4 text-2xl font-bold">
         Trusted by 10K+ users
       </p>
-      <section className="relative my-8 flex flex-row items-center gap-10 px-4 sm:px-global-x-sm lg:my-20 xl:gap-18 2xl:px-global-x-xl">
+      <section className="sm:px-global-x-sm 2xl:px-global-x-xl relative my-8 flex flex-row items-center gap-10 px-4 lg:my-20 xl:gap-18">
         <Swiper
           modules={[Autoplay, Navigation]}
           autoplay={{ delay: 4000 }}

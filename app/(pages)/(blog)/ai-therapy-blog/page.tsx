@@ -3,10 +3,10 @@ import BlogCard from '@components/BlogCard';
 export default function BlogHomepage() {
   return (
     <>
-      <h1 className="mb-2 text-2xl font-bold leading-9">
+      <h1 className="mb-2 text-2xl leading-9 font-bold">
         AI Therapy Insights & Mental Health Solutions
       </h1>
-      <h2 className="text-[20px] font-semibold leading-9">
+      <h2 className="text-[20px] leading-9 font-semibold">
         Explore expert insights on AI therapy, mental wellness, and digital
         mental health innovations. Learn how technology is transforming mental
         health care

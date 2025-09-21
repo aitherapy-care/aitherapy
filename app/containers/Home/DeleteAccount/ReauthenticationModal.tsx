@@ -112,7 +112,7 @@ const ReauthenticationModal = forwardRef<
   const reauthenticateContent = (
     <>
       <h3 className="text-center text-lg font-bold">Reauthenticate</h3>
-      <p className="text-pretty py-4 text-center text-sm md:text-base">
+      <p className="py-4 text-center text-sm text-pretty md:text-base">
         Deleting your account is a security-sensitive operation that requires
         you to verify your identity as this account&apos;s owner.
       </p>
@@ -158,7 +158,7 @@ const ReauthenticationModal = forwardRef<
       </div>
       {selectedProvider !== 'password' && errorText.trim().length ? (
         <div>
-          <p className="mt-4 text-pretty text-center text-sm text-red-500 md:text-base">
+          <p className="mt-4 text-center text-sm text-pretty text-red-500 md:text-base">
             {errorText}
           </p>
         </div>
@@ -170,7 +170,7 @@ const ReauthenticationModal = forwardRef<
     <dialog
       ref={ref}
       onClose={handleDialogClose}
-      className="modal mt-2 items-start md:modal-middle"
+      className="modal md:modal-middle mt-2 items-start"
     >
       <div className="modal-box sm:max-w-xl">
         {isPending ? <Spinner isOverlay /> : null}

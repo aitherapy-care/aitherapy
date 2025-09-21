@@ -25,16 +25,16 @@ const Subhero = () => {
     scrollToElement(href, TOPBAR_OFFSET);
   };
   return (
-    <div className="mt-4 flex max-w-240 flex-col gap-6 self-center rounded-3xl border border-primary bg-infobox-bg p-4 sm:mt-0 sm:flex-row sm:gap-8 sm:p-8">
-      <div className="flex flex-1 items-center gap-4 rounded-3xl border border-primary p-5">
+    <div className="border-primary bg-infobox-bg mt-4 flex max-w-240 flex-col gap-6 self-center rounded-3xl border p-4 sm:mt-0 sm:flex-row sm:gap-8 sm:p-8">
+      <div className="border-primary flex flex-1 items-center gap-4 rounded-3xl border p-5">
         <Image className="h-8 w-8" src={secureIcon} alt="lock icon" />
         <article>
           <header>
-            <h2 className="mb-[6px] text-base font-semibold text-dark-text md:text-[1.25rem]">
+            <h2 className="text-dark-text mb-[6px] text-base font-semibold md:text-[1.25rem]">
               Private and Secure
             </h2>
           </header>
-          <p className="text-balance text-xs leading-5 text-light-text md:text-[0.875rem] xl:leading-6">
+          <p className="text-light-text text-xs leading-5 text-balance md:text-[0.875rem] xl:leading-6">
             Keeping conversations private and safe is our top priority. We use{' '}
             <strong>HIPAA-inspired safeguards</strong> and will never sell or
             share users&apos; data under any circumstance.&nbsp;
@@ -50,15 +50,15 @@ const Subhero = () => {
           </p>
         </article>
       </div>
-      <div className="flex flex-1 items-center gap-4 rounded-3xl border border-border-dark p-5">
+      <div className="border-border-dark flex flex-1 items-center gap-4 rounded-3xl border p-5">
         <Image className="h-8 w-8" src={verifiedIcon} alt="check icon" />
         <article>
           <header>
-            <h2 className="mb-[6px] text-base font-semibold text-dark-text md:text-[1.25rem]">
+            <h2 className="text-dark-text mb-[6px] text-base font-semibold md:text-[1.25rem]">
               Clinically Validated
             </h2>
           </header>
-          <p className="text-balance text-xs leading-5 text-light-text md:text-[0.875rem] xl:leading-6">
+          <p className="text-light-text text-xs leading-5 text-balance md:text-[0.875rem] xl:leading-6">
             Aitherapy is designed based on the latest research available in the
             mental health field to provide users with the most effective
             solutions.&nbsp;

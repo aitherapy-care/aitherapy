@@ -24,7 +24,7 @@ export default function Login({ searchParams, setSignupMode }: LoginProps) {
           width={43}
           height={35}
         />
-        <span className="text-2xl font-bold leading-snug md:text-[2rem]">
+        <span className="text-2xl leading-snug font-bold md:text-[2rem]">
           <span className="text-primary">ai</span>
           <span>therapy</span>
         </span>
@@ -39,10 +39,10 @@ export default function Login({ searchParams, setSignupMode }: LoginProps) {
             </span>
           </div>
         )}
-        <h1 className="text-xl font-medium leading-normal md:text-[1.5rem]">
+        <h1 className="text-xl leading-normal font-medium md:text-[1.5rem]">
           Log In
         </h1>
-        <h2 className="text-[14px] leading-6 -tracking-[0.28px] text-light-text">
+        <h2 className="text-light-text text-[14px] leading-6 -tracking-[0.28px]">
           Welcome back.
         </h2>
       </div>
@@ -51,7 +51,7 @@ export default function Login({ searchParams, setSignupMode }: LoginProps) {
         Don&apos;t have an account?&nbsp;
         {setSignupMode ? (
           <button
-            className="btn btn-link px-0 py-0 text-lg font-normal text-primary no-underline hover:underline"
+            className="btn btn-link text-primary px-0 py-0 text-lg font-normal no-underline hover:underline"
             onClick={setSignupMode}
           >
             Sign Up

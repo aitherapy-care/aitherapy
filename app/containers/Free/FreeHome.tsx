@@ -60,14 +60,14 @@ const FreeHome = () => {
   };
 
   return (
-    <main className="flex h-svh w-screen flex-col items-center justify-between overflow-hidden bg-light-base bg-chat-bg bg-cover bg-top bg-no-repeat px-2 sm:px-6 md:bg-center">
+    <main className="bg-light-base bg-chat-bg flex h-svh w-screen flex-col items-center justify-between overflow-hidden bg-cover bg-top bg-no-repeat px-2 sm:px-6 md:bg-center">
       {showSpinner && <Loading />}
       {mode === 'login' && (
         <motion.div
           initial={{ opacity: 0.6 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0 }}
-          className="absolute z-50 flex h-screen w-screen items-center justify-center bg-white bg-opacity-90"
+          className="bg-opacity-90 absolute z-50 flex h-screen w-screen items-center justify-center bg-white"
         >
           <Login setSignupMode={setSignupMode} />
         </motion.div>
@@ -77,7 +77,7 @@ const FreeHome = () => {
           initial={{ opacity: 0.6 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0 }}
-          className="absolute z-50 flex h-screen w-screen items-center justify-center bg-white bg-opacity-90"
+          className="bg-opacity-90 absolute z-50 flex h-screen w-screen items-center justify-center bg-white"
         >
           <Signup setLoginMode={setLoginMode} isPlayground />
         </motion.div>

@@ -150,15 +150,15 @@ export default function HomeHeader({
         ref={reauthenticationModalRef}
         providers={providerData.map(data => data.providerId as ProviderId)}
       />
-      <header className="drawer drawer-end shadow-xs fixed top-0 z-10 w-full bg-white px-4 md:px-16">
+      <header className="drawer drawer-end fixed top-0 z-10 w-full bg-white px-4 shadow-xs md:px-16">
         <input type="checkbox" className="drawer-toggle" id="user-menu" />
         <div className="drawer-content flex flex-col">
-          <div className="navbar p-0 py-6 w-full bg-white">
+          <div className="navbar w-full bg-white p-0 py-6">
             <AitherapyLogo />
             <div className="flex-1"></div>
             {!isSubscriber && (
               <button
-                className="btn btn-primary btn-md rounded-lg mr-4 md:mr-6 border-primary bg-primary px-1 py-2 text-center text-xs font-semibold text-white transition duration-300 ease-in-out hover:brightness-90 xsm:px-2 xsm:text-sm md:px-4 md:text-base"
+                className="btn btn-primary btn-md border-primary bg-primary xsm:px-2 xsm:text-sm mr-4 rounded-lg px-1 py-2 text-center text-xs font-semibold text-white transition duration-300 ease-in-out hover:brightness-90 md:mr-6 md:px-4 md:text-base"
                 onClick={handleSubscribeClick}
               >
                 Upgrade to Premium
@@ -180,7 +180,7 @@ export default function HomeHeader({
                 alt="aitherapy logo"
                 className="inline-block"
               />
-              <p className="whitespace-normal break-all">{email}</p>
+              <p className="break-all whitespace-normal">{email}</p>
             </div>
             <div className="flex flex-col gap-4 px-8">
               <button
@@ -228,7 +228,7 @@ export default function HomeHeader({
                   width={18}
                   height={18}
                 />
-                <span className="text-[1rem] font-bold leading-4">
+                <span className="text-[1rem] leading-4 font-bold">
                   <span className="text-primary">ai</span>therapy
                 </span>
               </div>

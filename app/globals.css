@@ -1,7 +1,10 @@
 @import 'tailwindcss';
 @plugin "@tailwindcss/typography";
 @plugin 'daisyui' {
-  themes: light --default, dark --prefersdark, aitherapy;
+  themes:
+    light --default,
+    dark --prefersdark,
+    aitherapy;
 }
 
 @plugin 'daisyui/theme' {
@@ -9,8 +12,8 @@
   default: true;
   prefersdark: false;
   color-scheme: 'light';
-  --color-primary: #3664FD;
-  --color-white: #FFFFFF;
+  --color-primary: #3664fd;
+  --color-white: #ffffff;
 }
 
 @theme inline {

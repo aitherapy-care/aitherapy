@@ -25,16 +25,16 @@ export default function BlogLayout({ children }: { children: ReactNode }) {
     <>
       <Topbar />
       <main className="pt-32">
-        <article className="prose mb-12 px-4 prose-headings:leading-9 prose-h1:mb-2 prose-h1:text-2xl prose-h1:font-bold prose-h2:text-[20px] prose-h2:font-semibold prose-h3:text-[16px] prose-h3:font-semibold prose-a:text-primary prose-img:mb-0 prose-img:mt-0 sm:px-global-x-sm md:max-w-none lg:px-global-x-lg 2xl:px-global-x-xl">
+        <article className="prose prose-headings:leading-9 prose-h1:mb-2 prose-h1:text-2xl prose-h1:font-bold prose-h2:text-[20px] prose-h2:font-semibold prose-h3:text-[16px] prose-h3:font-semibold prose-a:text-primary prose-img:mb-0 prose-img:mt-0 sm:px-global-x-sm lg:px-global-x-lg 2xl:px-global-x-xl mb-12 px-4 md:max-w-none">
           {children}
         </article>
         <section className="mb-8 flex w-screen flex-col items-center justify-center gap-4">
-          <p className="text-center text-[20px] font-bold leading-8 text-primary md:text-[40px] md:leading-[64px]">
+          <p className="text-primary text-center text-[20px] leading-8 font-bold md:text-[40px] md:leading-[64px]">
             Have you talked to Aitherapy yet?
           </p>
           <Link
             href="/free"
-            className="rounded-lg border-2 border-primary bg-primary px-2 py-2 text-center text-sm font-semibold text-white transition duration-300 ease-in-out hover:brightness-90 xl:px-4 xl:text-base"
+            className="border-primary bg-primary rounded-lg border-2 px-2 py-2 text-center text-sm font-semibold text-white transition duration-300 ease-in-out hover:brightness-90 xl:px-4 xl:text-base"
           >
             Start Talking!
           </Link>

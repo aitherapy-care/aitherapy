@@ -123,13 +123,13 @@ export default function FreeChatView({ threadId }: FreeChatViewProps) {
   return (
     <>
       <section
-        className={`${styles.customScrollbar} mt-24 flex h-full w-full flex-col gap-y-5 overflow-y-auto overflow-x-hidden px-4 py-4 sm:px-16 md:px-20 lg:w-[70vw] 3xl:w-[55vw] [&>*:first-child]:mt-auto`}
+        className={`${styles.customScrollbar} 3xl:w-[55vw] mt-24 flex h-full w-full flex-col gap-y-5 overflow-x-hidden overflow-y-auto px-4 py-4 sm:px-16 md:px-20 lg:w-[70vw] [&>*:first-child]:mt-auto`}
         ref={messageAreaRef}
       >
         {mapMessagesToUI()}
         <div className="h-px" ref={bottomSentinelRef} />
       </section>
-      <section className="mb-6 flex h-[20vh] max-h-[20vh] w-full flex-col gap-2 pt-1 sm:px-16 md:px-20 lg:w-[60vw] 3xl:w-[45vw]">
+      <section className="3xl:w-[45vw] mb-6 flex h-[20vh] max-h-[20vh] w-full flex-col gap-2 pt-1 sm:px-16 md:px-20 lg:w-[60vw]">
         {showIndicator ? (
           <span className="loading loading-dots loading-sm text-primary"></span>
         ) : null}

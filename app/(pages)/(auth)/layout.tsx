@@ -9,7 +9,7 @@ export default function AuthLayout({
 }) {
   return (
     <section className="flex h-screen w-screen items-start justify-center py-4 md:items-center md:py-0">
-      <div className="hidden h-full flex-1 items-center justify-center rounded-r-[20px] bg-primary bg-auth-decoration bg-auto bg-center bg-repeat md:flex">
+      <div className="bg-primary bg-auth-decoration hidden h-full flex-1 items-center justify-center rounded-r-[20px] bg-auto bg-center bg-repeat md:flex">
         <Image
           priority
           src={phoneImage}

@@ -160,7 +160,7 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
   return (
     <>
       {showSpinner && <Spinner fullScreen isOverlay />}
-      <main className="relative flex h-svh w-screen flex-col items-center justify-between overflow-hidden bg-light-base bg-chat-bg bg-cover bg-top bg-no-repeat px-2 sm:px-6 md:bg-center">
+      <main className="bg-light-base bg-chat-bg relative flex h-svh w-screen flex-col items-center justify-between overflow-hidden bg-cover bg-top bg-no-repeat px-2 sm:px-6 md:bg-center">
         {subscriptionRequired && showSubscribe ? (
           <Subscribe
             userEmail={user.email as string}

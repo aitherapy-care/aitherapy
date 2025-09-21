@@ -7,12 +7,12 @@ import securityImage from '@public/landing-page/value/security.svg';
 
 export default function Value() {
   return (
-    <section className="relative mb-8 flex flex-col items-center justify-center gap-5 bg-white px-4 py-12 sm:px-global-x-sm md:py-16 lg:mb-20 lg:px-global-x-lg xl:px-global-x-xl">
-      <h2 className="text-balance text-center text-[2.25rem] font-bold leading-16 text-black md:text-[3rem] lg:text-[3.5rem]">
+    <section className="sm:px-global-x-sm lg:px-global-x-lg xl:px-global-x-xl relative mb-8 flex flex-col items-center justify-center gap-5 bg-white px-4 py-12 md:py-16 lg:mb-20">
+      <h2 className="text-center text-[2.25rem] leading-16 font-bold text-balance text-black md:text-[3rem] lg:text-[3.5rem]">
         When you have <span className="text-primary">Aitherapy</span> on your
         side
       </h2>
-      <p className="text-balance text-center text-base font-normal text-black">
+      <p className="text-center text-base font-normal text-balance text-black">
         Discover the safest way to get mental health support with powerful
         memory, HIPAA-aligned security, and therapy rooted in evidence-based
         care
@@ -90,8 +90,8 @@ export default function Value() {
           </div>
         </div>
 
-        <div className="col-[3/span_1] row-[4/span_1] mt-4 flex items-center justify-center rounded-md bg-primary px-4 py-2 lg:mt-0 lg:px-2 lg:py-0">
-          <p className="text-balance text-center text-base font-medium text-white">
+        <div className="bg-primary col-[3/span_1] row-[4/span_1] mt-4 flex items-center justify-center rounded-md px-4 py-2 lg:mt-0 lg:px-2 lg:py-0">
+          <p className="text-center text-base font-medium text-balance text-white">
             We’re just getting started. Even more powerful features are on the
             way.
           </p>

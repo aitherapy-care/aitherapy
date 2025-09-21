@@ -73,7 +73,7 @@ export default function ResetPassword() {
   };
 
   let statusText = (
-    <h2 className="max-w-[20rem] text-[14px] leading-6 -tracking-[0.28px] text-light-text lg:max-w-none">
+    <h2 className="text-light-text max-w-[20rem] text-[14px] leading-6 -tracking-[0.28px] lg:max-w-none">
       We will send you an email for you to reset your
       <br className="hidden lg:block" /> password. Please enter your email
       adress.
@@ -106,7 +106,7 @@ export default function ResetPassword() {
 
   if (resetEmailState === 'emailSent') {
     statusText = (
-      <h2 className="max-w-[20rem] text-[14px] leading-6 -tracking-[0.28px] text-light-text lg:max-w-none">
+      <h2 className="text-light-text max-w-[20rem] text-[14px] leading-6 -tracking-[0.28px] lg:max-w-none">
         We have sent you an email with a link to reset your password. Please
         check your email.
       </h2>
@@ -125,13 +125,13 @@ export default function ResetPassword() {
           width={43}
           height={35}
         />
-        <span className="text-2xl font-bold leading-[88px] md:text-[2rem]">
+        <span className="text-2xl leading-[88px] font-bold md:text-[2rem]">
           <span className="text-primary">ai</span>
           <span>therapy</span>
         </span>
       </Link>
       <div className="flex flex-col items-start">
-        <h1 className="text-xl font-medium leading-normal md:text-[1.5rem]">
+        <h1 className="text-xl leading-normal font-medium md:text-[1.5rem]">
           Reset Your Password
         </h1>
         {statusText}

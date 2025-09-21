@@ -10,7 +10,7 @@ const HamburgerMenu = () => {
         className="flex items-center justify-center lg:hidden"
       >
         <FontAwesomeIcon
-          className="swap-on text-xl text-primary hover:cursor-pointer sm:text-2xl"
+          className="swap-on text-primary text-xl hover:cursor-pointer sm:text-2xl"
           icon={faBars}
         ></FontAwesomeIcon>
       </label>
