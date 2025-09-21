@@ -61,7 +61,7 @@ function SidebarCloseToggle({
 }) {
   return (
     <div
-      className={`flex flex-row items-center justify-end px-4 ${isSubscriber ? 'py-4' : 'py-8'} md:px-16`}
+      className={`flex flex-row items-center justify-end px-4 ${isSubscriber ? 'py-6' : 'py-8'} md:px-16`}
     >
       <label
         htmlFor="user-menu"
