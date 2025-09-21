@@ -126,8 +126,7 @@ async function getAuthenticatedUserData(): Promise<{
   tokens: Tokens | null;
 }> {
   try {
-    // In Next.js 15 `cookies` function returns a Promise, so we need to precede it with `await` when bumping up Next.js version.
-    const tokens = await getTokens(cookies(), {
+    const tokens = await getTokens(await cookies(), {
       apiKey: clientConfig.apiKey,
       cookieName: serverConfig.cookieName,
       cookieSignatureKeys: serverConfig.cookieSignatureKeys,
@@ -162,7 +161,7 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const nonce = headers().get('x-nonce')?.toString() || '';
+  const nonce = (await headers()).get('x-nonce')?.toString() || '';
 
   const { tokens, user } = await getAuthenticatedUserData();
 
