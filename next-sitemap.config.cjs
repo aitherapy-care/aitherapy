@@ -1,0 +1,77 @@
+const resources = require('./app/(pages)/(seo)/resources/resources.json');
+const typesOfTherapy = require('./app/(pages)/(seo)/types-of-therapy/therapyTypes.json');
+
+/** @type {import('next-sitemap').IConfig} */
+module.exports = {
+  siteUrl: process.env.NEXT_PUBLIC_APP_URL || 'https://aitherapy.care',
+  outDir: './public',
+  priority: 0.2,
+
+  async additionalPaths() {
+    const resourcesPaths = resources.map(resource => ({
+      loc: resource.url,
+      lastmod: new Date().toISOString(),
+      changefreq: 'yearly',
+      priority: 0.8,
+    }));
+
+    const typesOfTherapyPaths = typesOfTherapy.categories.map(category => {
+      return category.types.map(type => ({
+        loc: `/types-of-therapy/${type.slug}`,
+        lastmod: new Date().toISOString(),
+        changefreq: 'yearly',
+        priority: 0.8,
+      }));
+    }).flat();
+
+    const staticPaths = [
+      {
+        loc: '/',
+        changefreq: 'monthly',
+        priority: 1,
+      },
+      {
+        loc: '/about',
+        changefreq: 'yearly',
+        priority: 0.4,
+      },
+      {
+        loc: '/pricing',
+        changefreq: 'yearly',
+        priority: 0.4,
+      },
+      {
+        loc: '/ai-therapy-blog',
+        changefreq: 'yearly',
+        priority: 0.4,
+      },
+      {
+        loc: 'https://blog.aitherapy.care',
+        changefreq: 'weekly',
+        priority: 0.8,
+      },
+      {
+        loc: '/privacy-policy',
+        changefreq: 'yearly',
+        priority: 0.4,
+      },
+      {
+        loc: '/terms-and-conditions',
+        changefreq: 'yearly',
+        priority: 0.4,
+      },
+      {
+        loc: '/resources',
+        changefreq: 'monthly',
+        priority: 0.8,
+      },
+      {
+        loc: '/types-of-therapy',
+        changefreq: 'monthly',
+        priority: 0.8,
+      },
+    ];
+
+    return [...staticPaths, ...resourcesPaths, ...typesOfTherapyPaths];
+  },
+};
