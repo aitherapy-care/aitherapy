@@ -45,8 +45,8 @@ export default function BlogLayout({ children }: { children: ReactNode }) {
         </section>
         <UserReviews />
         <FAQ />
-        <Footer />
       </main>
+      <Footer />
     </>
   );
 }

@@ -1,0 +1,70 @@
+{
+  "categories": [
+    {
+      "title": "Individual Therapy Approaches",
+      "description": "One-on-one therapies that help individuals understand thoughts, emotions, and behaviors.",
+      "types": [
+        {
+          "title": "Cognitive Behavioral Therapy (CBT)",
+          "slug": "cognitive-behavioral-therapy"
+        },
+        {
+          "title": "Dialectical Behavior Therapy (DBT)",
+          "slug": "dialectical-behavior-therapy"
+        },
+        {
+          "title": "Acceptance and Commitment Therapy (ACT)",
+          "slug": "acceptance-commitment-therapy"
+        },
+        { "title": "Psychodynamic Therapy", "slug": "psychodynamic-therapy" },
+        {
+          "title": "Humanistic / Person-Centered Therapy",
+          "slug": "humanistic-person-centered-therapy"
+        },
+        { "title": "Existential Therapy", "slug": "existential-therapy" }
+      ]
+    },
+    {
+      "title": "Specialized Approaches",
+      "description": "Therapies designed for specific issues such as trauma, stress, or creative expression.",
+      "types": [
+        {
+          "title": "Eye Movement Desensitization and Reprocessing (EMDR)",
+          "slug": "emdr-therapy"
+        },
+        {
+          "title": "Mindfulness-Based Therapy",
+          "slug": "mindfulness-based-therapy"
+        },
+        { "title": "Somatic Therapy", "slug": "somatic-therapy" },
+        { "title": "Art Therapy", "slug": "art-therapy" },
+        { "title": "Music Therapy", "slug": "music-therapy" },
+        { "title": "Narrative Therapy", "slug": "narrative-therapy" }
+      ]
+    },
+    {
+      "title": "Relationship & Family Therapies",
+      "description": "Approaches that focus on improving communication and connection within relationships.",
+      "types": [
+        { "title": "Couples Therapy", "slug": "couples-therapy" },
+        { "title": "Family Therapy", "slug": "family-therapy" },
+        { "title": "Group Therapy", "slug": "group-therapy" }
+      ]
+    },
+    {
+      "title": "Other Common Modalities",
+      "description": "Flexible approaches that can be short-term, goal-oriented, or integrative.",
+      "types": [
+        {
+          "title": "Interpersonal Therapy (IPT)",
+          "slug": "interpersonal-therapy"
+        },
+        {
+          "title": "Solution-Focused Brief Therapy (SFBT)",
+          "slug": "solution-focused-brief-therapy"
+        },
+        { "title": "Integrative Therapy", "slug": "integrative-therapy" }
+      ]
+    }
+  ]
+}
