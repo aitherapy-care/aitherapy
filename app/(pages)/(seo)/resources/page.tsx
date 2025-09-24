@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 function ResourceCard({ title, url }: Resource) {
   return (
     <Link
-      className="rounded-lg bg-white p-4 text-white no-underline transition-all hover:bg-white/90"
+      className="rounded-lg bg-white p-4 text-black! no-underline transition-all hover:bg-white/90"
       href={url}
       aria-label={title}
     >

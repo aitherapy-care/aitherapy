@@ -36,7 +36,7 @@ export const metadata: Metadata = {
 function TherapyTypeCard({ title, slug }: TherapyType) {
   return (
     <Link
-      className="rounded-lg bg-white p-4 text-white no-underline transition-all hover:bg-white/90"
+      className="rounded-lg bg-white p-4 text-black! no-underline transition-all hover:bg-white/90"
       aria-label={title}
       href={`/types-of-therapy/${slug}`}
     >
