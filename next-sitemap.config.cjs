@@ -6,6 +6,7 @@ module.exports = {
   siteUrl: process.env.NEXT_PUBLIC_APP_URL || 'https://aitherapy.care',
   outDir: './public',
   priority: 0.2,
+  changefreq: 'yearly',
 
   async additionalPaths() {
     const resourcesPaths = resources.map(resource => ({
