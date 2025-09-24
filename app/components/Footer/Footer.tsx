@@ -23,91 +23,21 @@ const Footer = () => {
                 aitherapy
               </h2>
             </div>
-            <Link
-              href="/introverts"
-              aria-label="AI Therapy for Introverts"
-              className="my-auto text-center text-base text-white no-underline transition-all md:leading-6 lg:hover:underline"
-            >
-              AI Therapy for Introverts
-            </Link>
           </div>
           <div className="mb-6 flex flex-col items-start gap-2 md:mb-0">
             <Link
-              href="/aitherapy-vs-betterhelp"
-              aria-label="Aitherapy vs BetterHelp"
+              aria-label="Resources"
               className="my-auto text-center text-base text-white no-underline transition-all md:leading-6 lg:hover:underline"
+              href="/resources"
             >
-              Aitherapy vs BetterHelp
+              Resources
             </Link>
             <Link
-              href="/aitherapy-vs-chatgpt"
-              aria-label="Aitherapy vs ChatGPT"
+              aria-label="Types of therapy"
               className="my-auto text-center text-base text-white no-underline transition-all md:leading-6 lg:hover:underline"
+              href="/types-of-therapy"
             >
-              Aitherapy vs ChatGPT
-            </Link>
-            <Link
-              href="/abby-vs-aitherapy"
-              aria-label="Aitherapy vs Abby"
-              className="my-auto text-center text-base text-white no-underline transition-all md:leading-6 lg:hover:underline"
-            >
-              Aitherapy vs Abby
-            </Link>
-            <Link
-              href="/cbt"
-              aria-label="CBT with AI"
-              className="my-auto text-center text-base text-white no-underline transition-all md:leading-6 lg:hover:underline"
-            >
-              CBT with AI Therapy
-            </Link>
-            <Link
-              href="/anxiety"
-              aria-label="Online Therapy for Anxiety"
-              className="my-auto text-center text-base text-white no-underline transition-all md:leading-6 lg:hover:underline"
-            >
-              AI Therapy for Anxiety
-            </Link>
-            <Link
-              href="/stress"
-              aria-label="AI Therapy for Stress"
-              className="my-auto text-center text-base text-white no-underline transition-all md:leading-6 lg:hover:underline"
-            >
-              AI Therapy for Stress
-            </Link>
-            <Link
-              href="/depression"
-              aria-label="AI Therapy for Depression"
-              className="my-auto text-center text-base text-white no-underline transition-all md:leading-6 lg:hover:underline"
-            >
-              AI Therapy for Depression
-            </Link>
-            <Link
-              href="/burnout"
-              aria-label="AI Therapy for Burnout"
-              className="my-auto text-center text-base text-white no-underline transition-all md:leading-6 lg:hover:underline"
-            >
-              AI Therapy for Burnout
-            </Link>
-            <Link
-              href="/therapy-without-insurance"
-              aria-label="Therapy without Insurance"
-              className="my-auto text-center text-base text-white no-underline transition-all md:leading-6 lg:hover:underline"
-            >
-              Therapy without Insurance
-            </Link>
-            <Link
-              href="/therapy-without-politics"
-              aria-label="Therapy without Politics"
-              className="my-auto text-center text-base text-white no-underline transition-all md:leading-6 lg:hover:underline"
-            >
-              Therapy without Politics
-            </Link>
-            <Link
-              href="/overthinking"
-              aria-label="Therapy without Politics"
-              className="my-auto text-center text-base text-white no-underline transition-all md:leading-6 lg:hover:underline"
-            >
-              AI Therapy for Overthinking
+              Types of Therapy
             </Link>
           </div>
         </div>

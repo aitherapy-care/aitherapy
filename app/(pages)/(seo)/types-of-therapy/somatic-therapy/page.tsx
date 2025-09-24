@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 
 export default function SomaticTherapy() {
   return (
-    <article className='px-global-x-sm lg:px-global-x-lg'>
+    <article className="px-global-x-sm lg:px-global-x-lg">
       <header>
         <h1>Somatic Therapy: Healing Through the Mind-Body Connection</h1>
         <p>

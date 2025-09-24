@@ -37,6 +37,7 @@ function TherapyTypeCard({ title, slug }: TherapyType) {
   return (
     <Link
       className="rounded-lg bg-white p-4 text-white no-underline transition-all hover:bg-white/90"
+      aria-label={title}
       href={`/types-of-therapy/${slug}`}
     >
       {title}
@@ -64,7 +65,7 @@ function TherapyCategory({ title, description, types }: TherapyCategory) {
 
 export default function TypesOfTherapy() {
   return (
-    <div className='bg-primary text-white p-8 prose-headings:text-white'>
+    <div className="bg-primary prose-headings:text-white p-8 text-white">
       <h1 className="text-center">Types of Therapy</h1>
       <p className="my-4 text-center text-balance">
         Therapy comes in many forms, and each approach can offer unique benefits

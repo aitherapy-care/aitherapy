@@ -24,6 +24,7 @@ function ResourceCard({ title, url }: Resource) {
     <Link
       className="rounded-lg bg-white p-4 text-white no-underline transition-all hover:bg-white/90"
       href={url}
+      aria-label={title}
     >
       {title}
     </Link>
@@ -32,7 +33,7 @@ function ResourceCard({ title, url }: Resource) {
 
 export default function ResourcesPage() {
   return (
-    <div className='bg-primary prose-headings:text-white text-white p-8'>
+    <div className="bg-primary prose-headings:text-white p-8 text-white">
       <h1 className="text-center">Resources</h1>
       <p className="my-4 text-center text-balance">
         Discover practical guides, expert tips, and helpful insights to support
