@@ -418,7 +418,6 @@ export const listChatMessages = query({
   },
   handler: async (ctx, { threadId, paginationOpts, streamArgs }) => {
     const identity = await ctx.auth.getUserIdentity();
-    console.log('identity :>> ', identity);
 
     if (!identity || !identity?.subject) {
       throw new ConvexError('No user identity found');
