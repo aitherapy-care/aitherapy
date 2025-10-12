@@ -86,7 +86,7 @@ const siteUrl =
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: 'AI Therapy (CBT-Based) — Free 24/7 Chat | Aitherapy',
+  title: 'AI CBT Coach - Free 24/7 Chat | Aitherapy',
   formatDetection: {
     email: true,
     telephone: false,
@@ -99,24 +99,24 @@ export const metadata: Metadata = {
     title: 'Aitherapy',
   },
   description:
-    'Talk to a CBT-based AI therapist anytime. Private, secure, and free to start—get instant support 24/7.',
+    'Talk to an AI CBT Coach anytime. Private, secure and free to start. Get instant support 24/7.',
   alternates: {
     canonical: 'https://www.aitherapy.care/',
   },
   openGraph: {
-    title: 'AI Therapy (CBT-Based) — Free 24/7 Chat | Aitherapy',
+    title: 'AI CBT Coach - Free 24/7 Chat | Aitherapy',
     description:
-      'Talk to a CBT-based AI therapist anytime. Private, secure, and free to start—get instant support 24/7.',
+      'Talk to an AI CBT Coach anytime. Private, secure and free to start. Get instant support 24/7.',
     url: siteUrl,
     siteName: 'aitherapy',
     locale: 'en-US',
     type: 'website',
   },
   twitter: {
-    title: 'AI Therapy (CBT-Based) — Free 24/7 Chat | Aitherapy',
+    title: 'AI CBT Coach - Free 24/7 Chat | Aitherapy',
     card: 'summary_large_image',
     description:
-      'Talk to a CBT-based AI therapist anytime. Private, secure, and free to start—get instant support 24/7.',
+      'Talk to an AI CBT Coach anytime. Private, secure and free to start. Get instant support 24/7.',
     creator: '@aitherapy',
   },
 };

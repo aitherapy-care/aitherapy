@@ -15,19 +15,20 @@ export const metadata: Metadata = {
 export default function AboutAITPage() {
   return (
     <>
-      <h1 className="text-center">AI Therapy, Anytime, Anywhere</h1>
+      <h1 className="text-center">AI CBT Coaching, Anytime, Anywhere</h1>
       <p>
-        At Aitherapy, we believe that mental health support should be
-        accessible, affordable, and always available. Powered by AI therapy, our
-        chatbot provides instant emotional support, making it easier for people
-        to manage their mental well-being without barriers. Whether you&apos;re
-        seeking guidance from an AI therapist or simply need someone to talk to,
-        Aitherapy is here to help—anytime, anywhere.
+        At Aitherapy, we believe that mental wellness support should be
+        accessible, affordable, and always available. Powered by AI-driven CBT
+        coaching, our chatbot provides instant emotional support, making it
+        easier for people to practice healthy coing strategies and manage their
+        well-being without barriers. Whether you&apos;re seeking guidance from
+        an AI CBT coach or simply need a safe space to talk, Aitherapy is here
+        to support you - anytime, anywhere.
       </p>
-      <h2>Our Mission: Breaking Barriers in Mental Health</h2>
+      <h2>Our Mission: Breaking Barriers in Mental Wellness</h2>
       <p>
         Aitherapy was born out of a personal journey. I (Ali) needed mental
-        health support but faced the same challenges many do—high costs, long
+        wellness support but faced the same challenges many do—high costs, long
         wait times, and insurance restrictions. Traditional therapy wasn’t
         always an option, and I wondered:
       </p>
@@ -37,23 +38,23 @@ export default function AboutAITPage() {
       <p>
         This question led to the creation of Aitherapy. Together with my
         co-founder, Berkay, we built a platform that combines the power of AI
-        therapy with compassionate, intelligent support, ensuring no one has to
+        coaching with compassionate, intelligent support, ensuring no one has to
         struggle alone.
       </p>
 
       <h2>How Aitherapy Works</h2>
       <p>
-        Aitherapy is an AI-powered therapy chatbot designed to provide on-demand
+        Aitherapy is an AI-powered CBT coach designed to provide on-demand
         mental health support 24/7. Unlike traditional therapy, there’s no need
         for appointments, insurance, or high fees. Our AI therapist listens,
-        reflects, and helps users manage stress, anxiety, loneliness, and other
+        reflects, and helps users manage everyday stress, overthinking, and
         emotional challenges.
       </p>
 
       <h3>Key Features of Aitherapy:</h3>
       <ul className="list-check">
         <li>
-          Personalized AI Therapy - Learns from your interactions for a more
+          Personalized CBT Coaching - Learns from your interactions for a more
           tailored experience.
         </li>
         <li>
@@ -64,25 +65,26 @@ export default function AboutAITPage() {
           safe space.
         </li>
         <li>
-          Science-Backed Techniques - Uses CBT-based methods and mindfulness
-          practices.
+          Science-Inspired Methods - Uses CBT principles and mindfulness-based
+          strategies.
         </li>
       </ul>
       <h3>Trusted by Users Worldwide</h3>
       <p>
-        Aitherapy has helped thousands of users across the globe. But don’t just
-        take our word for it—check out our&nbsp;
+        Aitherapy has supported thousands of users across the globe. But
+        don&apos;t just take our word for it—check out our&nbsp;
         <a href="https://www.trustpilot.com/review/aitherapy.care">
           Trustpilot reviews
         </a>
-        &nbsp; and hear real stories of people who have improved their mental
-        health with the help of our AI therapy chatbot.
+        &nbsp; and hear real stories of people who have found comfort, clarity,
+        and growth with Aitherapy.
       </p>
 
       <h2>Recognized & Vetted by Trusted Platforms</h2>
       <p>
-        Aitherapy has been recognized by leading platforms in mental health and
-        AI technology, ensuring ethical AI therapy and high standards of care.
+        Aitherapy has been recognized by leading platforms in digital wellness
+        and AI technology, ensuring ethical AI design and high standards of user
+        care and safety.
       </p>
       <section className="my-12 grid auto-rows-fr grid-cols-1 gap-8 md:grid-cols-3 md:gap-12">
         <a

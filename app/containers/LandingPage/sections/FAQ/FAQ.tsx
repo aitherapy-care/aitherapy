@@ -7,6 +7,8 @@ import { faMinus } from '@fortawesome/free-solid-svg-icons/faMinus';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import * as Accordion from '@radix-ui/react-accordion';
 
+import { MAX_ALLOWED_FREE_MESSAGE_COUNT } from '@config/freemium';
+
 import faqPlus from '@/public/faq-plus.svg';
 
 const FAQ = () => {
@@ -68,22 +70,12 @@ const FAQ = () => {
             id="aitherapy-definition-content"
             className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8 [&>a]:text-blue-500"
           >
-            AI therapy is a type of mental health support powered by artificial
-            intelligence. At Aitherapy, we use advanced AI models trained on
-            evidence-based therapeutic approaches like{' '}
-            <a href="https://blog.aitherapy.care/cognitive-behavioral-therapy-with-ai">
-              Cognitive Behavioral Therapy (CBT)
-            </a>{' '}
-            to simulate meaningful, supportive conversations, similar to those
-            you’d have with a licensed therapist. Unlike traditional therapy, AI
-            therapy is available on demand, doesn’t require scheduling, and
-            offers consistent, judgment-free support. Whether you&apos;re
-            dealing with <Link href="/stress">stress</Link>,{' '}
-            <Link href="/overthinking">overthinking</Link>,{' '}
-            <Link href="/anxiety">anxiety</Link>, or simply{' '}
-            <a href="https://blog.aitherapy.care/venting-to-ai">need to vent</a>
-            , AI therapy provides accessible, affordable help anytime you need
-            it.
+            Aitherapy is an AI CBT coach that offers mental wellness support
+            powered by artificial intelligence. It uses CBT-inspired techniques
+            to create meaningful, supportive conversations. Aitherapy doesn’t
+            replace licensed therapists, instead, it provides on-demand,
+            judgment-free coaching that helps you practice CBT skills like
+            reframing thoughts, managing stress, or reflecting on emotions.
           </Accordion.Content>
           <hr className="group-data-[state=open]:mt-8" />
         </Accordion.Item>
@@ -112,19 +104,12 @@ const FAQ = () => {
             id="aitherapy-help-content"
             className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8 [&>a]:text-blue-500"
           >
-            AI therapy can help you process your thoughts, manage difficult
-            emotions, and feel less alone, especially during moments when
-            speaking to a human isn&apos;t possible or practical. It gives you a
-            private, safe space to express yourself freely, without pressure or
-            fear of judgment. While it’s not a full replacement for a licensed
-            therapist, it can help you build emotional awareness, learn coping
-            strategies, and reduce mental health symptoms like anxiety, stress,
-            or low mood. Many people find AI therapy to be a valuable tool
-            alongside or before{' '}
-            <a href="https://blog.aitherapy.care/ai-therapy-vs-traditional-therapy">
-              traditional therapy
-            </a>
-            .
+            Aitherapy can help you reflect on your thoughts, manage difficult
+            emotions, and feel less alone, especially when speaking to a human
+            isn’t possible. It offers a private, safe space to express yourself
+            freely, without pressure or judgment. While it’s not a replacement
+            for therapy, it can support emotional awareness, help you practice
+            coping strategies, and strengthen your CBT skills.
           </Accordion.Content>
           <hr className="group-data-[state=open]:mt-8" />
         </Accordion.Item>
@@ -159,36 +144,22 @@ const FAQ = () => {
             People choose AI therapy for many reasons:
             <ul className="list-disc [&>li]:my-2 [&>li]:ml-8">
               <li>
-                <b>Therapist-like support for common issues:</b>
-                &nbsp;For many day-to-day mental health challenges like{' '}
-                <Link href="/overthinking">overthinking</Link>,{' '}
-                <Link href="/burnout">burnout</Link>,{' '}
-                <a href="https://blog.aitherapy.care/ai-therapy-for-people-who-hate-talking-about-feelings">
-                  loneliness
-                </a>
-                , or{' '}
-                <a href="https://blog.aitherapy.care/relationship-anxiety">
-                  relationship issues
-                </a>
-                , AI therapy offers guidance similar to what you&apos;d get from
-                a human therapist.
+                Day-to-day support for common challenges like overthinking,
+                burnout, or relationship stress.
               </li>
               <li>
-                <b>24/7 Availability:</b> There&apos;s no need to wait for an
-                appointment. You can start a session whenever you feel the need,
-                early morning, late at night, or in the middle of your lunch
-                break.
+                <strong>24/7 Availability:</strong> Start a session anytime —
+                early morning, late at night, or during a break.
               </li>
               <li>
-                <b>Affordable and accessible:</b> Aitherapy is a fraction of the{' '}
-                <Link href="/pricing">cost of traditional therapy</Link>, making
-                mental health support available to more people, regardless of
+                <strong>Affordable and accessible:</strong> Aitherapy makes
+                CBT-based guidance available to more people, regardless of
                 income or location.
               </li>
               <li>
-                <b>Zero judgment, zero pressure:</b> AI therapy creates space
-                for vulnerability, especially for those who find it hard to open
-                up to other people.
+                <strong>Zero judgment, zero pressure:</strong> Aitherapy creates
+                space for vulnerability, especially for those who find it hard
+                to open up to others.
               </li>
             </ul>
           </Accordion.Content>
@@ -222,26 +193,11 @@ const FAQ = () => {
             id="aitherapy-effective-content"
             className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8 [&>a]:text-blue-500"
           >
-            Yes, AI therapy can be highly effective for many. While it may not
-            fully replace human therapists for complex conditions,{' '}
-            <a href="https://blog.aitherapy.care/can-ai-be-your-therapist">
-              research
-            </a>{' '}
-            and{' '}
-            <a href="https://www.trustpilot.com/review/aitherapy.care">
-              real-world feedback
-            </a>{' '}
-            show that AI-powered tools help people reduce{' '}
-            <Link href="/anxiety">anxiety</Link>, process difficult emotions,
-            and feel heard. Aitherapy is trained using proven methods like CBT
-            and regularly updated based on therapist and research input. Users{' '}
-            <a href="https://www.trustpilot.com/review/aitherapy.care">
-              report
-            </a>{' '}
-            feeling calmer, more emotionally stable, and better equipped to
-            handle daily stress after using Aitherapy consistently. It’s
-            especially helpful as a first step, ongoing check-in tool, or
-            companion between traditional therapy sessions.
+            Many users find Aitherapy helpful for managing stress, practicing
+            CBT skills, and building self-reflection. While it isn’t a
+            replacement for therapy, it’s designed as a supportive tool you can
+            use regularly to feel more grounded, reflect on your emotions, and
+            practice healthier thought patterns.
           </Accordion.Content>
           <hr className="group-data-[state=open]:mt-8" />
         </Accordion.Item>
@@ -619,16 +575,15 @@ const FAQ = () => {
             className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8 [&>a]:text-blue-500"
           >
             Unlike many AI apps that offer generic replies, Aitherapy is{' '}
-            <Link href="/how-aitherapy-works">trained</Link> with licensed
-            therapists and follows{' '}
+            <Link href="/how-aitherapy-works">designed</Link> with input from
             <Link href="/cbt">Cognitive Behavioral Therapy (CBT)</Link>{' '}
-            principles. It&apos;s also one of the only platforms with both
-            mobile app and website, 24/7 access, and strong data privacy
-            practices aligned with{' '}
-            <Link href="/privacy-policy">GDPR and HIPAA</Link>. While others
-            charge after a few messages, Aitherapy offers 20 messages every day
-            for free and has a clear, affordable{' '}
-            <Link href="/pricing">pricing plan</Link>.
+            practices and mental health professionals. It&apos;s one of the only
+            platforms with both mobile app and website, 24/7 access, and strong
+            data privacy protections aligned with{' '}
+            <Link href="/privacy-policy">GDPR and HIPAA</Link>. While other apps
+            charge after a few messages, Aitherapy offers{' '}
+            {MAX_ALLOWED_FREE_MESSAGE_COUNT * 2} free daily messages messages
+            plus a clear, affordable <Link href="/pricing">pricing plan</Link>.
           </Accordion.Content>
           <hr className="group-data-[state=open]:mt-8" />
         </Accordion.Item>

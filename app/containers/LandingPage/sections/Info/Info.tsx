@@ -71,7 +71,7 @@ const Info = () => {
             </span>
           </div>
           <p className="border-gray-link text-gray-link border-t py-6 text-center text-sm text-balance lg:text-left lg:text-wrap xl:text-base">
-            We continuously study global therapy research and proven techniques,
+            We continuously learn from global CBT research and proven techniques,
             avoiding anything harmful to build the safest most effective model.
             We&apos;re here to support you with care and compassion.
           </p>

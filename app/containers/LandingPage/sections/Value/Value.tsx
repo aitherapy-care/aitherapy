@@ -13,9 +13,8 @@ export default function Value() {
         side
       </h2>
       <p className="text-center text-base font-normal text-balance text-black">
-        Discover the safest way to get mental health support with powerful
-        memory, HIPAA-aligned security, and therapy rooted in evidence-based
-        care
+        Discover a safe way to get mental wellness support with powerful
+        memory, HIPAA-aligned security, and evidence-based CBT guidance.
       </p>
       <div className="flex-col items-center justify-start lg:mt-2 lg:grid lg:grid-cols-3 lg:grid-rows-4 lg:items-stretch lg:justify-start lg:gap-4">
         <div className="col-[1/span_1] row-[1/span_2] rounded-md bg-white p-2">
@@ -66,7 +65,7 @@ export default function Value() {
                 Affordable Pricing
               </h1>
               <p className="text-center text-sm font-medium">
-                Therapy that fits your budget.
+                Mental wellness support that fits your budget.
               </p>
             </div>
           </div>
@@ -81,10 +80,10 @@ export default function Value() {
             />
             <div>
               <h1 className="text-center text-lg font-semibold">
-                Trained in Cognitive Behavioral Therapy
+                Built on Cognitive Behavioral Therapy.
               </h1>
               <p className="text-center text-sm font-medium">
-                Backed by real therappeutic methods.
+                Inspired by proven methods from real therapy practice.
               </p>
             </div>
           </div>

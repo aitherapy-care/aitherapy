@@ -22,24 +22,25 @@ export default function HowAITWorksPage() {
       </h1>
       <p>
         Aitherapy isn&apos;t just another AI chatbot. It&apos;s a carefully
-        crafted mental wellness platform developed in close collaboration with
-        licensed therapists, researchers, and engineers who deeply understand
-        both technology and human psychology. Our mission is simple: to provide
-        safe, reliable, and research-backed mental health support that you can
-        trust.
+        crafted mental wellness and CBT coaching platform developed in close
+        collaboration with mental health advisors, researchers, and engineers
+        who deeply understand both technology and human psychology. Our mission
+        is simple: to provide safe, reliable, and research-informed emotional
+        support that you can trust.
       </p>
       <h2>Grounded in Proven Methods</h2>
       <p>
-        Aitherapy integrates evidence-based techniques like Cognitive Behavioral
-        Therapy (CBT), mindfulness, and guided emotional regulation strategies.
-        We&apos;ve used findings from respected organizations and peer-reviewed
-        studies to ensure Aitherapy&apos;s responses reflect best practices in
-        digital mental health care.
+        Aitherapy integrates evidence-informed techniques like Cognitive
+        Behavioral Coaching (CBC), mindfulness, and guided emotional regulation
+        strategies. We&apos;ve used findings from respected organizations and
+        peer-reviewed studies to ensure Aitherapy&apos;s responses reflect best
+        practices in digital mental wellness.
       </p>
-      <h2>Co-Created with Therapists</h2>
+      <h2>Co-Created with Experts</h2>
       <p>
-        From day one, we&apos;ve involved licensed therapists in designing and
-        reviewing our platform. Their insights have helped us:
+        From day one, we&apos;ve involved licensed therapists and certified
+        coaches in designing and reviewing our platform. Their insights have
+        helped us:
       </p>
       <ul className="list-disc">
         <li>
@@ -51,13 +52,13 @@ export default function HowAITWorksPage() {
           immediate peace of mind whenever support is needed
         </li>
         <li>
-          Design self-help tools that deliver transformative, lasting results
-          and empower individuals to thrive.
+          Design self-help tools that encourage reflection, consistency, and
+          growth for long-term emotional resilience.
         </li>
       </ul>
       <p>
         We continue working with clinical advisors to improve Aitherapy and
-        align it with evolving mental health standards.
+        align it with ethical digital wellness standards.
       </p>
       <h2>What Makes Aitherapy Different?</h2>
       <ul className="list-disc">
@@ -77,8 +78,8 @@ export default function HowAITWorksPage() {
         </li>
         <li>
           <h3>Smarter:</h3> Our AI adapts to your needs, offering emotional
-          intelligence that feels natural, compassionate, and grounded in real
-          therapeutic methods.
+          intelligence that feels natural, compassionate, and grounded in
+          CBT-based coaching methods.
         </li>
       </ul>
       <p>
@@ -87,7 +88,7 @@ export default function HowAITWorksPage() {
         what makes us different.
       </p>
       <h2>Real-World Use Cases</h2>
-      <p>Aitherapy is already helping people:</p>
+      <p>Aitherapy is already supporting people to:</p>
       <ul className="list-disc">
         <li>
           Wake up with less anxiety and more clarity by using daily grounding
@@ -102,12 +103,12 @@ export default function HowAITWorksPage() {
           of judgment
         </li>
         <li>
-          Replace racing thoughts with structured, science-backed strategies for
-          calm and focus
+          Replace racing thoughts with structured, science-informed strategies
+          for calm and focus
         </li>
         <li>
           Rebuild confidence, one check-in at a time, using tools grounded in
-          Cognitive Behavioral Therapy
+          CBT principles
         </li>
         <li>
           Sleep better, set boundaries, and rediscover motivation through
@@ -119,13 +120,14 @@ export default function HowAITWorksPage() {
       <ul className="list-disc">
         <li>Needs support outside of traditional therapy hours</li>
         <li>
-          Wants to begin their mental health journey in a safe, private way
+          Wants to begin their self-improvement or mental wellness journey in a
+          safe, private way
         </li>
         <li>Seeks affordable alternatives to traditional counseling</li>
         <p>
           While Aitherapy is not a replacement for professional therapy in
           serious or crisis situations, it is an ideal first step for building
-          emotional resilience and managing everyday mental health challenges.
+          emotional awareness and practicing everyday coping strategies.
         </p>
       </ul>
       <h2>Built for Safety</h2>
@@ -140,11 +142,12 @@ export default function HowAITWorksPage() {
           Transparent about its limitations and when to seek professional help
         </li>
       </ul>
-      <h2>The Future of AI-Powered Therapy</h2>
+      <h2>The Future of AI-Powered Coaching</h2>
       <p>
         We believe AI can enhance—not replace—the human side of healing. As
-        technology evolves, Aitherapy is committed to ethical innovation and
-        ongoing collaboration with mental health experts.
+        technology evolves, Aitherapy is committed to ethical innovation,
+        compassionate design, and ongoing collaboration with experts in
+        psychology, wellness, and digital ethics.
       </p>
     </>
   );
