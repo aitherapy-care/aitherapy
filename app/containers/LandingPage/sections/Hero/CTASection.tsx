@@ -15,7 +15,7 @@ const CTASection = ({ userAgent }: CTASectionProps) => {
   const [isPending, setIsPending] = useState(false);
 
   return (
-    <header className="flex flex-col items-center justify-center gap-8 sm:flex-row sm:justify-between">
+    <header className="flex flex-col items-center justify-center gap-2 sm:flex-row sm:justify-between">
       <div className="flex flex-col items-center justify-center sm:items-start">
         <h1 className="inline-block text-center text-[1.75rem] font-bold md:text-left md:text-[1.25rem] xl:text-[1.75rem] 2xl:text-[2.5rem]">
           AI CBT Coach for Instant Mental Wellness Support

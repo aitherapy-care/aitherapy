@@ -3,9 +3,9 @@ import type { ReactNode } from 'react';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Free AI Therapy Chat | Start Talking in Minutes',
+  title: 'AI CBT Coach - Free 24/7 Chat | Aitherapy',
   description:
-    'Explore Aitherapy for free. No sign-up needed to try, just instant mental health support when you need it.',
+    'Talk to an AI CBT Coach anytime. Private, secure and free to start. Get instant support 24/7.',
   alternates: {
     canonical: 'https://www.aitherapy.care/free',
   },
