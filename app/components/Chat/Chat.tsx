@@ -26,7 +26,7 @@ const ChatMessage = forwardRef<HTMLElement, ChatMessageProps>(function (
       {...props}
       className={`${message.role === 'user' ? 'self-end bg-white' : 'bg-primary-light self-start'} flex w-fit flex-col gap-2 rounded-lg px-4 py-3 md:max-w-[70%] ${props.className || ''}`}
     >
-      <p className="text-sm break-words md:text-base">{visibleText}</p>
+      <p className="text-sm break-words whitespace-pre-wrap md:text-base">{visibleText.toString()}</p>
       {message.createdAt ? (
         <span className="self-end text-xs text-gray-600 md:text-sm">
           {getInTwoDigits(message.createdAt.getHours().toString())}:

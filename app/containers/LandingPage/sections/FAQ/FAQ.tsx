@@ -52,7 +52,7 @@ const FAQ = () => {
                 className="text-lg font-semibold lg:text-xl"
                 id="aitherapy-definition-header"
               >
-                What is AI Therapy?
+                What is Aitherapy?
               </h3>
               <Image
                 src={faqPlus}
@@ -86,7 +86,7 @@ const FAQ = () => {
                 className="text-lg font-semibold lg:text-xl"
                 id="aitherapy-help-header"
               >
-                How Can AI Therapy Help Me?
+                How Can Aitherapy Help Me?
               </h3>
               <Image
                 src={faqPlus}
@@ -123,7 +123,7 @@ const FAQ = () => {
                 className="text-lg font-semibold lg:text-xl"
                 id="aitherapy-reasons-header"
               >
-                Why AI Therapy?
+                Why Aitherapy?
               </h3>
               <Image
                 src={faqPlus}
@@ -141,7 +141,7 @@ const FAQ = () => {
             id="aitherapy-reasons-content"
             className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8 [&_a]:text-blue-500"
           >
-            People choose AI therapy for many reasons:
+            People choose Aitherapy for many reasons:
             <ul className="list-disc [&>li]:my-2 [&>li]:ml-8">
               <li>
                 Day-to-day support for common challenges like overthinking,
@@ -175,7 +175,7 @@ const FAQ = () => {
                 className="text-lg font-semibold lg:text-xl"
                 id="aitherapy-effective-header"
               >
-                Is AI Therapy Effective?
+                Is Aitherapy Effective?
               </h3>
               <Image
                 src={faqPlus}
@@ -211,7 +211,7 @@ const FAQ = () => {
                 className="text-left text-lg font-semibold lg:text-xl"
                 id="aitherapy-customization-header"
               >
-                Can I Customize My AI Therapy Experience?
+                Can I Customize My Aitherapy Experience?
               </h3>
               <Image
                 src={faqPlus}

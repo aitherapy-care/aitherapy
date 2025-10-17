@@ -20,7 +20,7 @@ export default function Signup({
 
   return (
     <div className="relative flex flex-col justify-center gap-3 lg:gap-4 xl:gap-6">
-      <Link className="flex items-center justify-start gap-4" href="/">
+      <Link className="flex items-center justify-start gap-4 sm:gap-2" href="/">
         <Image
           priority
           src={aitherapyLogo}

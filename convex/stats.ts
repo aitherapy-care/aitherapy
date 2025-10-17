@@ -13,8 +13,6 @@ export const queryUserStats = query({
       .withIndex('by_user', q => q.eq('userId', userId))
       .collect();
 
-    console.log('userStats :>> ', userStats);
-
     return userStats[0];
   },
 });

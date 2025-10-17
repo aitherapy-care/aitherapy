@@ -255,9 +255,7 @@ export const streamAitResponse = internalAction({
 
     const result = await thread.streamText(
       {
-        system: isFirstSession
-          ? prompts.initialPrompt
-          : addValuesToJSONString(prompts.aitherapyPrompt, {
+        system: addValuesToJSONString(prompts.aitherapyPrompt, {
               name: userName,
               // history: userChatHistory,
               summary: summary?.summary || '',

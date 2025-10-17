@@ -336,7 +336,7 @@ export default function ChatView({
     !isFirstSession &&
     uiMessages.length > freemiumMessageCount - 1;
   const firstMessageHeight = Number(
-    firstMessageRef.current?.getBoundingClientRect().height,
+    firstMessageRef.current?.getBoundingClientRect().height || 0,
   );
 
   const showIndicator = isAgentReplying || results.at(-1)?.status === 'pending';
