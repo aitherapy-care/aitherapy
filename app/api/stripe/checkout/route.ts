@@ -28,13 +28,11 @@ export async function POST(req: NextRequest) {
 
     const checkoutUrl = checkoutSession.url!;
 
-    const headers: HeadersInit = {
-      Location: checkoutUrl as string,
-    };
-
-    return new Response(null, {
-      status: 302,
-      headers: headers,
+    return new Response(JSON.stringify({ checkoutUrl }), {
+      status: 200,
+      headers: {
+        'Content-Type': 'application/json',
+      },
     });
   } catch (error) {
     console.error(error);

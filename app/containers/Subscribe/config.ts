@@ -3,9 +3,18 @@ export const yearlyPrice = 149.9;
 export const discountedMonthlyPrice = 3.75;
 export const discountedYearlyPrice = 37.47;
 
-export const headers = {
-  limitHeader: 'You have reached 10 messages a day limit',
-  subscribeHeader:
-    'Unlock Full Support: Unlimited Messages + Full Chat History',
-  subheader: '75% Off Aitherapy Premium - Ends Tuesday!',
+export const config = {
+  headers: {
+    limitHeader:
+      'You’ve hit today’s limit, but your growth doesn’t have to wait.',
+    subscribeHeader: 'Take the Next Step Toward a Clear Mind',
+    subheader:
+      'You came here to feel calmer, clearer, and more in control, so you can break free from stress and start building the life you want today.',
+  },
+  features: {
+    unlimitedMessaging: 'Unlimited access to your AI CBT coach',
+    conversationHistory:
+      'Full history of your past conversations to track your progress',
+    moneyBackGuarantee: '30-day money-back guarantee',
+  },
 };

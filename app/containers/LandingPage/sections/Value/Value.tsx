@@ -13,8 +13,8 @@ export default function Value() {
         side
       </h2>
       <p className="text-center text-base font-normal text-balance text-black">
-        Discover a safe way to get mental wellness support with powerful
-        memory, HIPAA-aligned security, and evidence-based CBT guidance.
+        Discover a safe way to get mental wellness support with powerful memory,
+        HIPAA-aligned security, and evidence-based CBT guidance.
       </p>
       <div className="flex-col items-center justify-start lg:mt-2 lg:grid lg:grid-cols-3 lg:grid-rows-4 lg:items-stretch lg:justify-start lg:gap-4">
         <div className="col-[1/span_1] row-[1/span_2] rounded-md bg-white p-2">

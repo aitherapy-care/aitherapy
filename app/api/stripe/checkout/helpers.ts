@@ -101,25 +101,10 @@ const generatePersonalizedCheckoutParams = ({
     : { customer_email: customerEmail }),
 });
 
-const getPlanDetailsFromRequest = async (
-  req: NextRequest,
-): Promise<PlanDetails> => {
-  const bufferString = await req.text();
-
-  // Parse the string as form data
-  const formData = new URLSearchParams(bufferString);
-
-  return Object.fromEntries(formData.entries()) as PlanDetails;
-};
-
 export const getCheckoutSessionCreateParamsFromRequest = async (
   req: NextRequest,
 ): Promise<CheckoutSessionCreateParams> => {
-  const {
-    email: customerEmail = '',
-    plan,
-    userId,
-  } = await getPlanDetailsFromRequest(req);
+  const { email: customerEmail = '', plan, userId } = await req.json();
 
   const priceId = getPriceId(plan);
   const customerId = await getCustomerId(customerEmail);

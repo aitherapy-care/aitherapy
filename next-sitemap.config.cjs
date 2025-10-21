@@ -16,14 +16,16 @@ module.exports = {
       priority: 0.8,
     }));
 
-    const typesOfTherapyPaths = typesOfTherapy.categories.map(category => {
-      return category.types.map(type => ({
-        loc: `/types-of-therapy/${type.slug}`,
-        lastmod: new Date().toISOString(),
-        changefreq: 'yearly',
-        priority: 0.8,
-      }));
-    }).flat();
+    const typesOfTherapyPaths = typesOfTherapy.categories
+      .map(category => {
+        return category.types.map(type => ({
+          loc: `/types-of-therapy/${type.slug}`,
+          lastmod: new Date().toISOString(),
+          changefreq: 'yearly',
+          priority: 0.8,
+        }));
+      })
+      .flat();
 
     const staticPaths = [
       {

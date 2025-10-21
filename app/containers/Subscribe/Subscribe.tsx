@@ -1,158 +1,211 @@
 'use client';
-import type { Dispatch, SetStateAction } from 'react';
+import { type Dispatch, type SetStateAction, useState } from 'react';
 
 import Image from 'next/image';
 
-import { faClose } from '@fortawesome/free-solid-svg-icons/faClose';
+import {
+  faClockRotateLeft,
+  faClose,
+  faInfinity,
+  faSeedling,
+} from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { motion } from 'framer-motion';
 
+import type { Plan } from '@lib/stripe';
+
 import logo from '@public/aitherapy-logo.svg';
 
-import { headers, monthlyPrice, yearlyPrice } from './config';
+import { config, monthlyPrice, yearlyPrice } from './config';
 
-const Header = ({
-  usedAllFreeMessagesBefore,
-}: {
-  usedAllFreeMessagesBefore?: boolean;
-}) => (
-  <motion.header
-    className="flex items-center gap-2"
-    initial={{ opacity: 0, scale: 0.5 }}
-    animate={{ opacity: 1, scale: 1 }}
-    transition={{ delay: usedAllFreeMessagesBefore ? 0.5 : 1.5, duration: 0.5 }}
-  >
-    <Image src={logo} width={24} height={24} alt="aitherapy logo" />
-    <span className="text-2xl font-bold md:text-3xl">
-      <span className="text-primary">ai</span>
-      <span>therapy</span>
-    </span>
-  </motion.header>
-);
+import GrowthLottie from './GrowthLottie';
+import SocialProof from './SocialProof';
 
 type SubscribeProps = {
-  userEmail?: string;
-  userId?: string;
+  userEmail: string;
+  userId: string;
+  setShowSubscribe: Dispatch<SetStateAction<boolean>>;
   usedAllFreeMessagesBefore?: boolean;
-  setShowSubscribe?: Dispatch<SetStateAction<boolean>>;
   isUserInitiated?: boolean;
 };
 
-const Subscribe = ({
+type HeaderProps = Pick<
+  SubscribeProps,
+  'isUserInitiated' | 'usedAllFreeMessagesBefore'
+>;
+
+type PlansProps = {
+  selectedPlan: Plan;
+  setSelectedPlan: Dispatch<SetStateAction<Plan>>;
+};
+
+function Header({ isUserInitiated = false }: HeaderProps) {
+  const { features, headers } = config;
+
+  const header = isUserInitiated
+    ? headers.subscribeHeader
+    : headers.limitHeader;
+  const subheader = headers.subheader;
+
+  return (
+    <>
+      <header className="flex items-center gap-2">
+        <Image src={logo} width={36} height={36} alt="aitherapy logo" />
+        <span className="text-2xl font-bold md:text-3xl">
+          <span className="text-primary">ai</span>
+          <span>therapy</span>
+        </span>
+      </header>
+      <article className="flex flex-col items-center gap-2">
+        <span className="inline-block text-center text-xl font-bold text-balance sm:text-[1.5rem] lg:text-2xl 2xl:text-3xl">
+          {header}
+        </span>
+        <span className="text-center text-sm font-medium text-balance text-black sm:text-base md:text-base lg:text-lg 2xl:text-xl">
+          {subheader}
+        </span>
+
+        <article className="mt-2 flex flex-col items-start gap-2 pl-10">
+          <span className="text-sm font-medium text-pretty text-black md:text-base lg:text-lg 2xl:text-xl">
+            <FontAwesomeIcon className="text-primary mr-2" icon={faInfinity} />
+            {features.unlimitedMessaging}
+          </span>
+          <span className="text-sm font-medium text-pretty text-black md:text-base lg:text-lg 2xl:text-xl">
+            <FontAwesomeIcon
+              className="text-primary mr-2"
+              icon={faClockRotateLeft}
+            />
+            {features.conversationHistory}
+          </span>
+        </article>
+      </article>
+    </>
+  );
+}
+
+function Plans({ selectedPlan, setSelectedPlan }: PlansProps) {
+  return (
+    <article className="flex w-full flex-col items-center justify-center gap-2 px-4 sm:mt-4 sm:max-w-(--breakpoint-3xl) sm:flex-row sm:gap-4 sm:px-0 lg:w-4/5 lg:max-w-(--breakpoint-lg) lg:px-2">
+      <button
+        className="flex w-full items-center justify-between rounded-md border-3 border-black bg-white px-4 py-4 transition-opacity duration-300 active:opacity-80 sm:h-full lg:py-2"
+        onClick={() => setSelectedPlan('monthly')}
+      >
+        <div className="flex items-center justify-start gap-2">
+          <input
+            type="radio"
+            name="plan-radio"
+            className="radio"
+            checked={selectedPlan === 'monthly'}
+            readOnly
+          />
+          <span className="text-base font-semibold 2xl:text-lg">Monthly</span>
+        </div>
+        <span className="text-base font-semibold 2xl:text-lg">
+          ${monthlyPrice}/month
+        </span>
+      </button>
+      <button
+        className="border-primary relative flex w-full items-center justify-between rounded-md border-3 bg-white px-4 py-8 transition-opacity duration-300 active:opacity-80"
+        onClick={() => setSelectedPlan('annual')}
+      >
+        <div className="bg-primary absolute -top-[1px] -right-[2px] rounded-bl-md p-1 px-2 text-center text-sm font-semibold text-white">
+          <FontAwesomeIcon className="mr-1 text-white" icon={faSeedling} />
+          Grow all year
+        </div>
+        <div className="flex items-center justify-start gap-2">
+          <input
+            type="radio"
+            name="plan-radio"
+            className="radio radio-primary radio-md"
+            checked={selectedPlan === 'annual'}
+            readOnly
+          />
+          <span className="text-base font-semibold 2xl:text-lg">Annual</span>
+        </div>
+        <div className="flex flex-col gap-1">
+          <span className="text-base font-semibold 2xl:text-lg">
+            ${Number(yearlyPrice / 12).toFixed(2)}/month
+          </span>
+          <span className="text-xs font-normal text-slate-600">
+            (${Number(yearlyPrice).toFixed(2)} billed annually)
+          </span>
+        </div>
+      </button>
+    </article>
+  );
+}
+
+const stripeCheckoutDomain = '/api/stripe/checkout';
+
+export default function Subscribe({
   userEmail,
   userId,
   usedAllFreeMessagesBefore,
   setShowSubscribe,
   isUserInitiated,
-}: SubscribeProps) => {
-  const stripeCheckoutDomain = '/api/stripe/checkout';
+}: SubscribeProps) {
+  const [selectedPlan, setSelectedPlan] = useState<Plan>('annual');
+  const [isPending, setIsPending] = useState(false);
 
   const addDelay = usedAllFreeMessagesBefore ? 0 : 1;
 
-  const header = isUserInitiated
-    ? headers.subscribeHeader
-    : headers.limitHeader;
-  const subheader = headers.subscribeHeader;
+  const handleCTAClick = async () => {
+    const data = {
+      email: userEmail,
+      userId,
+      plan: selectedPlan,
+    };
+
+    setIsPending(true);
+
+    try {
+      const response = await fetch(stripeCheckoutDomain, {
+        method: 'POST',
+        body: JSON.stringify(data),
+      });
+
+      const result = await response.json();
+      window.location.href = result.checkoutUrl;
+    } catch (error) {
+      setIsPending(false);
+    }
+  };
 
   return (
     <motion.div
-      className="bg-light-base bg-chat-bg absolute inset-0 z-20 flex h-full min-h-svh w-screen flex-col items-center justify-start gap-4 overflow-auto bg-cover bg-top bg-no-repeat py-8 sm:justify-center sm:py-12 md:overflow-y-hidden lg:gap-12"
+      className="bg-light-base bg-chat-bg absolute inset-0 z-20 flex h-svh w-screen max-w-screen flex-col items-center gap-4 overflow-x-hidden overflow-y-auto bg-cover bg-top bg-no-repeat p-4 py-12"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      transition={{ duration: 1, delay: 0 }}
+      transition={{ duration: 1, delay: addDelay }}
     >
-      {setShowSubscribe && (
-        <FontAwesomeIcon
-          className="absolute top-8 right-16 z-50 text-2xl text-gray-500 hover:cursor-pointer"
-          icon={faClose}
-          onClick={() => setShowSubscribe(false)}
-        ></FontAwesomeIcon>
-      )}
+      <FontAwesomeIcon
+        className="absolute top-4 right-4 z-50 text-2xl text-gray-500 hover:cursor-pointer sm:top-8 sm:right-8"
+        icon={faClose}
+        onClick={() => setShowSubscribe(false)}
+      />
 
-      <Header usedAllFreeMessagesBefore={usedAllFreeMessagesBefore} />
-      <article className="flex flex-col items-center">
-        <motion.span
-          className="inline-block text-center text-2xl font-bold text-balance sm:leading-10 md:text-[2rem] md:leading-18 lg:text-4xl"
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.5 + addDelay }}
+      <Header
+        usedAllFreeMessagesBefore={usedAllFreeMessagesBefore}
+        isUserInitiated={isUserInitiated}
+      />
+      <SocialProof />
+      <Plans selectedPlan={selectedPlan} setSelectedPlan={setSelectedPlan} />
+
+      <div className="flex w-full flex-col items-center gap-1">
+        <GrowthLottie />
+        <button
+          className="btn btn-primary btn-lg motion-safe:animate-highlight lg:btn-xl px-4 py-2 text-xl text-white 2xl:px-8 2xl:text-2xl"
+          onClick={handleCTAClick}
+          disabled={isPending}
         >
-          {header}
-        </motion.span>
-        <motion.span
-          className={`${isUserInitiated ? 'hidden' : ''} mt-4 gap-2 text-center text-lg! leading-10 font-bold text-balance text-black md:text-[1.5rem]! md:leading-14! lg:mt-4 lg:text-3xl!`}
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.8 + addDelay }}
-        >
-          {subheader}
-        </motion.span>
-      </article>
-      <article className="mt-1 flex w-full max-w-[440px] flex-col items-center justify-center gap-8 px-12 py-4 sm:mt-4 sm:max-w-(--breakpoint-3xl) sm:flex-row sm:gap-12 sm:px-24 lg:w-full lg:max-w-(--breakpoint-lg) lg:items-center lg:px-2">
-        <motion.form
-          className="flex w-full flex-col rounded-3xl border-2 border-black bg-white md:gap-4"
-          action={stripeCheckoutDomain}
-          method="POST"
-          initial={{ opacity: 0, y: 50 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 1.1 + addDelay }}
-        >
-          <input type="hidden" name="email" value={userEmail} />
-          <input type="hidden" name="userId" value={userId} />
-          <input type="hidden" name="plan" value="monthly" />
-          <div className="flex flex-col gap-1 px-1 py-3 md:gap-4 md:px-4 md:py-6 lg:gap-8 lg:px-8 lg:py-8">
-            <div className="flex flex-col gap-2 lg:gap-8">
-              <span className="text-center text-xl font-bold lg:text-4xl">
-                Monthly
-              </span>
-              <span className="text-center text-2xl font-bold lg:text-5xl">
-                ${monthlyPrice}/month
-              </span>
-            </div>
-            <motion.button
-              className="btn rounded-2xl bg-black px-8 py-1 text-lg text-white hover:bg-slate-800 sm:h-full md:py-3 md:text-2xl lg:h-full lg:py-4 lg:text-3xl"
-              type="submit"
-            >
-              Select Plan
-            </motion.button>
-          </div>
-        </motion.form>
-        <motion.form
-          className="border-primary relative w-full rounded-3xl border-2 bg-white"
-          action={stripeCheckoutDomain}
-          method="POST"
-          initial={{ opacity: 0, y: 50 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 1.4 + addDelay }}
-        >
-          <input type="hidden" name="email" value={userEmail} />
-          <input type="hidden" name="plan" value="annual" />
-          <div className="absolute -top-1 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-black bg-white px-2 text-sm font-bold md:text-lg lg:top-0 lg:px-3 lg:text-2xl">
-            BEST VALUE
-          </div>
-          <div className="bg-primary min-w-full rounded-t-[18px] pt-4 pb-2 text-center text-lg font-bold text-white md:text-xl lg:pt-8 lg:pb-4 lg:text-4xl">
-            2 Months Free
-          </div>
-          <div className="flex flex-col gap-1 px-1 py-3 md:gap-4 md:px-4 md:py-6 lg:gap-8 lg:px-8 lg:py-8">
-            <div className="flex flex-col gap-2 lg:gap-8">
-              <span className="base:text-xl text-center text-xl font-bold lg:text-4xl">
-                Annual
-              </span>
-              <span className="text-center text-2xl font-bold lg:text-5xl">
-                ${Number(yearlyPrice).toFixed(2)}/year
-              </span>
-            </div>
-            <motion.button
-              className="btn btn-primary rounded-2xl px-8 py-1 text-lg text-white sm:h-full md:py-3 md:text-2xl lg:h-full lg:py-4 lg:text-3xl"
-              type="submit"
-            >
-              Select Plan
-            </motion.button>
-          </div>
-        </motion.form>
-      </article>
+          Continue Your Growth
+          {isPending ? (
+            <span className="loading loading-spinner loading-sm"></span>
+          ) : null}
+        </button>
+        <span className="text-xs text-slate-500 2xl:text-sm">
+          30-day money-back guarantee
+        </span>
+      </div>
     </motion.div>
   );
-};
-
-export default Subscribe;
+}

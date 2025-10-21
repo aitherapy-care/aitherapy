@@ -62,7 +62,6 @@ const UserReviews = () => {
           loop
           slidesPerView={isLargeScreen ? 3 : isMediumScreen ? 2 : 1}
           spaceBetween={30}
-          className=""
         >
           {reviews}
         </Swiper>

@@ -348,13 +348,16 @@ export default function ChatView({
         ref={messageAreaRef}
         onScroll={handleScroll}
       >
-        <div
-          className={`bg-primary-light/80 fixed top-20 left-1/2 z-20 -translate-x-1/2 rounded-full px-3 py-1 text-sm text-neutral-700 backdrop-blur-xs transition-opacity duration-300 ${
-            isDateVisible ? 'opacity-100' : 'opacity-0'
-          }`}
-        >
-          {visibleDate}
-        </div>
+        {!showSubscribe ? (
+          <div
+            className={`bg-primary-light/80 fixed top-20 left-1/2 z-20 -translate-x-1/2 rounded-full px-3 py-1 text-sm text-neutral-700 backdrop-blur-xs transition-opacity duration-300 ${
+              isDateVisible ? 'opacity-100' : 'opacity-0'
+            }`}
+          >
+            {visibleDate}
+          </div>
+        ) : null}
+
         {status === 'CanLoadMore' && (
           <div
             ref={topSentinelRef}
