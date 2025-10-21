@@ -255,14 +255,12 @@ export const streamAitResponse = internalAction({
 
     const result = await thread.streamText(
       {
-        system: isFirstSession
-          ? prompts.initialPrompt
-          : addValuesToJSONString(prompts.aitherapyPrompt, {
-              name: userName,
-              // history: userChatHistory,
-              summary: summary?.summary || '',
-              lastMessage: lastAitMessage,
-            }),
+        system: addValuesToJSONString(prompts.aitherapyPrompt, {
+          name: userName,
+          // history: userChatHistory,
+          summary: summary?.summary || '',
+          lastMessage: lastAitMessage,
+        }),
         ...(message.length ? { prompt: message } : {}),
         ...(!message.length
           ? isFirstSession
