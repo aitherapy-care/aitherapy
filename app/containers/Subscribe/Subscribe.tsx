@@ -146,8 +146,6 @@ export default function Subscribe({
   const [selectedPlan, setSelectedPlan] = useState<Plan>('annual');
   const [isPending, setIsPending] = useState(false);
 
-  const addDelay = usedAllFreeMessagesBefore ? 0 : 1;
-
   const handleCTAClick = async () => {
     const data = {
       email: userEmail,
@@ -175,7 +173,7 @@ export default function Subscribe({
       className="bg-light-base bg-chat-bg absolute inset-0 z-20 flex h-svh w-screen max-w-screen flex-col items-center gap-4 overflow-x-hidden overflow-y-auto bg-cover bg-top bg-no-repeat p-4 py-12"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      transition={{ duration: 1, delay: addDelay }}
+      transition={{ duration: 0.6, delay: 0 }}
     >
       <FontAwesomeIcon
         className="absolute top-4 right-4 z-50 text-2xl text-gray-500 hover:cursor-pointer sm:top-8 sm:right-8"
