@@ -46,7 +46,7 @@ next-env.d.ts
 desktop.ini
 
 # secret keys
-./app/secret
+/app/secret
 
 # convex auto-generated files
-./convex/_generated
+/convex/_generated
