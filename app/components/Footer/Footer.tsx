@@ -33,6 +33,13 @@ const Footer = () => {
               Resources
             </Link>
             <Link
+              aria-label="How Aitherapy Helps"
+              className="my-auto text-center text-base text-white no-underline transition-all md:leading-6 lg:hover:underline"
+              href="/how-aitherapy-helps"
+            >
+              How Aitherapy Helps
+            </Link>
+            <Link
               aria-label="Types of therapy"
               className="my-auto text-center text-base text-white no-underline transition-all md:leading-6 lg:hover:underline"
               href="/types-of-therapy"
