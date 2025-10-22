@@ -1,5 +1,6 @@
 const resources = require('./app/(pages)/(seo)/resources/resources.json');
 const typesOfTherapy = require('./app/(pages)/(seo)/types-of-therapy/therapyTypes.json');
+const howAitherapyHelps = require('./app/(pages)/(seo)/how-aitherapy-helps/howAitherapyHelps.json');
 
 /** @type {import('next-sitemap').IConfig} */
 module.exports = {
@@ -20,6 +21,17 @@ module.exports = {
       .map(category => {
         return category.types.map(type => ({
           loc: `/types-of-therapy/${type.slug}`,
+          lastmod: new Date().toISOString(),
+          changefreq: 'yearly',
+          priority: 0.8,
+        }));
+      })
+      .flat();
+
+    const howAitherapyHelpsPaths = Object.keys(howAitherapyHelps)
+      .map(category => {
+        return howAitherapyHelps[category].map(article => ({
+          loc: `/how-aitherapy-helps/${article.slug}`,
           lastmod: new Date().toISOString(),
           changefreq: 'yearly',
           priority: 0.8,
@@ -75,6 +87,11 @@ module.exports = {
       },
     ];
 
-    return [...staticPaths, ...resourcesPaths, ...typesOfTherapyPaths];
+    return [
+      ...staticPaths,
+      ...resourcesPaths,
+      ...typesOfTherapyPaths,
+      ...howAitherapyHelpsPaths,
+    ];
   },
 };

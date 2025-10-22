@@ -11,7 +11,7 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
-import categories from './how-ai-therapy-helps.json';
+import categories from './howAitherapyHelps.json';
 
 export const metadata: Metadata = {
   title:
@@ -43,16 +43,27 @@ const categoryNames = {
 };
 
 const categoryIcons: Record<keyof typeof categories, ReactNode> = {
-  students: <FontAwesomeIcon className="text-white mr-2" icon={faGraduationCap} />,
-  professionals: <FontAwesomeIcon className="text-white mr-2" icon={faUserTie} />,
-  caregivers: <FontAwesomeIcon className="text-white mr-2" icon={faShieldHeart} />,
-  athletes_and_performers: <FontAwesomeIcon className="text-white mr-2" icon={faPersonRunning} />,
-}
+  students: (
+    <FontAwesomeIcon className="mr-2 text-white" icon={faGraduationCap} />
+  ),
+  professionals: (
+    <FontAwesomeIcon className="mr-2 text-white" icon={faUserTie} />
+  ),
+  caregivers: (
+    <FontAwesomeIcon className="mr-2 text-white" icon={faShieldHeart} />
+  ),
+  athletes_and_performers: (
+    <FontAwesomeIcon className="mr-2 text-white" icon={faPersonRunning} />
+  ),
+};
 
 function Category({ category }: { category: keyof typeof categories }) {
   return (
     <section key={category} className="flex flex-col gap-2">
-      <h2>{categoryIcons[category]}{categoryNames[category]}</h2>
+      <h2>
+        {categoryIcons[category]}
+        {categoryNames[category]}
+      </h2>
       {categories[category].map(article => (
         <Link key={article.slug} href={`/how-aitherapy-helps/${article.slug}`}>
           {article.title}
