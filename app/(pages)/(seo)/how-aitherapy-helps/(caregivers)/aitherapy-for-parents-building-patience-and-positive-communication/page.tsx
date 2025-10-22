@@ -111,18 +111,8 @@ export default function AitherapyForParents() {
         <h2>References</h2>
         <ul>
           <li>
-            <a href="https://www.apa.org/topics/parenting-stress">
-              American Psychological Association: Parenting Stress
-            </a>
-          </li>
-          <li>
             <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7031172/">
               Managing Parenting Stress: Techniques and Strategies - NCBI
-            </a>
-          </li>
-          <li>
-            <a href="https://www.psychologytoday.com/us/blog/mindful-parenting/201908/10-tips-for-more-patient-parenting">
-              10 Tips for More Patient Parenting - Psychology Today
             </a>
           </li>
         </ul>

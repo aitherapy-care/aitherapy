@@ -114,16 +114,6 @@ export default function HowAitherapySupportsResilienceAtWork() {
               American Psychological Association: Resilience Guide
             </a>
           </li>
-          <li>
-            <a href="https://hbr.org/2020/09/building-resilience-in-the-workplace">
-              Building Resilience in the Workplace - Harvard Business Review
-            </a>
-          </li>
-          <li>
-            <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7577691/">
-              Emotional Resilience and Stress Management - NCBI
-            </a>
-          </li>
         </ul>
       </section>
     </article>

@@ -112,16 +112,6 @@ export default function HowAitherapyHelpsTeachers() {
         <h2>References</h2>
         <ul>
           <li>
-            <a href="https://www.apa.org/education/k12/teacher-burnout">
-              American Psychological Association: Teacher Burnout
-            </a>
-          </li>
-          <li>
-            <a href="https://www.edutopia.org/article/strategies-reduce-teacher-stress">
-              Strategies to Reduce Teacher Stress - Edutopia
-            </a>
-          </li>
-          <li>
             <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7332225/">
               Teacher Stress and Mental Health - NCBI
             </a>

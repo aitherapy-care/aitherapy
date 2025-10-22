@@ -107,18 +107,8 @@ export default function HowAitherapyHelpsAthletes() {
         <h2>References</h2>
         <ul>
           <li>
-            <a href="https://www.apa.org/education/k12/mental-toughness-sports">
-              APA: Mental Toughness in Sports
-            </a>
-          </li>
-          <li>
             <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6675840/">
               Developing Mental Toughness in Athletes - NCBI
-            </a>
-          </li>
-          <li>
-            <a href="https://www.psychologytoday.com/us/blog/the-athletes-way/201907/building-mental-toughness-athletes">
-              Building Mental Toughness in Athletes - Psychology Today
             </a>
           </li>
         </ul>

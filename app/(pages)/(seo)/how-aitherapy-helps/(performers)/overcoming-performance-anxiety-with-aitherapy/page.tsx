@@ -107,18 +107,8 @@ export default function OvercomingPerformanceAnxiety() {
         <h2>References</h2>
         <ul>
           <li>
-            <a href="https://www.apa.org/topics/performance-anxiety">
-              American Psychological Association: Performance Anxiety
-            </a>
-          </li>
-          <li>
             <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6124953/">
               Coping with Performance Anxiety - NCBI
-            </a>
-          </li>
-          <li>
-            <a href="https://www.psychologytoday.com/us/blog/the-athletes-way/201907/performance-anxiety-and-how-overcome-it">
-              Performance Anxiety and How to Overcome It - Psychology Today
             </a>
           </li>
         </ul>

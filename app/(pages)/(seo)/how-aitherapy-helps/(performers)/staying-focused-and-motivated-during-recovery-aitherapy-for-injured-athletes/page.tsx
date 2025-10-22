@@ -119,16 +119,6 @@ export default function StayingFocusedDuringRecovery() {
               Psychological Approaches to Injury Recovery - NCBI
             </a>
           </li>
-          <li>
-            <a href="https://www.psychologytoday.com/us/blog/the-athletes-way/201906/mental-toughness-during-athletic-injury">
-              Mental Toughness During Athletic Injury - Psychology Today
-            </a>
-          </li>
-          <li>
-            <a href="https://www.apa.org/topics/sports-psychology/injury-recovery">
-              APA: Sports Psychology and Injury Recovery
-            </a>
-          </li>
         </ul>
       </section>
     </article>

@@ -130,18 +130,8 @@ export default function AitherapyForExamAnxiety() {
         <h2>References</h2>
         <ul>
           <li>
-            <a href="https://www.apa.org/topics/anxiety/exam-stress">
-              American Psychological Association: Exam Stress and Anxiety
-            </a>
-          </li>
-          <li>
             <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6289026/">
               Managing Test Anxiety in Students - NCBI
-            </a>
-          </li>
-          <li>
-            <a href="https://www.psychologytoday.com/us/blog/the-right-mindset/201905/how-to-manage-exam-anxiety">
-              How to Manage Exam Anxiety - Psychology Today
             </a>
           </li>
         </ul>
