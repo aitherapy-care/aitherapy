@@ -24,10 +24,16 @@ import { api } from '@/convex/_generated/api';
 type HomeProps = {
   user: UserRecord;
   recordedUserName: string;
+  userReferralCode: string;
   isUserSubscriber: boolean;
 };
 
-const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
+const Home = ({
+  user,
+  isUserSubscriber,
+  recordedUserName,
+  userReferralCode,
+}: HomeProps) => {
   const [showSubscribe, setShowSubscribe] = useState(false);
   const [subscriptionRequired, setSubscriptionRequired] = useState(false);
   const [isSubscriber, setIsSubscriber] = useState(isUserSubscriber);
@@ -183,6 +189,7 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
           isSubscriber={isSubscriber}
           setShowSubscribe={setShowSubscribe}
           recordedUserName={recordedUserName}
+          userReferralCode={userReferralCode}
         />
         {!subscribeShown.current && <WelcomeAnimation removeBackground />}
         {mainChatThreadId && !isPending ? (

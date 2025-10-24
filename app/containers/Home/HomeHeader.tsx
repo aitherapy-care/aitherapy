@@ -1,12 +1,14 @@
 'use client';
 
 import { Dispatch, RefObject, SetStateAction, useRef } from 'react';
+import toast from 'react-hot-toast';
 
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
 import { faBars, faXmark } from '@fortawesome/free-solid-svg-icons';
+import { faInfoCircle } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { signoutUser } from '@utils';
 import type { UserRecord } from 'firebase-admin/auth';
@@ -24,6 +26,7 @@ type HomeHeaderProps = {
   isSubscriber: boolean;
   setShowSubscribe: Dispatch<SetStateAction<boolean>>;
   recordedUserName: string;
+  userReferralCode: string;
 };
 
 function AitherapyLogo() {
@@ -60,21 +63,17 @@ function SidebarCloseToggle({
   labelRef: RefObject<HTMLLabelElement>;
 }) {
   return (
-    <div
-      className={`flex flex-row items-center justify-end px-4 ${isSubscriber ? 'py-6' : 'py-8'} md:px-16`}
+    <label
+      htmlFor="user-menu"
+      aria-label="close menu"
+      className="drawer-overlay absolute top-6 right-4 z-20 p-0 md:right-8"
+      ref={labelRef}
     >
-      <label
-        htmlFor="user-menu"
-        aria-label="close menu"
-        className="drawer-overlay p-0"
-        ref={labelRef}
-      >
-        <FontAwesomeIcon
-          className="swap-on text-primary text-2xl hover:cursor-pointer sm:text-3xl"
-          icon={faXmark}
-        ></FontAwesomeIcon>
-      </label>
-    </div>
+      <FontAwesomeIcon
+        className="swap-on text-primary text-2xl hover:cursor-pointer sm:text-3xl"
+        icon={faXmark}
+      ></FontAwesomeIcon>
+    </label>
   );
 }
 
@@ -83,9 +82,11 @@ export default function HomeHeader({
   isSubscriber,
   setShowSubscribe,
   recordedUserName,
+  userReferralCode,
 }: HomeHeaderProps) {
   const { email, providerData } = user;
   const providerId = providerData[0]?.providerId as AuthProvider;
+  const inviteLink = `${process.env.NEXT_PUBLIC_APP_URL}/signup?ref=${userReferralCode}`;
 
   const userName = recordedUserName || user.displayName;
 
@@ -93,6 +94,10 @@ export default function HomeHeader({
 
   const labelRef = useRef<HTMLLabelElement>(null);
   const reauthenticationModalRef = useRef<HTMLDialogElement>(null);
+
+  const inviteTooltipText = isSubscriber
+    ? 'When you’re on Premium, your free days will be saved and automatically activate after your plan ends.'
+    : 'If you purchase Premium, your free days will be saved and automatically activate after your plan ends.';
 
   const router = useRouter();
 
@@ -104,6 +109,27 @@ export default function HomeHeader({
     const controlEl = labelRef.current.control as HTMLInputElement;
 
     controlEl.checked = !controlEl.checked;
+  };
+
+  const handleCopyInviteLinkClick = async () => {
+    if (!navigator.clipboard) {
+      toast.error('Could not copy to the clipboard', {
+        position: 'top-right',
+      });
+
+      return;
+    }
+
+    try {
+      await navigator.clipboard.writeText(inviteLink);
+      toast.success('Link copied successfully', {
+        position: 'top-right',
+      });
+    } catch (err) {
+      toast.error('Could not copy to the clipboard', {
+        position: 'top-right',
+      });
+    }
   };
 
   const handleManageSubscriptionClick = async () => {
@@ -150,7 +176,7 @@ export default function HomeHeader({
         ref={reauthenticationModalRef}
         providers={providerData.map(data => data.providerId as ProviderId)}
       />
-      <header className="drawer drawer-end fixed top-0 z-10 w-full bg-white px-4 shadow-xs md:px-16">
+      <header className="drawer drawer-end fixed top-0 z-10 w-full bg-white px-4 shadow-xs md:px-8">
         <input type="checkbox" className="drawer-toggle" id="user-menu" />
         <div className="drawer-content flex flex-col">
           <div className="navbar w-full bg-white p-0 py-6">
@@ -173,16 +199,47 @@ export default function HomeHeader({
               isSubscriber={isSubscriber}
               labelRef={labelRef}
             />
-            <div className="relative flex flex-col items-center justify-start gap-2 px-8">
+            <div className="relative flex flex-col items-center justify-start gap-2 px-8 pt-8">
               <Image
                 src={logo}
-                width={64}
+                width={48}
                 alt="aitherapy logo"
                 className="inline-block"
               />
               <p className="break-all whitespace-normal">{email}</p>
             </div>
             <div className="flex flex-col gap-4 px-8">
+              <div className="flex flex-col items-center gap-2">
+                <div className="flex flex-col items-center">
+                  <span className="text-center text-lg font-semibold">
+                    Free Premium Days: {}
+                  </span>
+                  <div>
+                    <div className="text-center text-sm text-balance">
+                      Share your link and get one free day of Premium for every
+                      friend who joins with your link.
+                      <span className="tooltip tooltip-primary tooltip-left inline after:-mr-2">
+                        <div className="tooltip-content -mr-2 max-w-[17rem] px-1 text-sm text-white!">
+                          {inviteTooltipText}
+                        </div>
+                        <FontAwesomeIcon
+                          icon={faInfoCircle}
+                          className="ml-1 text-slate-700"
+                        />
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <span className="rounded-md bg-slate-200 px-2 py-1">
+                  {inviteLink}
+                </span>
+                <button
+                  className="btn btn-primary rounded-md text-white!"
+                  onClick={handleCopyInviteLinkClick}
+                >
+                  Copy Link
+                </button>
+              </div>
               <button
                 onClick={handleManageSubscriptionClick}
                 className="rounded-lg border border-slate-200 px-4 py-2 text-start hover:cursor-pointer hover:bg-slate-200"

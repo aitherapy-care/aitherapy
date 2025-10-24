@@ -1,3 +1,4 @@
+import crypto from 'crypto';
 import { signOut } from 'firebase/auth';
 
 import { auth } from './firebase/auth';
@@ -88,4 +89,16 @@ export function formatDate(date: Date): string {
     const year = inputDate.getFullYear();
     return `${day} ${month} ${year}`;
   }
+}
+
+export function createReferralCode(length = 6) {
+  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+  const bytes = crypto.randomBytes(length);
+  let code = '';
+
+  for (let i = 0; i < length; i++) {
+    code += chars[bytes[i] % chars.length];
+  }
+
+  return code;
 }

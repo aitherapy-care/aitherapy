@@ -19,10 +19,33 @@ import { arrayUnion, serverTimestamp } from 'firebase/firestore';
 
 import type { ProviderId } from '@containers/Home/DeleteAccount/ReauthenticationModal';
 
+import { createReferralCode } from '../utils';
 import { firebaseApp } from './firebase';
-import { getUserDocumentByUserId, setUserDocument } from './firestore';
+import {
+  getReferralCodeDocument,
+  getUserDocumentByUserId,
+  setReferralCodeDocument,
+  setUserDocument,
+} from './firestore';
 
 export const auth = getAuth(firebaseApp);
+
+async function createUniqueReferralCode() {
+  let referralCode = createReferralCode();
+  let referralCodeDoc = await getReferralCodeDocument(referralCode);
+
+  while (referralCodeDoc?.exists()) {
+    referralCode = createReferralCode();
+    referralCodeDoc = await getReferralCodeDocument(referralCode);
+  }
+
+  return referralCode;
+}
+
+async function rewardReferral(
+  referralCode: string,
+  clientFingerprint: string,
+) {}
 
 /**
  * @remarks This function was used to sign in users with custom tokens when the signup flow
@@ -62,9 +85,32 @@ export async function signInUserWithEmailAndPassword(
     const { uid } = auth.currentUser;
     const idToken = await auth.currentUser?.getIdToken();
 
-    await setUserDocument(uid, {
-      lastLogin: new Date(),
-    });
+    const userDoc = await getUserDocumentByUserId(uid);
+    const data = userDoc.data();
+
+    if (data?.referralCode) {
+      await setUserDocument(
+        uid,
+        {
+          lastLogin: new Date(),
+        },
+        { merge: true },
+      );
+
+      return idToken;
+    }
+
+    const referralCode = await createUniqueReferralCode();
+
+    await setReferralCodeDocument(referralCode, { uid });
+    await setUserDocument(
+      uid,
+      {
+        lastLogin: new Date(),
+        referralCode,
+      },
+      { merge: true },
+    );
 
     return idToken;
   } catch (error) {
@@ -77,6 +123,8 @@ export async function signUpUserWithEmailAndPassword(
   password: string,
   name: string,
   playgroundThreadId: string,
+  referralCode?: string,
+  clientFingerprint?: string,
 ) {
   if (!email || !password) throw new Error('Email and password are required');
 
@@ -87,7 +135,9 @@ export async function signUpUserWithEmailAndPassword(
       password,
     );
     const idToken = await user.getIdToken();
+    const referralCode = await createUniqueReferralCode();
 
+    await setReferralCodeDocument(referralCode, { uid: user.uid });
     await setUserDocument(user.uid, {
       email,
       name,
@@ -95,6 +145,7 @@ export async function signUpUserWithEmailAndPassword(
       signupDate: serverTimestamp(),
       signupMethods: arrayUnion('emailAndPassword'),
       playgroundThreadId,
+      referralCode,
     });
 
     return idToken;
@@ -118,13 +169,21 @@ export async function signInWithGoogle(playgroundThreadId: string) {
     if (!email || !idToken) return;
 
     const userSnapshot = await getUserDocumentByUserId(uid);
+    const userData = userSnapshot.data();
+    let referralCode;
+
+    if (!userData?.referralCode) {
+      referralCode = await createUniqueReferralCode();
+      await setReferralCodeDocument(referralCode, { uid });
+    }
 
     await setUserDocument(uid, {
       email,
       lastLogin: serverTimestamp(),
-      signupDate: userSnapshot.data()?.lastLogin || serverTimestamp(),
+      signupDate: userData?.lastLogin || serverTimestamp(),
       signupMethods: userSnapshot.exists() ? arrayUnion('google') : ['google'],
       playgroundThreadId,
+      referralCode: userData?.referralCode || referralCode,
     });
 
     return idToken;
@@ -150,6 +209,13 @@ export async function signInWithApple(playgroundThreadId: string) {
     if (!email || !idToken) return;
 
     const userSnapshot = await getUserDocumentByUserId(uid);
+    const userData = userSnapshot.data();
+    let referralCode;
+
+    if (!userData?.referralCode) {
+      referralCode = await createUniqueReferralCode();
+      await setReferralCodeDocument(referralCode, { uid });
+    }
 
     await setUserDocument(uid, {
       email,
@@ -157,6 +223,7 @@ export async function signInWithApple(playgroundThreadId: string) {
       signupDate: userSnapshot.data()?.lastLogin || serverTimestamp(),
       signupMethods: userSnapshot.exists() ? arrayUnion('apple') : ['apple'],
       playgroundThreadId,
+      referralCode: userData?.referralCode || referralCode,
     });
 
     return idToken;
