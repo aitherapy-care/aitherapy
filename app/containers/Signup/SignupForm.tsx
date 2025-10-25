@@ -40,6 +40,7 @@ export default function SignupForm({ center = false }: SignupFormProps) {
   const router = useRouter();
 
   const email = searchParams.get('email') || '';
+  const invitatorReferralCode = searchParams.get('ref') || '';
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();

@@ -1,3 +1,5 @@
+// import crypto from 'crypto';
+
 export function getTimeAgo(
   pastTimestamp: number,
   currentTimestamp: number = Date.now(),
@@ -91,3 +93,15 @@ export function getTimeAgo(
   if (yearsAgo < 5) return 'a few years ago';
   return 'many years ago';
 }
+
+// export function createReferralCode(length = 6) {
+//   const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+//   const bytes = crypto.randomBytes(length);
+//   let code = '';
+
+//   for (let i = 0; i < length; i++) {
+//     code += chars[bytes[i] % chars.length];
+//   }
+
+//   return code;
+// }

@@ -1,0 +1,154 @@
+import { ConvexError, v } from 'convex/values';
+
+import { api, internal } from './_generated/api';
+import { internalMutation, mutation, query } from './_generated/server';
+
+export const getFreePremiumDaysOfUser = query({
+  args: { userId: v.string() },
+  handler: async (ctx, { userId }) => {
+    const freePremiumDaysData = await ctx.db
+      .query('freePremiumDays')
+      .withIndex('by_user', q => q.eq('userId', userId))
+      .unique();
+
+    return freePremiumDaysData;
+  },
+});
+
+// reward the user with an extra free day of premium
+// checks if the fingerprint has already been associated with the user's referral code
+export const rewardUserWithAFreePremiumDay = mutation({
+  args: {
+    userId: v.string(),
+    utcHourForFreePremiumExpiration: v.number(),
+    fingerprint: v.string(),
+  },
+  handler: async (
+    ctx,
+    { userId, utcHourForFreePremiumExpiration, fingerprint },
+  ) => {
+    if (!userId.length) {
+      throw new ConvexError('Required parameter was not provided');
+    }
+
+    const identity = await ctx.auth.getUserIdentity();
+
+    if (!identity) {
+      throw new ConvexError('No user identity found');
+    }
+
+    const freePremiumDaysData = await ctx.runQuery(
+      api.freePremiumDays.getFreePremiumDaysOfUser,
+      { userId },
+    );
+    const referralCode = await ctx.runQuery(
+      api.referralCodes.getReferralCodeOfUser,
+      { userId },
+    );
+
+    if (!referralCode) {
+      throw new ConvexError('No referral code found for user');
+    }
+
+    if (
+      fingerprint === referralCode.fingerprint ||
+      referralCode.usedFingerprints.includes(fingerprint)
+    ) {
+      throw new ConvexError(
+        'Potential fraud, skipping rewarding. If you see this and think this is a mistake, please contact us at support@aitherapy.care.',
+      );
+    }
+
+    if (!freePremiumDaysData) {
+      await ctx.db.insert('freePremiumDays', {
+        expirationSeen: false,
+        expired: false,
+        remainingFreePremiumDayCount: 1,
+        totalFreePremiumDayCount: 1,
+        userId,
+        utcHourForFreePremiumExpiration,
+      });
+
+      await ctx.runMutation(
+        internal.referralCodes.addUsedFingerprintToReferralCode,
+        { fingerprint, code: referralCode.code },
+      );
+
+      return;
+    }
+
+    await ctx.db.patch(freePremiumDaysData?._id, {
+      expirationSeen: false,
+      expired: false,
+      remainingFreePremiumDayCount:
+        freePremiumDaysData.remainingFreePremiumDayCount + 1,
+      totalFreePremiumDayCount:
+        freePremiumDaysData.totalFreePremiumDayCount + 1,
+      utcHourForFreePremiumExpiration,
+    });
+
+    await ctx.runMutation(
+      internal.referralCodes.addUsedFingerprintToReferralCode,
+      { fingerprint, code: referralCode.code },
+    );
+  },
+});
+
+export const setExpirationSeenForUser = mutation({
+  args: { userId: v.string() },
+  handler: async (ctx, { userId }) => {
+    if (!userId) {
+      throw new ConvexError('Required parameter was not provided');
+    }
+
+    const identity = await ctx.auth.getUserIdentity();
+
+    if (!identity) {
+      throw new ConvexError('No user identity found');
+    }
+
+    const freePremiumDaysData = await ctx.db
+      .query('freePremiumDays')
+      .withIndex('by_user', q => q.eq('userId', userId))
+      .unique();
+
+    if (!freePremiumDaysData) {
+      throw new ConvexError('No free premium day data found for user');
+    }
+
+    await ctx.db.patch(freePremiumDaysData._id, { expirationSeen: true });
+  },
+});
+
+export const expireFreePremiumDays = internalMutation({
+  handler: async ctx => {
+    const utcHour = new Date().getUTCHours();
+
+    console.log(`Running expireFreePremiumDays for UTC hour: ${utcHour}`);
+
+    const freePremiumsExpiringThisHour = await ctx.db
+      .query('freePremiumDays')
+      .withIndex('by_utc_hour_expiration', q =>
+        q.eq('utcHourForFreePremiumExpiration', utcHour),
+      )
+      .collect();
+
+    const BATCH_SIZE = 100;
+
+    for (let i = 0; i < freePremiumsExpiringThisHour.length; i += BATCH_SIZE) {
+      const batch = freePremiumsExpiringThisHour.slice(i, i + BATCH_SIZE);
+      const updates = batch.map(freePremium => {
+        const expired = freePremium.remainingFreePremiumDayCount - 1 === 0;
+
+        return ctx.db.patch(freePremium._id, {
+          remainingFreePremiumDayCount:
+            freePremium.remainingFreePremiumDayCount - 1,
+          expired,
+          ...(expired ? { expirationSeen: false } : {}),
+        });
+      });
+
+      await Promise.all(updates);
+    }
+  },
+});

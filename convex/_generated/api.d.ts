@@ -9,10 +9,12 @@
  */
 
 import type * as chat from "../chat.js";
+import type * as createReferralCode from "../createReferralCode.js";
 import type * as crons from "../crons.js";
 import type * as deletedUsers from "../deletedUsers.js";
-import type * as migrate from "../migrate.js";
+import type * as freePremiumDays from "../freePremiumDays.js";
 import type * as prompts from "../prompts.js";
+import type * as referralCodes from "../referralCodes.js";
 import type * as stats from "../stats.js";
 import type * as stripe from "../stripe.js";
 import type * as summary from "../summary.js";
@@ -34,10 +36,12 @@ import type {
  */
 declare const fullApi: ApiFromModules<{
   chat: typeof chat;
+  createReferralCode: typeof createReferralCode;
   crons: typeof crons;
   deletedUsers: typeof deletedUsers;
-  migrate: typeof migrate;
+  freePremiumDays: typeof freePremiumDays;
   prompts: typeof prompts;
+  referralCodes: typeof referralCodes;
   stats: typeof stats;
   stripe: typeof stripe;
   summary: typeof summary;

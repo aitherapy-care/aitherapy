@@ -63,10 +63,6 @@ const convex = new ConvexHttpClient(process.env.NEXT_PUBLIC_CONVEX_URL!);
 
 export default async function Root() {
   const { tokens, user } = await getAuthenticatedUserData();
-  convex.setAuth(tokens?.token || '');
-  const stats = await convex.query(api.stats.queryUserStats, {
-    userId: user?.uid,
-  });
 
   if (!tokens) {
     return (
@@ -85,6 +81,11 @@ export default async function Root() {
       </UserStoreProvider>
     );
   }
+
+  convex.setAuth(tokens?.token || '');
+  const stats = await convex.query(api.stats.queryUserStats, {
+    userId: user?.uid,
+  });
 
   // for legacy users without a set password for their accounts
   if (!user.providerData[0]) {

@@ -17,6 +17,7 @@
     "@ai-sdk/anthropic": "^1.0.6",
     "@convex-dev/agent": "^0.1.15",
     "@convex-dev/workflow": "^0.2.5",
+    "@fingerprintjs/fingerprintjs": "^5.0.1",
     "@fortawesome/fontawesome-svg-core": "^6.5.1",
     "@fortawesome/free-solid-svg-icons": "^6.5.1",
     "@fortawesome/react-fontawesome": "^0.2.0",

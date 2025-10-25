@@ -1,3 +1,4 @@
+import { ConvexHttpClient } from 'convex/browser';
 import {
   confirmPasswordReset,
   createUserWithEmailAndPassword,
@@ -19,33 +20,57 @@ import { arrayUnion, serverTimestamp } from 'firebase/firestore';
 
 import type { ProviderId } from '@containers/Home/DeleteAccount/ReauthenticationModal';
 
-import { createReferralCode } from '../utils';
 import { firebaseApp } from './firebase';
-import {
-  getReferralCodeDocument,
-  getUserDocumentByUserId,
-  setReferralCodeDocument,
-  setUserDocument,
-} from './firestore';
+import { getUserDocumentByUserId, setUserDocument } from './firestore';
+import { api } from '@/convex/_generated/api';
 
 export const auth = getAuth(firebaseApp);
+const convexClient = new ConvexHttpClient(process.env.NEXT_PUBLIC_CONVEX_URL!);
 
-async function createUniqueReferralCode() {
-  let referralCode = createReferralCode();
-  let referralCodeDoc = await getReferralCodeDocument(referralCode);
+async function checkAndSetMissingReferralCodeForUser(
+  uid: string,
+  idToken: string,
+  fingerprint: string,
+) {
+  convexClient.setAuth(idToken);
 
-  while (referralCodeDoc?.exists()) {
-    referralCode = createReferralCode();
-    referralCodeDoc = await getReferralCodeDocument(referralCode);
+  const userReferralCodeData = await convexClient.query(
+    api.referralCodes.getReferralCodeOfUser,
+    { userId: uid },
+  );
+
+  if (!userReferralCodeData) {
+    await convexClient.mutation(api.referralCodes.createUniqueReferralCode, {
+      userId: uid,
+      fingerprint,
+    });
   }
-
-  return referralCode;
 }
 
 async function rewardReferral(
-  referralCode: string,
-  clientFingerprint: string,
-) {}
+  inviterReferralCode: string,
+  referralFingerprint: string,
+) {
+  const referralCodeData = await convexClient.query(
+    api.referralCodes.getReferralCodeData,
+    { referralCode: inviterReferralCode },
+  );
+
+  if (!referralCodeData) {
+    console.error('No user found to reward with this referral code');
+
+    return;
+  }
+
+  await convexClient.mutation(
+    api.freePremiumDays.rewardUserWithAFreePremiumDay,
+    {
+      fingerprint: referralFingerprint,
+      userId: referralCodeData.userId,
+      utcHourForFreePremiumExpiration: new Date().getUTCHours(),
+    },
+  );
+}
 
 /**
  * @remarks This function was used to sign in users with custom tokens when the signup flow
@@ -76,6 +101,7 @@ export async function signInUserWithCustomToken(customToken: string) {
 export async function signInUserWithEmailAndPassword(
   email: string,
   password: string,
+  fingerprint: string,
 ) {
   try {
     await signInWithEmailAndPassword(auth, email, password);
@@ -85,32 +111,11 @@ export async function signInUserWithEmailAndPassword(
     const { uid } = auth.currentUser;
     const idToken = await auth.currentUser?.getIdToken();
 
-    const userDoc = await getUserDocumentByUserId(uid);
-    const data = userDoc.data();
+    await checkAndSetMissingReferralCodeForUser(uid, idToken, fingerprint);
 
-    if (data?.referralCode) {
-      await setUserDocument(
-        uid,
-        {
-          lastLogin: new Date(),
-        },
-        { merge: true },
-      );
-
-      return idToken;
-    }
-
-    const referralCode = await createUniqueReferralCode();
-
-    await setReferralCodeDocument(referralCode, { uid });
-    await setUserDocument(
-      uid,
-      {
-        lastLogin: new Date(),
-        referralCode,
-      },
-      { merge: true },
-    );
+    setUserDocument(uid, {
+      lastLogin: new Date(),
+    });
 
     return idToken;
   } catch (error) {
@@ -123,8 +128,8 @@ export async function signUpUserWithEmailAndPassword(
   password: string,
   name: string,
   playgroundThreadId: string,
-  referralCode?: string,
-  clientFingerprint?: string,
+  fingerprint: string,
+  inviterReferralCode?: string,
 ) {
   if (!email || !password) throw new Error('Email and password are required');
 
@@ -134,19 +139,30 @@ export async function signUpUserWithEmailAndPassword(
       email,
       password,
     );
-    const idToken = await user.getIdToken();
-    const referralCode = await createUniqueReferralCode();
 
-    await setReferralCodeDocument(referralCode, { uid: user.uid });
-    await setUserDocument(user.uid, {
+    const idToken = await user.getIdToken();
+
+    convexClient.setAuth(idToken);
+
+    await convexClient.mutation(api.referralCodes.createUniqueReferralCode, {
+      fingerprint,
+      userId: user.uid,
+    });
+
+    setUserDocument(user.uid, {
       email,
       name,
       isSubscriptionActive: false,
       signupDate: serverTimestamp(),
       signupMethods: arrayUnion('emailAndPassword'),
       playgroundThreadId,
-      referralCode,
     });
+
+    if (!inviterReferralCode || !inviterReferralCode?.length) {
+      return idToken;
+    }
+
+    await rewardReferral(inviterReferralCode, fingerprint);
 
     return idToken;
   } catch (error) {
@@ -154,7 +170,11 @@ export async function signUpUserWithEmailAndPassword(
   }
 }
 
-export async function signInWithGoogle(playgroundThreadId: string) {
+export async function signInWithGoogle(
+  playgroundThreadId: string,
+  fingerprint: string,
+  inviterReferralCode?: string,
+) {
   const provider = new GoogleAuthProvider();
 
   try {
@@ -168,23 +188,33 @@ export async function signInWithGoogle(playgroundThreadId: string) {
 
     if (!email || !idToken) return;
 
+    await checkAndSetMissingReferralCodeForUser(uid, idToken, fingerprint);
+
     const userSnapshot = await getUserDocumentByUserId(uid);
     const userData = userSnapshot.data();
-    let referralCode;
 
-    if (!userData?.referralCode) {
-      referralCode = await createUniqueReferralCode();
-      await setReferralCodeDocument(referralCode, { uid });
+    if (userSnapshot.exists() && userData) {
+      setUserDocument(uid, {
+        lastLogin: serverTimestamp(),
+        signupMethods: arrayUnion('google'),
+      });
+
+      return idToken;
     }
 
-    await setUserDocument(uid, {
+    setUserDocument(uid, {
       email,
       lastLogin: serverTimestamp(),
-      signupDate: userData?.lastLogin || serverTimestamp(),
-      signupMethods: userSnapshot.exists() ? arrayUnion('google') : ['google'],
+      signupDate: serverTimestamp(),
+      signupMethods: ['google'],
       playgroundThreadId,
-      referralCode: userData?.referralCode || referralCode,
     });
+
+    if (!inviterReferralCode || !inviterReferralCode?.length) {
+      return idToken;
+    }
+
+    await rewardReferral(inviterReferralCode, fingerprint);
 
     return idToken;
   } catch (error) {
@@ -192,7 +222,11 @@ export async function signInWithGoogle(playgroundThreadId: string) {
   }
 }
 
-export async function signInWithApple(playgroundThreadId: string) {
+export async function signInWithApple(
+  playgroundThreadId: string,
+  fingerprint: string,
+  inviterReferralCode?: string,
+) {
   const provider = new OAuthProvider('apple.com');
   provider.addScope('email');
   provider.addScope('name');
@@ -208,23 +242,36 @@ export async function signInWithApple(playgroundThreadId: string) {
 
     if (!email || !idToken) return;
 
+    await checkAndSetMissingReferralCodeForUser(uid, idToken, fingerprint);
+
     const userSnapshot = await getUserDocumentByUserId(uid);
     const userData = userSnapshot.data();
-    let referralCode;
 
-    if (!userData?.referralCode) {
-      referralCode = await createUniqueReferralCode();
-      await setReferralCodeDocument(referralCode, { uid });
+    if (userSnapshot.exists() && userData) {
+      setUserDocument(uid, {
+        email,
+        lastLogin: serverTimestamp(),
+        signupDate: userSnapshot.data()?.lastLogin || serverTimestamp(),
+        signupMethods: userSnapshot.exists() ? arrayUnion('apple') : ['apple'],
+        playgroundThreadId,
+      });
+
+      return idToken;
     }
 
-    await setUserDocument(uid, {
+    setUserDocument(uid, {
       email,
       lastLogin: serverTimestamp(),
       signupDate: userSnapshot.data()?.lastLogin || serverTimestamp(),
       signupMethods: userSnapshot.exists() ? arrayUnion('apple') : ['apple'],
       playgroundThreadId,
-      referralCode: userData?.referralCode || referralCode,
     });
+
+    if (!inviterReferralCode || !inviterReferralCode?.length) {
+      return idToken;
+    }
+
+    await rewardReferral(inviterReferralCode, fingerprint);
 
     return idToken;
   } catch (error) {

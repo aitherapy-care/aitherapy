@@ -16,13 +16,15 @@ export interface FirebaseUser {
   signupMethods: SignupMethod[] | FieldValue;
   playgroundThreadId: string;
   mainChatThreadId: string;
-  referralCode: string;
-  remainingFreePremiumDays: number;
+  // referralCode: string;
+  // remainingFreePremiumDays: number;
+  // fingerprint: string;
 }
 
-export interface FirebaseReferralCode {
-  uid: string;
-}
+// export interface FirebaseReferralCode {
+//   uid: string;
+//   fingerprint: string;
+// }
 
 export interface FirebaseAdminAppParams {
   projectId: string;

@@ -26,4 +26,24 @@ export default defineSchema({
     userEmail: v.string(),
     deletionDate: v.number(),
   }).index('by_email', ['userEmail']),
+
+  referralCodes: defineTable({
+    code: v.string(),
+    userId: v.string(),
+    fingerprint: v.string(),
+    usedFingerprints: v.array(v.string()),
+  })
+    .index('by_user', ['userId'])
+    .index('by_code', ['code']),
+
+  freePremiumDays: defineTable({
+    remainingFreePremiumDayCount: v.number(),
+    totalFreePremiumDayCount: v.number(),
+    userId: v.string(),
+    expired: v.boolean(),
+    expirationSeen: v.boolean(),
+    utcHourForFreePremiumExpiration: v.number(),
+  })
+    .index('by_user', ['userId'])
+    .index('by_utc_hour_expiration', ['utcHourForFreePremiumExpiration']),
 });
