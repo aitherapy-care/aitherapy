@@ -55,6 +55,7 @@ export default function SignupForm({ center = false }: SignupFormProps) {
 
   const getFingerprint = async () => {
     const clientFingerprint = await getUserFingerprint();
+
     setFingerprint(clientFingerprint);
   };
 
@@ -62,22 +63,23 @@ export default function SignupForm({ center = false }: SignupFormProps) {
     if (fingerprint.length) return;
 
     getFingerprint();
-  }, []);
+  }, [fingerprint.length]);
 
   useEffect(() => {
-    if (!inviterReferralCode.length) return;
+    if (!inviterReferralCode.length || !fingerprint.length) return;
 
     if (referralCodeApplicable === null) return;
 
     if (!referralCodeApplicable) return;
 
     toast.success(
-      'Your friend will get free Aitherapy Premium usage when you sign up.',
+      'When you sign up, your friend will get free Aitherapy Premium as a thank-you for inviting you!',
       {
         position: 'top-right',
+        duration: 4000,
       },
     );
-  }, [inviterReferralCode.length, referralCodeApplicable]);
+  }, [fingerprint.length, inviterReferralCode.length, referralCodeApplicable]);
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -145,7 +147,10 @@ export default function SignupForm({ center = false }: SignupFormProps) {
               setIsPending={setIsPending}
               referralCode={pathname === '/signup' ? inviterReferralCode : ''}
             />
-            <AppleAuthButton setIsPending={setIsPending} />
+            <AppleAuthButton
+              setIsPending={setIsPending}
+              referralCode={pathname === '/signup' ? inviterReferralCode : ''}
+            />
           </div>
           <div className="divider my-1 max-w-80 before:h-px before:bg-[rgba(0,0,0,0.3)] after:h-px after:bg-[rgba(0,0,0,0.3)]">
             or

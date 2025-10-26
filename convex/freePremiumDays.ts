@@ -50,10 +50,12 @@ export const rewardUserWithAFreePremiumDay = mutation({
       throw new ConvexError('No referral code found for user');
     }
 
-    if (
-      fingerprint === referralCode.fingerprint ||
-      referralCode.usedFingerprints.includes(fingerprint)
-    ) {
+    const referralCodeApplicableForUser = await ctx.runQuery(
+      api.referralCodes.checkReferralCodeApplicable,
+      { code: referralCode.code, referralFingerprint: fingerprint },
+    );
+
+    if (!referralCodeApplicableForUser) {
       throw new ConvexError(
         'Potential fraud, skipping rewarding. If you see this and think this is a mistake, please contact us at support@aitherapy.care.',
       );

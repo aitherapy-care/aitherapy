@@ -79,7 +79,10 @@ export const createUniqueReferralCode = mutation({
       throw new ConvexError('No user identity found');
     }
 
-    const referralCodeOfUser = await ctx.runQuery(api.referralCodes.getReferralCodeOfUser, { userId });
+    const referralCodeOfUser = await ctx.runQuery(
+      api.referralCodes.getReferralCodeOfUser,
+      { userId },
+    );
 
     if (referralCodeOfUser) {
       throw new ConvexError('There is already a referral code for this user');
