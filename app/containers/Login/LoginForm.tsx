@@ -4,7 +4,7 @@ import { useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
-import { loginUserWithIdToken } from '@utils';
+import { getUserFingerprint, loginUserWithIdToken } from '@utils';
 
 import { signInUserWithEmailAndPassword } from '@lib/firebase/auth';
 
@@ -51,9 +51,12 @@ export default function LoginForm({ center }: LoginFormProps) {
     setIsPending(true);
 
     try {
+      const fingerprint = await getUserFingerprint();
+
       const idToken = await signInUserWithEmailAndPassword(
         emailValue,
         passwordValue,
+        fingerprint,
       );
 
       await loginUserWithIdToken(idToken || '');

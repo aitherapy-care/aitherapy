@@ -1,6 +1,6 @@
 'use client';
 
-import { Dispatch, RefObject, SetStateAction, useRef } from 'react';
+import { Dispatch, RefObject, SetStateAction, useEffect, useRef } from 'react';
 import toast from 'react-hot-toast';
 
 import Image from 'next/image';
@@ -10,7 +10,8 @@ import { useRouter } from 'next/navigation';
 import { faBars, faXmark } from '@fortawesome/free-solid-svg-icons';
 import { faInfoCircle } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { signoutUser } from '@utils';
+import { getUserFingerprint, signoutUser } from '@utils';
+import { useMutation, useQuery } from 'convex/react';
 import type { UserRecord } from 'firebase-admin/auth';
 
 import { useUserStore } from '@providers/userStoreProvider';
@@ -20,13 +21,13 @@ import logo from '@public/aitherapy-logo.svg';
 import ReauthenticationModal, {
   type ProviderId,
 } from './DeleteAccount/ReauthenticationModal';
+import { api } from '@/convex/_generated/api';
 
 type HomeHeaderProps = {
   user: UserRecord;
   isSubscriber: boolean;
   setShowSubscribe: Dispatch<SetStateAction<boolean>>;
   recordedUserName: string;
-  userReferralCode: string;
 };
 
 function AitherapyLogo() {
@@ -82,11 +83,16 @@ export default function HomeHeader({
   isSubscriber,
   setShowSubscribe,
   recordedUserName,
-  userReferralCode,
 }: HomeHeaderProps) {
   const { email, providerData } = user;
   const providerId = providerData[0]?.providerId as AuthProvider;
-  const inviteLink = `${process.env.NEXT_PUBLIC_APP_URL}/signup?ref=${userReferralCode}`;
+
+  const referralCodeData = useQuery(api.referralCodes.getReferralCodeOfUser, {
+    userId: user.uid,
+  });
+  const createReferralCode = useMutation(api.referralCodes.createUniqueReferralCode);
+
+  const inviteLink = `${process.env.NEXT_PUBLIC_APP_URL}/signup?ref=${referralCodeData?.code}`;
 
   const userName = recordedUserName || user.displayName;
 
@@ -102,6 +108,18 @@ export default function HomeHeader({
   const router = useRouter();
 
   const stripeCustomerPortalRoute = '/api/stripe/manage-subscription';
+
+  const createMissingReferralCode = async () => {
+    const fingerprint = await getUserFingerprint();
+    createReferralCode({ fingerprint, userId: user.uid });
+  };
+
+  useEffect(() => {
+    if (referralCodeData !== null) return;
+
+
+    createMissingReferralCode();
+  }, [referralCodeData]);
 
   const closeDrawer = () => {
     if (!labelRef.current) return;

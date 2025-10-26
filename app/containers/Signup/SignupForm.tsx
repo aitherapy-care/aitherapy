@@ -1,10 +1,12 @@
 'use client';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import toast from 'react-hot-toast';
 
 import Link from 'next/link';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 
-import { loginUserWithIdToken } from '@utils';
+import { getUserFingerprint, loginUserWithIdToken } from '@utils';
+import { useQuery } from 'convex/react';
 
 import { signUpUserWithEmailAndPassword } from '@lib/firebase/auth';
 
@@ -17,6 +19,8 @@ import GoogleAuthButton from '@components/GoogleAuthButton';
 import Spinner from '@components/Spinner';
 import TextInput, { TextInputHandle } from '@components/TextInput';
 
+import { api } from '@/convex/_generated/api';
+
 type SignupError = 'email-already-in-use' | 'email-already-exists';
 
 type SignupFormProps = {
@@ -25,6 +29,7 @@ type SignupFormProps = {
 
 export default function SignupForm({ center = false }: SignupFormProps) {
   const [isPending, setIsPending] = useState(false);
+  const [fingerprint, setFingerprint] = useState('');
 
   const nameRef = useRef<TextInputHandle>(null);
   const emailRef = useRef<TextInputHandle>(null);
@@ -36,11 +41,43 @@ export default function SignupForm({ center = false }: SignupFormProps) {
 
   const { isEmbeddedBrowser } = useEmbeddedBrowsers();
 
+  const pathname = usePathname();
   const searchParams = useSearchParams();
   const router = useRouter();
 
   const email = searchParams.get('email') || '';
-  const invitatorReferralCode = searchParams.get('ref') || '';
+  const inviterReferralCode = searchParams.get('ref') || '';
+
+  const referralCodeApplicable = useQuery(
+    api.referralCodes.checkReferralCodeApplicable,
+    { code: inviterReferralCode, referralFingerprint: fingerprint },
+  );
+
+  const getFingerprint = async () => {
+    const clientFingerprint = await getUserFingerprint();
+    setFingerprint(clientFingerprint);
+  };
+
+  useEffect(() => {
+    if (fingerprint.length) return;
+
+    getFingerprint();
+  }, []);
+
+  useEffect(() => {
+    if (!inviterReferralCode.length) return;
+
+    if (referralCodeApplicable === null) return;
+
+    if (!referralCodeApplicable) return;
+
+    toast.success(
+      'Your friend will get free Aitherapy Premium usage when you sign up.',
+      {
+        position: 'top-right',
+      },
+    );
+  }, [inviterReferralCode.length, referralCodeApplicable]);
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -60,12 +97,20 @@ export default function SignupForm({ center = false }: SignupFormProps) {
     setIsPending(true);
 
     try {
-      const idToken = await signUpUserWithEmailAndPassword(
-        emailValue,
-        passwordValue,
-        nameValue,
+      const fingerprint = await getUserFingerprint();
+      const idToken = await signUpUserWithEmailAndPassword({
+        email: emailValue,
+        password: passwordValue,
+        name: nameValue,
         playgroundThreadId,
-      );
+        fingerprint,
+        ...(pathname === '/signup' && inviterReferralCode.length
+          ? {
+              inviterReferralCode,
+              referralClaimedAtUTCHour: new Date().getUTCHours(),
+            }
+          : {}),
+      });
 
       await loginUserWithIdToken(idToken || '');
 
@@ -96,7 +141,10 @@ export default function SignupForm({ center = false }: SignupFormProps) {
       {!isEmbeddedBrowser && (
         <>
           <div className="flex flex-col gap-3">
-            <GoogleAuthButton setIsPending={setIsPending} />
+            <GoogleAuthButton
+              setIsPending={setIsPending}
+              referralCode={pathname === '/signup' ? inviterReferralCode : ''}
+            />
             <AppleAuthButton setIsPending={setIsPending} />
           </div>
           <div className="divider my-1 max-w-80 before:h-px before:bg-[rgba(0,0,0,0.3)] after:h-px after:bg-[rgba(0,0,0,0.3)]">

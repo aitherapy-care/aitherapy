@@ -3,10 +3,11 @@ import { useRef, useState } from 'react';
 
 import { useRouter } from 'next/navigation';
 
+import { getUserFingerprint, loginUserWithIdToken } from '@utils';
+
 import { AuthLayout } from '@pages/(auth)';
 
 import { signInUserWithEmailAndPassword } from '@lib/firebase/auth';
-import { loginUserWithIdToken } from '@lib/utils';
 
 import Spinner from '@components/Spinner';
 import TextInput, { TextInputHandle } from '@components/TextInput';
@@ -53,7 +54,13 @@ const SetPassword = ({ userId, email }: SetPasswordProps) => {
         throw new Error(error.code);
       }
 
-      const idToken = await signInUserWithEmailAndPassword(email, password);
+      const fingerprint = await getUserFingerprint();
+
+      const idToken = await signInUserWithEmailAndPassword(
+        email,
+        password,
+        fingerprint,
+      );
       return idToken;
     } catch (error) {
       throw error;

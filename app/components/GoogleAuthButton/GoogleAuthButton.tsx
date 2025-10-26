@@ -1,11 +1,10 @@
 'use client';
-
 import { Dispatch, SetStateAction, useCallback } from 'react';
 
 import Image from 'next/image';
 import { usePathname, useRouter } from 'next/navigation';
 
-import { loginUserWithIdToken } from '@utils';
+import { getUserFingerprint, loginUserWithIdToken } from '@utils';
 
 import { signInWithGoogle } from '@lib/firebase/auth';
 
@@ -16,11 +15,13 @@ import googleIcon from '@public/auth/google-icon.svg';
 type GoogleAuthButtonProps = {
   type?: 'small' | 'wide';
   setIsPending: Dispatch<SetStateAction<boolean>>;
+  referralCode?: string;
 };
 
 const GoogleAuthButton = ({
   type = 'wide',
   setIsPending,
+  referralCode,
 }: GoogleAuthButtonProps) => {
   const playgroundThreadId = useUserStore(state => state.playgroundThreadId);
   const router = useRouter();
@@ -30,7 +31,17 @@ const GoogleAuthButton = ({
     setIsPending(true);
 
     try {
-      const idToken = await signInWithGoogle(playgroundThreadId);
+      const fingerprint = await getUserFingerprint();
+      const idToken = await signInWithGoogle({
+        playgroundThreadId,
+        fingerprint,
+        ...(referralCode && referralCode.length
+          ? {
+              inviterReferralCode: referralCode,
+              referralClaimedAtUTCHour: new Date().getUTCHours(),
+            }
+          : {}),
+      });
 
       await loginUserWithIdToken(idToken || '');
 
@@ -45,7 +56,7 @@ const GoogleAuthButton = ({
       console.error(error);
       setIsPending(false);
     }
-  }, [pathname, playgroundThreadId, router, setIsPending]);
+  }, [pathname, playgroundThreadId, referralCode, router, setIsPending]);
 
   return (
     <button

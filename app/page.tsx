@@ -98,10 +98,6 @@ export default async function Root() {
     user.uid,
     'name',
   )) as string;
-  const userReferralCode = (await getUserDBFieldFromAdmin(
-    user.uid,
-    'referralCode',
-  )) as string;
 
   return (
     <AuthProvider user={user} tokens={tokens}>
@@ -114,7 +110,6 @@ export default async function Root() {
               !!isUserSubscriber || !!tokens.decodedToken.isSubscriber
             }
             recordedUserName={userNameInFirestore}
-            userReferralCode={userReferralCode}
           />
         </UserStoreProvider>
       </ConvexClientProvider>

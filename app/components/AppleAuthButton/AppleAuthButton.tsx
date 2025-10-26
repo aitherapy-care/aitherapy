@@ -5,7 +5,7 @@ import { Dispatch, SetStateAction, useCallback } from 'react';
 import Image from 'next/image';
 import { usePathname, useRouter } from 'next/navigation';
 
-import { loginUserWithIdToken } from '@utils';
+import { getUserFingerprint, loginUserWithIdToken } from '@utils';
 
 import { signInWithApple } from '@lib/firebase/auth';
 
@@ -16,11 +16,13 @@ import appleLogo from '@public/auth/apple-logo.svg';
 type AppleAuthButtonProps = {
   type?: 'small' | 'wide';
   setIsPending: Dispatch<SetStateAction<boolean>>;
+  referralCode?: string;
 };
 
 const AppleAuthButton = ({
   type = 'wide',
   setIsPending,
+  referralCode,
 }: AppleAuthButtonProps) => {
   const playgroundThreadId = useUserStore(state => state.playgroundThreadId);
   const router = useRouter();
@@ -30,7 +32,17 @@ const AppleAuthButton = ({
     setIsPending(true);
 
     try {
-      const idToken = await signInWithApple(playgroundThreadId);
+      const fingerprint = await getUserFingerprint();
+      const idToken = await signInWithApple({
+        playgroundThreadId,
+        fingerprint,
+        ...(referralCode && referralCode.length
+          ? {
+              inviterReferralCode: referralCode,
+              referralClaimedAtUTCHour: new Date().getUTCHours(),
+            }
+          : {}),
+      });
 
       await loginUserWithIdToken(idToken || '');
 
@@ -45,7 +57,7 @@ const AppleAuthButton = ({
       console.error(error);
       setIsPending(false);
     }
-  }, [pathname, router, setIsPending]);
+  }, [pathname, playgroundThreadId, referralCode, router, setIsPending]);
 
   return (
     <button

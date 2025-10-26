@@ -1,4 +1,4 @@
-import crypto from 'crypto';
+import FingerprintJS from '@fingerprintjs/fingerprintjs';
 import { signOut } from 'firebase/auth';
 
 import { auth } from './firebase/auth';
@@ -91,14 +91,9 @@ export function formatDate(date: Date): string {
   }
 }
 
-export function createReferralCode(length = 6) {
-  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
-  const bytes = crypto.randomBytes(length);
-  let code = '';
+export async function getUserFingerprint() {
+  const fingerprint = await FingerprintJS.load();
+  const { visitorId } = await fingerprint.get();
 
-  for (let i = 0; i < length; i++) {
-    code += chars[bytes[i] % chars.length];
-  }
-
-  return code;
+  return visitorId;
 }

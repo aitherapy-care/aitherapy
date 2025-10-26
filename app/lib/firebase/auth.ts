@@ -50,6 +50,7 @@ async function checkAndSetMissingReferralCodeForUser(
 async function rewardReferral(
   inviterReferralCode: string,
   referralFingerprint: string,
+  referralClaimedAtUTCHour: number,
 ) {
   const referralCodeData = await convexClient.query(
     api.referralCodes.getReferralCodeData,
@@ -67,7 +68,7 @@ async function rewardReferral(
     {
       fingerprint: referralFingerprint,
       userId: referralCodeData.userId,
-      utcHourForFreePremiumExpiration: new Date().getUTCHours(),
+      utcHourForFreePremiumExpiration: referralClaimedAtUTCHour,
     },
   );
 }
@@ -123,14 +124,23 @@ export async function signInUserWithEmailAndPassword(
   }
 }
 
-export async function signUpUserWithEmailAndPassword(
-  email: string,
-  password: string,
-  name: string,
-  playgroundThreadId: string,
-  fingerprint: string,
-  inviterReferralCode?: string,
-) {
+export async function signUpUserWithEmailAndPassword({
+  email,
+  fingerprint,
+  name,
+  password,
+  playgroundThreadId,
+  inviterReferralCode,
+  referralClaimedAtUTCHour,
+}: {
+  email: string;
+  password: string;
+  name: string;
+  playgroundThreadId: string;
+  fingerprint: string;
+  inviterReferralCode?: string;
+  referralClaimedAtUTCHour?: number;
+}) {
   if (!email || !password) throw new Error('Email and password are required');
 
   try {
@@ -158,11 +168,19 @@ export async function signUpUserWithEmailAndPassword(
       playgroundThreadId,
     });
 
-    if (!inviterReferralCode || !inviterReferralCode?.length) {
+    if (
+      !inviterReferralCode ||
+      !inviterReferralCode?.length ||
+      referralClaimedAtUTCHour === undefined
+    ) {
       return idToken;
     }
 
-    await rewardReferral(inviterReferralCode, fingerprint);
+    await rewardReferral(
+      inviterReferralCode,
+      fingerprint,
+      referralClaimedAtUTCHour,
+    );
 
     return idToken;
   } catch (error) {
@@ -170,11 +188,17 @@ export async function signUpUserWithEmailAndPassword(
   }
 }
 
-export async function signInWithGoogle(
-  playgroundThreadId: string,
-  fingerprint: string,
-  inviterReferralCode?: string,
-) {
+export async function signInWithGoogle({
+  fingerprint,
+  playgroundThreadId,
+  referralClaimedAtUTCHour,
+  inviterReferralCode,
+}: {
+  playgroundThreadId: string;
+  fingerprint: string;
+  inviterReferralCode?: string;
+  referralClaimedAtUTCHour?: number;
+}) {
   const provider = new GoogleAuthProvider();
 
   try {
@@ -210,11 +234,19 @@ export async function signInWithGoogle(
       playgroundThreadId,
     });
 
-    if (!inviterReferralCode || !inviterReferralCode?.length) {
+    if (
+      !inviterReferralCode ||
+      !inviterReferralCode?.length ||
+      referralClaimedAtUTCHour === undefined
+    ) {
       return idToken;
     }
 
-    await rewardReferral(inviterReferralCode, fingerprint);
+    await rewardReferral(
+      inviterReferralCode,
+      fingerprint,
+      referralClaimedAtUTCHour,
+    );
 
     return idToken;
   } catch (error) {
@@ -222,11 +254,17 @@ export async function signInWithGoogle(
   }
 }
 
-export async function signInWithApple(
-  playgroundThreadId: string,
-  fingerprint: string,
-  inviterReferralCode?: string,
-) {
+export async function signInWithApple({
+  fingerprint,
+  playgroundThreadId,
+  referralClaimedAtUTCHour,
+  inviterReferralCode,
+}: {
+  playgroundThreadId: string;
+  fingerprint: string;
+  inviterReferralCode?: string;
+  referralClaimedAtUTCHour?: number;
+}) {
   const provider = new OAuthProvider('apple.com');
   provider.addScope('email');
   provider.addScope('name');
@@ -267,11 +305,19 @@ export async function signInWithApple(
       playgroundThreadId,
     });
 
-    if (!inviterReferralCode || !inviterReferralCode?.length) {
+    if (
+      !inviterReferralCode ||
+      !inviterReferralCode?.length ||
+      referralClaimedAtUTCHour === undefined
+    ) {
       return idToken;
     }
 
-    await rewardReferral(inviterReferralCode, fingerprint);
+    await rewardReferral(
+      inviterReferralCode,
+      fingerprint,
+      referralClaimedAtUTCHour,
+    );
 
     return idToken;
   } catch (error) {

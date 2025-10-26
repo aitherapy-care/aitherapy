@@ -1,6 +1,6 @@
 import { ConvexError, v } from 'convex/values';
 
-import { internal } from './_generated/api';
+import { api, internal } from './_generated/api';
 import { internalMutation, mutation, query } from './_generated/server';
 
 export const getReferralCodeData = query({
@@ -37,6 +37,23 @@ export const getReferralCodeOfUser = query({
   },
 });
 
+export const checkReferralCodeApplicable = query({
+  args: { code: v.string(), referralFingerprint: v.string() },
+  handler: async (ctx, { code, referralFingerprint }) => {
+    const referralCodeData = await ctx.db
+      .query('referralCodes')
+      .withIndex('by_code', q => q.eq('code', code))
+      .unique();
+
+    if (!referralCodeData) return false;
+
+    return (
+      referralCodeData.fingerprint !== referralFingerprint &&
+      !referralCodeData.usedFingerprints.includes(referralFingerprint)
+    );
+  },
+});
+
 export const setNewReferralCodeData = internalMutation({
   args: { code: v.string(), fingerprint: v.string(), userId: v.string() },
   handler: async (ctx, { code, fingerprint, userId }) => {
@@ -60,6 +77,12 @@ export const createUniqueReferralCode = mutation({
 
     if (!identity) {
       throw new ConvexError('No user identity found');
+    }
+
+    const referralCodeOfUser = await ctx.runQuery(api.referralCodes.getReferralCodeOfUser, { userId });
+
+    if (referralCodeOfUser) {
+      throw new ConvexError('There is already a referral code for this user');
     }
 
     await ctx.scheduler.runAfter(
