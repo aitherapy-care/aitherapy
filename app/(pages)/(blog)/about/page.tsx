@@ -20,7 +20,7 @@ export default function AboutAITPage() {
         At Aitherapy, we believe that mental wellness support should be
         accessible, affordable, and always available. Powered by AI-driven CBT
         coaching, our chatbot provides instant emotional support, making it
-        easier for people to practice healthy coing strategies and manage their
+        easier for people to practice healthy coping strategies and manage their
         well-being without barriers. Whether you&apos;re seeking guidance from
         an AI CBT coach or simply need a safe space to talk, Aitherapy is here
         to support you - anytime, anywhere.
