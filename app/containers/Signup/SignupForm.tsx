@@ -182,7 +182,7 @@ export default function SignupForm({ center = false }: SignupFormProps) {
           required
         />
         <button
-          className="overlay-signup-button btn btn-primary mb-3 text-base text-white"
+          className="overlay-signup-button btn btn-primary rounded-full mb-3 text-base text-white"
           aria-label="Sign Up"
         >
           Sign Up

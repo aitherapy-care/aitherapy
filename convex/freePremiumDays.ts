@@ -15,6 +15,43 @@ export const getFreePremiumDaysOfUser = query({
   },
 });
 
+export const setUserSubscribed = mutation({
+  args: { userId: v.string(), isSubscribed: v.boolean() },
+  handler: async (ctx, { isSubscribed, userId }) => {
+    if (!userId.length) {
+      throw new ConvexError('Required parameter was not provided');
+    }
+
+    const identity = await ctx.auth.getUserIdentity();
+
+    if (!identity) {
+      throw new ConvexError('No user identity found');
+    }
+
+    const freePremiumDaysData = await ctx.db
+      .query('freePremiumDays')
+      .withIndex('by_user', q => q.eq('userId', userId))
+      .unique();
+
+    if (!freePremiumDaysData) {
+      await ctx.db.insert('freePremiumDays', {
+        expired: false,
+        isUserSubscriber: isSubscribed,
+        remainingFreePremiumDayCount: 0,
+        totalFreePremiumDayCount: 0,
+        userId,
+        utcHourForFreePremiumExpiration: 0,
+      });
+
+      return;
+    }
+
+    await ctx.db.patch(freePremiumDaysData._id, {
+      isUserSubscriber: isSubscribed,
+    });
+  },
+});
+
 // reward the user with an extra free day of premium
 // checks if the fingerprint has already been associated with the user's referral code
 export const rewardUserWithAFreePremiumDay = mutation({
@@ -61,9 +98,14 @@ export const rewardUserWithAFreePremiumDay = mutation({
       );
     }
 
+    await ctx.scheduler.runAfter(
+      0,
+      internal.firebaseAdmin.writeUserSubscribedDataToFreePremiumDays,
+      { userId },
+    );
+
     if (!freePremiumDaysData) {
       await ctx.db.insert('freePremiumDays', {
-        expirationSeen: false,
         expired: false,
         remainingFreePremiumDayCount: 1,
         totalFreePremiumDayCount: 1,
@@ -79,8 +121,7 @@ export const rewardUserWithAFreePremiumDay = mutation({
       return;
     }
 
-    await ctx.db.patch(freePremiumDaysData?._id, {
-      expirationSeen: false,
+    await ctx.db.patch(freePremiumDaysData._id, {
       expired: false,
       remainingFreePremiumDayCount:
         freePremiumDaysData.remainingFreePremiumDayCount + 1,
@@ -96,32 +137,6 @@ export const rewardUserWithAFreePremiumDay = mutation({
   },
 });
 
-export const setExpirationSeenForUser = mutation({
-  args: { userId: v.string() },
-  handler: async (ctx, { userId }) => {
-    if (!userId) {
-      throw new ConvexError('Required parameter was not provided');
-    }
-
-    const identity = await ctx.auth.getUserIdentity();
-
-    if (!identity) {
-      throw new ConvexError('No user identity found');
-    }
-
-    const freePremiumDaysData = await ctx.db
-      .query('freePremiumDays')
-      .withIndex('by_user', q => q.eq('userId', userId))
-      .unique();
-
-    if (!freePremiumDaysData) {
-      throw new ConvexError('No free premium day data found for user');
-    }
-
-    await ctx.db.patch(freePremiumDaysData._id, { expirationSeen: true });
-  },
-});
-
 export const expireFreePremiumDays = internalMutation({
   handler: async ctx => {
     const utcHour = new Date().getUTCHours();
@@ -133,6 +148,7 @@ export const expireFreePremiumDays = internalMutation({
       .withIndex('by_utc_hour_expiration', q =>
         q.eq('utcHourForFreePremiumExpiration', utcHour),
       )
+      .filter(q => q.neq(q.field('isUserSubscriber'), true))
       .collect();
 
     const BATCH_SIZE = 100;

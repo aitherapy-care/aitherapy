@@ -151,7 +151,7 @@ const ReauthenticationModal = forwardRef<
         <button
           disabled={!selectedProvider || isPending}
           onClick={handleClickConfirmIdentityButton}
-          className="btn btn-primary rounded-full text-white disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-neutral-600"
+          className="btn btn-primary rounded-sm text-white disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-neutral-600"
         >
           Confirm Identity
         </button>

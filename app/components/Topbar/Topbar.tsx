@@ -55,20 +55,20 @@ const Topbar = ({ boxShadow }: TopbarProps) => {
       </nav>
       <Link
         href="/free"
-        className="border-primary bg-primary mr-4 rounded-lg border-2 px-2 py-2 text-center text-sm font-semibold text-white transition duration-300 ease-in-out hover:brightness-90 xl:mr-8 xl:px-4 xl:text-base"
+        className="border-primary bg-primary mr-4 rounded-full border-2 px-2 py-2 text-center text-sm font-semibold text-white transition duration-300 ease-in-out hover:brightness-90 xl:mr-8 xl:px-4 xl:text-base"
       >
         Start Talking!
       </Link>
       <div className="hidden grid-flow-col grid-cols-2 items-center justify-end gap-6 lg:grid lg:gap-4">
         <Link
           href="/login"
-          className="border-primary text-primary hover:bg-primary rounded-lg border bg-white px-2 py-2 text-center text-sm font-semibold transition duration-300 ease-in-out hover:text-white xl:px-4 xl:text-base"
+          className="border-primary text-primary hover:bg-primary rounded-2xl border-2 bg-white px-2 py-2 text-center text-sm font-semibold transition duration-300 ease-in-out hover:text-white xl:px-4 xl:text-base"
         >
           Log In
         </Link>
         <Link
           href="/signup"
-          className="border-primary bg-primary rounded-lg border-2 px-2 py-2 text-center text-sm font-semibold text-white transition duration-300 ease-in-out hover:brightness-90 xl:px-4 xl:text-base"
+          className="border-primary bg-primary rounded-2xl border-2 px-2 py-2 text-center text-sm font-semibold text-white transition duration-300 ease-in-out hover:brightness-90 xl:px-4 xl:text-base"
         >
           Sign Up
         </Link>

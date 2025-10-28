@@ -22,12 +22,6 @@ export const getReferralCodeOfUser = query({
       throw new ConvexError('Required argument not provided');
     }
 
-    const identity = await ctx.auth.getUserIdentity();
-
-    if (!identity) {
-      throw new ConvexError('No user identity found');
-    }
-
     const referralCodeData = await ctx.db
       .query('referralCodes')
       .withIndex('by_user', q => q.eq('userId', userId))

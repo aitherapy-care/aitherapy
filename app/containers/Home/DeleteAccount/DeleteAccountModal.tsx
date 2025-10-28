@@ -65,7 +65,7 @@ function DeleteAccountModal({ setIsPending }: DeleteAccountModalProps) {
         </form>
         <button
           onClick={handleDeleteButtonClick}
-          className="btn btn-ghost rounded-full text-red-500 hover:bg-slate-50"
+          className="btn btn-ghost rounded-sm text-red-500 hover:bg-slate-50"
         >
           Delete My Account
         </button>

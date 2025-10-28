@@ -24,7 +24,7 @@ const ChatMessage = forwardRef<HTMLElement, ChatMessageProps>(function (
     <section
       ref={ref}
       {...props}
-      className={`${message.role === 'user' ? 'self-end bg-white' : 'bg-primary-light self-start'} flex w-fit flex-col gap-2 rounded-lg px-4 py-3 md:max-w-[70%] ${props.className || ''}`}
+      className={`${message.role === 'user' ? 'self-end bg-white' : 'bg-primary-light self-start'} flex w-fit flex-col gap-2 rounded-xl px-4 py-3 md:max-w-[70%] ${props.className || ''}`}
     >
       <p className="text-sm break-words whitespace-pre-wrap md:text-base">
         {visibleText.toString()}

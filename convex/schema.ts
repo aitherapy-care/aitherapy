@@ -40,8 +40,8 @@ export default defineSchema({
     remainingFreePremiumDayCount: v.number(),
     totalFreePremiumDayCount: v.number(),
     userId: v.string(),
+    isUserSubscriber: v.optional(v.boolean()),
     expired: v.boolean(),
-    expirationSeen: v.boolean(),
     utcHourForFreePremiumExpiration: v.number(),
   })
     .index('by_user', ['userId'])

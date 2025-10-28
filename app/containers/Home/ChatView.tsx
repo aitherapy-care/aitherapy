@@ -350,7 +350,7 @@ export default function ChatView({
       >
         {!showSubscribe ? (
           <div
-            className={`bg-primary-light/80 fixed top-20 left-1/2 z-20 -translate-x-1/2 rounded-full px-3 py-1 text-sm text-neutral-700 backdrop-blur-xs transition-opacity duration-300 ${
+            className={`bg-primary-light/80 fixed top-24 left-1/2 z-20 -translate-x-1/2 rounded-full px-3 py-1 text-sm text-neutral-700 backdrop-blur-xs transition-opacity duration-300 ${
               isDateVisible ? 'opacity-100' : 'opacity-0'
             }`}
           >
@@ -383,7 +383,7 @@ export default function ChatView({
             <div className="z-0 col-start-1 row-start-1 flex flex-col items-center justify-center gap-12 py-4">
               <p className="text-2xl font-medium">Unlock full chat history.</p>
               <button
-                className="border-primary bg-primary xsm:px-2 xsm:text-sm rounded-lg border-2 px-1 py-2 text-center text-xs font-semibold text-white transition duration-300 ease-in-out hover:brightness-90 md:px-4 md:text-base"
+                className="border-primary bg-primary xsm:px-2 xsm:text-sm rounded-full border-2 px-1 py-2 text-center text-xs font-semibold text-white transition duration-300 ease-in-out hover:brightness-90 hover:cursor-pointer md:px-4 md:text-base"
                 onClick={() => setShowSubscribe(true)}
               >
                 Upgrade to Premium
@@ -400,7 +400,7 @@ export default function ChatView({
         ) : null}
         {subscriptionRequired ? (
           <button
-            className="btn btn-primary btn-lg rounded-lg text-xl text-white"
+            className="btn btn-primary btn-lg rounded-full text-xl text-white"
             onClick={() => setShowSubscribe(true)}
           >
             Get Unlimited Messaging!

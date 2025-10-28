@@ -12,6 +12,7 @@ import type * as chat from "../chat.js";
 import type * as createReferralCode from "../createReferralCode.js";
 import type * as crons from "../crons.js";
 import type * as deletedUsers from "../deletedUsers.js";
+import type * as firebaseAdmin from "../firebaseAdmin.js";
 import type * as freePremiumDays from "../freePremiumDays.js";
 import type * as prompts from "../prompts.js";
 import type * as referralCodes from "../referralCodes.js";
@@ -39,6 +40,7 @@ declare const fullApi: ApiFromModules<{
   createReferralCode: typeof createReferralCode;
   crons: typeof crons;
   deletedUsers: typeof deletedUsers;
+  firebaseAdmin: typeof firebaseAdmin;
   freePremiumDays: typeof freePremiumDays;
   prompts: typeof prompts;
   referralCodes: typeof referralCodes;

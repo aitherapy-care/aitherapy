@@ -116,8 +116,8 @@ export default function LoginForm({ center }: LoginFormProps) {
           required
         />
         <button
-          className="btn btn-primary mb-3 text-base text-white"
-          aria-label="Sign Up"
+          className="btn btn-primary rounded-full mb-3 text-base text-white"
+          aria-label="Log in"
           type="submit"
         >
           Log In

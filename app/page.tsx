@@ -15,6 +15,7 @@ import { getUserDBFieldFromAdmin } from '@lib/firebase/admin/firestore';
 
 import { AuthProvider } from '@providers/authProvider';
 import { ConvexClientProvider } from '@providers/convexClientProvider';
+import { ReferralStoreProvider } from '@providers/referralStoreProvider';
 import { UserStoreProvider } from '@providers/userStoreProvider';
 
 import Home from '@containers/Home';
@@ -103,14 +104,16 @@ export default async function Root() {
     <AuthProvider user={user} tokens={tokens}>
       <ConvexClientProvider>
         <UserStoreProvider messageCount={stats?.lastDayMessages || 0}>
-          <Toaster />
-          <Home
-            user={user}
-            isUserSubscriber={
-              !!isUserSubscriber || !!tokens.decodedToken.isSubscriber
-            }
-            recordedUserName={userNameInFirestore}
-          />
+          <ReferralStoreProvider>
+            <Toaster />
+            <Home
+              user={user}
+              isUserSubscriber={
+                !!isUserSubscriber || !!tokens.decodedToken.isSubscriber
+              }
+              recordedUserName={userNameInFirestore}
+            />
+          </ReferralStoreProvider>
         </UserStoreProvider>
       </ConvexClientProvider>
     </AuthProvider>

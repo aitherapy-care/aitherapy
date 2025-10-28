@@ -38,6 +38,10 @@ const Input = forwardRef<HTMLTextAreaElement, InputProps>(
       setInput(event.currentTarget.value);
       onChange?.(event);
       event.currentTarget.style.height = '1px';
+      console.log(
+        'event.currentTarget.scrollHeight :>> ',
+        event.currentTarget.scrollHeight,
+      );
       event.currentTarget.style.height =
         (isLargeScreen ? 18 : 4) + event.currentTarget.scrollHeight + 'px';
     };
@@ -75,8 +79,8 @@ const Input = forwardRef<HTMLTextAreaElement, InputProps>(
             value={input}
             onChange={handleInput}
             onKeyDown={handleKeydown}
-            placeholder="Message aitherapy..."
-            className="textarea focus:border-primary relative h-[50px] max-h-[16vh] w-full resize-none bg-white pr-16 text-base outline-0! focus:outline-hidden focus:outline-0! disabled:border-gray-300 disabled:bg-white disabled:outline-hidden disabled:outline-0! md:h-16 md:pr-20 md:text-base"
+            placeholder="Message Aitherapy..."
+            className="textarea focus:border-primary relative h-[50px] max-h-[16vh] w-full resize-none rounded-lg bg-white pr-16 text-base outline-0! focus:outline-hidden focus:outline-0! disabled:border-gray-300 disabled:bg-white disabled:outline-hidden disabled:outline-0! md:h-16 md:pr-20 md:text-base"
           ></textarea>
           <button
             className={`btn btn-circle btn-ghost btn-sm md:btn-md absolute right-2 bottom-4 border-none p-1 pl-2 hover:bg-slate-100 md:right-6 ${isButtonDisabled ? 'btn-disabled' : ''}`}
@@ -86,7 +90,7 @@ const Input = forwardRef<HTMLTextAreaElement, InputProps>(
             <Image
               src={isButtonDisabled ? sendIconDisabled : sendIcon}
               className="h-[24px] w-[21px] md:h-[30px] md:w-[27px]"
-              alt="Send your message to aitherapy"
+              alt="Send your message to Aitherapy"
             />
           </button>
         </div>

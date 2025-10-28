@@ -10,10 +10,10 @@ import { useRouter } from 'next/navigation';
 import { faBars, faXmark } from '@fortawesome/free-solid-svg-icons';
 import { faInfoCircle } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { getUserFingerprint, signoutUser } from '@utils';
-import { useMutation, useQuery } from 'convex/react';
+import { signoutUser } from '@utils';
 import type { UserRecord } from 'firebase-admin/auth';
 
+import { useReferralStore } from '@providers/referralStoreProvider';
 import { useUserStore } from '@providers/userStoreProvider';
 
 import logo from '@public/aitherapy-logo.svg';
@@ -21,20 +21,25 @@ import logo from '@public/aitherapy-logo.svg';
 import ReauthenticationModal, {
   type ProviderId,
 } from './DeleteAccount/ReauthenticationModal';
-import { api } from '@/convex/_generated/api';
+import FirstTimeRewardModal from './InviteFriend/FirstTimeRewardModal';
+import FreePremiumExpirationModal from './InviteFriend/FreePremiumExpirationModal';
+import InviteFriendModal from './InviteFriend/InviteFriendModal';
 
 type HomeHeaderProps = {
   user: UserRecord;
   isSubscriber: boolean;
   setShowSubscribe: Dispatch<SetStateAction<boolean>>;
   recordedUserName: string;
+  userReferralCode: string;
+  remainingFreePremiumDayCount: number;
+  freePremiumExpired: boolean;
 };
 
 function AitherapyLogo() {
   return (
     <div className="flex flex-none items-center gap-2">
       <Image src={logo} width={24} height={24} alt="aitherapy logo" />
-      <span className="text-sm font-bold md:text-xl">
+      <span className="xsm:text-base text-sm font-bold md:text-xl">
         <span className="text-primary">ai</span>
         <span>therapy</span>
       </span>
@@ -57,17 +62,15 @@ function SidebarOpenToggle() {
 }
 
 function SidebarCloseToggle({
-  isSubscriber,
   labelRef,
 }: {
-  isSubscriber: boolean;
   labelRef: RefObject<HTMLLabelElement>;
 }) {
   return (
     <label
       htmlFor="user-menu"
       aria-label="close menu"
-      className="drawer-overlay absolute top-6 right-4 z-20 p-0 md:right-8"
+      className="drawer-overlay absolute top-6 right-4 z-20 p-0 hover:cursor-pointer md:right-8"
       ref={labelRef}
     >
       <FontAwesomeIcon
@@ -81,25 +84,32 @@ function SidebarCloseToggle({
 export default function HomeHeader({
   user,
   isSubscriber,
+  freePremiumExpired,
   setShowSubscribe,
   recordedUserName,
+  userReferralCode,
+  remainingFreePremiumDayCount,
 }: HomeHeaderProps) {
   const { email, providerData } = user;
   const providerId = providerData[0]?.providerId as AuthProvider;
 
-  const referralCodeData = useQuery(api.referralCodes.getReferralCodeOfUser, {
-    userId: user.uid,
-  });
-  const createReferralCode = useMutation(api.referralCodes.createUniqueReferralCode);
-
-  const inviteLink = `${process.env.NEXT_PUBLIC_APP_URL}/signup?ref=${referralCodeData?.code}`;
+  const inviteLink = `${process.env.NEXT_PUBLIC_APP_URL}/signup?ref=${userReferralCode}`;
 
   const userName = recordedUserName || user.displayName;
 
   const setMainChatThreadId = useUserStore(state => state.setMainChatThreadId);
+  const {
+    expirationSeen,
+    firstTimeRewardSeen,
+    setExpirationSeen,
+    setFirstTimeRewardSeen,
+  } = useReferralStore(state => state);
 
   const labelRef = useRef<HTMLLabelElement>(null);
   const reauthenticationModalRef = useRef<HTMLDialogElement>(null);
+  const inviteFriendModalRef = useRef<HTMLDialogElement>(null);
+  const firstTimeRewardedModalRef = useRef<HTMLDialogElement>(null);
+  const freePremiumExpirationModalRef = useRef<HTMLDialogElement>(null);
 
   const inviteTooltipText = isSubscriber
     ? 'When you’re on Premium, your free days will be saved and automatically activate after your plan ends.'
@@ -108,18 +118,6 @@ export default function HomeHeader({
   const router = useRouter();
 
   const stripeCustomerPortalRoute = '/api/stripe/manage-subscription';
-
-  const createMissingReferralCode = async () => {
-    const fingerprint = await getUserFingerprint();
-    createReferralCode({ fingerprint, userId: user.uid });
-  };
-
-  useEffect(() => {
-    if (referralCodeData !== null) return;
-
-
-    createMissingReferralCode();
-  }, [referralCodeData]);
 
   const closeDrawer = () => {
     if (!labelRef.current) return;
@@ -171,11 +169,17 @@ export default function HomeHeader({
     window.location.href = portalUrl;
   };
 
-  const handleDeleteAcocuntModalClick = () => {
+  const handleDeleteAccountModalClick = () => {
     if (!reauthenticationModalRef.current) return;
 
     closeDrawer();
     reauthenticationModalRef.current.showModal();
+  };
+
+  const handleInviteFriendClick = () => {
+    if (!inviteFriendModalRef.current) return;
+
+    inviteFriendModalRef.current.showModal();
   };
 
   const handleSignoutClick = async () => {
@@ -188,8 +192,38 @@ export default function HomeHeader({
     setShowSubscribe(true);
   };
 
+  useEffect(() => {
+    if (expirationSeen || !freePremiumExpirationModalRef.current) return;
+
+    freePremiumExpirationModalRef.current.showModal();
+    setExpirationSeen(true);
+  }, [expirationSeen, freePremiumExpired, setExpirationSeen]);
+
+  useEffect(() => {
+    if (remainingFreePremiumDayCount < 1) return;
+
+    if (firstTimeRewardSeen || !firstTimeRewardedModalRef.current) return;
+
+    firstTimeRewardedModalRef.current.showModal();
+    setFirstTimeRewardSeen(true);
+  }, [
+    firstTimeRewardSeen,
+    remainingFreePremiumDayCount,
+    setFirstTimeRewardSeen,
+  ]);
+
   return (
     <>
+      <InviteFriendModal
+        referralCode={userReferralCode}
+        infoText={inviteTooltipText}
+        ref={inviteFriendModalRef}
+      />
+      <FirstTimeRewardModal ref={firstTimeRewardedModalRef} />
+      <FreePremiumExpirationModal
+        setShowSubscribe={setShowSubscribe}
+        ref={freePremiumExpirationModalRef}
+      />
       <ReauthenticationModal
         ref={reauthenticationModalRef}
         providers={providerData.map(data => data.providerId as ProviderId)}
@@ -200,23 +234,28 @@ export default function HomeHeader({
           <div className="navbar w-full bg-white p-0 py-6">
             <AitherapyLogo />
             <div className="flex-1"></div>
-            {!isSubscriber && (
+            <div className="mr-4 flex items-center justify-start gap-2 md:mr-6 md:gap-4">
               <button
-                className="btn btn-primary btn-md border-primary bg-primary xsm:px-2 xsm:text-sm mr-4 rounded-lg px-1 py-2 text-center text-xs font-semibold text-white transition duration-300 ease-in-out hover:brightness-90 md:mr-6 md:px-4 md:text-base"
-                onClick={handleSubscribeClick}
+                className="btn btn-primary btn-md border-primary bg-primary xsm:px-2 xsm:text-sm hidden rounded-full px-1 py-2 text-center text-xs font-semibold text-white transition duration-300 ease-in-out hover:brightness-90 md:block md:px-4 md:text-base"
+                onClick={handleInviteFriendClick}
               >
-                Upgrade to Premium
+                Invite a Friend
               </button>
-            )}
+              {!isSubscriber && (
+                <button
+                  className="btn btn-primary btn-md border-primary bg-primary xsm:px-2 xsm:text-sm rounded-full px-1 py-2 text-center text-xs font-semibold text-white transition duration-300 ease-in-out hover:brightness-90 md:px-4 md:text-base"
+                  onClick={handleSubscribeClick}
+                >
+                  Upgrade to Premium
+                </button>
+              )}
+            </div>
             <SidebarOpenToggle />
           </div>
         </div>
         <div className="drawer-side overflow-hidden md:inset-x-[50%] md:w-[50%] xl:inset-x-[70%] xl:w-[30%] 2xl:inset-x-[80%] 2xl:w-[20%]">
-          <div className="menu text-base-content flex min-h-full min-w-full flex-col justify-start gap-4 overflow-hidden bg-white p-0 text-base shadow-inner [&>li]:cursor-none">
-            <SidebarCloseToggle
-              isSubscriber={isSubscriber}
-              labelRef={labelRef}
-            />
+          <div className="menu text-base-content flex min-h-full min-w-full flex-col justify-start gap-4 overflow-hidden bg-white p-0 py-2 text-base shadow-inner [&>li]:cursor-none">
+            <SidebarCloseToggle labelRef={labelRef} />
             <div className="relative flex flex-col items-center justify-start gap-2 px-8 pt-8">
               <Image
                 src={logo}
@@ -230,12 +269,12 @@ export default function HomeHeader({
               <div className="flex flex-col items-center gap-2">
                 <div className="flex flex-col items-center">
                   <span className="text-center text-lg font-semibold">
-                    Free Premium Days: {}
+                    Free Premium Days: {remainingFreePremiumDayCount}
                   </span>
                   <div>
                     <div className="text-center text-sm text-balance">
-                      Share your link and get one free day of Premium for every
-                      friend who joins with your link.
+                      Share your link and get one free day of Aitherapy Premium
+                      for every friend who joins with your link.
                       <span className="tooltip tooltip-primary tooltip-left inline after:-mr-2">
                         <div className="tooltip-content -mr-2 max-w-[17rem] px-1 text-sm text-white!">
                           {inviteTooltipText}
@@ -252,7 +291,7 @@ export default function HomeHeader({
                   {inviteLink}
                 </span>
                 <button
-                  className="btn btn-primary rounded-md text-white!"
+                  className="btn btn-primary rounded-full text-white"
                   onClick={handleCopyInviteLinkClick}
                 >
                   Copy Link
@@ -260,14 +299,14 @@ export default function HomeHeader({
               </div>
               <button
                 onClick={handleManageSubscriptionClick}
-                className="rounded-lg border border-slate-200 px-4 py-2 text-start hover:cursor-pointer hover:bg-slate-200"
+                className="rounded-md border border-slate-200 px-4 py-2 text-start hover:cursor-pointer hover:bg-slate-200"
               >
                 Manage My Subscription
               </button>
               {providerId === 'password' && (
                 <Link
                   href={`/reset-password?userMail=${email}`}
-                  className="rounded-lg border border-slate-200 px-4 py-2 hover:bg-slate-200"
+                  className="rounded-md border border-slate-200 px-4 py-2 hover:bg-slate-200"
                 >
                   Reset Password
                 </Link>
@@ -281,15 +320,16 @@ export default function HomeHeader({
                 Give Feedback
               </Link>
               <button
-                onClick={handleDeleteAcocuntModalClick}
-                className="rounded-lg border border-slate-200 px-4 py-2 text-start hover:cursor-pointer hover:bg-slate-200"
+                onClick={handleDeleteAccountModalClick}
+                className="rounded-md border border-slate-200 px-4 py-2 text-start hover:cursor-pointer hover:bg-slate-200"
               >
                 Delete Account
               </button>
             </div>
-            <div className="absolute bottom-8 flex list-none flex-col items-center justify-end gap-4 self-center">
+            <div className="flex-1"></div>
+            <div className="flex list-none flex-col items-center justify-end gap-4 self-center">
               <button
-                className="btn btn-primary rounded-3xl px-8 py-1 text-white"
+                className="btn btn-primary btn-outline rounded-sm transition duration-300 ease-in-out hover:text-white"
                 onClick={handleSignoutClick}
               >
                 Log Out

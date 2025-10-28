@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState, useTransition } from 'react';
 
 import { useSearchParams } from 'next/navigation';
 
+import { getUserFingerprint } from '@utils';
 import { Authenticated, useMutation, useQuery } from 'convex/react';
 import type { UserRecord } from 'firebase-admin/auth';
 
@@ -47,6 +48,16 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
 
   const createOrGetThread = useMutation(api.chat.createOrGetUserThread);
   const usageStats = useQuery(api.stats.queryUserStats, { userId: user.uid });
+  const referralCodeData = useQuery(api.referralCodes.getReferralCodeOfUser, {
+    userId: user.uid,
+  });
+  const freePremiumData = useQuery(
+    api.freePremiumDays.getFreePremiumDaysOfUser,
+    { userId: user.uid },
+  );
+  const createReferralCode = useMutation(
+    api.referralCodes.createUniqueReferralCode,
+  );
 
   const searchParams = useSearchParams();
   const checkoutSuccess = searchParams.get('checkoutSuccess');
@@ -62,6 +73,11 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
     setMainChatThreadId,
     setPlaygroundThreadId,
   ]);
+
+  const createMissingReferralCode = async () => {
+    const fingerprint = await getUserFingerprint();
+    createReferralCode({ fingerprint, userId: user.uid });
+  };
 
   const checkUserSubscribed = (maxAttempts: number, intervalMs: number) => {
     return new Promise((resolve, reject) => {
@@ -107,6 +123,13 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
   }, [getThreadIdAndSet]);
 
   useEffect(() => {
+    if (referralCodeData !== null) return;
+
+    createMissingReferralCode();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [referralCodeData]);
+
+  useEffect(() => {
     if (!showSubscribe) return;
 
     subscribeShown.current = true;
@@ -146,7 +169,8 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
 
     if (
       usageStats.lastDayMessages < MAX_ALLOWED_FREE_MESSAGE_COUNT ||
-      isUserSubscriber
+      isUserSubscriber ||
+      (freePremiumData?.remainingFreePremiumDayCount ?? 0) > 0
     ) {
       setSubscriptionRequired(false);
       setShowSubscribe(false);
@@ -155,7 +179,12 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
 
     setSubscriptionRequired(true);
     setShowSubscribe(true);
-  }, [isUserSubscriber, usageStats, usageStats?.lastDayMessages]);
+  }, [
+    freePremiumData?.remainingFreePremiumDayCount,
+    isUserSubscriber,
+    usageStats,
+    usageStats?.lastDayMessages,
+  ]);
 
   return (
     <>
@@ -183,6 +212,11 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
           isSubscriber={isSubscriber}
           setShowSubscribe={setShowSubscribe}
           recordedUserName={recordedUserName}
+          userReferralCode={referralCodeData?.code || ''}
+          remainingFreePremiumDayCount={
+            freePremiumData?.remainingFreePremiumDayCount ?? 0
+          }
+          freePremiumExpired={!!freePremiumData?.expired}
         />
         {!subscribeShown.current && <WelcomeAnimation removeBackground />}
         {mainChatThreadId && !isPending ? (
