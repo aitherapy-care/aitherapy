@@ -10,6 +10,8 @@ import {
   useState,
 } from 'react';
 
+import Link from 'next/link';
+
 import { api } from '@ait-convex/_generated/api';
 import { toUIMessages, useThreadMessages } from '@convex-dev/agent/react';
 import { useMutation } from 'convex/react';
@@ -406,11 +408,14 @@ export default function ChatView({
             Get Unlimited Messaging!
           </button>
         ) : (
-          <Input
-            onSubmit={handleMessageSubmit}
-            ref={inputRef}
-            isDisabled={subscriptionRequired || showIndicator}
-          />
+          <>
+            <Input
+              onSubmit={handleMessageSubmit}
+              ref={inputRef}
+              isDisabled={subscriptionRequired || showIndicator}
+            />
+            <p className={`text-xs ${isFirstSession ? 'text-slate-500' : 'text-slate-400'} text-center`}>Aitherapy uses <Link className='underline' href="/how-aitherapy-works">CBT techniques</Link> to help you manage thoughts and emotions.</p>
+          </>
         )}
       </section>
     </>

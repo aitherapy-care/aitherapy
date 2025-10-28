@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from 'react';
 
+import Link from 'next/link';
+
 import { api } from '@ait-convex/_generated/api';
 import { toUIMessages, useThreadMessages } from '@convex-dev/agent/react';
 import { useAction } from 'convex/react';
@@ -138,6 +140,13 @@ export default function FreeChatView({ threadId }: FreeChatViewProps) {
           ref={inputRef}
           isDisabled={showIndicator}
         />
+        <p className={`text-center text-xs text-slate-500`}>
+          Aitherapy uses{' '}
+          <Link className="underline" href="/how-aitherapy-works">
+            CBT techniques
+          </Link>{' '}
+          to help you manage thoughts and emotions.
+        </p>
       </section>
     </>
   );

@@ -193,7 +193,7 @@ export default function HomeHeader({
   };
 
   useEffect(() => {
-    if (expirationSeen || !freePremiumExpirationModalRef.current) return;
+    if (expirationSeen || !freePremiumExpirationModalRef.current || !freePremiumExpired) return;
 
     freePremiumExpirationModalRef.current.showModal();
     setExpirationSeen(true);
@@ -287,7 +287,7 @@ export default function HomeHeader({
                     </div>
                   </div>
                 </div>
-                <span className="rounded-md bg-slate-200 px-2 py-1">
+                <span className="rounded-md text-sm bg-slate-200 px-2 py-1">
                   {inviteLink}
                 </span>
                 <button

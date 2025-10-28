@@ -38,10 +38,6 @@ const Input = forwardRef<HTMLTextAreaElement, InputProps>(
       setInput(event.currentTarget.value);
       onChange?.(event);
       event.currentTarget.style.height = '1px';
-      console.log(
-        'event.currentTarget.scrollHeight :>> ',
-        event.currentTarget.scrollHeight,
-      );
       event.currentTarget.style.height =
         (isLargeScreen ? 18 : 4) + event.currentTarget.scrollHeight + 'px';
     };
