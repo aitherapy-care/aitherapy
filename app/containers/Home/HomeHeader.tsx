@@ -193,9 +193,18 @@ export default function HomeHeader({
   };
 
   useEffect(() => {
-    if (expirationSeen || !freePremiumExpirationModalRef.current || !freePremiumExpired) return;
+    if (
+      expirationSeen ||
+      !freePremiumExpirationModalRef.current ||
+      !freePremiumExpired
+    )
+      return;
 
-    freePremiumExpirationModalRef.current.showModal();
+    setTimeout(() => {
+      if (!freePremiumExpirationModalRef.current) return;
+
+      freePremiumExpirationModalRef.current.showModal();
+    }, 4000);
     setExpirationSeen(true);
   }, [expirationSeen, freePremiumExpired, setExpirationSeen]);
 
@@ -204,7 +213,12 @@ export default function HomeHeader({
 
     if (firstTimeRewardSeen || !firstTimeRewardedModalRef.current) return;
 
-    firstTimeRewardedModalRef.current.showModal();
+    setTimeout(() => {
+      if (!firstTimeRewardedModalRef.current) return;
+
+      firstTimeRewardedModalRef.current.showModal();
+    }, 4000);
+
     setFirstTimeRewardSeen(true);
   }, [
     firstTimeRewardSeen,
@@ -287,7 +301,7 @@ export default function HomeHeader({
                     </div>
                   </div>
                 </div>
-                <span className="rounded-md text-sm bg-slate-200 px-2 py-1">
+                <span className="rounded-md bg-slate-200 px-2 py-1 text-sm">
                   {inviteLink}
                 </span>
                 <button
