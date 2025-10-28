@@ -39,7 +39,7 @@ export default function FirstTimeRewardModal({
       <div className="modal-box sm:max-w-xl">
         <Header />
 
-        <form method="dialog" className='flex justify-center'>
+        <form method="dialog" className="flex justify-center">
           <button className="btn btn-primary rounded-full text-white">
             {CTA}
           </button>

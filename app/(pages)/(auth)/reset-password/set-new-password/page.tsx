@@ -143,7 +143,7 @@ export default function SetNewPassword() {
             </h2>
           </div>
           <button
-            className="btn btn-primary rounded-md max-w-[20rem] text-white"
+            className="btn btn-primary max-w-[20rem] rounded-md text-white"
             aria-label="Try again"
             onClick={() => router.push('/reset-password')}
           >

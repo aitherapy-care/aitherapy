@@ -91,7 +91,7 @@ export default function ResetPassword() {
         required
       />
       <button
-        className="btn btn-primary rounded-md relative max-w-[20rem] text-white"
+        className="btn btn-primary relative max-w-[20rem] rounded-md text-white"
         disabled={isSubmitButtonDisabled}
         aria-label="Send reset password link"
         type="submit"

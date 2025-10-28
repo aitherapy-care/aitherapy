@@ -131,7 +131,7 @@ export default function FreeChatView({ threadId }: FreeChatViewProps) {
         {mapMessagesToUI()}
         <div className="h-px" ref={bottomSentinelRef} />
       </section>
-      <section className="3xl:w-[45vw] mb-6 flex h-[20vh] max-h-[20vh] w-full flex-col gap-2 pt-1 sm:px-16 md:px-20 lg:w-[60vw]">
+      <section className="3xl:w-[45vw] mb-4 flex h-[20vh] max-h-[20vh] w-full flex-col gap-4 pt-1 sm:px-16 md:px-20 lg:w-[60vw]">
         {showIndicator ? (
           <span className="loading loading-dots loading-sm text-primary"></span>
         ) : null}
@@ -140,7 +140,7 @@ export default function FreeChatView({ threadId }: FreeChatViewProps) {
           ref={inputRef}
           isDisabled={showIndicator}
         />
-        <p className={`text-center text-xs text-slate-500`}>
+        <p className="text-center text-[10px] text-slate-500 lg:text-xs">
           Aitherapy uses{' '}
           <Link className="underline" href="/how-aitherapy-works">
             CBT techniques

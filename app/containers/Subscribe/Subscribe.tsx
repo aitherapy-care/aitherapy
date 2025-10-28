@@ -107,7 +107,7 @@ function Plans({ selectedPlan, setSelectedPlan }: PlansProps) {
         className="border-primary relative flex w-full items-center justify-between rounded-xl border-3 bg-white px-4 py-8 transition-opacity duration-300 active:opacity-80"
         onClick={() => setSelectedPlan('annual')}
       >
-        <div className="bg-primary absolute -top-[1px] -right-[2px] rounded-bl-xl rounded-tr-xl p-1 px-2 text-center text-sm font-semibold text-white">
+        <div className="bg-primary absolute -top-[1px] -right-[2px] rounded-tr-xl rounded-bl-xl p-1 px-2 text-center text-sm font-semibold text-white">
           <FontAwesomeIcon className="mr-1 text-white" icon={faSeedling} />
           Grow all year
         </div>
@@ -191,7 +191,7 @@ export default function Subscribe({
       <div className="flex w-full flex-col items-center gap-1">
         <GrowthLottie />
         <button
-          className="btn btn-primary btn-lg rounded-full motion-safe:animate-highlight lg:btn-xl px-4 py-2 text-xl text-white 2xl:px-8 2xl:text-2xl"
+          className="btn btn-primary btn-lg motion-safe:animate-highlight lg:btn-xl rounded-full px-4 py-2 text-xl text-white 2xl:px-8 2xl:text-2xl"
           onClick={handleCTAClick}
           disabled={isPending}
         >

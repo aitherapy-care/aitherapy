@@ -385,7 +385,7 @@ export default function ChatView({
             <div className="z-0 col-start-1 row-start-1 flex flex-col items-center justify-center gap-12 py-4">
               <p className="text-2xl font-medium">Unlock full chat history.</p>
               <button
-                className="border-primary bg-primary xsm:px-2 xsm:text-sm rounded-full border-2 px-1 py-2 text-center text-xs font-semibold text-white transition duration-300 ease-in-out hover:brightness-90 hover:cursor-pointer md:px-4 md:text-base"
+                className="border-primary bg-primary xsm:px-2 xsm:text-sm rounded-full border-2 px-1 py-2 text-center text-xs font-semibold text-white transition duration-300 ease-in-out hover:cursor-pointer hover:brightness-90 md:px-4 md:text-base"
                 onClick={() => setShowSubscribe(true)}
               >
                 Upgrade to Premium
@@ -396,7 +396,7 @@ export default function ChatView({
         {mapMessagesToUI(showUnlockHistory)}
         <div className="h-px" ref={bottomSentinelRef} />
       </section>
-      <section className="3xl:w-[45vw] mb-6 flex h-[20vh] max-h-[20vh] w-full flex-col items-center justify-center gap-2 pt-1 sm:px-16 md:px-20 lg:w-[60vw]">
+      <section className="3xl:w-[45vw] mb-4 flex h-[20vh] max-h-[20vh] w-full flex-col items-center justify-center gap-4 pt-1 sm:px-16 md:px-20 lg:w-[60vw]">
         {showIndicator ? (
           <span className="loading loading-dots loading-sm text-primary self-start"></span>
         ) : null}
@@ -414,7 +414,15 @@ export default function ChatView({
               ref={inputRef}
               isDisabled={subscriptionRequired || showIndicator}
             />
-            <p className={`text-xs ${isFirstSession ? 'text-slate-500' : 'text-slate-400'} text-center`}>Aitherapy uses <Link className='underline' href="/how-aitherapy-works">CBT techniques</Link> to help you manage thoughts and emotions.</p>
+            <p
+              className={`text-[10px] lg:text-xs ${isFirstSession ? 'text-slate-500' : 'text-slate-400'} text-center`}
+            >
+              Aitherapy uses{' '}
+              <Link className="underline" href="/how-aitherapy-works">
+                CBT techniques
+              </Link>{' '}
+              to help you manage thoughts and emotions.
+            </p>
           </>
         )}
       </section>

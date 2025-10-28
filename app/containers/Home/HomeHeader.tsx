@@ -289,13 +289,13 @@ export default function HomeHeader({
                     <div className="text-center text-sm text-balance">
                       Share your link and get one free day of Aitherapy Premium
                       for every friend who joins with your link.
-                      <span className="tooltip tooltip-primary tooltip-left inline after:-mr-2">
-                        <div className="tooltip-content -mr-2 max-w-[17rem] px-1 text-sm text-white!">
+                      <span className="tooltip tooltip-primary tooltip-left inline after:-mr-4 lg:after:-mr-2">
+                        <div className="tooltip-content -mr-4 max-w-[17rem] px-1 text-sm text-white! lg:-mr-2">
                           {inviteTooltipText}
                         </div>
                         <FontAwesomeIcon
                           icon={faInfoCircle}
-                          className="ml-1 text-slate-700"
+                          className="ml-2 text-slate-700 lg:ml-1"
                         />
                       </span>
                     </div>

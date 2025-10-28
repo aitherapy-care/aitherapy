@@ -31,17 +31,17 @@ export default function FreePremiumExpirationModal({
       <div className="modal-box sm:max-w-xl">
         <Header />
 
-          <form method="dialog" className='flex justify-center gap-4'>
+        <form method="dialog" className="flex justify-center gap-4">
           <button
             onClick={() => setShowSubscribe(true)}
             className="btn btn-primary rounded-full text-white transition duration-300"
           >
             {ctaUpgrade}
           </button>
-            <button className="btn btn-outline btn-primary text-primary rounded-lg transition duration-300 hover:text-white">
-              {ctaContinue}
-            </button>
-          </form>
+          <button className="btn btn-outline btn-primary text-primary rounded-lg transition duration-300 hover:text-white">
+            {ctaContinue}
+          </button>
+        </form>
       </div>
       <form method="dialog" className="modal-backdrop">
         <button>close</button>
