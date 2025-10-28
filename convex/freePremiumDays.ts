@@ -148,7 +148,12 @@ export const expireFreePremiumDays = internalMutation({
       .withIndex('by_utc_hour_expiration', q =>
         q.eq('utcHourForFreePremiumExpiration', utcHour),
       )
-      .filter(q => q.neq(q.field('isUserSubscriber'), true))
+      .filter(q =>
+        q.and(
+          q.neq(q.field('isUserSubscriber'), true),
+          q.gt(q.field('remainingFreePremiumDayCount'), 0),
+        ),
+      )
       .collect();
 
     const BATCH_SIZE = 100;
@@ -162,7 +167,6 @@ export const expireFreePremiumDays = internalMutation({
           remainingFreePremiumDayCount:
             freePremium.remainingFreePremiumDayCount - 1,
           expired,
-          ...(expired ? { expirationSeen: false } : {}),
         });
       });
 

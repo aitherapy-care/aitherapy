@@ -178,8 +178,12 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
     }
 
     setSubscriptionRequired(true);
+
+    if (freePremiumData?.expired) return;
+
     setShowSubscribe(true);
   }, [
+    freePremiumData?.expired,
     freePremiumData?.remainingFreePremiumDayCount,
     isUserSubscriber,
     usageStats,
