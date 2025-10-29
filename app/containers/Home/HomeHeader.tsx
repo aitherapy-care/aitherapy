@@ -16,6 +16,8 @@ import type { UserRecord } from 'firebase-admin/auth';
 import { useReferralStore } from '@providers/referralStoreProvider';
 import { useUserStore } from '@providers/userStoreProvider';
 
+import useScreenSize from '@hooks/useScreenSize';
+
 import logo from '@public/aitherapy-logo.svg';
 
 import ReauthenticationModal, {
@@ -104,6 +106,9 @@ export default function HomeHeader({
     setExpirationSeen,
     setFirstTimeRewardSeen,
   } = useReferralStore(state => state);
+
+  const screenSize = useScreenSize();
+  const isSmallScreen = screenSize.width < 768;
 
   const labelRef = useRef<HTMLLabelElement>(null);
   const reauthenticationModalRef = useRef<HTMLDialogElement>(null);
@@ -268,8 +273,9 @@ export default function HomeHeader({
             <SidebarOpenToggle />
           </div>
         </div>
-        <div className="drawer-side overflow-hidden md:inset-x-[50%] md:w-[50%] xl:inset-x-[70%] xl:w-[30%] 2xl:inset-x-[80%] 2xl:w-[20%]">
-          <div className="menu text-base-content flex min-h-full min-w-full flex-col justify-start gap-4 overflow-hidden bg-white p-0 py-2 text-base shadow-inner [&>li]:cursor-none">
+        <div className="drawer-side">
+          <label htmlFor='user-menu' aria-label='close sidebar' className='drawer-overlay'></label>
+          <div className="menu text-base-content flex min-h-full w-full flex-col justify-start gap-4 overflow-hidden bg-white p-0 py-2 text-base shadow-inner [&>li]:cursor-none md:w-fit md:max-w-[60vw] lg:max-w-[33vw]">
             <SidebarCloseToggle labelRef={labelRef} />
             <div className="relative flex flex-col items-center justify-start gap-2 px-8 pt-8">
               <Image
@@ -290,8 +296,8 @@ export default function HomeHeader({
                     <div className="text-center text-sm text-balance">
                       Share your link and get one free day of Aitherapy Premium
                       for every friend who joins with your link.
-                      <span className="tooltip tooltip-primary tooltip-left inline after:-mr-4 lg:after:-mr-2">
-                        <div className="tooltip-content -mr-4 max-w-[17rem] px-1 text-sm text-white! lg:-mr-2">
+                      <span className="tooltip tooltip-primary after:-mr-4 lg:after:-mr-2 tooltip-left inline">
+                        <div className={`tooltip-content ${isSmallScreen ? 'max-w-60' : ''} px-1 -mr-4 text-sm text-white! lg:-mr-2`}>
                           {inviteTooltipText}
                         </div>
                         <FontAwesomeIcon

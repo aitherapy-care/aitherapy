@@ -15,12 +15,12 @@ export default function useVirtualKeyboard() {
       const viewportHeight = window.visualViewport.height;
       const windowHeight = window.innerHeight;
 
-      setIsKeyboardOpen(windowHeight - viewportHeight > 150);
+      setIsKeyboardOpen(windowHeight - viewportHeight > threshold);
     };
 
     if (window.visualViewport) {
       window.visualViewport.addEventListener('resize', handleResize);
-      handleResize(); // Check initial state
+      handleResize();
     }
 
     return () => {
