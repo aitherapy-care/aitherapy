@@ -14,12 +14,14 @@ import Link from 'next/link';
 
 import { api } from '@ait-convex/_generated/api';
 import { toUIMessages, useThreadMessages } from '@convex-dev/agent/react';
+import { formatDate } from '@utils';
 import { useMutation } from 'convex/react';
+
+import useVirtualKeyboard from '@hooks/useVirtualKeyboard';
 
 import { ChatMessage, Input } from '@components/Chat';
 
 import styles from './Home.module.css';
-import { formatDate } from '@/app/lib/utils';
 
 type ChatViewProps = {
   userName: string;
@@ -65,6 +67,8 @@ export default function ChatView({
 
   const userTimezoneOffset = new Date().getTimezoneOffset() / 60;
   const userLanguage = navigator.language || 'en-US';
+
+  const isVirtualKeyboardOpen = useVirtualKeyboard();
 
   const sendMessage = useMutation(api.chat.sendMessage);
 
@@ -423,15 +427,17 @@ export default function ChatView({
               ref={inputRef}
               isDisabled={subscriptionRequired || showIndicator}
             />
-            <p
-              className={`text-[10px] lg:text-xs ${isFirstSession ? 'text-slate-500' : 'text-slate-400'} text-center`}
-            >
-              Aitherapy uses{' '}
-              <Link className="underline" href="/how-aitherapy-works">
-                CBT techniques
-              </Link>{' '}
-              to help you manage thoughts and emotions.
-            </p>
+            {!isVirtualKeyboardOpen ? (
+              <p
+                className={`text-[10px] lg:text-xs ${isFirstSession ? 'text-slate-500' : 'text-slate-400'} text-center`}
+              >
+                Aitherapy uses{' '}
+                <Link className="underline" href="/how-aitherapy-works">
+                  CBT techniques
+                </Link>{' '}
+                to help you manage thoughts and emotions.
+              </p>
+            ) : null}
           </>
         )}
       </section>

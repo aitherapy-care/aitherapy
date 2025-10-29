@@ -8,10 +8,13 @@ import { api } from '@ait-convex/_generated/api';
 import { toUIMessages, useThreadMessages } from '@convex-dev/agent/react';
 import { useAction } from 'convex/react';
 
+import { useUserStore } from '@providers/userStoreProvider';
+
+import useVirtualKeyboard from '@hooks/useVirtualKeyboard';
+
 import { ChatMessage, Input } from '@components/Chat';
 
 import styles from './FreeHome.module.css';
-import { useUserStore } from '@/app/providers/userStoreProvider';
 
 type FreeChatViewProps = {
   isDisabled: boolean;
@@ -32,6 +35,8 @@ export default function FreeChatView({ threadId }: FreeChatViewProps) {
     useUserStore(state => state);
 
   const userLanguage = navigator.language || 'en-US';
+
+  const isVirtualKeyboardOpen = useVirtualKeyboard();
 
   const sendPlaygroundMessage = useAction(api.chat.sendPlaygroundMessage);
 
@@ -143,13 +148,15 @@ export default function FreeChatView({ threadId }: FreeChatViewProps) {
           ref={inputRef}
           isDisabled={showIndicator}
         />
-        <p className="text-center text-[10px] text-slate-500 lg:text-xs">
-          Aitherapy uses{' '}
-          <Link className="underline" href="/how-aitherapy-works">
-            CBT techniques
-          </Link>{' '}
-          to help you manage thoughts and emotions.
-        </p>
+        {isVirtualKeyboardOpen ? (
+          <p className="text-center text-[10px] text-slate-500 lg:text-xs">
+            Aitherapy uses{' '}
+            <Link className="underline" href="/how-aitherapy-works">
+              CBT techniques
+            </Link>{' '}
+            to help you manage thoughts and emotions.
+          </p>
+        ) : null}
       </section>
     </>
   );
