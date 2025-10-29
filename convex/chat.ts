@@ -266,7 +266,6 @@ export const streamAitResponse = internalAction({
       {
         system: addValuesToJSONString(prompts.aitherapyPrompt, {
           name: userName,
-          // history: userChatHistory,
           summary: summary?.summary || '',
           lastMessage: lastAitMessage,
           language: userLanguage || '',
@@ -419,7 +418,7 @@ export const sendPlaygroundMessage = action({
     const result = await thread.streamText(
       {
         system: addValuesToJSONString(prompts.initialPrompt, {
-          language: language || '',
+          language: language || 'en-US',
         }),
         ...(message.length ? { prompt: message } : {}),
         ...(!message.length
