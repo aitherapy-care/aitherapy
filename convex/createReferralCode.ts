@@ -1,5 +1,5 @@
 'use node';
-import { v } from 'convex/values';
+import { ConvexError, v } from 'convex/values';
 import crypto from 'crypto';
 
 import { api, internal } from './_generated/api';
@@ -23,10 +23,20 @@ export const createReferralCode = internalAction({
 export const createUniqueReferralCodeForUser = internalAction({
   args: { userId: v.string(), fingerprint: v.string() },
   handler: async (ctx, { fingerprint, userId }) => {
+    const referralCodeOfUser = await ctx.runQuery(
+      api.referralCodes.getReferralCodeOfUser,
+      { userId },
+    );
+
+    if (referralCodeOfUser) {
+      throw new ConvexError('User already has a referral code');
+    }
+
     let referralCode = await ctx.runAction(
       internal.createReferralCode.createReferralCode,
       {},
     );
+
     let existingReferralCodeData = await ctx.runQuery(
       api.referralCodes.getReferralCodeData,
       { referralCode },
