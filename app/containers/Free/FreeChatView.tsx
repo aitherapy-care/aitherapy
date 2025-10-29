@@ -125,7 +125,7 @@ export default function FreeChatView({ threadId }: FreeChatViewProps) {
     }
 
     scrollToBottom();
-  }, [lastMessage]);
+  }, [lastMessage?.status]);
 
   const showIndicator =
     isAgentReplying || results.at(-1)?.status === 'pending' || isLoading;
@@ -148,7 +148,7 @@ export default function FreeChatView({ threadId }: FreeChatViewProps) {
           ref={inputRef}
           isDisabled={showIndicator}
         />
-        {isVirtualKeyboardOpen ? (
+        {!isVirtualKeyboardOpen ? (
           <p className="text-center text-[10px] text-slate-500 lg:text-xs">
             Aitherapy uses{' '}
             <Link className="underline" href="/how-aitherapy-works">
