@@ -64,6 +64,7 @@ export default function ChatView({
   const isInitialLoadRef = useRef(true);
 
   const userTimezoneOffset = new Date().getTimezoneOffset() / 60;
+  const userLanguage = navigator.language || 'en-US';
 
   const sendMessage = useMutation(api.chat.sendMessage);
 
@@ -98,6 +99,7 @@ export default function ChatView({
       threadId: threadId,
       userName,
       userTimezoneOffset,
+      userLanguage,
     });
 
     if (inputRef.current) {
@@ -291,6 +293,7 @@ export default function ChatView({
         userName,
         userTimezoneOffset,
         isFirstSession,
+        userLanguage,
       });
     }
 

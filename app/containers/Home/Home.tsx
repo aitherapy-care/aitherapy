@@ -224,7 +224,9 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
           }
           freePremiumExpired={!!freePremiumData?.expired}
         />
-        {!welcomeAnimationShown.current && <WelcomeAnimation removeBackground />}
+        {!welcomeAnimationShown.current && (
+          <WelcomeAnimation removeBackground />
+        )}
         {mainChatThreadId && !isPending ? (
           <Authenticated>
             <ChatView

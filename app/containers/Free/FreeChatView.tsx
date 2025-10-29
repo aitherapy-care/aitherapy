@@ -31,6 +31,8 @@ export default function FreeChatView({ threadId }: FreeChatViewProps) {
   const { receiveAitPlaygroundMessage, receiveUserPlaygroundMessage } =
     useUserStore(state => state);
 
+  const userLanguage = navigator.language || 'en-US';
+
   const sendPlaygroundMessage = useAction(api.chat.sendPlaygroundMessage);
 
   const { results, isLoading } = useThreadMessages(
@@ -53,6 +55,7 @@ export default function FreeChatView({ threadId }: FreeChatViewProps) {
     sendPlaygroundMessage({
       message: event.currentTarget.textContent.trim(),
       threadId: threadId,
+      language: userLanguage,
     });
 
     if (inputRef.current) {
@@ -104,7 +107,7 @@ export default function FreeChatView({ threadId }: FreeChatViewProps) {
 
     scrollToBottom();
     setIsAgentReplying(true);
-    sendPlaygroundMessage({ threadId, message: '' });
+    sendPlaygroundMessage({ threadId, message: '', language: userLanguage });
 
     isInitialLoadRef.current = false;
     // eslint-disable-next-line react-hooks/exhaustive-deps

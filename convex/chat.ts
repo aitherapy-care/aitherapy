@@ -174,10 +174,19 @@ export const streamAitResponse = internalAction({
     userName: v.string(),
     userTimezoneOffset: v.number(),
     isFirstSession: v.optional(v.boolean()),
+    userLanguage: v.optional(v.string()),
   },
   handler: async (
     ctx,
-    { message, threadId, userId, userName, userTimezoneOffset, isFirstSession },
+    {
+      message,
+      threadId,
+      userId,
+      userName,
+      userTimezoneOffset,
+      isFirstSession,
+      userLanguage,
+    },
   ) => {
     const offsetMiliseconds = userTimezoneOffset * 60 * 60 * 1000;
     const { thread } = await aitherapy.continueThread(ctx, {
@@ -260,6 +269,7 @@ export const streamAitResponse = internalAction({
           // history: userChatHistory,
           summary: summary?.summary || '',
           lastMessage: lastAitMessage,
+          language: userLanguage || '',
         }),
         ...(message.length ? { prompt: message } : {}),
         ...(!message.length
@@ -313,10 +323,19 @@ export const sendMessageWorkflow = workflow.define({
     userName: v.string(),
     userTimezoneOffset: v.number(),
     isFirstSession: v.optional(v.boolean()),
+    userLanguage: v.optional(v.string()),
   },
   handler: async (
     step,
-    { message, threadId, userId, userName, userTimezoneOffset, isFirstSession },
+    {
+      message,
+      threadId,
+      userId,
+      userName,
+      userTimezoneOffset,
+      isFirstSession,
+      userLanguage,
+    },
   ) => {
     await step.runAction(
       internal.chat.streamAitResponse,
@@ -327,6 +346,7 @@ export const sendMessageWorkflow = workflow.define({
         userName,
         userTimezoneOffset,
         isFirstSession,
+        userLanguage,
       },
       { retry: true },
     );
@@ -342,10 +362,18 @@ export const sendMessage = mutation({
     userName: v.optional(v.string()),
     userTimezoneOffset: v.number(),
     isFirstSession: v.optional(v.boolean()),
+    userLanguage: v.optional(v.string()),
   },
   handler: async (
     ctx,
-    { message, threadId, userName, userTimezoneOffset, isFirstSession = false },
+    {
+      message,
+      threadId,
+      userName,
+      userTimezoneOffset,
+      isFirstSession = false,
+      userLanguage = 'en-US',
+    },
   ) => {
     const identity = await ctx.auth.getUserIdentity();
 
@@ -360,13 +388,18 @@ export const sendMessage = mutation({
       userName: userName || '',
       userTimezoneOffset,
       isFirstSession,
+      userLanguage,
     });
   },
 });
 
 export const sendPlaygroundMessage = action({
-  args: { message: v.string(), threadId: v.string() },
-  handler: async (ctx, { message, threadId }) => {
+  args: {
+    message: v.string(),
+    threadId: v.string(),
+    language: v.optional(v.string()),
+  },
+  handler: async (ctx, { message, threadId, language }) => {
     const identity = await ctx.auth.getUserIdentity();
 
     if (identity) {
@@ -385,7 +418,9 @@ export const sendPlaygroundMessage = action({
 
     const result = await thread.streamText(
       {
-        system: prompts.initialPrompt,
+        system: addValuesToJSONString(prompts.initialPrompt, {
+          language: language || '',
+        }),
         ...(message.length ? { prompt: message } : {}),
         ...(!message.length
           ? {
