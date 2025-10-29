@@ -310,7 +310,7 @@ export default function ChatView({
       setIsAgentReplying(false);
       inputRef.current?.focus();
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lastMessage?.status]);
 
   useEffect(() => {

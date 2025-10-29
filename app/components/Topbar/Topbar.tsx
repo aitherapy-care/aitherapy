@@ -83,8 +83,12 @@ export default function Topbar() {
           </>
         )}
       </>
-      <HamburgerMenu />
-      <Drawer />
+      {!isUserLoggedIn ? (
+        <>
+          <HamburgerMenu />
+          <Drawer />
+        </>
+      ) : null}
     </header>
   );
 }
