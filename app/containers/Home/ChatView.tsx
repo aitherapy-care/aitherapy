@@ -253,6 +253,12 @@ export default function ChatView({
 
   const lastMessage = uiMessages.at(-1);
 
+  useEffect(() => {
+    if (!messageAreaRef.current) return;
+
+    messageAreaRef.current.scrollTop = messageAreaRef.current.scrollHeight;
+  }, []);
+
   // scroll to bottom when there is a new message
   useEffect(() => {
     if (!messageAreaRef.current || isLoadingMoreRef.current) return;

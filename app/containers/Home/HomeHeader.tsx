@@ -185,6 +185,7 @@ export default function HomeHeader({
   const handleSignoutClick = async () => {
     await signoutUser();
     setMainChatThreadId('');
+    window.localStorage.removeItem('userLoggedIn');
     router.refresh();
   };
 

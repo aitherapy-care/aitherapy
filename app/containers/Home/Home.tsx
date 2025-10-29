@@ -36,7 +36,7 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
 
   const [isPending, startTransition] = useTransition();
 
-  const subscribeShown = useRef(false);
+  const welcomeAnimationShown = useRef(false);
   const isInitialLoad = useRef(true);
 
   const {
@@ -119,6 +119,14 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
   };
 
   useEffect(() => {
+    welcomeAnimationShown.current = true;
+
+    if (!window.localStorage) return;
+
+    window.localStorage.setItem('userLoggedIn', 'true');
+  }, []);
+
+  useEffect(() => {
     getThreadIdAndSet();
   }, [getThreadIdAndSet]);
 
@@ -128,12 +136,6 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
     createMissingReferralCode();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [referralCodeData]);
-
-  useEffect(() => {
-    if (!showSubscribe) return;
-
-    subscribeShown.current = true;
-  }, [showSubscribe]);
 
   useEffect(() => {
     if (!checkoutSuccess) return;
@@ -222,7 +224,7 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
           }
           freePremiumExpired={!!freePremiumData?.expired}
         />
-        {!subscribeShown.current && <WelcomeAnimation removeBackground />}
+        {!welcomeAnimationShown.current && <WelcomeAnimation removeBackground />}
         {mainChatThreadId && !isPending ? (
           <Authenticated>
             <ChatView

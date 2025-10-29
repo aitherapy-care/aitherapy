@@ -3,7 +3,7 @@ import Image from 'next/image';
 
 import { motion } from 'framer-motion';
 
-import welcomeBg from '@/public/welcome-bg.svg';
+import welcomeBg from '@public/welcome-bg.svg';
 
 type WelcomeAnimationProps = {
   removeBackground?: boolean;

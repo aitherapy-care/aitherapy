@@ -1,20 +1,17 @@
+'use client';
 import Image from 'next/image';
 import Link from 'next/link';
 
+import logo from '@public/aitherapy-logo.svg';
+
 import Drawer from '../Drawer';
 import HamburgerMenu from '../HamburgerMenu';
-import logo from '@/public/aitherapy-logo.svg';
 
-type TopbarProps = {
-  boxShadow?: string;
-};
+export default function Topbar() {
+  const isUserLoggedIn = window.localStorage.getItem('userLoggedIn');
 
-const Topbar = ({ boxShadow }: TopbarProps) => {
   return (
-    <header
-      className="drawer drawer-end sm:px-global-x-sm lg:px-global-x-sm 2xl:px-global-x-xl fixed top-0 z-50 flex w-screen max-w-screen items-center justify-between bg-white p-4"
-      style={{ boxShadow }}
-    >
+    <header className="drawer drawer-end sm:px-global-x-sm lg:px-global-x-sm 2xl:px-global-x-xl fixed top-0 z-50 flex w-screen max-w-screen items-center justify-between bg-white p-4">
       <Link
         className="flex flex-1 items-center justify-start gap-2 sm:gap-2"
         href="/"
@@ -53,30 +50,41 @@ const Topbar = ({ boxShadow }: TopbarProps) => {
           Pricing
         </Link>
       </nav>
-      <Link
-        href="/free"
-        className="border-primary bg-primary mr-4 rounded-full border-2 px-2 py-2 text-center text-sm font-semibold text-white transition duration-300 ease-in-out hover:brightness-90 xl:mr-8 xl:px-4 xl:text-base"
-      >
-        Start Talking!
-      </Link>
-      <div className="hidden grid-flow-col grid-cols-2 items-center justify-end gap-6 lg:grid lg:gap-4">
-        <Link
-          href="/login"
-          className="border-primary text-primary hover:bg-primary rounded-2xl border-2 bg-white px-2 py-2 text-center text-sm font-semibold transition duration-300 ease-in-out hover:text-white xl:px-4 xl:text-base"
-        >
-          Log In
-        </Link>
-        <Link
-          href="/signup"
-          className="border-primary bg-primary rounded-2xl border-2 px-2 py-2 text-center text-sm font-semibold text-white transition duration-300 ease-in-out hover:brightness-90 xl:px-4 xl:text-base"
-        >
-          Sign Up
-        </Link>
-      </div>
+      <>
+        {isUserLoggedIn ? (
+          <Link
+            href="/"
+            className="border-primary bg-primary mr-4 rounded-full border-2 px-2 py-2 text-center text-sm font-semibold text-white transition duration-300 ease-in-out hover:brightness-90 xl:mr-8 xl:px-4 xl:text-base"
+          >
+            Go Back
+          </Link>
+        ) : (
+          <>
+            <Link
+              href="/free"
+              className="border-primary bg-primary mr-4 rounded-full border-2 px-2 py-2 text-center text-sm font-semibold text-white transition duration-300 ease-in-out hover:brightness-90 xl:mr-8 xl:px-4 xl:text-base"
+            >
+              Start Talking!
+            </Link>
+            <div className="hidden grid-flow-col grid-cols-2 items-center justify-end gap-6 lg:grid lg:gap-4">
+              <Link
+                href="/login"
+                className="border-primary text-primary hover:bg-primary rounded-2xl border-2 bg-white px-2 py-2 text-center text-sm font-semibold transition duration-300 ease-in-out hover:text-white xl:px-4 xl:text-base"
+              >
+                Log In
+              </Link>
+              <Link
+                href="/signup"
+                className="border-primary bg-primary rounded-2xl border-2 px-2 py-2 text-center text-sm font-semibold text-white transition duration-300 ease-in-out hover:brightness-90 xl:px-4 xl:text-base"
+              >
+                Sign Up
+              </Link>
+            </div>
+          </>
+        )}
+      </>
       <HamburgerMenu />
       <Drawer />
     </header>
   );
-};
-
-export default Topbar;
+}
