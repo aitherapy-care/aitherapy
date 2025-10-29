@@ -22,133 +22,218 @@ export default function HowAITWorksPage() {
       </h1>
       <p>
         Aitherapy isn&apos;t just another AI chatbot. It&apos;s a carefully
-        crafted mental wellness and CBT coaching platform developed in close
-        collaboration with mental health advisors, researchers, and engineers
-        who deeply understand both technology and human psychology. Our mission
-        is simple: to provide safe, reliable, and research-informed emotional
-        support that you can trust.
+        designed mental wellness platform powered by{' '}
+        <strong>Cognitive Behavioral Therapy (CBT)</strong>, one of the most
+        researched and effective methods for improving emotional wellbeing.
       </p>
-      <h2>Grounded in Proven Methods</h2>
       <p>
-        Aitherapy integrates evidence-informed techniques like Cognitive
-        Behavioral Coaching (CBC), mindfulness, and guided emotional regulation
-        strategies. We&apos;ve used findings from respected organizations and
-        peer-reviewed studies to ensure Aitherapy&apos;s responses reflect best
-        practices in digital mental wellness.
+        Our mission is simple:{' '}
+        <strong>
+          to make evidence-based mental health support accessible, private, and
+          affordable for everyone.
+        </strong>
       </p>
-      <h2>Co-Created with Experts</h2>
-      <p>
-        From day one, we&apos;ve involved licensed therapists and certified
-        coaches in designing and reviewing our platform. Their insights have
-        helped us:
-      </p>
-      <ul className="list-disc">
-        <li>
-          Create emotionally intelligent conversations that help users feel
-          heard, valued, and understood during challenging moments
-        </li>
-        <li>
-          Build safety features that foster a sense of security, providing
-          immediate peace of mind whenever support is needed
-        </li>
-        <li>
-          Design self-help tools that encourage reflection, consistency, and
-          growth for long-term emotional resilience.
-        </li>
-      </ul>
-      <p>
-        We continue working with clinical advisors to improve Aitherapy and
-        align it with ethical digital wellness standards.
-      </p>
-      <h2>What Makes Aitherapy Different?</h2>
-      <ul className="list-disc">
-        <li>
-          <h3>24/7 Support That Fits Your Life:</h3> Whether it&apos;s 2 AM or
-          during a lunch break, Aitherapy is there—ready to help you reset,
-          refocus, and reclaim your day.
-        </li>
-        <li>
-          <h3>A Judgment-Free Zone:</h3> Talk through your fears, doubts, or
-          frustrations with complete privacy. It&apos;s your safe space to feel
-          seen and heard.
-        </li>
-        <li>
-          <h3>Accessible for Everyone:</h3> No long waitlists, no sky-high
-          costs—just real support when and where you need it.
-        </li>
-        <li>
-          <h3>Smarter:</h3> Our AI adapts to your needs, offering emotional
-          intelligence that feels natural, compassionate, and grounded in
-          CBT-based coaching methods.
-        </li>
-      </ul>
-      <p>
-        Aitherapy isn&apos;t just convenient—it&apos;s designed to help you feel
-        calmer, more in control, and supported every single day. That&apos;s
-        what makes us different.
-      </p>
-      <h2>Real-World Use Cases</h2>
-      <p>Aitherapy is already supporting people to:</p>
-      <ul className="list-disc">
-        <li>
-          Wake up with less anxiety and more clarity by using daily grounding
-          exercises
-        </li>
-        <li>
-          Build emotional awareness by tracking mood patterns and reflecting
-          through AI-guided journaling
-        </li>
-        <li>
-          Feel genuinely heard and supported during tough moments without fear
-          of judgment
-        </li>
-        <li>
-          Replace racing thoughts with structured, science-informed strategies
-          for calm and focus
-        </li>
-        <li>
-          Rebuild confidence, one check-in at a time, using tools grounded in
-          CBT principles
-        </li>
-        <li>
-          Sleep better, set boundaries, and rediscover motivation through
-          personalized mental wellness plans
-        </li>
-      </ul>
-      <h2>Who Aitherapy Is For</h2>
-      <p>Aitherapy is a powerful tool for anyone who:</p>
-      <ul className="list-disc">
-        <li>Needs support outside of traditional therapy hours</li>
-        <li>
-          Wants to begin their self-improvement or mental wellness journey in a
-          safe, private way
-        </li>
-        <li>Seeks affordable alternatives to traditional counseling</li>
+
+      {/* Why CBT? */}
+      <section>
+        <h2>Why CBT?</h2>
         <p>
-          While Aitherapy is not a replacement for professional therapy in
-          serious or crisis situations, it is an ideal first step for building
-          emotional awareness and practicing everyday coping strategies.
+          <strong>Cognitive Behavioral Therapy (CBT)</strong> focuses on the
+          connection between our{' '}
+          <strong>thoughts, emotions, and actions</strong>. It teaches us that
+          while we can&apos;t always control what happens to us, we can control
+          how we interpret and respond to those experiences.
         </p>
-      </ul>
-      <h2>Built for Safety</h2>
-      <p>
-        We know that safety and trust are essential. That&apos;s why Aitherapy
-        is:
-      </p>
-      <ul className="list-disc">
-        <li>Continuously reviewed by mental health professionals</li>
-        <li>Designed with HIPAA-inspired safeguards to protect your data</li>
-        <li>
-          Transparent about its limitations and when to seek professional help
-        </li>
-      </ul>
-      <h2>The Future of AI-Powered Coaching</h2>
-      <p>
-        We believe AI can enhance—not replace—the human side of healing. As
-        technology evolves, Aitherapy is committed to ethical innovation,
-        compassionate design, and ongoing collaboration with experts in
-        psychology, wellness, and digital ethics.
-      </p>
+        <p>
+          <strong>Cognitive Behavioral Therapy (CBT)</strong> is especially
+          compatible with AI because:
+        </p>
+        <ul className="list-check">
+          <li>
+            <strong>CBT is structured and skills-based.</strong> It relies on
+            guided reflection, self-questioning, and practical exercises that
+            can be learned and practiced through conversation. Check out{' '}
+            <a href="https://www.apa.org/ptsd-guideline/patients-and-families/cognitive-behavioral">
+              &quot;What Is Cognitive Behavioral Therapy?&quot; by the American
+              Psychological Association
+            </a>
+          </li>
+          <li>
+            <strong>It&apos;s effective in self-guided formats.</strong> Studies
+            show that CBT can deliver meaningful results even when delivered
+            digitally without direct human interaction. Check out{' '}
+            <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1388153/">
+              &quot;NICE Advocates Computerised CBT&quot; by National Institute
+              for Health and Clinical Excellence
+            </a>
+          </li>
+          <li>
+            <strong>It encourages active participation.</strong> Aitherapy helps
+            you become your own coach, using proven CBT frameworks to build
+            healthier thought patterns over time.
+          </li>
+        </ul>
+        <p>
+          That&apos;s why Aitherapy is not just <em>using AI to chat</em>,
+          it&apos;s using AI to help you{' '}
+          <strong>practice CBT techniques</strong> anytime, anywhere.
+        </p>
+      </section>
+
+      {/* Grounded in Proven Methods */}
+      <section>
+        <h2>Grounded in Proven Methods</h2>
+        <p>
+          Aitherapy blends <strong>Cognitive Behavioral Therapy (CBT)</strong>,
+          mindfulness, and emotional regulation strategies. Our design is
+          informed by respected research from:
+        </p>
+        <ul className="list-disc">
+          <li>The American Psychological Association (APA)</li>
+          <li>The National Institute for Health and Care Excellence (NICE)</li>
+          <li>
+            Peer-reviewed studies in <em>Frontiers in Psychology</em> and{' '}
+            <em>JMIR Mental Health</em>
+          </li>
+        </ul>
+        <p>
+          These methods help Aitherapy guide you through reflection, challenge
+          unhelpful thoughts, and encourage action, the same core steps used in
+          traditional CBT sessions.
+        </p>
+      </section>
+
+      {/* Co-created with Experts */}
+      <section>
+        <h2>Co-Created with Experts</h2>
+        <p>
+          From the beginning, Aitherapy was developed in collaboration with{' '}
+          <strong>
+            licensed therapists, clinical advisors, and CBT practitioners
+          </strong>
+          . Their insights helped us:
+        </p>
+        <ul className="list-disc">
+          <li>
+            Build emotionally intelligent dialogue that feels warm, validating,
+            and human
+          </li>
+          <li>
+            Design exercises that promote consistent growth and self-awareness
+          </li>
+          <li>
+            Integrate safeguards for ethical and safe use of AI in mental
+            wellness
+          </li>
+        </ul>
+        <p>
+          We continue to review Aitherapy with clinical partners to ensure it
+          aligns with evolving digital wellness and ethical standards.
+        </p>
+      </section>
+
+      {/* How It Works in Practice */}
+      <section>
+        <h2>How It Works in Practice</h2>
+        <p>Every Aitherapy session follows CBT&apos;s proven structure:</p>
+        <ol>
+          <li>
+            <strong>Check-in:</strong> Identify how you&apos;re feeling and
+            what&apos;s on your mind.
+          </li>
+          <li>
+            <strong>Explore:</strong> Reflect on your thoughts, beliefs, and
+            reactions.
+          </li>
+          <li>
+            <strong>Challenge:</strong> Gently reframe unhelpful thinking
+            patterns.
+          </li>
+          <li>
+            <strong>Act:</strong> Practice CBT exercises, mindfulness prompts,
+            or small behavioral steps.
+          </li>
+          <li>
+            <strong>Reflect:</strong> Track your progress and celebrate growth.
+          </li>
+        </ol>
+      </section>
+
+      {/* What Makes Aitherapy Different */}
+      <section>
+        <h2>What Makes Aitherapy Different?</h2>
+        <ul className="list-disc">
+          <li>
+            <h3>24/7 Emotional Support:</h3> Always available when you need to
+            talk or reset.
+          </li>
+          <li>
+            <h3>Private and Secure:</h3> Built with HIPAA-inspired safeguards
+            and full transparency.
+          </li>
+          <li>
+            <h3>Accessible for Everyone:</h3> No appointments, waitlists, or
+            high costs.
+          </li>
+          <li>
+            <h3>Smart and Compassionate:</h3> Uses adaptive AI to guide you with
+            empathy and accuracy.
+          </li>
+        </ul>
+      </section>
+
+      {/* Real-World Results */}
+      <section>
+        <h2>Real-World Results</h2>
+        <p>Aitherapy users report:</p>
+        <ul className="list-disc">
+          <li>Feeling calmer and more self-aware after just a few sessions</li>
+          <li>Catching negative thought patterns earlier</li>
+          <li>Sleeping better and setting healthier boundaries</li>
+          <li>Rebuilding motivation and self-confidence</li>
+        </ul>
+      </section>
+
+      {/* A Tool for Everyday Growth */}
+      <section>
+        <h2>A Tool for Everyday Growth</h2>
+        <p>Aitherapy is ideal for people who:</p>
+        <ul className="list-disc">
+          <li>
+            Want structured mental wellness support outside therapy sessions
+          </li>
+          <li>Need accessible tools to manage stress and emotions</li>
+          <li>Value privacy and evidence-based guidance</li>
+        </ul>
+        <p>
+          While it&apos;s not a replacement for therapy in crisis situations,
+          Aitherapy can be your <strong>first step</strong> toward building
+          emotional awareness and resilience.
+        </p>
+      </section>
+
+      {/* Continue Learning About CBT */}
+      <section>
+        <h2>Continue Learning About CBT</h2>
+        <ul className="list-disc">
+          <li>
+            <a href="https://www.apa.org/ptsd-guideline/patients-and-families/cognitive-behavioral">
+              APA: What Is Cognitive Behavioral Therapy?
+            </a>
+          </li>
+          <li>
+            <a href="https://www.ncbi.nlm.nih.gov/books/NBK279297/">
+              In brief: Cognitive behavioral therapy (CBT) - InformedHealth.org
+              - NCBI Bookshelf
+            </a>
+          </li>
+          <li>
+            <a href="https://www.health.harvard.edu/blog/what-is-cognitive-behavioral-therapy-202406053047">
+              What is cognitive behavioral therapy? - Harvard Health
+            </a>
+          </li>
+        </ul>
+      </section>
     </>
   );
 }
