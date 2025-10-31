@@ -105,7 +105,13 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
           const result = await currentUser.getIdTokenResult();
 
           if (result?.claims?.isSubscriber && window) {
-            window.location.href = '/';
+            await fetch('/api/refresh-token', {
+              method: 'POST',
+              credentials: 'include',
+            });
+
+            window.history.replaceState(null, '', '/');
+            window.location.reload();
             resolve(true);
 
             return;
@@ -113,6 +119,7 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
 
           if (attempts >= maxAttempts) {
             window.history.replaceState(null, '', '/');
+            window.location.reload();
             resolve(false);
             return;
           }
