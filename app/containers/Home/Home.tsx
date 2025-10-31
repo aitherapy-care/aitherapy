@@ -7,6 +7,7 @@ import { getUserFingerprint } from '@utils';
 import { Authenticated, useMutation, useQuery } from 'convex/react';
 import type { UserRecord } from 'firebase-admin/auth';
 
+import { auth } from '@lib/firebase/auth';
 import { getUserDocumentByUserId } from '@lib/firebase/firestore';
 
 import { useUserStore } from '@providers/userStoreProvider';
@@ -87,15 +88,15 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
         try {
           attempts++;
 
-          if (!user) {
+          if (!auth.currentUser) {
             reject(new Error('User is not authenticated'));
             return;
           }
 
-          const userDoc = await getUserDocumentByUserId(user.uid);
-          const userData = userDoc.data();
+          await auth.currentUser.getIdToken(true);
+          const result = await auth.currentUser.getIdTokenResult();
 
-          if (userData?.isSubscriptionActive && window) {
+          if (result?.claims?.isSubscriber && window) {
             window.history.replaceState(null, '', '/');
             setIsSubscriber(true);
             resolve(true);
