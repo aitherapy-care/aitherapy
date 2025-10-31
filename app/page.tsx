@@ -65,16 +65,7 @@ const convex = new ConvexHttpClient(process.env.NEXT_PUBLIC_CONVEX_URL!);
 export default async function Root() {
   const { tokens, user } = await getAuthenticatedUserData();
 
-  if (!tokens) {
-    return (
-      <UserStoreProvider>
-        <Toaster />
-        <LandingPage />
-      </UserStoreProvider>
-    );
-  }
-
-  if (!user || !user.email) {
+  if (!tokens || !user || !user.email) {
     return (
       <UserStoreProvider>
         <Toaster />

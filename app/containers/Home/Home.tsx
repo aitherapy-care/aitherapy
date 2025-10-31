@@ -5,10 +5,10 @@ import { useSearchParams } from 'next/navigation';
 
 import { getUserFingerprint } from '@utils';
 import { Authenticated, useMutation, useQuery } from 'convex/react';
+import { onAuthStateChanged, type User } from 'firebase/auth';
 import type { UserRecord } from 'firebase-admin/auth';
 
 import { auth } from '@lib/firebase/auth';
-import { getUserDocumentByUserId } from '@lib/firebase/firestore';
 
 import { useUserStore } from '@providers/userStoreProvider';
 
@@ -32,7 +32,6 @@ type HomeProps = {
 const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
   const [showSubscribe, setShowSubscribe] = useState(false);
   const [subscriptionRequired, setSubscriptionRequired] = useState(false);
-  const [isSubscriber, setIsSubscriber] = useState(isUserSubscriber);
   const [isFirstSession, setIsFirstSession] = useState(false);
 
   const [isPending, startTransition] = useTransition();
@@ -80,7 +79,21 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
     createReferralCode({ fingerprint, userId: user.uid });
   };
 
-  const checkUserSubscribed = (maxAttempts: number, intervalMs: number) => {
+  const checkUserSubscribed = async (
+    maxAttempts: number,
+    intervalMs: number,
+  ) => {
+    const currentUser = await new Promise<User | null>(resolve => {
+      const unsubscribe = onAuthStateChanged(auth, user => {
+        unsubscribe();
+        resolve(user);
+      });
+    });
+
+    if (!currentUser) {
+      throw new Error('User is not authenticated');
+    }
+
     return new Promise((resolve, reject) => {
       let attempts = 0;
 
@@ -88,23 +101,18 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
         try {
           attempts++;
 
-          if (!auth.currentUser) {
-            reject(new Error('User is not authenticated'));
-            return;
-          }
-
-          await auth.currentUser.getIdToken(true);
-          const result = await auth.currentUser.getIdTokenResult();
+          await currentUser.getIdToken(true);
+          const result = await currentUser.getIdTokenResult();
 
           if (result?.claims?.isSubscriber && window) {
-            window.history.replaceState(null, '', '/');
-            setIsSubscriber(true);
+            window.location.href = '/';
             resolve(true);
 
             return;
           }
 
           if (attempts >= maxAttempts) {
+            window.history.replaceState(null, '', '/');
             resolve(false);
             return;
           }
@@ -143,7 +151,7 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
 
     const updateSubscriberStatus = async () => {
       try {
-        await checkUserSubscribed(30, 1000);
+        await checkUserSubscribed(15, 2000);
       } catch (err) {
         console.error('Error: ', err);
       } finally {
@@ -216,7 +224,7 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
         ) : null}
         <HomeHeader
           user={user}
-          isSubscriber={isSubscriber}
+          isSubscriber={isUserSubscriber}
           setShowSubscribe={setShowSubscribe}
           recordedUserName={recordedUserName}
           userReferralCode={referralCodeData?.code || ''}
@@ -235,7 +243,7 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
               subscriptionRequired={subscriptionRequired}
               showSubscribe={showSubscribe}
               setShowSubscribe={setShowSubscribe}
-              isUserSubscriber={isSubscriber}
+              isUserSubscriber={isUserSubscriber}
               threadId={mainChatThreadId}
               isFirstSession={isFirstSession}
             />
