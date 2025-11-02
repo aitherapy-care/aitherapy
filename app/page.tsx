@@ -49,6 +49,8 @@ async function getAuthenticatedUserData(): Promise<{
 
     const user = userRecord?.toJSON() as UserRecord;
 
+    console.log('user from n-f-a-e :>> ', user);
+
     return {
       tokens,
       user,
@@ -84,7 +86,10 @@ export default async function Root() {
     return <SetPassword userId={user.uid} email={user.email} />;
   }
 
-  const isUserSubscriber = user.customClaims?.isSubscriber;
+  const isUserPremium = await getUserDBFieldFromAdmin(
+    user.uid,
+    'isSubscriptionActive',
+  );
 
   const userNameInFirestore = (await getUserDBFieldFromAdmin(
     user.uid,
@@ -99,9 +104,7 @@ export default async function Root() {
             <Toaster />
             <Home
               user={user}
-              isUserSubscriber={
-                !!isUserSubscriber || !!tokens.decodedToken.isSubscriber
-              }
+              isUserSubscriber={!!isUserPremium}
               recordedUserName={userNameInFirestore}
             />
           </ReferralStoreProvider>

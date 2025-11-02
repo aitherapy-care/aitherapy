@@ -11,13 +11,12 @@ import {
 import { firebaseApp } from './firebase';
 import type { FirebaseUser } from './types';
 
-const db = getFirestore(firebaseApp);
+export const db = getFirestore(firebaseApp);
 
 const USERS_COLLECTION_NAME = 'users';
-const REFERRAL_CODES_COLLECTION_NAME = 'referralCodes';
 
 // -------------------- users --------------------
-const getUserDocumentReferenceByUserId = (
+export const getUserDocumentReferenceByUserId = (
   uid: string,
 ): DocumentReference<FirebaseUser> =>
   doc(db, USERS_COLLECTION_NAME, uid) as DocumentReference<FirebaseUser>;

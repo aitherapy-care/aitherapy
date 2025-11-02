@@ -48,6 +48,13 @@ export async function middleware(request: NextRequest) {
     refreshTokenPath: '/api/refresh-token',
     ...commonOptions,
     handleValidToken: async ({ decodedToken }) => {
+      const isServerAction =
+        request.headers.has('next-action') || request.headers.has('x-action');
+
+      if (isServerAction) {
+        return NextResponse.next();
+      }
+
       let response = NextResponse.next({ headers: request.headers });
 
       if (

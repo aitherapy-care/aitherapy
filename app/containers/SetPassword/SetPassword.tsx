@@ -3,11 +3,11 @@ import { useRef, useState } from 'react';
 
 import { useRouter } from 'next/navigation';
 
-import { getUserFingerprint, loginUserWithIdToken } from '@utils';
-
 import { AuthLayout } from '@pages/(auth)';
 
 import { signInUserWithEmailAndPassword } from '@lib/firebase/auth';
+
+import { getUserFingerprint, loginUserWithIdToken } from '@utils';
 
 import Spinner from '@components/Spinner';
 import TextInput, { TextInputHandle } from '@components/TextInput';

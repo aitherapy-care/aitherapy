@@ -8,6 +8,9 @@ import {
 import type { FirebaseUser } from '../types';
 import { initAdmin } from './firebase';
 
+const USERS_COLLECTION_NAME = 'users';
+
+// -------------------- users --------------------
 export const setUserDocumentFromAdmin = async (
   userId: string,
   data: Partial<FirebaseUser>,
@@ -16,7 +19,7 @@ export const setUserDocumentFromAdmin = async (
   await initAdmin();
   const firestore = getFirestore();
   const userReference = firestore
-    .collection('users')
+    .collection(USERS_COLLECTION_NAME)
     .doc(userId) as DocumentReference<FirebaseUser>;
 
   userReference.set(data, options);
@@ -28,7 +31,7 @@ export const getUserDocumentFromAdmin = async (
   await initAdmin();
   const firestore = getFirestore();
   const userReference = firestore
-    .collection('users')
+    .collection(USERS_COLLECTION_NAME)
     .doc(userId) as DocumentReference<FirebaseUser>;
 
   const userDocument = await userReference.get();

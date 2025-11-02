@@ -10,8 +10,9 @@ import { useRouter } from 'next/navigation';
 import { faBars, faXmark } from '@fortawesome/free-solid-svg-icons';
 import { faInfoCircle } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { signoutUser } from '@utils';
 import type { UserRecord } from 'firebase-admin/auth';
+
+import { signoutUser } from '@utils';
 
 import { useReferralStore } from '@providers/referralStoreProvider';
 import { useUserStore } from '@providers/userStoreProvider';

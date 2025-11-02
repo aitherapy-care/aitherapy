@@ -25,6 +25,7 @@
       "@ait-convex/*": ["./convex/*"],
       "@ait-types/*": ["./app/types/*"],
       "@aitherapy/types": ["./app/types/global.ts"],
+      "@actions": ["./app/lib/actions.ts"],
       "@app/*": ["./app/*"],
       "@components/*": ["./app/components/*"],
       "@config/*": ["./app/config/*"],

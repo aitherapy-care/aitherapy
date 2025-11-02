@@ -4,9 +4,9 @@ import { Dispatch, SetStateAction, useCallback } from 'react';
 import Image from 'next/image';
 import { usePathname, useRouter } from 'next/navigation';
 
-import { getUserFingerprint, loginUserWithIdToken } from '@utils';
-
 import { signInWithGoogle } from '@lib/firebase/auth';
+
+import { getUserFingerprint, loginUserWithIdToken } from '@utils';
 
 import { useUserStore } from '@providers/userStoreProvider';
 

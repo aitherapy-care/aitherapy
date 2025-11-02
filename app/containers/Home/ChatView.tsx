@@ -14,8 +14,9 @@ import Link from 'next/link';
 
 import { api } from '@ait-convex/_generated/api';
 import { toUIMessages, useThreadMessages } from '@convex-dev/agent/react';
-import { formatDate } from '@utils';
 import { useMutation } from 'convex/react';
+
+import { formatDate } from '@utils';
 
 import useVirtualKeyboard from '@hooks/useVirtualKeyboard';
 

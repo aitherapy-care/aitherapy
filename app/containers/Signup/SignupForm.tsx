@@ -5,10 +5,11 @@ import toast from 'react-hot-toast';
 import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 
-import { getUserFingerprint, loginUserWithIdToken } from '@utils';
 import { useQuery } from 'convex/react';
 
 import { signUpUserWithEmailAndPassword } from '@lib/firebase/auth';
+
+import { getUserFingerprint, loginUserWithIdToken } from '@utils';
 
 import { useUserStore } from '@providers/userStoreProvider';
 

@@ -3,14 +3,17 @@ import { useCallback, useEffect, useRef, useState, useTransition } from 'react';
 
 import { useSearchParams } from 'next/navigation';
 
-import { getUserFingerprint } from '@utils';
 import { Authenticated, useMutation, useQuery } from 'convex/react';
-import { onAuthStateChanged, type User } from 'firebase/auth';
+import { onSnapshot } from 'firebase/firestore';
 import type { UserRecord } from 'firebase-admin/auth';
 
-import { auth } from '@lib/firebase/auth';
+import { getUserDocumentReferenceByUserId } from '@lib/firebase/firestore';
+
+import { getUserFingerprint } from '@utils';
 
 import { useUserStore } from '@providers/userStoreProvider';
+
+import { revalidateHome } from '@actions';
 
 import Subscribe from '@containers/Subscribe';
 
@@ -33,6 +36,8 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
   const [showSubscribe, setShowSubscribe] = useState(false);
   const [subscriptionRequired, setSubscriptionRequired] = useState(false);
   const [isFirstSession, setIsFirstSession] = useState(false);
+
+  console.log('isUserSubscriber :>> ', isUserSubscriber);
 
   const [isPending, startTransition] = useTransition();
 
@@ -79,60 +84,33 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
     createReferralCode({ fingerprint, userId: user.uid });
   };
 
-  const checkUserSubscribed = async (
-    maxAttempts: number,
-    intervalMs: number,
-  ) => {
-    const currentUser = await new Promise<User | null>(resolve => {
-      const unsubscribe = onAuthStateChanged(auth, user => {
-        unsubscribe();
-        resolve(user);
-      });
-    });
+  useEffect(() => {
+    const unsubscribe = onSnapshot(
+      getUserDocumentReferenceByUserId(user.uid),
+      async docSnapshot => {
+        const data = docSnapshot.data();
 
-    if (!currentUser) {
-      throw new Error('User is not authenticated');
-    }
-
-    return new Promise((resolve, reject) => {
-      let attempts = 0;
-
-      const checkDB = async () => {
-        try {
-          attempts++;
-
-          await currentUser.getIdToken(true);
-          const result = await currentUser.getIdTokenResult();
-
-          if (result?.claims?.isSubscriber && window) {
-            await fetch('/api/refresh-token', {
-              method: 'POST',
-              credentials: 'include',
-            });
-
-            window.history.replaceState(null, '', '/');
-            window.location.reload();
-            resolve(true);
-
-            return;
+        if (data?.isSubscriptionActive !== isUserSubscriber) {
+          try {
+            setShowSpinner(true);
+            await revalidateHome();
+          } catch (error) {
+            console.error('Error revalidating:', error);
           }
-
-          if (attempts >= maxAttempts) {
-            window.history.replaceState(null, '', '/');
-            window.location.reload();
-            resolve(false);
-            return;
-          }
-
-          setTimeout(checkDB, intervalMs);
-        } catch (error) {
-          reject(error);
         }
-      };
 
-      checkDB();
-    });
-  };
+        window.history.replaceState(null, '', '/');
+        setShowSpinner(false);
+      },
+      error => {
+        console.error('Firestore listener error:', error);
+      },
+    );
+
+    return () => {
+      unsubscribe();
+    };
+  }, [isUserSubscriber, user.uid]);
 
   useEffect(() => {
     welcomeAnimationShown.current = true;
@@ -152,23 +130,6 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
     createMissingReferralCode();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [referralCodeData]);
-
-  useEffect(() => {
-    if (!checkoutSuccess) return;
-
-    const updateSubscriberStatus = async () => {
-      try {
-        await checkUserSubscribed(15, 2000);
-      } catch (err) {
-        console.error('Error: ', err);
-      } finally {
-        setShowSpinner(false);
-      }
-    };
-
-    updateSubscriberStatus();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [checkoutSuccess]);
 
   useEffect(() => {
     if (!usageStats) return;

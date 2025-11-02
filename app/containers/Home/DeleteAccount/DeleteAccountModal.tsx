@@ -2,10 +2,11 @@
 import type { Dispatch, SetStateAction } from 'react';
 
 import { api } from '@ait-convex/_generated/api';
-import { signoutUser } from '@utils';
 import { useAction } from 'convex/react';
 
 import { auth, deleteCurrentUser } from '@lib/firebase/auth';
+
+import { signoutUser } from '@utils';
 
 import { useUserStore } from '@providers/userStoreProvider';
 
