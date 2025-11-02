@@ -49,8 +49,6 @@ async function getAuthenticatedUserData(): Promise<{
 
     const user = userRecord?.toJSON() as UserRecord;
 
-    console.log('user from n-f-a-e :>> ', user);
-
     return {
       tokens,
       user,

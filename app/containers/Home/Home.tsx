@@ -1,8 +1,6 @@
 'use client';
 import { useCallback, useEffect, useRef, useState, useTransition } from 'react';
 
-import { useSearchParams } from 'next/navigation';
-
 import { Authenticated, useMutation, useQuery } from 'convex/react';
 import { onSnapshot } from 'firebase/firestore';
 import type { UserRecord } from 'firebase-admin/auth';
@@ -36,8 +34,7 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
   const [showSubscribe, setShowSubscribe] = useState(false);
   const [subscriptionRequired, setSubscriptionRequired] = useState(false);
   const [isFirstSession, setIsFirstSession] = useState(false);
-
-  console.log('isUserSubscriber :>> ', isUserSubscriber);
+  const [showSpinner, setShowSpinner] = useState(false);
 
   const [isPending, startTransition] = useTransition();
 
@@ -64,10 +61,6 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
     api.referralCodes.createUniqueReferralCode,
   );
 
-  const searchParams = useSearchParams();
-  const checkoutSuccess = searchParams.get('checkoutSuccess');
-  const [showSpinner, setShowSpinner] = useState(checkoutSuccess === 'true');
-
   const getThreadIdAndSet = useCallback(async () => {
     const { threadId } = await createOrGetThread({ playgroundThreadId });
     setMainChatThreadId(threadId);
@@ -85,8 +78,10 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
   };
 
   useEffect(() => {
+    const userDocReference = getUserDocumentReferenceByUserId(user.uid);
+
     const unsubscribe = onSnapshot(
-      getUserDocumentReferenceByUserId(user.uid),
+      userDocReference,
       async docSnapshot => {
         const data = docSnapshot.data();
 
@@ -94,12 +89,13 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
           try {
             setShowSpinner(true);
             await revalidateHome();
+            window.history.replaceState(null, '', '/');
+            window.location.reload();
           } catch (error) {
             console.error('Error revalidating:', error);
           }
         }
 
-        window.history.replaceState(null, '', '/');
         setShowSpinner(false);
       },
       error => {
