@@ -1,6 +1,8 @@
 'use client';
 import { useCallback, useEffect, useRef, useState, useTransition } from 'react';
 
+import { useSearchParams } from 'next/navigation';
+
 import { Authenticated, useMutation, useQuery } from 'convex/react';
 import { onSnapshot } from 'firebase/firestore';
 import type { UserRecord } from 'firebase-admin/auth';
@@ -32,9 +34,9 @@ type HomeProps = {
 
 const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
   const [showSubscribe, setShowSubscribe] = useState(false);
+  const [isUserPremium, setIsUserPremium] = useState(isUserSubscriber);
   const [subscriptionRequired, setSubscriptionRequired] = useState(false);
   const [isFirstSession, setIsFirstSession] = useState(false);
-  const [showSpinner, setShowSpinner] = useState(false);
 
   const [isPending, startTransition] = useTransition();
 
@@ -64,6 +66,11 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
   const hasFreePremiumDays =
     (freePremiumData?.remainingFreePremiumDayCount ?? 0) > 0;
 
+  const searchParams = useSearchParams();
+  const checkoutParam = searchParams.get('checkout');
+
+  const [showSpinner, setShowSpinner] = useState(checkoutParam === 'success');
+
   const getThreadIdAndSet = useCallback(async () => {
     const { threadId } = await createOrGetThread({ playgroundThreadId });
     setMainChatThreadId(threadId);
@@ -83,32 +90,27 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
   useEffect(() => {
     const userDocReference = getUserDocumentReferenceByUserId(user.uid);
 
-    const unsubscribe = onSnapshot(
-      userDocReference,
-      async docSnapshot => {
-        const data = docSnapshot.data();
+    const unsubscribe = onSnapshot(userDocReference, async docSnapshot => {
+      const data = docSnapshot.data();
 
-        if (data?.isSubscriptionActive !== isUserSubscriber) {
+      if (!data) return;
+
+      if (data.isSubscriptionActive !== isUserSubscriber) {
+        setIsUserPremium(data.isSubscriptionActive);
+
+        if (data.isSubscriptionActive) {
+          setShowSpinner(false);
+
           try {
-            setShowSpinner(true);
             await revalidateHome();
-            window.history.replaceState(null, '', '/');
-            window.location.reload();
           } catch (error) {
             console.error('Error revalidating:', error);
           }
         }
+      }
+    });
 
-        setShowSpinner(false);
-      },
-      error => {
-        console.error('Firestore listener error:', error);
-      },
-    );
-
-    return () => {
-      unsubscribe();
-    };
+    return () => unsubscribe();
   }, [isUserSubscriber, user.uid]);
 
   useEffect(() => {
@@ -191,7 +193,7 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
         ) : null}
         <HomeHeader
           user={user}
-          isSubscriber={isUserSubscriber}
+          isSubscriber={isUserPremium}
           setShowSubscribe={setShowSubscribe}
           recordedUserName={recordedUserName}
           userReferralCode={referralCodeData?.code || ''}
@@ -210,7 +212,7 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
               subscriptionRequired={subscriptionRequired}
               showSubscribe={showSubscribe}
               setShowSubscribe={setShowSubscribe}
-              isUserSubscriber={isUserSubscriber}
+              isUserSubscriber={isUserPremium}
               threadId={mainChatThreadId}
               isFirstSession={isFirstSession}
               hasFreePremiumDays={hasFreePremiumDays}
