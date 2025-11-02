@@ -32,6 +32,7 @@ type ChatViewProps = {
   threadId: string;
   isUserSubscriber: boolean;
   isFirstSession: boolean;
+  hasFreePremiumDays: boolean;
 };
 
 const FIFTEEN_MINUTES_IN_MILLISECONDS = 900_000;
@@ -46,6 +47,7 @@ export default function ChatView({
   threadId,
   isUserSubscriber,
   isFirstSession,
+  hasFreePremiumDays,
 }: ChatViewProps) {
   const [isAgentReplying, setIsAgentReplying] = useState(false);
   const [sessionMessageCount, setSessionMessageCount] =
@@ -78,7 +80,7 @@ export default function ChatView({
     { threadId },
     {
       initialNumItems:
-        isUserSubscriber || isFirstSession
+        isUserSubscriber || isFirstSession || hasFreePremiumDays
           ? messageCountPerPage
           : sessionMessageCount,
       stream: true,
@@ -350,6 +352,7 @@ export default function ChatView({
 
   const showUnlockHistory =
     !isUserSubscriber &&
+    !hasFreePremiumDays &&
     !isFirstSession &&
     uiMessages.length > freemiumMessageCount - 1;
   const firstMessageHeight = Number(

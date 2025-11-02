@@ -61,6 +61,9 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
     api.referralCodes.createUniqueReferralCode,
   );
 
+  const hasFreePremiumDays =
+    (freePremiumData?.remainingFreePremiumDayCount ?? 0) > 0;
+
   const getThreadIdAndSet = useCallback(async () => {
     const { threadId } = await createOrGetThread({ playgroundThreadId });
     setMainChatThreadId(threadId);
@@ -145,7 +148,7 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
     if (
       usageStats.lastDayMessages < MAX_ALLOWED_FREE_MESSAGE_COUNT ||
       isUserSubscriber ||
-      (freePremiumData?.remainingFreePremiumDayCount ?? 0) > 0
+      hasFreePremiumDays
     ) {
       setSubscriptionRequired(false);
       setShowSubscribe(false);
@@ -159,7 +162,7 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
     setShowSubscribe(true);
   }, [
     freePremiumData?.expired,
-    freePremiumData?.remainingFreePremiumDayCount,
+    hasFreePremiumDays,
     isUserSubscriber,
     usageStats,
     usageStats?.lastDayMessages,
@@ -210,6 +213,7 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
               isUserSubscriber={isUserSubscriber}
               threadId={mainChatThreadId}
               isFirstSession={isFirstSession}
+              hasFreePremiumDays={hasFreePremiumDays}
             />
           </Authenticated>
         ) : null}
