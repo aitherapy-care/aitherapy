@@ -95,23 +95,22 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
 
       if (!data) return;
 
-      if (data.isSubscriptionActive !== isUserSubscriber) {
-        setIsUserPremium(data.isSubscriptionActive);
+      setIsUserPremium(data.isSubscriptionActive);
 
-        if (data.isSubscriptionActive) {
-          setShowSpinner(false);
+      if (data.isSubscriptionActive) {
+        setShowSpinner(false);
+        window.history.replaceState(null, '', '/');
+      }
 
-          try {
-            await revalidateHome();
-          } catch (error) {
-            console.error('Error revalidating:', error);
-          }
-        }
+      try {
+        await revalidateHome();
+      } catch (error) {
+        console.error('Error revalidating:', error);
       }
     });
 
     return () => unsubscribe();
-  }, [isUserSubscriber, user.uid]);
+  }, [user.uid]);
 
   useEffect(() => {
     welcomeAnimationShown.current = true;
@@ -149,7 +148,7 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
 
     if (
       usageStats.lastDayMessages < MAX_ALLOWED_FREE_MESSAGE_COUNT ||
-      isUserSubscriber ||
+      isUserPremium ||
       hasFreePremiumDays
     ) {
       setSubscriptionRequired(false);
@@ -165,7 +164,7 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
   }, [
     freePremiumData?.expired,
     hasFreePremiumDays,
-    isUserSubscriber,
+    isUserPremium,
     usageStats,
     usageStats?.lastDayMessages,
   ]);
