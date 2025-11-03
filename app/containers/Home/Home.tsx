@@ -88,31 +88,39 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
   };
 
   useEffect(() => {
+    console.log('effect called');
     const userDocReference = getUserDocumentReferenceByUserId(user.uid);
 
-    const unsubscribe = onSnapshot(userDocReference, async docSnapshot => {
+    const unsubscribe = onSnapshot(userDocReference, docSnapshot => {
       const data = docSnapshot.data();
+
+      console.log(`in snapshot with data: ${JSON.stringify(data)}`);
+      console.log('isUserSubscriber :>> ', isUserSubscriber);
 
       if (!data) return;
 
-      if (isUserSubscriber !== data.isSubscriptionActive) {
+      if (isUserPremium !== data.isSubscriptionActive) {
+        console.log('calling set state... current state: ', isUserPremium);
         setIsUserPremium(data.isSubscriptionActive);
+        console.log('set state called xx');
 
-        if (data.isSubscriptionActive) {
-          setShowSpinner(false);
-          window.history.replaceState(null, '', '/');
-        }
-  
         try {
-          await revalidateHome();
+          console.log('revalidating cache');
+          revalidateHome();
         } catch (error) {
           console.error('Error revalidating:', error);
         }
       }
+
+      if (data.isSubscriptionActive) {
+        console.log('getting rid of spinner');
+        setShowSpinner(false);
+        window.history.replaceState(null, '', '/');
+      }
     });
 
     return () => unsubscribe();
-  }, [isUserSubscriber, user.uid]);
+  }, [isUserPremium, isUserSubscriber, user.uid]);
 
   useEffect(() => {
     welcomeAnimationShown.current = true;
