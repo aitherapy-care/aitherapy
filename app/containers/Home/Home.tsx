@@ -88,24 +88,17 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
   };
 
   useEffect(() => {
-    console.log('effect called');
     const userDocReference = getUserDocumentReferenceByUserId(user.uid);
 
     const unsubscribe = onSnapshot(userDocReference, docSnapshot => {
       const data = docSnapshot.data();
 
-      console.log(`in snapshot with data: ${JSON.stringify(data)}`);
-      console.log('isUserSubscriber :>> ', isUserSubscriber);
-
       if (!data) return;
 
       if (isUserPremium !== data.isSubscriptionActive) {
-        console.log('calling set state... current state: ', isUserPremium);
         setIsUserPremium(data.isSubscriptionActive);
-        console.log('set state called xx');
 
         try {
-          console.log('revalidating cache');
           revalidateHome();
         } catch (error) {
           console.error('Error revalidating:', error);
@@ -113,7 +106,6 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
       }
 
       if (data.isSubscriptionActive) {
-        console.log('getting rid of spinner');
         setShowSpinner(false);
         window.history.replaceState(null, '', '/');
       }
