@@ -95,22 +95,24 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
 
       if (!data) return;
 
-      setIsUserPremium(data.isSubscriptionActive);
+      if (isUserSubscriber !== data.isSubscriptionActive) {
+        setIsUserPremium(data.isSubscriptionActive);
 
-      if (data.isSubscriptionActive) {
-        setShowSpinner(false);
-        window.history.replaceState(null, '', '/');
-      }
-
-      try {
-        await revalidateHome();
-      } catch (error) {
-        console.error('Error revalidating:', error);
+        if (data.isSubscriptionActive) {
+          setShowSpinner(false);
+          window.history.replaceState(null, '', '/');
+        }
+  
+        try {
+          await revalidateHome();
+        } catch (error) {
+          console.error('Error revalidating:', error);
+        }
       }
     });
 
     return () => unsubscribe();
-  }, [user.uid]);
+  }, [isUserSubscriber, user.uid]);
 
   useEffect(() => {
     welcomeAnimationShown.current = true;
