@@ -2,6 +2,7 @@ import { headers } from 'next/headers';
 import { userAgent } from 'next/server';
 
 import CTASection from './CTASection';
+import CTAVideo from './CTAVideo';
 import Subhero from './Subhero';
 
 const Hero = async () => {
@@ -9,7 +10,10 @@ const Hero = async () => {
 
   return (
     <main className="py-global-y sm:px-global-x-sm lg:px-global-x-lg 2xl:px-global-x-xl mt-8 flex flex-col gap-4 px-4 sm:mt-16 sm:gap-8 md:mt-16 md:min-h-[85vh] md:gap-16 lg:mb-48 lg:pb-0 xl:mt-16 xl:mb-40">
-      <CTASection userAgent={agent.browser.name || ''} />
+      <header className="flex flex-col items-center justify-center gap-2 sm:flex-row sm:justify-between">
+        <CTASection userAgent={agent.browser.name || ''} />
+        <CTAVideo />
+      </header>
       <Subhero />
     </main>
   );

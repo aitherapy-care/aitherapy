@@ -1,4 +1,6 @@
 'use client';
+import { useEffect, useState } from 'react';
+
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -8,7 +10,11 @@ import Drawer from '../Drawer';
 import HamburgerMenu from '../HamburgerMenu';
 
 export default function Topbar() {
-  const isUserLoggedIn = window?.localStorage.getItem('userLoggedIn');
+  const [isUserLoggedIn, setIsUserLoggedIn] = useState<string | null>(null);
+
+  useEffect(() => {
+    setIsUserLoggedIn(window.localStorage.getItem('userLoggedIn'));
+  }, []);
 
   return (
     <header className="drawer drawer-end sm:px-global-x-sm lg:px-global-x-sm 2xl:px-global-x-xl fixed top-0 z-50 flex w-screen max-w-screen items-center justify-between bg-white p-4">
