@@ -74,13 +74,14 @@ export default function ChatView({
   const isVirtualKeyboardOpen = useVirtualKeyboard();
 
   const sendMessage = useMutation(api.chat.sendMessage);
+  const hasPremiumAccess = isUserSubscriber || hasFreePremiumDays;
 
   const { isLoading, loadMore, results, status } = useThreadMessages(
     api.chat.listChatMessages,
     { threadId },
     {
       initialNumItems:
-        isUserSubscriber || isFirstSession || hasFreePremiumDays
+        hasPremiumAccess || isFirstSession
           ? messageCountPerPage
           : sessionMessageCount,
       stream: true,
@@ -96,7 +97,7 @@ export default function ChatView({
     event.preventDefault();
 
     // Increment by 2 to account for both user message and expected assistant response
-    if (!isUserSubscriber) {
+    if (!hasPremiumAccess) {
       setSessionMessageCount(prev => prev + 2);
     }
 
@@ -203,7 +204,7 @@ export default function ChatView({
 
   const handleLoadMore = useCallback(async () => {
     if (
-      !isUserSubscriber ||
+      !hasPremiumAccess ||
       status !== 'CanLoadMore' ||
       isLoadingMoreRef.current
     )
@@ -217,14 +218,14 @@ export default function ChatView({
 
     loadMore(messageCountPerPage);
     isLoadingMoreRef.current = false;
-  }, [isUserSubscriber, loadMore, status]);
+  }, [hasPremiumAccess, loadMore, status]);
 
   // Update the query when sessionMessageCount changes for non-subscribers
   useEffect(() => {
-    if (!isUserSubscriber && sessionMessageCount > freemiumMessageCount) {
+    if (!hasPremiumAccess && sessionMessageCount > freemiumMessageCount) {
       loadMore(sessionMessageCount - uiMessages.length);
     }
-  }, [sessionMessageCount, isUserSubscriber, loadMore, uiMessages.length]);
+  }, [sessionMessageCount, loadMore, uiMessages.length, hasPremiumAccess]);
 
   useEffect(() => {
     if (!inputRef.current) return;
@@ -351,8 +352,7 @@ export default function ChatView({
   }, [handleLoadMore, isLoading, loadMore, status, subscriptionRequired]);
 
   const showUnlockHistory =
-    !isUserSubscriber &&
-    !hasFreePremiumDays &&
+    !hasPremiumAccess &&
     !isFirstSession &&
     uiMessages.length > freemiumMessageCount - 1;
   const firstMessageHeight = Number(
