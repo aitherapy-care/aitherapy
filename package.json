@@ -14,8 +14,8 @@
     "cy:open": "cypress open"
   },
   "dependencies": {
-    "@ai-sdk/anthropic": "^1.0.6",
-    "@convex-dev/agent": "^0.1.15",
+    "@ai-sdk/anthropic": "^2.0.41",
+    "@convex-dev/agent": "^0.2.12",
     "@convex-dev/workflow": "^0.2.5",
     "@fingerprintjs/fingerprintjs": "^5.0.1",
     "@fortawesome/fontawesome-svg-core": "^6.5.1",
@@ -23,8 +23,8 @@
     "@fortawesome/react-fontawesome": "^0.2.0",
     "@lottiefiles/dotlottie-react": "^0.17.5",
     "@radix-ui/react-accordion": "^1.2.12",
-    "ai": "^4.3.19",
-    "convex": "^1.25.4",
+    "ai": "^5.0.87",
+    "convex": "^1.28.2",
     "firebase": "^10.7.2",
     "firebase-admin": "^12.2.0",
     "framer-motion": "^12.23.16",
@@ -38,7 +38,7 @@
     "sharp": "^0.34.3",
     "stripe": "^14.21.0",
     "swiper": "^11.1.4",
-    "zod": "^3.25.76",
+    "zod": "^4.1.12",
     "zustand": "^5.0.8"
   },
   "devDependencies": {

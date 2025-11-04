@@ -117,13 +117,13 @@ export default function ChatView({
 
   const mapMessagesToUI = (showUnlockHistory: boolean) =>
     uiMessages.map((message, idx) => {
-      if ((showUnlockHistory && idx === 0) || !message.createdAt) return;
+      if ((showUnlockHistory && idx === 0) || !message._creationTime) return;
 
       const addDayIndicator =
         idx === 0 ||
         (uiMessages[idx - 1] &&
-          message.createdAt?.getDay() !==
-            uiMessages[idx - 1].createdAt?.getDay());
+          new Date(message._creationTime).getDay() !==
+            new Date(uiMessages[idx - 1]._creationTime).getDay());
 
       if (!addDayIndicator) {
         return (
@@ -135,7 +135,7 @@ export default function ChatView({
         );
       }
 
-      const formattedDate = formatDate(new Date(message.createdAt));
+      const formattedDate = formatDate(new Date(message._creationTime));
 
       return (
         <Fragment key={`${formattedDate}-indicator-container`}>
@@ -186,8 +186,8 @@ export default function ChatView({
 
     if (topVisibleMessageId) {
       const message = uiMessages.find(m => m.id === topVisibleMessageId);
-      if (message?.createdAt) {
-        const newDate = formatDate(new Date(message.createdAt));
+      if (message?._creationTime) {
+        const newDate = formatDate(new Date(message._creationTime));
         setVisibleDate(newDate);
         setIsDateVisible(true);
       }
@@ -288,9 +288,10 @@ export default function ChatView({
 
     const shouldSendGreeting =
       !lastMessage ||
-      (lastMessage.createdAt &&
+      (lastMessage._creationTime &&
         Date.now() >=
-          lastMessage.createdAt.getTime() + FIFTEEN_MINUTES_IN_MILLISECONDS);
+          new Date(lastMessage._creationTime).getTime() +
+            FIFTEEN_MINUTES_IN_MILLISECONDS);
 
     if (shouldSendGreeting && !subscriptionRequired) {
       scrollToBottom();

@@ -1,7 +1,7 @@
 import { createAnthropic } from '@ai-sdk/anthropic';
-import { Agent, createTool, MessageDoc, vStreamArgs } from '@convex-dev/agent';
+import { Agent, createTool, listUIMessages, MessageDoc, vStreamArgs } from '@convex-dev/agent';
 import { WorkflowManager } from '@convex-dev/workflow';
-import { CoreMessage } from 'ai';
+import { ModelMessage } from 'ai';
 import { paginationOptsValidator } from 'convex/server';
 import { ConvexError, v } from 'convex/values';
 import z from 'zod';
@@ -29,10 +29,37 @@ const anthropic = createAnthropic({
   apiKey: process.env.ANTHROPIC_API_KEY!,
 });
 
+const getMessageDateApproximationTool = createTool({
+  description:
+    'gets an approximation of how much time have passed since a message',
+  args: z.object({
+    message: z.string().describe('the message text'),
+    offsetMiliseconds: z
+      .int()
+      .describe('user timezone offset that is provided to you'),
+  }),
+  handler: async (ctx, { message, offsetMiliseconds }): Promise<string> => {
+    const messageData = await ctx.runAction(
+      aitherapy.component.messages.searchMessages,
+      {
+        limit: 1,
+        text: message,
+        threadId: ctx.threadId,
+      },
+    );
+
+    return getTimeAgo(
+      messageData[0]._creationTime - offsetMiliseconds,
+      Date.now() - offsetMiliseconds,
+    );
+  },
+});
+
 const aitherapy = new Agent(components.agent, {
   name: 'Aitherapy',
-  chat: anthropic('claude-3-5-haiku-latest'),
+  languageModel: anthropic('claude-3-5-haiku-latest'),
   maxSteps: 10,
+  tools: { getMessageDateApproximationTool },
 });
 
 export const createPlaygroundThread = mutation({
@@ -92,7 +119,7 @@ export const createOrGetUserThread = mutation({
           messageWrapper =>
             !messageWrapper.message?.providerOptions?.hidden.value,
         )
-        .map(({ message }) => message) as CoreMessage[];
+        .map(({ message }) => message) as ModelMessage[];
 
       await aitherapy.saveMessages(ctx, {
         threadId,
@@ -191,30 +218,6 @@ export const streamAitResponse = internalAction({
     const offsetMiliseconds = userTimezoneOffset * 60 * 60 * 1000;
     const { thread } = await aitherapy.continueThread(ctx, {
       threadId,
-      tools: {
-        getMessageDateApproximationTool: createTool({
-          description:
-            'gets an approximation of how much time have passed since a message',
-          args: z.object({
-            message: z.string().describe('the message text'),
-          }),
-          handler: async (ctx, { message }): Promise<string> => {
-            const messageData = await ctx.runAction(
-              aitherapy.component.messages.searchMessages,
-              {
-                limit: 1,
-                text: message,
-                threadId: ctx.threadId,
-              },
-            );
-
-            return getTimeAgo(
-              messageData[0]._creationTime - offsetMiliseconds,
-              Date.now() - offsetMiliseconds,
-            );
-          },
-        }),
-      },
     });
 
     const metadata = await thread.getMetadata();
@@ -269,6 +272,7 @@ export const streamAitResponse = internalAction({
           summary: summary?.summary || '',
           lastMessage: lastAitMessage,
           language: userLanguage || '',
+          offsetMiliseconds: `${offsetMiliseconds}`,
         }),
         ...(message.length ? { prompt: message } : {}),
         ...(!message.length

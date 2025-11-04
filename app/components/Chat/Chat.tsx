@@ -16,7 +16,7 @@ const ChatMessage = forwardRef<HTMLElement, ChatMessageProps>(function (
   { message, ...props },
   ref,
 ) {
-  const [visibleText] = useSmoothText(message.content, {
+  const [visibleText] = useSmoothText(message.text, {
     startStreaming: message.status === 'streaming',
   });
 
@@ -29,10 +29,15 @@ const ChatMessage = forwardRef<HTMLElement, ChatMessageProps>(function (
       <p className="text-sm break-words whitespace-pre-wrap md:text-base">
         {visibleText.toString()}
       </p>
-      {message.createdAt ? (
+      {message._creationTime && visibleText.toString().length ? (
         <span className="self-end text-xs text-gray-600 md:text-sm">
-          {getInTwoDigits(message.createdAt.getHours().toString())}:
-          {getInTwoDigits(message.createdAt.getMinutes().toString())}
+          {getInTwoDigits(
+            new Date(message._creationTime).getHours().toString(),
+          )}
+          :
+          {getInTwoDigits(
+            new Date(message._creationTime).getMinutes().toString(),
+          )}
         </span>
       ) : null}
     </section>

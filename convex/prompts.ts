@@ -10,6 +10,10 @@ export const prompts = {
       {{lastMessage}}
    </last_message_sent_by_aitherapy>
 
+   <user_timezone_offset_in_miliseconds>
+      {{offsetMiliseconds}}
+   </user_timezone_offset_in_miliseconds>
+
    <user_name>
       {{name}}
    </user_name>
@@ -70,6 +74,10 @@ export const prompts = {
    <last_message_sent_by_aitherapy>
       {{lastMessage}}
    </last_message_sent_by_aitherapy>
+
+   <user_timezone_offset_in_miliseconds>
+      {{offsetMiliseconds}}
+   </user_timezone_offset_in_miliseconds>
 
    <user_name>
       {{name}}
