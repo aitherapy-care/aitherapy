@@ -7,6 +7,7 @@ import {
   type Tokens,
 } from 'next-firebase-auth-edge';
 
+import { api } from '@ait-convex/_generated/api';
 import { ConvexHttpClient } from 'convex/browser';
 import type { UserRecord } from 'firebase-admin/auth';
 
@@ -21,8 +22,6 @@ import { UserStoreProvider } from '@providers/userStoreProvider';
 import Home from '@containers/Home';
 import LandingPage from '@containers/LandingPage';
 import SetPassword from '@containers/SetPassword';
-
-import { api } from '@/convex/_generated/api';
 
 async function getAuthenticatedUserData(): Promise<{
   user: UserRecord | null;

@@ -49,7 +49,11 @@ export default function FreeChatView({ threadId }: FreeChatViewProps) {
     },
   );
 
+  console.log('results :>> ', results);
+
   const uiMessages = toUIMessages(results);
+
+  console.log('uiMessages :>> ', uiMessages);
 
   const handleMessageSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     if (!event.currentTarget.textContent?.trim().length) return;
@@ -82,6 +86,7 @@ export default function FreeChatView({ threadId }: FreeChatViewProps) {
     ));
 
   const lastMessage = uiMessages.at(-1);
+  const messageBefore = uiMessages.at(-2);
 
   // scroll to bottom when there is a new message
   useEffect(() => {
@@ -89,16 +94,24 @@ export default function FreeChatView({ threadId }: FreeChatViewProps) {
 
     scrollToBottom();
 
-    if (lastMessage?.role === 'assistant' && lastMessage.status === 'success') {
-      receiveAitPlaygroundMessage(lastMessage.text);
-    } else if (lastMessage?.role === 'user') {
-      receiveUserPlaygroundMessage(lastMessage.text);
+    if (!lastMessage?.key) return;
+
+    if (lastMessage.role === 'assistant' && lastMessage.status === 'success') {
+      receiveAitPlaygroundMessage(lastMessage.key);
+      return;
+    }
+
+    if (!messageBefore?.key) return;
+
+    if (messageBefore.role === 'user') {
+      receiveUserPlaygroundMessage(messageBefore.key);
     }
   }, [
-    lastMessage?.text,
-    lastMessage?.id,
+    lastMessage?.key,
     lastMessage?.role,
     lastMessage?.status,
+    messageBefore?.key,
+    messageBefore?.role,
     receiveAitPlaygroundMessage,
     receiveUserPlaygroundMessage,
   ]);

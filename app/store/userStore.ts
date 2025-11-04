@@ -50,13 +50,17 @@ export const createUserStore = (initState: UserState = defaultInitState) => {
         ...initState,
         receiveAitMessage: () =>
           set(state => ({ todaysMessages: state.todaysMessages + 1 })),
-        receiveAitPlaygroundMessage: (message: string) =>
+        receiveAitPlaygroundMessage: (messageId: string) =>
           set(state => ({
-            aitPlaygroundMessages: [...state.aitPlaygroundMessages, message],
+            aitPlaygroundMessages: [
+              ...new Set([...state.aitPlaygroundMessages, messageId]),
+            ],
           })),
-        receiveUserPlaygroundMessage: (message: string) =>
+        receiveUserPlaygroundMessage: (messageId: string) =>
           set(state => ({
-            userPlaygroundMessages: [...state.userPlaygroundMessages, message],
+            userPlaygroundMessages: [
+              ...new Set([...state.userPlaygroundMessages, messageId]),
+            ],
           })),
         setTodaysMessages: (messageCount: number) =>
           set(() => ({

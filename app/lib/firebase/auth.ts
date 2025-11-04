@@ -1,3 +1,4 @@
+import { api } from '@ait-convex/_generated/api';
 import { ConvexHttpClient } from 'convex/browser';
 import {
   confirmPasswordReset,
@@ -22,7 +23,6 @@ import type { ProviderId } from '@containers/Home/DeleteAccount/Reauthentication
 
 import { firebaseApp } from './firebase';
 import { getUserDocumentByUserId, setUserDocument } from './firestore';
-import { api } from '@/convex/_generated/api';
 
 export const auth = getAuth(firebaseApp);
 const convexClient = new ConvexHttpClient(process.env.NEXT_PUBLIC_CONVEX_URL!);

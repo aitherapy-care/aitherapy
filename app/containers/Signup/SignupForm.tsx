@@ -5,6 +5,7 @@ import toast from 'react-hot-toast';
 import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 
+import { api } from '@ait-convex/_generated/api';
 import { useQuery } from 'convex/react';
 
 import { signUpUserWithEmailAndPassword } from '@lib/firebase/auth';
@@ -19,8 +20,6 @@ import AppleAuthButton from '@components/AppleAuthButton';
 import GoogleAuthButton from '@components/GoogleAuthButton';
 import Spinner from '@components/Spinner';
 import TextInput, { TextInputHandle } from '@components/TextInput';
-
-import { api } from '@/convex/_generated/api';
 
 type SignupError = 'email-already-in-use' | 'email-already-exists';
 

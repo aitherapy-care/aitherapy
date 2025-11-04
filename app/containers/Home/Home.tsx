@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState, useTransition } from 'react';
 
 import { useSearchParams } from 'next/navigation';
 
+import { api } from '@ait-convex/_generated/api';
 import { Authenticated, useMutation, useQuery } from 'convex/react';
 import { onSnapshot } from 'firebase/firestore';
 import type { UserRecord } from 'firebase-admin/auth';
@@ -24,7 +25,6 @@ import { MAX_ALLOWED_FREE_MESSAGE_COUNT } from '@config/freemium';
 
 import ChatView from './ChatView';
 import HomeHeader from './HomeHeader';
-import { api } from '@/convex/_generated/api';
 
 type HomeProps = {
   user: UserRecord;
