@@ -188,10 +188,14 @@ export default function VirtualizedMessageList({
 
   // scroll to bottom with the new message if the user is not scrolling
   useEffect(() => {
-    if (isUserScrollingRef.current || !messageListRef.current) return;
+    if (isUserScrollingRef.current) return;
 
-    messageListRef.current.scrollToIndex(data.length - 1, { align: 'end' });
-  }, [data.length, lastMessage?.text]);
+    requestAnimationFrame(() => {
+      if (!messageListRef.current) return;
+
+      messageListRef.current.scrollToIndex(data.length - 1, { align: 'end' });
+    });
+  }, [data.length, lastMessage?.role, lastMessage?.text]);
 
   return (
     <>
@@ -210,7 +214,6 @@ export default function VirtualizedMessageList({
         onScroll={handleScroll}
         reverse
         shift
-        bufferSize={0}
       >
         {mapVirtualItems()}
       </VList>

@@ -27,7 +27,11 @@ const ChatMessage = forwardRef<HTMLDivElement, ChatMessageProps>(function (
       className={`${message.role === 'user' ? 'ml-auto bg-white' : 'bg-primary-light mr-auto'} mb-4 flex w-fit flex-col gap-2 rounded-xl px-4 py-3 md:max-w-[70%] ${props.className || ''}`}
     >
       <p className="text-sm break-words whitespace-pre-wrap md:text-base">
-        {visibleText.toString()}
+        {message.status === 'pending' ? (
+          <span className="loading loading-ring text-primary"></span>
+        ) : (
+          visibleText.toString()
+        )}
       </p>
       {message._creationTime && visibleText.toString().length ? (
         <span className="self-end text-xs text-gray-600 md:text-sm">
