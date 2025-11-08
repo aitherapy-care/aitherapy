@@ -85,6 +85,8 @@ export default function VirtualizedMessageList({
   const [isDateVisible, setIsDateVisible] = useState(false);
   const [visibleDate, setVisibleDate] = useState('');
 
+  const [isAddingFromTop, setIsAddingFromTop] = useState(false);
+
   const lastMessage = data.at(-1);
 
   const messageListRef = useRef<VListHandle>(null);
@@ -197,6 +199,18 @@ export default function VirtualizedMessageList({
     });
   }, [data.length, lastMessage?.role, lastMessage?.text]);
 
+  useEffect(() => {
+    if (isLoading && !isAddingFromTop) {
+      setIsAddingFromTop(true);
+
+      return;
+    }
+
+    if (!isLoading && isAddingFromTop) {
+      setIsAddingFromTop(false);
+    }
+  }, [isAddingFromTop, isLoading]);
+
   return (
     <>
       {!showSubscribe ? (
@@ -213,7 +227,7 @@ export default function VirtualizedMessageList({
         className="relative flex w-full flex-1 flex-col items-center overflow-auto px-4 sm:px-[10vw] md:px-[15vw]"
         onScroll={handleScroll}
         reverse
-        shift
+        shift={isAddingFromTop}
       >
         {mapVirtualItems()}
       </VList>
