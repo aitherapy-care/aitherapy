@@ -1,5 +1,5 @@
 import { createAnthropic } from '@ai-sdk/anthropic';
-import { Agent, createTool, listUIMessages, MessageDoc, vStreamArgs } from '@convex-dev/agent';
+import { Agent, createTool, vStreamArgs } from '@convex-dev/agent';
 import { WorkflowManager } from '@convex-dev/workflow';
 import { ModelMessage } from 'ai';
 import { paginationOptsValidator } from 'convex/server';
@@ -465,52 +465,24 @@ export const listChatMessages = query({
       throw new ConvexError('User does not have access to this thread');
     }
 
-    const targetNumItems = paginationOpts.numItems;
-    let filteredMessages: MessageDoc[] = [];
-    let currentCursor = paginationOpts.cursor;
-    let isDone = false;
-    let continueCursor = null;
+    const streams = await aitherapy.syncStreams(ctx, {
+      threadId,
+      streamArgs,
+    });
 
-    while (filteredMessages.length < targetNumItems && !isDone) {
-      const paginated = await aitherapy.listMessages(ctx, {
-        threadId,
-        paginationOpts: {
-          numItems: targetNumItems * 2,
-          cursor: currentCursor,
-        },
-        excludeToolMessages: true,
-      });
+    const paginated = await aitherapy.listMessages(ctx, {
+      paginationOpts,
+      threadId,
+      excludeToolMessages: true,
+    });
 
-      const batchFiltered = paginated.page.filter(
-        messageWrapper =>
-          !messageWrapper.message?.providerOptions?.hidden.value,
-      );
+    const batchFiltered = paginated.page.filter(
+      messageWrapper => !messageWrapper.message?.providerOptions?.hidden.value,
+    );
 
-      filteredMessages = [...filteredMessages, ...batchFiltered];
+    paginated.page = batchFiltered;
 
-      currentCursor = paginated.continueCursor;
-
-      if (continueCursor === null) {
-        continueCursor = paginated.continueCursor;
-      }
-
-      isDone = paginated.isDone || !paginated.continueCursor;
-    }
-
-    const finalMessages = filteredMessages.slice(0, targetNumItems);
-
-    const result = {
-      page: finalMessages,
-      isDone: isDone && finalMessages.length < targetNumItems,
-      continueCursor:
-        finalMessages.length < targetNumItems || !continueCursor
-          ? ''
-          : continueCursor,
-    };
-
-    const streams = await aitherapy.syncStreams(ctx, { threadId, streamArgs });
-
-    return { ...result, streams };
+    return { ...paginated, streams };
   },
 });
 

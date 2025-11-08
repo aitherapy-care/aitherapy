@@ -12,7 +12,8 @@ import { useUserStore } from '@providers/userStoreProvider';
 
 import useVirtualKeyboard from '@hooks/useVirtualKeyboard';
 
-import { ChatMessage, Input } from '@components/Chat';
+import { Input } from '@components/Chat';
+import VirtualizedMessageList from '@components/VirtualizedMessageList/VirtualizedMessageList';
 
 import styles from './FreeHome.module.css';
 
@@ -26,9 +27,7 @@ const playgroundMaxMessageCount = 20;
 export default function FreeChatView({ threadId }: FreeChatViewProps) {
   const [isAgentReplying, setIsAgentReplying] = useState(false);
 
-  const bottomSentinelRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
-  const messageAreaRef = useRef<HTMLElement>(null);
   const isInitialLoadRef = useRef(true);
 
   const { receiveAitPlaygroundMessage, receiveUserPlaygroundMessage } =
@@ -49,11 +48,7 @@ export default function FreeChatView({ threadId }: FreeChatViewProps) {
     },
   );
 
-  console.log('results :>> ', results);
-
   const uiMessages = toUIMessages(results);
-
-  console.log('uiMessages :>> ', uiMessages);
 
   const handleMessageSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     if (!event.currentTarget.textContent?.trim().length) return;
@@ -72,28 +67,10 @@ export default function FreeChatView({ threadId }: FreeChatViewProps) {
     }
   };
 
-  const scrollToBottom = (behavior?: ScrollBehavior) => {
-    if (bottomSentinelRef.current) {
-      bottomSentinelRef.current.scrollIntoView({
-        behavior: behavior || 'smooth',
-      });
-    }
-  };
-
-  const mapMessagesToUI = () =>
-    uiMessages.map(message => (
-      <ChatMessage key={message.id} message={message} />
-    ));
-
   const lastMessage = uiMessages.at(-1);
   const messageBefore = uiMessages.at(-2);
 
-  // scroll to bottom when there is a new message
   useEffect(() => {
-    if (!messageAreaRef.current) return;
-
-    scrollToBottom();
-
     if (!lastMessage?.key) return;
 
     if (lastMessage.role === 'assistant' && lastMessage.status === 'success') {
@@ -123,7 +100,6 @@ export default function FreeChatView({ threadId }: FreeChatViewProps) {
       inputRef.current.focus();
     }
 
-    scrollToBottom();
     setIsAgentReplying(true);
     sendPlaygroundMessage({ threadId, message: '', language: userLanguage });
 
@@ -136,8 +112,6 @@ export default function FreeChatView({ threadId }: FreeChatViewProps) {
       setIsAgentReplying(false);
       inputRef.current?.focus();
     }
-
-    scrollToBottom();
   }, [lastMessage?.status]);
 
   const showIndicator =
@@ -146,11 +120,13 @@ export default function FreeChatView({ threadId }: FreeChatViewProps) {
   return (
     <>
       <section
-        className={`${styles.customScrollbar} 3xl:w-[55vw] mt-24 flex h-full w-full flex-col gap-y-5 overflow-x-hidden overflow-y-auto px-4 py-4 sm:px-16 md:px-20 lg:w-[70vw] [&>*:first-child]:mt-auto`}
-        ref={messageAreaRef}
+        className={`${styles.customScrollbar} relative mt-24 flex h-full w-full flex-1 flex-col items-center gap-y-5 overflow-x-hidden overflow-y-auto py-4 [&>*:first-child]:mt-auto`}
       >
-        {mapMessagesToUI()}
-        <div className="h-px" ref={bottomSentinelRef} />
+        <VirtualizedMessageList
+          canLoadMore={false}
+          data={uiMessages}
+          isLoading={isLoading}
+        />
       </section>
       <section className="3xl:w-[45vw] mb-4 flex h-[20vh] max-h-[20vh] w-full flex-col gap-4 pt-1 sm:px-16 md:px-20 lg:w-[60vw]">
         {showIndicator ? (

@@ -95,7 +95,7 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
 
       if (!data) return;
 
-      if (isUserPremium !== data.isSubscriptionActive) {
+      if (isUserPremium !== !!data.isSubscriptionActive) {
         setIsUserPremium(data.isSubscriptionActive);
 
         try {

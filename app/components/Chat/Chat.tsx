@@ -12,7 +12,7 @@ function getInTwoDigits(num?: string) {
   return ('0' + num).slice(-2);
 }
 
-const ChatMessage = forwardRef<HTMLElement, ChatMessageProps>(function (
+const ChatMessage = forwardRef<HTMLDivElement, ChatMessageProps>(function (
   { message, ...props },
   ref,
 ) {
@@ -21,10 +21,10 @@ const ChatMessage = forwardRef<HTMLElement, ChatMessageProps>(function (
   });
 
   return (
-    <section
+    <div
       ref={ref}
       {...props}
-      className={`${message.role === 'user' ? 'self-end bg-white' : 'bg-primary-light self-start'} flex w-fit flex-col gap-2 rounded-xl px-4 py-3 md:max-w-[70%] ${props.className || ''}`}
+      className={`${message.role === 'user' ? 'ml-auto bg-white' : 'bg-primary-light mr-auto'} mb-4 flex w-fit flex-col gap-2 rounded-xl px-4 py-3 md:max-w-[70%] ${props.className || ''}`}
     >
       <p className="text-sm break-words whitespace-pre-wrap md:text-base">
         {visibleText.toString()}
@@ -40,7 +40,7 @@ const ChatMessage = forwardRef<HTMLElement, ChatMessageProps>(function (
           )}
         </span>
       ) : null}
-    </section>
+    </div>
   );
 });
 
