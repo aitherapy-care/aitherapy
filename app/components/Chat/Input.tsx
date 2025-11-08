@@ -76,10 +76,10 @@ const Input = forwardRef<HTMLTextAreaElement, InputProps>(
             onChange={handleInput}
             onKeyDown={handleKeydown}
             placeholder="Message Aitherapy..."
-            className="textarea focus:border-primary relative min-h-auto md:min-h-20 h-[50px] max-h-[16vh] w-full resize-none rounded-lg bg-white pr-16 text-base outline-0! focus:outline-hidden focus:outline-0! disabled:border-gray-300 disabled:bg-white disabled:outline-hidden disabled:outline-0! md:h-16 md:pr-20 md:text-base"
+            className="textarea focus:border-primary relative h-[50px] max-h-[16vh] min-h-auto w-full resize-none rounded-lg bg-white pr-16 text-base outline-0! focus:outline-hidden focus:outline-0! disabled:border-gray-300 disabled:bg-white disabled:outline-hidden disabled:outline-0! md:h-16 md:min-h-20 md:pr-20 md:text-base"
           ></textarea>
           <button
-            className={`btn btn-circle btn-ghost btn-sm md:btn-md absolute right-2 bottom-2 md:bottom-4 border-none p-1 pl-2 hover:bg-slate-100 md:right-6 ${isButtonDisabled ? 'btn-disabled' : ''}`}
+            className={`btn btn-circle btn-ghost btn-sm md:btn-md absolute right-2 bottom-2 border-none p-1 pl-2 hover:bg-slate-100 md:right-6 md:bottom-4 ${isButtonDisabled ? 'btn-disabled' : ''}`}
             type="submit"
             disabled={isButtonDisabled}
           >

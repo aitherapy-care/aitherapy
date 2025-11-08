@@ -177,7 +177,7 @@ export default function ChatView({
   return (
     <>
       <section
-        className={`${styles.customScrollbar} relative mt-24 flex h-full w-full flex-1 flex-col items-center gap-y-5 overflow-x-hidden overflow-y-auto py-4 [&>*:first-child]:mt-auto`}
+        className={`${styles.customScrollbar} relative mt-20 flex h-full w-full flex-1 flex-col items-center gap-y-5 overflow-x-hidden overflow-y-auto [&>*:first-child]:mt-auto`}
       >
         <VirtualizedMessageList
           canLoadMore={canLoadMoreMessages}
@@ -189,7 +189,7 @@ export default function ChatView({
           showUnlockHistory={showUnlockHistory}
         />
       </section>
-      <section className="3xl:w-[45vw] mb-4 flex h-[20vh] max-h-[20vh] w-full flex-col items-center justify-center gap-4 pt-1 sm:px-16 md:px-20 lg:w-[60vw]">
+      <section className="3xl:w-[45vw] mb-4 flex max-h-[20vh] w-full flex-col items-center justify-center gap-4 pt-1 sm:px-16 md:px-20 lg:w-[60vw]">
         {showIndicator ? (
           <span className="loading loading-dots loading-sm text-primary self-start"></span>
         ) : null}
