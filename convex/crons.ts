@@ -5,7 +5,12 @@ import { internal } from './_generated/api';
 const crons = cronJobs();
 
 // run at 05:00 UTC every day
-crons.cron('reset daily usage', '0 5 * * *', internal.stats.clearLastDayUsage, {});
+crons.cron(
+  'reset daily usage',
+  '0 5 * * *',
+  internal.stats.clearLastDayUsage,
+  {},
+);
 // run at every hour
 crons.cron(
   'expire free premium days',
