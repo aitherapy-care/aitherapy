@@ -92,23 +92,24 @@ export const patchUserStats = internalMutation({
 });
 
 export const clearLastDayUsage = internalMutation({
-  handler: async ctx => {
-    const allStats = await ctx.db.query('stats').collect();
-
+  args: { cursor: v.optional(v.string()) },
+  handler: async (ctx, args) => {
     const BATCH_SIZE = 100;
-    let resetCount = 0;
+    const batch = await ctx.db
+      .query('stats')
+      .paginate({ cursor: args.cursor ?? null, numItems: BATCH_SIZE });
 
-    for (let i = 0; i < allStats.length; i += BATCH_SIZE) {
-      const batch = allStats.slice(i, i + BATCH_SIZE);
-      const updates = batch.map(stat =>
-        ctx.db.patch(stat._id, { lastDayMessages: 0 }),
-      );
+    await Promise.all(
+      batch.page.map(stat => ctx.db.patch(stat._id, { lastDayMessages: 0 })),
+    );
 
-      await Promise.all(updates);
-      resetCount += batch.length;
+    if (!batch.isDone) {
+      await ctx.scheduler.runAfter(0, internal.stats.clearLastDayUsage, {
+        cursor: batch.continueCursor,
+      });
     }
 
-    return { resetCount };
+    return { resetCount: batch.page.length };
   },
 });
 
