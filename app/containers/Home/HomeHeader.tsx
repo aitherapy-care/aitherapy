@@ -96,7 +96,7 @@ export default function HomeHeader({
   const { email, providerData } = user;
   const providerId = providerData[0]?.providerId as AuthProvider;
 
-  const inviteLink = `${process.env.NEXT_PUBLIC_APP_URL}/signup?ref=${userReferralCode}`;
+  const inviteLink = `https://invite.aitherapy.care/pQsR/refer?ref=${userReferralCode}`;
 
   const userName = recordedUserName || user.displayName;
 

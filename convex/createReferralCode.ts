@@ -23,15 +23,6 @@ export const createReferralCode = internalAction({
 export const createUniqueReferralCodeForUser = internalAction({
   args: { userId: v.string(), fingerprint: v.string() },
   handler: async (ctx, { fingerprint, userId }) => {
-    const referralCodeOfUser = await ctx.runQuery(
-      api.referralCodes.getReferralCodeOfUser,
-      { userId },
-    );
-
-    if (referralCodeOfUser) {
-      throw new ConvexError('User already has a referral code');
-    }
-
     let referralCode = await ctx.runAction(
       internal.createReferralCode.createReferralCode,
       {},
