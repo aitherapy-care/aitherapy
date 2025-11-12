@@ -37,26 +37,13 @@ function MessageWithPaywall({
   message,
   setShowSubscribe,
 }: MessageWithPaywallProps) {
-  const messageRef = useRef<HTMLDivElement>(null);
-
-  const messageHeight = Number(
-    messageRef.current?.getBoundingClientRect().height || 0,
-  );
-
   return (
-    <div
-      style={{ minHeight: Math.max(messageHeight, 250) }}
-      className="my-5 grid"
-    >
-      <div
-        className="col-start-1 row-start-1"
-        style={{ height: messageHeight }}
-      >
+    <div className="my-5 grid">
+      <div className="col-start-1 row-start-1">
         <ChatMessage
           className={`opacity-5 ${message.role === 'user' ? 'place-self-end' : 'place-self-start'}`}
-          ref={messageRef}
           message={message}
-          data-message-id={message.id}
+          data-message-id={message.key}
         />
       </div>
       <div className="z-0 col-start-1 row-start-1 flex flex-col items-center justify-center gap-12 py-4">
@@ -200,6 +187,12 @@ export default function VirtualizedMessageList({
   }, [data.length, lastMessage?.role, lastMessage?.text]);
 
   useEffect(() => {
+    if (!isLoading && showUnlockHistory) {
+      setIsAddingFromTop(true);
+
+      return;
+    }
+
     if (isLoading && !isAddingFromTop) {
       setIsAddingFromTop(true);
 
@@ -209,7 +202,7 @@ export default function VirtualizedMessageList({
     if (!isLoading && isAddingFromTop) {
       setIsAddingFromTop(false);
     }
-  }, [isAddingFromTop, isLoading]);
+  }, [isAddingFromTop, isLoading, showUnlockHistory]);
 
   return (
     <>

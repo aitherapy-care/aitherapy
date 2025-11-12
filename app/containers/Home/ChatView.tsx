@@ -106,7 +106,7 @@ export default function ChatView({
   useEffect(() => {
     if (hasPremiumAccess) return;
 
-    if (sessionMessageCount > freemiumMessageCount) {
+    if (sessionMessageCount >= freemiumMessageCount) {
       loadMore(sessionMessageCount - uiMessages.length);
     }
   }, [sessionMessageCount, loadMore, uiMessages.length, hasPremiumAccess]);
