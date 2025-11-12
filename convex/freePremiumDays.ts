@@ -4,8 +4,10 @@ import { api, internal } from './_generated/api';
 import { internalMutation, mutation, query } from './_generated/server';
 
 export const getFreePremiumDaysOfUser = query({
-  args: { userId: v.string() },
+  args: { userId: v.optional(v.string()) },
   handler: async (ctx, { userId }) => {
+    if (!userId) return;
+
     const freePremiumDaysData = await ctx.db
       .query('freePremiumDays')
       .withIndex('by_user', q => q.eq('userId', userId))
