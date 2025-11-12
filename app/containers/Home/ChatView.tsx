@@ -215,7 +215,8 @@ export default function ChatView({
                 <Link className="underline" href="/how-aitherapy-works">
                   CBT techniques
                 </Link>{' '}
-                to help you manage thoughts and emotions.
+                to help you manage thoughts and emotions. Your chats are private
+                and protected with HIPAA safeguards.
               </p>
             ) : null}
           </>

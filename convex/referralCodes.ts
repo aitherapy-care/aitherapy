@@ -18,9 +18,7 @@ export const getReferralCodeData = query({
 export const getReferralCodeOfUser = query({
   args: { userId: v.string() },
   handler: async (ctx, { userId }) => {
-    if (!userId.length) {
-      throw new ConvexError('Required argument not provided');
-    }
+    if (!userId) return;
 
     const referralCodeData = await ctx.db
       .query('referralCodes')
@@ -34,6 +32,8 @@ export const getReferralCodeOfUser = query({
 export const checkReferralCodeApplicable = query({
   args: { code: v.string(), referralFingerprint: v.string() },
   handler: async (ctx, { code, referralFingerprint }) => {
+    if (!referralFingerprint.length) return true;
+
     const referralCodeData = await ctx.db
       .query('referralCodes')
       .withIndex('by_code', q => q.eq('code', code))

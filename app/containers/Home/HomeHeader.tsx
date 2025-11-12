@@ -347,6 +347,14 @@ export default function HomeHeader({
               >
                 Give Feedback
               </Link>
+              <Link
+                href="https://calendly.com/ali-aitherapy/15min"
+                className="rounded-lg border border-slate-200 px-4 py-2 hover:bg-slate-200"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                Talk to the Team Behind Aitherapy
+              </Link>
               <button
                 onClick={handleDeleteAccountModalClick}
                 className="rounded-md border border-slate-200 px-4 py-2 text-start hover:cursor-pointer hover:bg-slate-200"
