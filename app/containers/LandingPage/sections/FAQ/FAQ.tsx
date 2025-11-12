@@ -575,7 +575,7 @@ const FAQ = () => {
             className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8 [&>a]:text-blue-500"
           >
             Unlike many AI apps that offer generic replies, Aitherapy is{' '}
-            <Link href="/how-aitherapy-works">designed</Link> with input from
+            <Link href="/how-aitherapy-works">designed</Link> with input from{' '}
             <Link href="/cbt">Cognitive Behavioral Therapy (CBT)</Link>{' '}
             practices and mental health professionals. It&apos;s one of the only
             platforms with both mobile app and website, 24/7 access, and strong

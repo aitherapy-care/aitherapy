@@ -16,7 +16,7 @@ export const getReferralCodeData = query({
 });
 
 export const getReferralCodeOfUser = query({
-  args: { userId: v.string() },
+  args: { userId: v.optional(v.string()) },
   handler: async (ctx, { userId }) => {
     if (!userId) return;
 
