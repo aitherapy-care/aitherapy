@@ -138,7 +138,7 @@ export default function FreeChatView({ threadId }: FreeChatViewProps) {
           isDisabled={showIndicator}
         />
         {!isVirtualKeyboardOpen ? (
-          <p className="text-center text-[10px] text-slate-500 lg:text-xs">
+          <p className="text-center text-[10px] text-slate-500">
             Aitherapy uses{' '}
             <Link className="underline" href="/how-aitherapy-works">
               CBT techniques

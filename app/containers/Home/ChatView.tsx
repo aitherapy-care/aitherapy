@@ -209,7 +209,7 @@ export default function ChatView({
             />
             {!isVirtualKeyboardOpen ? (
               <p
-                className={`text-[10px] lg:text-xs ${isFirstSession ? 'text-slate-500' : 'text-slate-400'} text-center`}
+                className={`text-[10px] ${isFirstSession ? 'text-slate-500' : 'text-slate-400'} text-center`}
               >
                 Aitherapy uses{' '}
                 <Link className="underline" href="/how-aitherapy-works">

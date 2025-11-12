@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 
-/* If the difference between window height and visual viewport height
- * is larger than 150px, it's highly likely that virtual keyboard
+/* If the difference between screen height and visual viewport height
+ * is larger than 300px, it's highly likely that virtual keyboard
  * is open
- */ 
-const threshold = 150;
+ */
+const threshold = 300;
 
 export default function useVirtualKeyboard() {
   const [isKeyboardOpen, setIsKeyboardOpen] = useState(false);
@@ -14,9 +14,9 @@ export default function useVirtualKeyboard() {
       if (!window.visualViewport) return;
 
       const viewportHeight = window.visualViewport.height;
-      const windowHeight = window.innerHeight;
+      const screenHeight = window.screen.height;
 
-      setIsKeyboardOpen(windowHeight - viewportHeight > threshold);
+      setIsKeyboardOpen(screenHeight - threshold > viewportHeight);
     };
 
     if (window.visualViewport) {

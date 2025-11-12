@@ -34,7 +34,7 @@ export default function InviteFriendModal({
   ref,
 }: InviteFriendModalProps) {
   const { CTA } = config.inviteModal;
-  const inviteLink = `${process.env.NEXT_PUBLIC_APP_URL}/signup?ref=${referralCode}`;
+  const inviteLink = `https://invite.aitherapy.care/pQsR/refer?ref=${referralCode}`;
 
   const handleCopyInviteLinkClick = async () => {
     if (!navigator.clipboard) {
