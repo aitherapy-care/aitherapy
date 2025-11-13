@@ -63,7 +63,7 @@ export const setNewReferralCodeData = internalMutation({
 export const createUniqueReferralCode = mutation({
   args: { userId: v.string(), fingerprint: v.string() },
   handler: async (ctx, { fingerprint, userId }) => {
-    if (!fingerprint.length || !userId.length) {
+    if (!userId.length) {
       throw new ConvexError('Required params not provided');
     }
 
