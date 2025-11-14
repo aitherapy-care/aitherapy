@@ -132,7 +132,6 @@ export const createOrGetUserThread = mutation({
 
       await ctx.runMutation(internal.stats.insertUserStats, {
         userId: identity.subject,
-        lastDayMessages: filteredAitMessages.length,
         totalMessages: filteredAitMessages.length,
         playgroundMessages: filteredAitMessages.length,
       });

@@ -216,7 +216,11 @@ export default function ChatView({
                   CBT techniques
                 </Link>{' '}
                 to help you manage thoughts and emotions. Your chats are private
-                and protected with HIPAA safeguards.
+                and protected with{' '}
+                <Link className="underline" href="/data-privacy">
+                  HIPAA safeguards
+                </Link>
+                .
               </p>
             ) : null}
           </>

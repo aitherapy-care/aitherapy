@@ -144,7 +144,11 @@ export default function FreeChatView({ threadId }: FreeChatViewProps) {
               CBT techniques
             </Link>{' '}
             to help you manage thoughts and emotions. Your chats are private and
-            protected with HIPAA safeguards.
+            protected with{' '}
+            <Link className="underline" href="/data-privacy">
+              HIPAA safeguards
+            </Link>
+            .
           </p>
         ) : null}
       </section>

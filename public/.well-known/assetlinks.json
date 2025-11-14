@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.aitherapy.aitherapy",
+      "sha256_cert_fingerprints": [
+        "70:9F:75:6A:C0:07:84:EA:3F:F6:2E:95:02:F5:CA:29:BA:03:0A:28:A0:2F:35:B3:B3:41:1C:E1:E0:40:0C:86"
+      ]
+    }
+  }
+]
