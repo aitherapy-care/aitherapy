@@ -4,7 +4,9 @@ import { Dispatch, SetStateAction, useCallback } from 'react';
 import Image from 'next/image';
 import { usePathname, useRouter } from 'next/navigation';
 
-import { signInWithGoogle } from '@lib/firebase/auth';
+import { GoogleAuthProvider, signInWithRedirect } from 'firebase/auth';
+
+import { auth, signInWithGoogle } from '@lib/firebase/auth';
 
 import { getUserFingerprint, loginUserWithIdToken } from '@utils';
 
@@ -31,27 +33,36 @@ const GoogleAuthButton = ({
     setIsPending(true);
 
     try {
-      const fingerprint = await getUserFingerprint();
-      const idToken = await signInWithGoogle({
-        playgroundThreadId,
-        fingerprint,
-        ...(referralCode && referralCode.length
-          ? {
-              inviterReferralCode: referralCode,
-              referralClaimedAtUTCHour: new Date().getUTCHours(),
-            }
-          : {}),
-      });
+      // const fingerprint = await getUserFingerprint();
+      const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({
+      prompt: 'select_account'
+    });
+          console.log('🚀 Starting redirect...');
+    console.log('Current URL:', window.location.href);
+    console.log('Auth domain:', auth.app.options.authDomain);
+    console.log('API key:', auth.app.options.apiKey?.substring(0, 10) + '...');
+    await signInWithRedirect(auth, provider);
+      // await signInWithGoogle({
+      //   playgroundThreadId,
+      //   fingerprint,
+      //   ...(referralCode && referralCode.length
+      //     ? {
+      //         inviterReferralCode: referralCode,
+      //         referralClaimedAtUTCHour: new Date().getUTCHours(),
+      //       }
+      //     : {}),
+      // });
 
-      await loginUserWithIdToken(idToken || '');
+      // await loginUserWithIdToken(idToken || '');
 
-      if (pathname === '/login' || pathname === '/signup') {
-        router.push('/');
-        router.refresh();
-        return;
-      }
+      // if (pathname === '/login' || pathname === '/signup') {
+      //   router.push('/');
+      //   router.refresh();
+      //   return;
+      // }
 
-      router.refresh();
+      // router.refresh();
     } catch (error) {
       console.error(error);
       setIsPending(false);

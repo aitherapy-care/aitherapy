@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import Footer from '@components/Footer';
 import Topbar from '@components/Topbar';
 
 export const metadata: Metadata = {
@@ -169,7 +168,6 @@ export default function DataPrivacy() {
           </ul>
         </section>
       </main>
-      <Footer />
     </>
   );
 }

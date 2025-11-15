@@ -1,4 +1,11 @@
-import { initializeApp } from 'firebase/app';
+import { getApps, initializeApp } from 'firebase/app';
+import {
+  browserLocalPersistence,
+  browserSessionPersistence,
+  getAuth,
+  indexedDBLocalPersistence,
+  setPersistence,
+} from 'firebase/auth';
 
 const firebaseConfig = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
@@ -10,4 +17,33 @@ const firebaseConfig = {
   measurementId: process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID,
 };
 
-export const firebaseApp = initializeApp(firebaseConfig);
+const firebaseApp =
+  getApps().length === 0 ? initializeApp(firebaseConfig) : getApps()[0];
+
+console.log('Firebase initialized:', {
+  apps: getApps().length,
+  authDomain: firebaseConfig.authDomain,
+});
+
+const auth = getAuth(firebaseApp);
+
+if (typeof window !== 'undefined') {
+  const isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
+
+  // Use IndexedDB for Safari/iOS, localStorage for others
+  const persistence = isSafari
+    ? indexedDBLocalPersistence
+    : browserLocalPersistence;
+
+  setPersistence(auth, persistence)
+    .then(() => {
+      console.log('✅ Auth persistence set:', persistence.type);
+    })
+    .catch(error => {
+      console.error('❌ Error setting persistence:', error);
+      // Fallback to session persistence if local fails
+      setPersistence(auth, browserSessionPersistence);
+    });
+}
+
+export { auth, firebaseApp };

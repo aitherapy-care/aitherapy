@@ -15,16 +15,17 @@ import {
   signInWithCustomToken,
   signInWithEmailAndPassword,
   signInWithPopup,
+  signInWithRedirect,
   verifyPasswordResetCode,
 } from 'firebase/auth';
 import { arrayUnion, serverTimestamp } from 'firebase/firestore';
 
 import type { ProviderId } from '@containers/Home/DeleteAccount/ReauthenticationModal';
 
-import { firebaseApp } from './firebase';
+import { auth } from './firebase';
 import { getUserDocumentByUserId, setUserDocument } from './firestore';
 
-export const auth = getAuth(firebaseApp);
+export { auth };
 const convexClient = new ConvexHttpClient(process.env.NEXT_PUBLIC_CONVEX_URL!);
 
 async function checkAndSetMissingReferralCodeForUser(
@@ -202,53 +203,53 @@ export async function signInWithGoogle({
   const provider = new GoogleAuthProvider();
 
   try {
-    const googleSigninResult = await signInWithPopup(auth, provider);
+    await signInWithRedirect(auth, provider);
 
-    const {
-      user: { email, uid },
-    } = googleSigninResult;
+    // const {
+    //   user: { email, uid },
+    // } = googleSigninResult;
 
-    const idToken = await auth.currentUser?.getIdToken();
+    // const idToken = await auth.currentUser?.getIdToken();
 
-    if (!email || !idToken) return;
+    // if (!email || !idToken) return;
 
-    await checkAndSetMissingReferralCodeForUser(uid, idToken, fingerprint);
+    // await checkAndSetMissingReferralCodeForUser(uid, idToken, fingerprint);
 
-    const userSnapshot = await getUserDocumentByUserId(uid);
-    const userData = userSnapshot.data();
+    // const userSnapshot = await getUserDocumentByUserId(uid);
+    // const userData = userSnapshot.data();
 
-    if (userSnapshot.exists() && userData) {
-      setUserDocument(uid, {
-        lastLogin: serverTimestamp(),
-        signupMethods: arrayUnion('google'),
-      });
+    // if (userSnapshot.exists() && userData) {
+    //   setUserDocument(uid, {
+    //     lastLogin: serverTimestamp(),
+    //     signupMethods: arrayUnion('google'),
+    //   });
 
-      return idToken;
-    }
+    //   return idToken;
+    // }
 
-    setUserDocument(uid, {
-      email,
-      lastLogin: serverTimestamp(),
-      signupDate: serverTimestamp(),
-      signupMethods: ['google'],
-      playgroundThreadId,
-    });
+    // setUserDocument(uid, {
+    //   email,
+    //   lastLogin: serverTimestamp(),
+    //   signupDate: serverTimestamp(),
+    //   signupMethods: ['google'],
+    //   playgroundThreadId,
+    // });
 
-    if (
-      !inviterReferralCode ||
-      !inviterReferralCode?.length ||
-      referralClaimedAtUTCHour === undefined
-    ) {
-      return idToken;
-    }
+    // if (
+    //   !inviterReferralCode ||
+    //   !inviterReferralCode?.length ||
+    //   referralClaimedAtUTCHour === undefined
+    // ) {
+    //   return idToken;
+    // }
 
-    await rewardReferral(
-      inviterReferralCode,
-      fingerprint,
-      referralClaimedAtUTCHour,
-    );
+    // await rewardReferral(
+    //   inviterReferralCode,
+    //   fingerprint,
+    //   referralClaimedAtUTCHour,
+    // );
 
-    return idToken;
+    // return idToken;
   } catch (error) {
     throw error;
   }
