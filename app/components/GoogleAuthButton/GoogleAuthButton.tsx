@@ -24,8 +24,6 @@ export default function GoogleAuthButton({
 
     try {
       const provider = new GoogleAuthProvider();
-      provider.addScope('email');
-      provider.addScope('name');
 
       await signInWithRedirect(auth, provider);
     } catch (error) {
