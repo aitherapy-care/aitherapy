@@ -67,8 +67,10 @@ export default async function Root() {
   if (!tokens || !user || !user.email) {
     return (
       <UserStoreProvider>
-        <Toaster />
-        <LandingPage />
+        <ReferralStoreProvider>
+          <Toaster />
+          <LandingPage />
+        </ReferralStoreProvider>
       </UserStoreProvider>
     );
   }

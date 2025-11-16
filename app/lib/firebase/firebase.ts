@@ -20,30 +20,18 @@ const firebaseConfig = {
 const firebaseApp =
   getApps().length === 0 ? initializeApp(firebaseConfig) : getApps()[0];
 
-console.log('Firebase initialized:', {
-  apps: getApps().length,
-  authDomain: firebaseConfig.authDomain,
-});
-
 const auth = getAuth(firebaseApp);
 
 if (typeof window !== 'undefined') {
   const isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
 
-  // Use IndexedDB for Safari/iOS, localStorage for others
   const persistence = isSafari
     ? indexedDBLocalPersistence
     : browserLocalPersistence;
 
-  setPersistence(auth, persistence)
-    .then(() => {
-      console.log('✅ Auth persistence set:', persistence.type);
-    })
-    .catch(error => {
-      console.error('❌ Error setting persistence:', error);
-      // Fallback to session persistence if local fails
-      setPersistence(auth, browserSessionPersistence);
-    });
+  setPersistence(auth, persistence).catch(_error => {
+    setPersistence(auth, browserSessionPersistence);
+  });
 }
 
 export { auth, firebaseApp };
