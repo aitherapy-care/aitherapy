@@ -1,3 +1,4 @@
+import { ReferralStoreProvider } from '@providers/referralStoreProvider';
 import { UserStoreProvider } from '@providers/userStoreProvider';
 
 import FreeHome from '@containers/Free/FreeHome';
@@ -5,7 +6,9 @@ import FreeHome from '@containers/Free/FreeHome';
 const Free = () => {
   return (
     <UserStoreProvider>
-      <FreeHome />
+      <ReferralStoreProvider>
+        <FreeHome />
+      </ReferralStoreProvider>
     </UserStoreProvider>
   );
 };
