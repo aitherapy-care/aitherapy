@@ -1,3 +1,4 @@
+import { ReferralStoreProvider } from '@providers/referralStoreProvider';
 import { UserStoreProvider } from '@providers/userStoreProvider';
 
 import Login from '@containers/Login/Login';
@@ -8,7 +9,9 @@ export default async function LoginPage(props: {
   const searchParams = await props.searchParams;
   return (
     <UserStoreProvider>
-      <Login searchParams={searchParams} />
+      <ReferralStoreProvider>
+        <Login searchParams={searchParams} />
+      </ReferralStoreProvider>
     </UserStoreProvider>
   );
 }
