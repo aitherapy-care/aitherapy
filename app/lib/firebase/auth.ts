@@ -14,8 +14,7 @@ import {
   sendPasswordResetEmail,
   signInWithCustomToken,
   signInWithEmailAndPassword,
-  signInWithPopup,
-  signInWithRedirect,
+  type UserCredential,
   verifyPasswordResetCode,
 } from 'firebase/auth';
 import { arrayUnion, serverTimestamp } from 'firebase/firestore';
@@ -189,95 +188,30 @@ export async function signUpUserWithEmailAndPassword({
   }
 }
 
-export async function signInWithGoogle({
+export async function handleRedirectResult({
+  result,
+  providerId,
   fingerprint,
   playgroundThreadId,
   referralClaimedAtUTCHour,
   inviterReferralCode,
 }: {
+  result: UserCredential;
+  providerId: 'google.com' | 'apple.com';
   playgroundThreadId: string;
   fingerprint: string;
   inviterReferralCode?: string;
   referralClaimedAtUTCHour?: number;
 }) {
-  const provider = new GoogleAuthProvider();
-
+  const signupMethod = providerId.split('.')[0] as 'google' | 'apple';
   try {
-    await signInWithRedirect(auth, provider);
-
-    // const {
-    //   user: { email, uid },
-    // } = googleSigninResult;
-
-    // const idToken = await auth.currentUser?.getIdToken();
-
-    // if (!email || !idToken) return;
-
-    // await checkAndSetMissingReferralCodeForUser(uid, idToken, fingerprint);
-
-    // const userSnapshot = await getUserDocumentByUserId(uid);
-    // const userData = userSnapshot.data();
-
-    // if (userSnapshot.exists() && userData) {
-    //   setUserDocument(uid, {
-    //     lastLogin: serverTimestamp(),
-    //     signupMethods: arrayUnion('google'),
-    //   });
-
-    //   return idToken;
-    // }
-
-    // setUserDocument(uid, {
-    //   email,
-    //   lastLogin: serverTimestamp(),
-    //   signupDate: serverTimestamp(),
-    //   signupMethods: ['google'],
-    //   playgroundThreadId,
-    // });
-
-    // if (
-    //   !inviterReferralCode ||
-    //   !inviterReferralCode?.length ||
-    //   referralClaimedAtUTCHour === undefined
-    // ) {
-    //   return idToken;
-    // }
-
-    // await rewardReferral(
-    //   inviterReferralCode,
-    //   fingerprint,
-    //   referralClaimedAtUTCHour,
-    // );
-
-    // return idToken;
-  } catch (error) {
-    throw error;
-  }
-}
-
-export async function signInWithApple({
-  fingerprint,
-  playgroundThreadId,
-  referralClaimedAtUTCHour,
-  inviterReferralCode,
-}: {
-  playgroundThreadId: string;
-  fingerprint: string;
-  inviterReferralCode?: string;
-  referralClaimedAtUTCHour?: number;
-}) {
-  const provider = new OAuthProvider('apple.com');
-  provider.addScope('email');
-  provider.addScope('name');
-
-  try {
-    const appleSigninResult = await signInWithPopup(auth, provider);
-
     const {
       user: { email, uid },
-    } = appleSigninResult;
+    } = result;
 
-    const idToken = await auth.currentUser?.getIdToken();
+    const credential = OAuthProvider.credentialFromResult(result);
+
+    const idToken = credential?.idToken;
 
     if (!email || !idToken) return;
 
@@ -288,11 +222,10 @@ export async function signInWithApple({
 
     if (userSnapshot.exists() && userData) {
       setUserDocument(uid, {
-        email,
         lastLogin: serverTimestamp(),
-        signupDate: userSnapshot.data()?.lastLogin || serverTimestamp(),
-        signupMethods: userSnapshot.exists() ? arrayUnion('apple') : ['apple'],
-        playgroundThreadId,
+        signupMethods: userSnapshot.exists()
+          ? arrayUnion(signupMethod)
+          : [signupMethod],
       });
 
       return idToken;
@@ -301,8 +234,8 @@ export async function signInWithApple({
     setUserDocument(uid, {
       email,
       lastLogin: serverTimestamp(),
-      signupDate: userSnapshot.data()?.lastLogin || serverTimestamp(),
-      signupMethods: userSnapshot.exists() ? arrayUnion('apple') : ['apple'],
+      signupDate: serverTimestamp(),
+      signupMethods: [signupMethod],
       playgroundThreadId,
     });
 

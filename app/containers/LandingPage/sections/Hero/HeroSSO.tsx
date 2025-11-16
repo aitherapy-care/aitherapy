@@ -1,10 +1,12 @@
 'use client';
-import { Dispatch, SetStateAction } from 'react';
+import type { Dispatch, SetStateAction } from 'react';
 import toast from 'react-hot-toast';
 
 import { checkEmbeddedBrowser } from '@utils';
 
 import { useUserStore } from '@providers/userStoreProvider';
+
+import useOAuthRedirectResult from '@hooks/useOAuthRedirectResult';
 
 import AppleAuthButton from '@components/AppleAuthButton';
 import GoogleAuthButton from '@components/GoogleAuthButton';
@@ -14,7 +16,9 @@ type HeroSSOProps = {
   setIsPending: Dispatch<SetStateAction<boolean>>;
 };
 
-const HeroSSO = ({ userAgent, setIsPending }: HeroSSOProps) => {
+export default function HeroSSO({ userAgent, setIsPending }: HeroSSOProps) {
+  useOAuthRedirectResult({ setIsPending });
+
   const isEmbeddedBrowser = checkEmbeddedBrowser(userAgent);
 
   const { isAccountDeletedRecently, setAccountDeletedRecently } = useUserStore(
@@ -41,6 +45,4 @@ const HeroSSO = ({ userAgent, setIsPending }: HeroSSOProps) => {
       </div>
     </div>
   );
-};
-
-export default HeroSSO;
+}

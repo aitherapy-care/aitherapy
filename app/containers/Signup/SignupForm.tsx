@@ -12,9 +12,11 @@ import { signUpUserWithEmailAndPassword } from '@lib/firebase/auth';
 
 import { getUserFingerprint, loginUserWithIdToken } from '@utils';
 
+import { useReferralStore } from '@providers/referralStoreProvider';
 import { useUserStore } from '@providers/userStoreProvider';
 
 import useEmbeddedBrowsers from '@hooks/useEmbeddedBrowsers';
+import useOAuthRedirectResult from '@hooks/useOAuthRedirectResult';
 
 import AppleAuthButton from '@components/AppleAuthButton';
 import GoogleAuthButton from '@components/GoogleAuthButton';
@@ -31,6 +33,8 @@ export default function SignupForm({ center = false }: SignupFormProps) {
   const [isPending, setIsPending] = useState(false);
   const [fingerprint, setFingerprint] = useState('');
 
+  useOAuthRedirectResult({ setIsPending });
+
   const nameRef = useRef<TextInputHandle>(null);
   const emailRef = useRef<TextInputHandle>(null);
   const passwordRef = useRef<TextInputHandle>(null);
@@ -38,6 +42,7 @@ export default function SignupForm({ center = false }: SignupFormProps) {
   const { clearPlaygroundMessages, playgroundThreadId } = useUserStore(
     state => state,
   );
+  const { setInviterReferralCode } = useReferralStore(state => state);
 
   const { isEmbeddedBrowser } = useEmbeddedBrowsers();
 
@@ -66,7 +71,7 @@ export default function SignupForm({ center = false }: SignupFormProps) {
   }, [fingerprint.length]);
 
   useEffect(() => {
-    if (!inviterReferralCode.length || !fingerprint.length) return;
+    if (!fingerprint.length) return;
 
     if (referralCodeApplicable === null) return;
 
@@ -79,7 +84,14 @@ export default function SignupForm({ center = false }: SignupFormProps) {
         duration: 4000,
       },
     );
-  }, [fingerprint.length, inviterReferralCode.length, referralCodeApplicable]);
+
+    setInviterReferralCode(inviterReferralCode);
+  }, [
+    fingerprint.length,
+    inviterReferralCode,
+    referralCodeApplicable,
+    setInviterReferralCode,
+  ]);
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -143,14 +155,8 @@ export default function SignupForm({ center = false }: SignupFormProps) {
       {!isEmbeddedBrowser && (
         <>
           <div className="flex flex-col gap-3">
-            <GoogleAuthButton
-              setIsPending={setIsPending}
-              referralCode={pathname === '/signup' ? inviterReferralCode : ''}
-            />
-            <AppleAuthButton
-              setIsPending={setIsPending}
-              referralCode={pathname === '/signup' ? inviterReferralCode : ''}
-            />
+            <GoogleAuthButton setIsPending={setIsPending} />
+            <AppleAuthButton setIsPending={setIsPending} />
           </div>
           <div className="divider my-1 max-w-80 before:h-px before:bg-[rgba(0,0,0,0.3)] after:h-px after:bg-[rgba(0,0,0,0.3)]">
             or

@@ -1,63 +1,40 @@
 'use client';
 
-import { Dispatch, SetStateAction, useCallback } from 'react';
+import { type Dispatch, type SetStateAction, useCallback } from 'react';
 
 import Image from 'next/image';
-import { usePathname, useRouter } from 'next/navigation';
 
-import { signInWithApple } from '@lib/firebase/auth';
+import { OAuthProvider, signInWithRedirect } from 'firebase/auth';
 
-import { getUserFingerprint, loginUserWithIdToken } from '@utils';
-
-import { useUserStore } from '@providers/userStoreProvider';
+import { auth } from '@lib/firebase/auth';
 
 import appleLogo from '@public/auth/apple-logo.svg';
 
 type AppleAuthButtonProps = {
   type?: 'small' | 'wide';
   setIsPending: Dispatch<SetStateAction<boolean>>;
-  referralCode?: string;
 };
 
-const AppleAuthButton = ({
+export default function AppleAuthButton({
   type = 'wide',
   setIsPending,
-  referralCode,
-}: AppleAuthButtonProps) => {
-  const playgroundThreadId = useUserStore(state => state.playgroundThreadId);
-  const router = useRouter();
-  const pathname = usePathname();
-
+}: AppleAuthButtonProps) {
   const handleAuthWithApple = useCallback(async () => {
     setIsPending(true);
+    sessionStorage.setItem('auth_redirect_pending', 'true');
 
     try {
-      const fingerprint = await getUserFingerprint();
-      const idToken = await signInWithApple({
-        playgroundThreadId,
-        fingerprint,
-        ...(referralCode && referralCode.length
-          ? {
-              inviterReferralCode: referralCode,
-              referralClaimedAtUTCHour: new Date().getUTCHours(),
-            }
-          : {}),
-      });
+      const provider = new OAuthProvider('apple.com');
+      provider.addScope('email');
+      provider.addScope('name');
 
-      await loginUserWithIdToken(idToken || '');
-
-      if (pathname === '/login' || pathname === '/signup') {
-        router.push('/');
-        router.refresh();
-        return;
-      }
-
-      router.refresh();
+      await signInWithRedirect(auth, provider);
     } catch (error) {
       console.error(error);
       setIsPending(false);
+      sessionStorage.removeItem('auth_redirect_pending');
     }
-  }, [pathname, playgroundThreadId, referralCode, router, setIsPending]);
+  }, [setIsPending]);
 
   return (
     <button
@@ -76,6 +53,4 @@ const AppleAuthButton = ({
       {type === 'wide' && 'Continue with Apple'}
     </button>
   );
-};
-
-export default AppleAuthButton;
+}

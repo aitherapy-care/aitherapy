@@ -11,6 +11,7 @@ import { getUserFingerprint, loginUserWithIdToken } from '@utils';
 import { useUserStore } from '@providers/userStoreProvider';
 
 import useEmbeddedBrowsers from '@hooks/useEmbeddedBrowsers';
+import useOAuthRedirectResult from '@hooks/useOAuthRedirectResult';
 
 import AppleAuthButton from '@components/AppleAuthButton';
 import GoogleAuthButton from '@components/GoogleAuthButton';
@@ -25,6 +26,8 @@ type LoginFormProps = {
 
 export default function LoginForm({ center }: LoginFormProps) {
   const [isPending, setIsPending] = useState(false);
+
+  useOAuthRedirectResult({ setIsPending });
 
   const emailRef = useRef<TextInputHandle>(null);
   const passwordRef = useRef<TextInputHandle>(null);
