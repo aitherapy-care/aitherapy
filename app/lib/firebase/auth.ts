@@ -204,14 +204,15 @@ export async function handleRedirectResult({
   referralClaimedAtUTCHour?: number;
 }) {
   const signupMethod = providerId.split('.')[0] as 'google' | 'apple';
+  console.log('result :>> ', result);
   try {
     const {
       user: { email, uid },
     } = result;
 
-    const credential = OAuthProvider.credentialFromResult(result);
+    const idToken = await result.user.getIdToken() || '';
 
-    const idToken = credential?.idToken;
+    console.log('idToken :>> ', idToken);
 
     if (!email || !idToken) return;
 

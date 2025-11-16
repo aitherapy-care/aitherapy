@@ -26,16 +26,16 @@ export default function useOAuthRedirectResult({
 
   useEffect(() => {
     const handleRedirect = async () => {
+      const isRedirectPending =
+        sessionStorage.getItem('auth_redirect_pending') === 'true';
+
+      if (isRedirectPending) {
+        setIsPending(true);
+      }
+
       try {
         const result = await getRedirectResult(auth);
         if (result?.user) {
-          const isRedirectPending =
-            sessionStorage.getItem('auth_redirect_pending') === 'true';
-
-          if (isRedirectPending) {
-            setIsPending(true);
-          }
-
           const fingerprint = await getUserFingerprint();
           await handleRedirectResult({
             fingerprint,
