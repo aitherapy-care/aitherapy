@@ -68,7 +68,7 @@ export default function Topbar() {
           <>
             <Link
               href="/free"
-              className="border-primary bg-primary mr-4 rounded-full border-2 px-2 py-2 text-center text-sm font-semibold text-white transition duration-300 ease-in-out hover:brightness-90 xl:mr-8 xl:px-4 xl:text-base"
+              className="border-primary bg-primary mr-4 rounded-full border-2 px-3 py-1 text-center text-sm font-semibold text-white transition duration-300 ease-in-out hover:brightness-90 xl:mr-8 xl:px-4 xl:py-2 xl:text-base"
             >
               Start Talking!
             </Link>

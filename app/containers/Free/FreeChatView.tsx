@@ -10,6 +10,7 @@ import { useAction } from 'convex/react';
 
 import { useUserStore } from '@providers/userStoreProvider';
 
+import useScreenSize from '@hooks/useScreenSize';
 import useVirtualKeyboard from '@hooks/useVirtualKeyboard';
 
 import { Input } from '@components/Chat';
@@ -36,6 +37,9 @@ export default function FreeChatView({ threadId }: FreeChatViewProps) {
   const userLanguage = navigator.language || 'en-US';
 
   const isVirtualKeyboardOpen = useVirtualKeyboard();
+  const screenSize = useScreenSize();
+
+  const isSmallScreen = screenSize.width < 768;
 
   const sendPlaygroundMessage = useAction(api.chat.sendPlaygroundMessage);
 
@@ -63,7 +67,11 @@ export default function FreeChatView({ threadId }: FreeChatViewProps) {
     });
 
     if (inputRef.current) {
-      inputRef.current.style.height = '64px';
+      if (isSmallScreen) {
+        inputRef.current.style.height = '48px';
+      } else {
+        inputRef.current.style.height = '64px';
+      }
     }
   };
 

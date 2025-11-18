@@ -35,6 +35,10 @@ export default function useOAuthRedirectResult({
 
       try {
         const result = await getRedirectResult(auth);
+        if (!result) {
+          sessionStorage.removeItem('auth_redirect_pending');
+        }
+
         if (result?.user) {
           const fingerprint = await getUserFingerprint();
           await handleRedirectResult({
@@ -66,6 +70,7 @@ export default function useOAuthRedirectResult({
         console.error('Error handling redirect:', error);
       } finally {
         sessionStorage.removeItem('auth_redirect_pending');
+        setIsPending(false);
       }
     };
 

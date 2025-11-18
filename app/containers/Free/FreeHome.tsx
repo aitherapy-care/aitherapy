@@ -51,6 +51,18 @@ const FreeHome = () => {
     getThreadIdAndSet();
   }, [getThreadIdAndSet, playgroundThreadId]);
 
+  useEffect(() => {
+    const handleBeforeUnload = (_event: BeforeUnloadEvent) => {
+      return;
+    };
+
+    window.addEventListener('beforeunload', handleBeforeUnload);
+
+    return () => {
+      window.removeEventListener('beforeunload', handleBeforeUnload);
+    };
+  }, []);
+
   const setLoginMode = () => {
     setMode('login');
   };

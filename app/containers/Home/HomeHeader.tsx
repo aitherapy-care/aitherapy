@@ -264,7 +264,7 @@ export default function HomeHeader({
               </button>
               {!isSubscriber && (
                 <button
-                  className="btn btn-primary btn-md border-primary bg-primary xsm:px-2 xsm:text-sm rounded-full px-1 py-2 text-center text-xs font-semibold text-white transition duration-300 ease-in-out hover:brightness-90 md:px-4 md:text-base"
+                  className="btn btn-primary btn-md border-primary bg-primary xsm:px-3 xsm:text-sm rounded-full px-2 py-1 text-center text-xs font-semibold text-white transition duration-300 ease-in-out hover:brightness-90 md:px-4 md:text-base"
                   onClick={handleSubscribeClick}
                 >
                   Upgrade to Premium

@@ -16,13 +16,13 @@ const FreeHeader = () => {
         </Link>
         <div className="flex items-center justify-center gap-2 md:grid md:grid-cols-2 md:gap-4">
           <Link
-            className="border-primary text-primary hover:bg-primary rounded-full border-2 bg-white px-2 py-2 text-center text-sm font-semibold transition duration-300 ease-in-out hover:text-white md:px-4 md:text-base"
+            className="border-primary text-primary hover:bg-primary rounded-full border-2 bg-white px-3 py-1 text-center text-sm font-semibold transition duration-300 ease-in-out hover:text-white md:px-4 md:text-base"
             href="/login"
           >
             Login
           </Link>
           <Link
-            className="border-primary bg-primary rounded-full border-2 px-2 py-2 text-center text-sm font-semibold text-white transition duration-300 ease-in-out hover:brightness-90 md:px-4 md:text-base"
+            className="border-primary bg-primary rounded-full border-2 px-3 py-1 text-center text-sm font-semibold text-white transition duration-300 ease-in-out hover:brightness-90 md:px-4 md:text-base"
             href="/signup"
           >
             Sign Up for Free

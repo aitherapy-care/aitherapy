@@ -14,6 +14,7 @@ import { api } from '@ait-convex/_generated/api';
 import { toUIMessages, useThreadMessages } from '@convex-dev/agent/react';
 import { useMutation } from 'convex/react';
 
+import useScreenSize from '@hooks/useScreenSize';
 import useVirtualKeyboard from '@hooks/useVirtualKeyboard';
 
 import { Input } from '@components/Chat';
@@ -59,11 +60,14 @@ export default function ChatView({
   const userLanguage = navigator.language || 'en-US';
 
   const isVirtualKeyboardOpen = useVirtualKeyboard();
+  const screenSize = useScreenSize();
+
+  const isSmallScreen = screenSize.width < 768;
 
   const sendMessage = useMutation(api.chat.sendMessage);
   const hasPremiumAccess = isUserSubscriber || hasFreePremiumDays;
 
-  const { isLoading, loadMore, results, status } = useThreadMessages(
+  const { isLoading, loadMore, status, results } = useThreadMessages(
     api.chat.listChatMessages,
     { threadId },
     {
@@ -98,7 +102,11 @@ export default function ChatView({
     });
 
     if (inputRef.current) {
-      inputRef.current.style.height = '64px';
+      if (isSmallScreen) {
+        inputRef.current.style.height = '48px';
+      } else {
+        inputRef.current.style.height = '64px';
+      }
     }
   };
 

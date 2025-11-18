@@ -4,6 +4,7 @@ import {
   type Dispatch,
   type SetStateAction,
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
 } from 'react';
@@ -72,10 +73,9 @@ export default function VirtualizedMessageList({
   const [isDateVisible, setIsDateVisible] = useState(false);
   const [visibleDate, setVisibleDate] = useState('');
 
-  const [isAddingFromTop, setIsAddingFromTop] = useState(false);
-
   const lastMessage = data.at(-1);
 
+  const isAddingFromTopRef = useRef(false);
   const messageListRef = useRef<VListHandle>(null);
 
   // behaviour tracking
@@ -166,43 +166,36 @@ export default function VirtualizedMessageList({
 
     showDayIndicator();
 
-    const distance = messageListRef.current.scrollSize - offset;
+    const distanceFromBottom =
+      messageListRef.current.scrollSize -
+      offset -
+      messageListRef.current.viewportSize;
 
-    if (distance - messageListRef.current.viewportSize > 150) {
+    if (distanceFromBottom > 150) {
       isUserScrollingRef.current = true;
     } else {
       isUserScrollingRef.current = false;
     }
   };
 
+  useLayoutEffect(() => {
+    isAddingFromTopRef.current = false;
+  });
+
   // scroll to bottom with the new message if the user is not scrolling
   useEffect(() => {
     if (isUserScrollingRef.current) return;
 
-    requestAnimationFrame(() => {
-      if (!messageListRef.current) return;
+    if (!messageListRef.current) return;
 
-      messageListRef.current.scrollToIndex(data.length - 1, { align: 'end' });
-    });
-  }, [data.length, lastMessage?.role, lastMessage?.text]);
+    messageListRef.current.scrollToIndex(data.length - 1, { align: 'end' });
+  }, [data.length, lastMessage?.role, lastMessage?.text, lastMessage?.status]);
 
   useEffect(() => {
-    if (!isLoading && showUnlockHistory) {
-      setIsAddingFromTop(true);
+    if (!isLoading) return;
 
-      return;
-    }
-
-    if (isLoading && !isAddingFromTop) {
-      setIsAddingFromTop(true);
-
-      return;
-    }
-
-    if (!isLoading && isAddingFromTop) {
-      setIsAddingFromTop(false);
-    }
-  }, [isAddingFromTop, isLoading, showUnlockHistory]);
+    isAddingFromTopRef.current = true;
+  }, [isAddingFromTopRef, isLoading]);
 
   return (
     <>
@@ -220,7 +213,7 @@ export default function VirtualizedMessageList({
         className="relative flex w-full flex-1 flex-col items-center overflow-auto px-4 sm:px-[10vw] md:px-[15vw]"
         onScroll={handleScroll}
         reverse
-        shift={isAddingFromTop}
+        shift={isAddingFromTopRef.current}
       >
         {mapVirtualItems()}
       </VList>
