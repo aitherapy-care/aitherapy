@@ -38,6 +38,9 @@ const placeholders = [
   'Work/school has been overwhelming me.',
 ];
 
+const LINE_HEIGHT = 24;
+const INITIAL_HEIGHT = 50;
+
 export default function Input({
   onChange,
   onSubmit,
@@ -50,11 +53,13 @@ export default function Input({
 
   const formRef = useRef<HTMLFormElement>(null);
   const timeoutIdRef = useRef<NodeJS.Timeout>();
+  const prevScrollHeightRef = useRef<number>();
 
   useLayoutEffect(() => {
     if (!ref || !ref.current) return;
 
     ref.current.style.height = ref.current.scrollHeight + 'px';
+    prevScrollHeightRef.current = ref.current.scrollHeight;
     ref.current.style.overflowY = 'hidden';
   }, [ref]);
 
@@ -114,12 +119,26 @@ export default function Input({
   }, [isDisabled, input]);
 
   const handleInput = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
-    if (!ref || !ref.current) return;
+    if (!ref || !ref.current || !prevScrollHeightRef.current) return;
 
     setInput(event.currentTarget.value);
     onChange?.(event);
-    ref.current.style.height = 'auto';
-    ref.current.style.height = ref.current.scrollHeight + 'px';
+
+    // increase and decrease textarea's size based on the current and previous scroll height
+    if (ref.current.scrollHeight >= prevScrollHeightRef.current + LINE_HEIGHT) {
+      ref.current.style.height = 'auto';
+      ref.current.style.height = ref.current.scrollHeight + 'px';
+      ref.current.style.overflowY = 'auto';
+      prevScrollHeightRef.current = ref.current.scrollHeight;
+    } else if (prevScrollHeightRef.current > ref.current.scrollHeight) {
+      ref.current.style.height = 'auto';
+      ref.current.style.height = (ref.current.scrollHeight - LINE_HEIGHT) + 'px';
+      prevScrollHeightRef.current = ref.current.scrollHeight;
+      
+      if (ref.current.scrollHeight - LINE_HEIGHT <= INITIAL_HEIGHT) {
+        ref.current.style.overflowY = 'hidden';
+      }
+    }
   };
 
   const handleKeydown = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
@@ -156,7 +175,8 @@ export default function Input({
           onChange={handleInput}
           onKeyDown={handleKeydown}
           placeholder={placeholder}
-          className="textarea focus:border-primary relative h-[48px] max-h-[16vh] min-h-auto w-full resize-none rounded-lg bg-white py-3 pr-16 text-sm leading-normal outline-0! focus:outline-hidden focus:outline-0! disabled:border-gray-300 disabled:bg-white disabled:outline-hidden disabled:outline-0! md:h-16 md:min-h-20 md:pr-20 md:text-base"
+          // font size should be minimum 16px to prevent zooming in iOS
+          className="textarea focus:border-primary relative h-[50px] max-h-[16vh] min-h-auto w-full resize-none rounded-lg bg-white py-3 pr-16 text-base outline-0! placeholder:text-[13px] placeholder:leading-6 focus:outline-hidden focus:outline-0! disabled:border-gray-300 disabled:bg-white disabled:outline-hidden disabled:outline-0! md:h-16 md:min-h-20 md:pr-20 md:text-base md:placeholder:text-base"
         ></textarea>
         <button
           className={`btn btn-circle btn-ghost btn-sm md:btn-md absolute right-2 bottom-2 border-none p-1 pl-2 hover:bg-slate-100 md:right-6 md:bottom-4 ${isButtonDisabled ? 'btn-disabled' : ''}`}

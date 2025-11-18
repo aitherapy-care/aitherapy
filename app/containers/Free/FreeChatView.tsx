@@ -68,7 +68,7 @@ export default function FreeChatView({ threadId }: FreeChatViewProps) {
 
     if (inputRef.current) {
       if (isSmallScreen) {
-        inputRef.current.style.height = '48px';
+        inputRef.current.style.height = '50px';
       } else {
         inputRef.current.style.height = '64px';
       }

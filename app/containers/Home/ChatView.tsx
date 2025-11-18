@@ -103,7 +103,7 @@ export default function ChatView({
 
     if (inputRef.current) {
       if (isSmallScreen) {
-        inputRef.current.style.height = '48px';
+        inputRef.current.style.height = '50px';
       } else {
         inputRef.current.style.height = '64px';
       }
@@ -213,7 +213,11 @@ export default function ChatView({
             <Input
               onSubmit={handleMessageSubmit}
               ref={inputRef}
-              isDisabled={subscriptionRequired || showIndicator}
+              isDisabled={
+                subscriptionRequired ||
+                showIndicator ||
+                status === 'LoadingFirstPage'
+              }
             />
             {!isVirtualKeyboardOpen ? (
               <p
