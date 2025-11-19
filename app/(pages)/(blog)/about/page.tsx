@@ -1,5 +1,4 @@
 import { Metadata } from 'next';
-import Image from 'next/image';
 
 export const metadata: Metadata = {
   title: 'About Aitherapy | Meet Your AI Therapist',
@@ -15,116 +14,109 @@ export const metadata: Metadata = {
 export default function AboutAITPage() {
   return (
     <>
-      <h1 className="text-center">AI CBT Coaching, Anytime, Anywhere</h1>
+      <h1>Aitherapy: Your 24/7 AI CBT Coach for Emotional Growth</h1>
+
       <p>
-        At Aitherapy, we believe that mental wellness support should be
-        accessible, affordable, and always available. Powered by AI-driven CBT
-        coaching, our chatbot provides instant emotional support, making it
-        easier for people to practice healthy coping strategies and manage their
-        well-being without barriers. Whether you&apos;re seeking guidance from
-        an AI CBT coach or simply need a safe space to talk, Aitherapy is here
-        to support you - anytime, anywhere.
-      </p>
-      <h2>Our Mission: Breaking Barriers in Mental Wellness</h2>
-      <p>
-        Aitherapy was born out of a personal journey. I (Ali) needed mental
-        wellness support but faced the same challenges many do—high costs, long
-        wait times, and insurance restrictions. Traditional therapy wasn’t
-        always an option, and I wondered:
-      </p>
-      <strong>
-        What if anyone, anywhere, could access emotional support instantly?
-      </strong>
-      <p>
-        This question led to the creation of Aitherapy. Together with my
-        co-founder, Berkay, we built a platform that combines the power of AI
-        coaching with compassionate, intelligent support, ensuring no one has to
-        struggle alone.
+        At Aitherapy, we believe that emotional support shouldn&apos;t be
+        limited by schedules, geography, cost, fear of judgment, or the courage
+        it takes to speak first. Everyone deserves a private, warm, intelligent
+        space to reflect on their thoughts, explore their emotions, and build
+        healthier patterns—anytime they&apos;re ready.
       </p>
 
-      <h2>How Aitherapy Works</h2>
+      <h2>Our Purpose</h2>
+
       <p>
-        Aitherapy is an AI-powered CBT coach designed to provide on-demand
-        mental health support 24/7. Unlike traditional therapy, there’s no need
-        for appointments, insurance, or high fees. Our AI therapist listens,
-        reflects, and helps users manage everyday stress, overthinking, and
-        emotional challenges.
+        We built Aitherapy to make{' '}
+        <strong>
+          mental health care accessible, continuous, and skill-building
+        </strong>
+        . Using CBT-inspired guidance and supportive conversation, Aitherapy
+        helps users:
       </p>
 
-      <h3>Key Features of Aitherapy:</h3>
-      <ul className="list-check">
+      <ul>
+        <li>notice thought patterns</li>
         <li>
-          Personalized CBT Coaching - Learns from your interactions for a more
-          tailored experience.
+          understand the connection between thoughts, feelings, and actions
+        </li>
+        <li>develop coping strategies</li>
+        <li>practice emotional regulation</li>
+        <li>build long-term mindset skills</li>
+      </ul>
+
+      <p>
+        Aitherapy is <strong>not a replacement for professional therapy</strong>
+        , but a{' '}
+        <strong>
+          powerful companion for everyday emotional clarity, self-reflection,
+          and growth
+        </strong>
+        .
+      </p>
+
+      <h2>How We Started</h2>
+
+      <p>
+        Aitherapy was created after recognizing how many people need support
+        right now, yet face barriers such as waitlists, limited availability,
+        stigma, fear of judgment, or the feeling of not knowing where to begin.
+      </p>
+
+      <p>We asked:</p>
+
+      <blockquote>
+        &quot;What if emotional support could be available anytime, without
+        pressure, without labels, and without needing the perfect words?&quot;
+      </blockquote>
+
+      <p>That question became Aitherapy.</p>
+
+      <h2>What Makes Aitherapy Different</h2>
+
+      <ul>
+        <li>
+          <strong>24/7 real-time support</strong> — whenever you need to talk
         </li>
         <li>
-          24/7 Availability - No waiting, no scheduling—support is instant.
+          <strong>CBT-based skill building</strong> — for practical, actionable
+          mindset growth
         </li>
         <li>
-          Confidential & Secure - Your privacy matters, and our AI ensures a
-          safe space.
+          <strong>Non-judgmental &amp; private space</strong> — no expectations
+          or labels
         </li>
         <li>
-          Science-Inspired Methods - Uses CBT principles and mindfulness-based
-          strategies.
+          <strong>Conversation that adapts to you</strong> — not generic, not
+          scripted
+        </li>
+        <li>
+          <strong>Designed for progress, not perfection</strong>
         </li>
       </ul>
-      <h3>Trusted by Users Worldwide</h3>
+
       <p>
-        Aitherapy has supported thousands of users across the globe. But
-        don&apos;t just take our word for it—check out our&nbsp;
-        <a href="https://www.trustpilot.com/review/aitherapy.care">
-          Trustpilot reviews
-        </a>
-        &nbsp; and hear real stories of people who have found comfort, clarity,
-        and growth with Aitherapy.
+        Aitherapy meets you where you are—whether you&apos;re processing,
+        healing, growing, or simply needing someone who listens.
       </p>
 
-      <h2>Recognized & Vetted by Trusted Platforms</h2>
+      <h2>Our Philosophy</h2>
+
       <p>
-        Aitherapy has been recognized by leading platforms in digital wellness
-        and AI technology, ensuring ethical AI design and high standards of user
-        care and safety.
+        We grow through <strong>awareness</strong>, <strong>practice</strong>,
+        and <strong>gentle consistency</strong>. Aitherapy exists to help people
+        take small, meaningful steps at their own pace, with compassion,
+        curiosity, and care.
       </p>
-      <section className="my-12 grid auto-rows-fr grid-cols-1 gap-8 md:grid-cols-3 md:gap-12">
-        <a
-          href="https://www.producthunt.com/products/aitherapy?utm_source=badge-follow&utm_medium=badge&utm_souce=badge-aitherapy"
-          target="_blank"
-          className="h-full w-full"
-        >
-          <Image
-            src="https://api.producthunt.com/widgets/embed-image/v1/follow.svg?product_id=858498&theme=light"
-            alt="Aitherapy - AI&#0045;Powered&#0032;Therapy&#0032;Chatbot | Product Hunt"
-            className="h-full w-full"
-            width={150}
-            height={100}
-          />
-        </a>
-        <a
-          href="https://startupfa.me/s/aitherapy?utm_source=www.aitherapy.care"
-          target="_blank"
-        >
-          <Image
-            src="https://startupfa.me/badges/featured-badge.webp"
-            alt="Featured on Startup Fame"
-            className="h-full w-full"
-            width={150}
-            height={100}
-          />
-        </a>
-        <a
-          href="https://scoutforge.net/reviews/aitherapy/"
-          title="Trusted and reviewed by Scout Forge"
-        >
-          <Image
-            src="https://scoutforge.net/wp-content/themes/wp-theme/assets/img/badges/badge-light.webp"
-            alt="Trusted and Reviewed by Scout Forge"
-            className="h-full w-full"
-            width={150}
-            height={100}
-          />
-        </a>
-      </section>
+
+      <h2>Your Safety &amp; Privacy</h2>
+
+      <p>
+        Aitherapy is designed with strong data protection, ethical safeguards,
+        and transparent technology use. It is built with{' '}
+        <strong>HIPAA-inspired privacy standards and full transparency</strong>,
+        ensuring your reflections remain confidential and respected.
+      </p>
     </>
   );
 }

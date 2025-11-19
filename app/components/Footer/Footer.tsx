@@ -40,6 +40,13 @@ const Footer = () => {
               How Aitherapy Helps
             </Link>
             <Link
+              href="/data-privacy"
+              aria-label="How We Protect Your Privacy and Mental Health Data"
+              className="my-auto text-center text-base text-white no-underline transition-all md:leading-6 lg:hover:underline"
+            >
+              How We Protect Your Data
+            </Link>
+            <Link
               aria-label="Types of therapy"
               className="my-auto text-center text-base text-white no-underline transition-all md:leading-6 lg:hover:underline"
               href="/types-of-therapy"

@@ -132,9 +132,9 @@ export default function Input({
       prevScrollHeightRef.current = ref.current.scrollHeight;
     } else if (prevScrollHeightRef.current > ref.current.scrollHeight) {
       ref.current.style.height = 'auto';
-      ref.current.style.height = (ref.current.scrollHeight - LINE_HEIGHT) + 'px';
+      ref.current.style.height = ref.current.scrollHeight - LINE_HEIGHT + 'px';
       prevScrollHeightRef.current = ref.current.scrollHeight;
-      
+
       if (ref.current.scrollHeight - LINE_HEIGHT <= INITIAL_HEIGHT) {
         ref.current.style.overflowY = 'hidden';
       }
