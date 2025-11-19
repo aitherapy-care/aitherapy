@@ -53,6 +53,9 @@ export default function FreeChatView({ threadId }: FreeChatViewProps) {
   );
 
   const uiMessages = toUIMessages(results);
+  const userMessageLength = uiMessages.filter(
+    msg => msg.role === 'user',
+  ).length;
 
   const handleMessageSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     if (!event.currentTarget.textContent?.trim().length) return;
@@ -144,6 +147,7 @@ export default function FreeChatView({ threadId }: FreeChatViewProps) {
           onSubmit={handleMessageSubmit}
           ref={inputRef}
           isDisabled={showIndicator}
+          showAnimatedPlaceholder={userMessageLength < 1}
         />
         {!isVirtualKeyboardOpen ? (
           <p className="text-center text-[10px] text-slate-500">

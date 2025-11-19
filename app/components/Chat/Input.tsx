@@ -22,6 +22,7 @@ type InputProps = {
   ) => void;
   isDisabled?: boolean;
   ref?: RefObject<HTMLTextAreaElement>;
+  showAnimatedPlaceholder: boolean;
 };
 
 const placeholders = [
@@ -45,6 +46,7 @@ export default function Input({
   onChange,
   onSubmit,
   isDisabled,
+  showAnimatedPlaceholder,
   ref,
 }: InputProps) {
   const [isButtonDisabled, setIsButtonDisabled] = useState(true);
@@ -68,6 +70,13 @@ export default function Input({
   }, [input, isDisabled]);
 
   useEffect(() => {
+    if (!showAnimatedPlaceholder) {
+      setPlaceholder('Talk about anything');
+      clearTimeout(timeoutIdRef.current);
+
+      return;
+    }
+
     if (isDisabled || input.length) {
       setPlaceholder('');
       clearTimeout(timeoutIdRef.current);
@@ -116,7 +125,7 @@ export default function Input({
     return () => {
       clearTimeout(timeoutIdRef.current);
     };
-  }, [isDisabled, input]);
+  }, [isDisabled, input, showAnimatedPlaceholder]);
 
   const handleInput = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
     if (!ref || !ref.current || !prevScrollHeightRef.current) return;

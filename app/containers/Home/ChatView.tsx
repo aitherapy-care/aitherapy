@@ -80,6 +80,9 @@ export default function ChatView({
   );
 
   const uiMessages = toUIMessages(results);
+  const userMessageLength = uiMessages.filter(
+    msg => msg.role === 'user',
+  ).length;
 
   const handleMessageSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     if (subscriptionRequired || !event.currentTarget.textContent?.trim().length)
@@ -213,6 +216,7 @@ export default function ChatView({
             <Input
               onSubmit={handleMessageSubmit}
               ref={inputRef}
+              showAnimatedPlaceholder={userMessageLength < 1}
               isDisabled={
                 subscriptionRequired ||
                 showIndicator ||
