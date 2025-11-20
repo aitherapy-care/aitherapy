@@ -13,6 +13,7 @@ import Link from 'next/link';
 import { api } from '@ait-convex/_generated/api';
 import { toUIMessages, useThreadMessages } from '@convex-dev/agent/react';
 import { useMutation } from 'convex/react';
+import type { VListHandle } from 'virtua';
 
 import useScreenSize from '@hooks/useScreenSize';
 import useVirtualKeyboard from '@hooks/useVirtualKeyboard';
@@ -53,6 +54,7 @@ export default function ChatView({
 
   // element references
   const inputRef = useRef<HTMLTextAreaElement>(null);
+  const messageListRef = useRef<VListHandle>(null);
   // behaviour tracking
   const isInitialLoadRef = useRef(true);
 
@@ -169,9 +171,14 @@ export default function ChatView({
   }, [status, lastMessage]);
 
   useEffect(() => {
-    if (lastMessage?.status !== 'pending') {
+    if (
+      lastMessage?.status !== 'pending' &&
+      inputRef.current &&
+      messageListRef.current
+    ) {
       setIsAgentReplying(false);
-      inputRef.current?.focus();
+      inputRef.current.focus();
+      messageListRef.current.scrollToIndex(uiMessages.length - 1);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lastMessage?.status]);
@@ -198,6 +205,7 @@ export default function ChatView({
           setShowSubscribe={setShowSubscribe}
           showSubscribe={showSubscribe}
           showUnlockHistory={showUnlockHistory}
+          ref={messageListRef}
         />
       </section>
       <section className="3xl:w-[45vw] mb-4 flex max-h-[20vh] w-full flex-col items-center justify-center gap-4 pt-1 sm:px-16 md:px-20 lg:w-[60vw]">

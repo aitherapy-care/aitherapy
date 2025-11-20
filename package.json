@@ -14,7 +14,7 @@
     "cy:open": "cypress open"
   },
   "dependencies": {
-    "@ai-sdk/anthropic": "^2.0.41",
+    "@ai-sdk/google": "^2.0.40",
     "@convex-dev/agent": "^0.2.12",
     "@convex-dev/workflow": "^0.2.5",
     "@fingerprintjs/fingerprintjs": "^5.0.1",

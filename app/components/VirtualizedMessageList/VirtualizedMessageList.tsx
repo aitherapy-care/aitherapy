@@ -2,6 +2,7 @@
 
 import {
   type Dispatch,
+  type RefObject,
   type SetStateAction,
   useEffect,
   useLayoutEffect,
@@ -11,7 +12,7 @@ import {
 import { useOnInView } from 'react-intersection-observer';
 
 import type { UIMessage } from '@convex-dev/agent';
-import { VList, VListHandle } from 'virtua';
+import { VList, type VListHandle } from 'virtua';
 
 import { formatDate } from '@utils';
 
@@ -25,6 +26,7 @@ type VirtualizedMessageListProps = {
   showUnlockHistory?: boolean;
   showSubscribe?: boolean;
   setShowSubscribe?: Dispatch<SetStateAction<boolean>>;
+  ref?: RefObject<VListHandle>;
 };
 
 type MessageWithPaywallProps = {
@@ -68,6 +70,7 @@ export default function VirtualizedMessageList({
   showUnlockHistory = false,
   showSubscribe,
   setShowSubscribe,
+  ref,
 }: VirtualizedMessageListProps) {
   // need 2 pieces of state for the date to keep showing the date while fading out when it should no longer be visible
   const [isDateVisible, setIsDateVisible] = useState(false);
@@ -76,7 +79,6 @@ export default function VirtualizedMessageList({
   const lastMessage = data.at(-1);
 
   const isAddingFromTopRef = useRef(false);
-  const messageListRef = useRef<VListHandle>(null);
 
   // behaviour tracking
   const isUserScrollingRef = useRef(false);
@@ -89,7 +91,7 @@ export default function VirtualizedMessageList({
   });
 
   const showDayIndicator = () => {
-    if (!messageListRef.current) return;
+    if (!ref?.current) return;
 
     if (scrollTimeoutRef.current) {
       clearTimeout(scrollTimeoutRef.current);
@@ -99,7 +101,7 @@ export default function VirtualizedMessageList({
       setIsDateVisible(false);
     }, 1500);
 
-    const startIndex = messageListRef.current.findStartIndex();
+    const startIndex = ref.current.findStartIndex();
 
     if (startIndex) {
       const message = data[startIndex];
@@ -162,16 +164,14 @@ export default function VirtualizedMessageList({
     });
 
   const handleScroll = (offset: number) => {
-    if (!messageListRef.current) return;
+    if (!ref?.current) return;
 
     showDayIndicator();
 
     const distanceFromBottom =
-      messageListRef.current.scrollSize -
-      offset -
-      messageListRef.current.viewportSize;
+      ref.current.scrollSize - offset - ref.current.viewportSize;
 
-    if (distanceFromBottom > 150) {
+    if (distanceFromBottom > 350) {
       isUserScrollingRef.current = true;
     } else {
       isUserScrollingRef.current = false;
@@ -186,10 +186,16 @@ export default function VirtualizedMessageList({
   useEffect(() => {
     if (isUserScrollingRef.current) return;
 
-    if (!messageListRef.current) return;
+    if (!ref?.current) return;
 
-    messageListRef.current.scrollToIndex(data.length - 1, { align: 'end' });
-  }, [data.length, lastMessage?.role, lastMessage?.text, lastMessage?.status]);
+    ref.current.scrollToIndex(data.length - 1, { align: 'center' });
+  }, [
+    data.length,
+    lastMessage?.role,
+    lastMessage?.text,
+    lastMessage?.status,
+    ref,
+  ]);
 
   useEffect(() => {
     if (!isLoading) return;
@@ -209,7 +215,7 @@ export default function VirtualizedMessageList({
         </div>
       ) : null}
       <VList
-        ref={messageListRef}
+        ref={ref}
         className="relative flex w-full flex-1 flex-col items-center overflow-auto px-4 sm:px-[10vw] md:px-[15vw]"
         onScroll={handleScroll}
         reverse

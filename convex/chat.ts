@@ -1,4 +1,4 @@
-import { createAnthropic } from '@ai-sdk/anthropic';
+import { createGoogleGenerativeAI } from '@ai-sdk/google';
 import { Agent, createTool, vStreamArgs } from '@convex-dev/agent';
 import { WorkflowManager } from '@convex-dev/workflow';
 import { ModelMessage } from 'ai';
@@ -25,8 +25,8 @@ const chatThreadTitle = 'Main Chat';
 
 const workflow = new WorkflowManager(components.workflow);
 
-const anthropic = createAnthropic({
-  apiKey: process.env.ANTHROPIC_API_KEY!,
+const gemini = createGoogleGenerativeAI({
+  apiKey: process.env.GEMINI_API_KEY!,
 });
 
 const getMessageDateApproximationTool = createTool({
@@ -57,7 +57,7 @@ const getMessageDateApproximationTool = createTool({
 
 const aitherapy = new Agent(components.agent, {
   name: 'Aitherapy',
-  languageModel: anthropic('claude-3-5-haiku-latest'),
+  languageModel: gemini('gemini-2.5-flash'),
   maxSteps: 10,
   tools: { getMessageDateApproximationTool },
 });
@@ -304,9 +304,9 @@ export const streamAitResponse = internalAction({
         saveStreamDeltas: true,
         contextOptions: {
           excludeToolMessages: true,
-          recentMessages: 500,
+          recentMessages: 1000,
           searchOptions: {
-            limit: 500,
+            limit: 1000,
             textSearch: true,
           },
         },
