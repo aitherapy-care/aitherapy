@@ -51,6 +51,15 @@ export const checkReferralCodeApplicable = query({
 export const setNewReferralCodeData = internalMutation({
   args: { code: v.string(), fingerprint: v.string(), userId: v.string() },
   handler: async (ctx, { code, fingerprint, userId }) => {
+    const userReferralCodeData = await ctx.runQuery(
+      api.referralCodes.getReferralCodeOfUser,
+      { userId },
+    );
+
+    if (userReferralCodeData) {
+      throw new ConvexError('There is already a referral code for this user!');
+    }
+
     await ctx.db.insert('referralCodes', {
       code,
       fingerprint,
