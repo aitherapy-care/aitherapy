@@ -6,7 +6,9 @@ import crypto from 'crypto';
 import { api, components, internal } from './_generated/api';
 import { internalAction } from './_generated/server';
 
-const referralPool = new Workpool(components.referralWorkpool, { maxParallelism: 1 });
+const referralPool = new Workpool(components.referralWorkpool, {
+  maxParallelism: 1,
+});
 
 export const createReferralCode = internalAction({
   args: { length: v.optional(v.number()) },
