@@ -420,7 +420,7 @@ export const sendPlaygroundMessage = action({
 
     const result = await thread.streamText(
       {
-        system: addValuesToJSONString(prompts.initialPrompt, {
+        system: addValuesToJSONString(prompts.aitherapyPrompt, {
           language: language || 'en-US',
         }),
         ...(message.length ? { prompt: message } : {}),
