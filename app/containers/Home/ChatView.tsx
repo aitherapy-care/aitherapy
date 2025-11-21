@@ -225,11 +225,7 @@ export default function ChatView({
               onSubmit={handleMessageSubmit}
               ref={inputRef}
               showAnimatedPlaceholder={userMessageLength < 1}
-              isDisabled={
-                subscriptionRequired ||
-                showIndicator ||
-                status === 'LoadingFirstPage'
-              }
+              isDisabled={subscriptionRequired || showIndicator}
             />
             {!isVirtualKeyboardOpen ? (
               <p

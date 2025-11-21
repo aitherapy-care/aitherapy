@@ -50,7 +50,7 @@ const ChatMessage = forwardRef<HTMLDivElement, ChatMessageProps>(function (
             ? `<span className="loading loading-ring text-primary"></span>`
             : sanitizedText,
         }}
-        className="text-sm break-words whitespace-pre-wrap [&>p>strong]:font-semibold [&>p>em]:font-medium md:text-base"
+        className="text-sm break-words whitespace-pre-wrap [&_strong]:font-semibold md:text-base"
       ></p>
       {message._creationTime && visibleText.toString().length ? (
         <span className="self-end text-xs text-gray-600 md:text-sm">
