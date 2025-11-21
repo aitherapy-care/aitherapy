@@ -4,6 +4,7 @@ import {
   type Dispatch,
   type RefObject,
   type SetStateAction,
+  useCallback,
   useEffect,
   useLayoutEffect,
   useRef,
@@ -113,6 +114,14 @@ export default function VirtualizedMessageList({
     }
   };
 
+  const scrollToTheLastMessage = useCallback(() => {
+    if (isUserScrollingRef.current) return;
+
+    if (!ref?.current) return;
+
+    ref.current.scrollToIndex(data.length - 1, { align: 'center' });
+  }, [data.length, ref]);
+
   const mapVirtualItems = () =>
     data.map((message, idx) => {
       if (!message._creationTime) return;
@@ -140,6 +149,9 @@ export default function VirtualizedMessageList({
             message={message}
             data-message-id={message.key}
             {...(idx === 5 ? { ref: loadMoreThresholdRef } : {})}
+            {...(idx === data.length - 1
+              ? { onStream: () => scrollToTheLastMessage() }
+              : {})}
           />
         );
       }
@@ -158,6 +170,9 @@ export default function VirtualizedMessageList({
             message={message}
             data-message-id={message.key}
             {...(idx === 5 ? { ref: loadMoreThresholdRef } : {})}
+            {...(idx === data.length - 1
+              ? { onStream: () => scrollToTheLastMessage }
+              : {})}
           />
         </div>
       );
@@ -184,17 +199,14 @@ export default function VirtualizedMessageList({
 
   // scroll to bottom with the new message if the user is not scrolling
   useEffect(() => {
-    if (isUserScrollingRef.current) return;
-
-    if (!ref?.current) return;
-
-    ref.current.scrollToIndex(data.length - 1, { align: 'center' });
+    scrollToTheLastMessage();
   }, [
     data.length,
     lastMessage?.role,
     lastMessage?.text,
     lastMessage?.status,
     ref,
+    scrollToTheLastMessage,
   ]);
 
   useEffect(() => {
