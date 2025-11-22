@@ -47,7 +47,7 @@ const ChatMessage = forwardRef<HTMLDivElement, ChatMessageProps>(function (
       <p
         dangerouslySetInnerHTML={{
           __html: showLoadingAnimation
-            ? `<span className="loading loading-ring text-primary"></span>`
+            ? `<span class="loading loading-ring text-primary"></span>`
             : sanitizedText,
         }}
         className="text-sm break-words whitespace-pre-wrap md:text-base [&_strong]:font-semibold"

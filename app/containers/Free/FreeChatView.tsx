@@ -5,8 +5,12 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 
 import { api } from '@ait-convex/_generated/api';
-import { toUIMessages, useThreadMessages } from '@convex-dev/agent/react';
-import { useAction } from 'convex/react';
+import {
+  optimisticallySendMessage,
+  toUIMessages,
+  useThreadMessages,
+} from '@convex-dev/agent/react';
+import { useMutation } from 'convex/react';
 
 import { useUserStore } from '@providers/userStoreProvider';
 
@@ -25,7 +29,10 @@ type FreeChatViewProps = {
 
 const playgroundMaxMessageCount = 20;
 
-export default function FreeChatView({ threadId }: FreeChatViewProps) {
+export default function FreeChatView({
+  threadId,
+  isDisabled,
+}: FreeChatViewProps) {
   const [isAgentReplying, setIsAgentReplying] = useState(false);
 
   const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -41,7 +48,14 @@ export default function FreeChatView({ threadId }: FreeChatViewProps) {
 
   const isSmallScreen = screenSize.width < 768;
 
-  const sendPlaygroundMessage = useAction(api.chat.sendPlaygroundMessage);
+  const sendPlaygroundMessage = useMutation(
+    api.chat.sendPlaygroundMessage,
+  ).withOptimisticUpdate((store, args) => {
+    optimisticallySendMessage(api.chat.listPlaygroundChatMessages)(store, {
+      threadId: args.threadId,
+      prompt: args.message,
+    });
+  });
 
   const { results, isLoading } = useThreadMessages(
     api.chat.listPlaygroundChatMessages,
@@ -146,7 +160,7 @@ export default function FreeChatView({ threadId }: FreeChatViewProps) {
         <Input
           onSubmit={handleMessageSubmit}
           ref={inputRef}
-          isDisabled={showIndicator}
+          isDisabled={showIndicator || isDisabled}
           showAnimatedPlaceholder={userMessageLength < 1}
         />
         {!isVirtualKeyboardOpen ? (

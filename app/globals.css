@@ -85,25 +85,12 @@
     }
   }
 
-  @keyframes toastEnter {
+  @keyframes enterSlideUp {
     0% {
-      transform: translate3d(0, -200%) scale(0.6);
-      opacity: 0.5;
+      transform: translate(0px, 100px);
     }
     100% {
-      transform: translate3d(0, 0) scale(1);
-      opacity: 1;
-    }
-  }
-
-  @keyframes toastExit {
-    0% {
-      transform: translate3d(0, 0) scale(1);
-      opacity: 1;
-    }
-    100% {
-      transform: translate3d(0, -200%) scale(0.6);
-      opacity: 0.5;
+      transform: translate(0px, 0px);
     }
   }
 }

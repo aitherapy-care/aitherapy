@@ -2,11 +2,8 @@
 
 import {
   type Dispatch,
-  type RefObject,
   type SetStateAction,
-  useCallback,
   useEffect,
-  useLayoutEffect,
   useRef,
   useState,
 } from 'react';
@@ -27,7 +24,6 @@ type VirtualizedMessageListProps = {
   showUnlockHistory?: boolean;
   showSubscribe?: boolean;
   setShowSubscribe?: Dispatch<SetStateAction<boolean>>;
-  ref?: RefObject<VListHandle>;
 };
 
 type MessageWithPaywallProps = {
@@ -36,6 +32,8 @@ type MessageWithPaywallProps = {
 };
 
 const messageCountPerPage = 20;
+const loadMoreMessagesThresholdIndex = 3;
+const userScrollingThresholdPx = 350;
 
 function MessageWithPaywall({
   message,
@@ -71,19 +69,18 @@ export default function VirtualizedMessageList({
   showUnlockHistory = false,
   showSubscribe,
   setShowSubscribe,
-  ref,
 }: VirtualizedMessageListProps) {
   // need 2 pieces of state for the date to keep showing the date while fading out when it should no longer be visible
   const [isDateVisible, setIsDateVisible] = useState(false);
   const [visibleDate, setVisibleDate] = useState('');
 
-  const lastMessage = data.at(-1);
-
-  const isAddingFromTopRef = useRef(false);
+  const messageListRef = useRef<VListHandle>(null);
 
   // behaviour tracking
   const isUserScrollingRef = useRef(false);
   const scrollTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const lastMessage = data.at(-1);
 
   const loadMoreThresholdRef = useOnInView(inView => {
     if (inView && canLoadMore && !isLoading) {
@@ -92,7 +89,7 @@ export default function VirtualizedMessageList({
   });
 
   const showDayIndicator = () => {
-    if (!ref?.current) return;
+    if (!messageListRef?.current) return;
 
     if (scrollTimeoutRef.current) {
       clearTimeout(scrollTimeoutRef.current);
@@ -102,7 +99,7 @@ export default function VirtualizedMessageList({
       setIsDateVisible(false);
     }, 1500);
 
-    const startIndex = ref.current.findStartIndex();
+    const startIndex = messageListRef.current.findStartIndex();
 
     if (startIndex) {
       const message = data[startIndex];
@@ -114,13 +111,11 @@ export default function VirtualizedMessageList({
     }
   };
 
-  const scrollToTheLastMessage = useCallback(() => {
-    if (isUserScrollingRef.current) return;
+  const scrollToTheLastMessage = () => {
+    if (!messageListRef?.current || isUserScrollingRef.current) return;
 
-    if (!ref?.current) return;
-
-    ref.current.scrollToIndex(data.length - 1, { align: 'center' });
-  }, [data.length, ref]);
+    messageListRef.current.scrollToIndex(data.length - 1, { align: 'center' });
+  };
 
   const mapVirtualItems = () =>
     data.map((message, idx) => {
@@ -148,9 +143,14 @@ export default function VirtualizedMessageList({
             key={message.key}
             message={message}
             data-message-id={message.key}
-            {...(idx === 5 ? { ref: loadMoreThresholdRef } : {})}
+            {...(idx === loadMoreMessagesThresholdIndex
+              ? { ref: loadMoreThresholdRef }
+              : {})}
             {...(idx === data.length - 1
-              ? { onStream: () => scrollToTheLastMessage() }
+              ? {
+                  onStream: () => scrollToTheLastMessage(),
+                  className: 'animate-[enterSlideUp_0.3s_ease]',
+                }
               : {})}
           />
         );
@@ -169,9 +169,14 @@ export default function VirtualizedMessageList({
           <ChatMessage
             message={message}
             data-message-id={message.key}
-            {...(idx === 5 ? { ref: loadMoreThresholdRef } : {})}
+            {...(idx === loadMoreMessagesThresholdIndex
+              ? { ref: loadMoreThresholdRef }
+              : {})}
             {...(idx === data.length - 1
-              ? { onStream: () => scrollToTheLastMessage }
+              ? {
+                  onStream: () => scrollToTheLastMessage(),
+                  className: 'animate-[enterSlideUp_0.3s_ease]',
+                }
               : {})}
           />
         </div>
@@ -179,41 +184,29 @@ export default function VirtualizedMessageList({
     });
 
   const handleScroll = (offset: number) => {
-    if (!ref?.current) return;
+    if (!messageListRef?.current) return;
 
     showDayIndicator();
 
     const distanceFromBottom =
-      ref.current.scrollSize - offset - ref.current.viewportSize;
+      messageListRef.current.scrollSize -
+      offset -
+      messageListRef.current.viewportSize;
 
-    if (distanceFromBottom > 350) {
+    if (distanceFromBottom > userScrollingThresholdPx) {
       isUserScrollingRef.current = true;
     } else {
       isUserScrollingRef.current = false;
     }
   };
 
-  useLayoutEffect(() => {
-    isAddingFromTopRef.current = false;
-  });
-
   // scroll to bottom with the new message if the user is not scrolling
   useEffect(() => {
+    if (isUserScrollingRef.current || !data.length) return;
+
     scrollToTheLastMessage();
-  }, [
-    data.length,
-    lastMessage?.role,
-    lastMessage?.text,
-    lastMessage?.status,
-    ref,
-    scrollToTheLastMessage,
-  ]);
-
-  useEffect(() => {
-    if (!isLoading) return;
-
-    isAddingFromTopRef.current = true;
-  }, [isAddingFromTopRef, isLoading]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [data.length]);
 
   return (
     <>
@@ -227,11 +220,11 @@ export default function VirtualizedMessageList({
         </div>
       ) : null}
       <VList
-        ref={ref}
+        ref={messageListRef}
         className="relative flex w-full flex-1 flex-col items-center overflow-auto px-4 sm:px-[10vw] md:px-[15vw]"
         onScroll={handleScroll}
         reverse
-        shift={isAddingFromTopRef.current}
+        shift={isUserScrollingRef.current && lastMessage?.status === 'success'}
       >
         {mapVirtualItems()}
       </VList>

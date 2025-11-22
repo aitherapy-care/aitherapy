@@ -1,5 +1,5 @@
 import { createGoogleGenerativeAI } from '@ai-sdk/google';
-import { Agent, createTool, vStreamArgs } from '@convex-dev/agent';
+import { Agent, createTool, saveMessage, vStreamArgs } from '@convex-dev/agent';
 import { WorkflowManager } from '@convex-dev/workflow';
 import { ModelMessage } from 'ai';
 import { paginationOptsValidator } from 'convex/server';
@@ -196,6 +196,7 @@ export const streamAitResponse = internalAction({
   args: {
     threadId: v.string(),
     message: v.string(),
+    messageId: v.string(),
     userId: v.string(),
     userName: v.string(),
     userTimezoneOffset: v.number(),
@@ -206,6 +207,7 @@ export const streamAitResponse = internalAction({
     ctx,
     {
       message,
+      messageId,
       threadId,
       userId,
       userName,
@@ -240,29 +242,7 @@ export const streamAitResponse = internalAction({
         ({ message }) => message?.role === 'assistant',
       )[0]?.text || '';
 
-    // const contextMessages = await aitherapy.fetchContextMessages(ctx, {
-    //   threadId,
-    //   userId,
-    //   messages: [{ role: 'user', content: message }],
-    //   contextOptions: {
-    //     excludeToolMessages: true,
-    //     searchOptions: {
-    //       limit: 50,
-    //     },
-    //     recentMessages: 50,
-    //   },
-    // });
-
     const summary = await ctx.runQuery(internal.summary.getSummary, { userId });
-
-    // const userChatHistory = contextMessages
-    //   .filter(
-    //     contextMessage =>
-    //       contextMessage.message?.role === 'user' &&
-    //       !contextMessage.message.providerOptions?.hidden.value,
-    //   )
-    //   .map(contextMessage => contextMessage.message?.content)
-    //   .join(' ');
 
     const result = await thread.streamText(
       {
@@ -273,6 +253,7 @@ export const streamAitResponse = internalAction({
           language: userLanguage || '',
           offsetMiliseconds: `${offsetMiliseconds}`,
         }),
+        ...(messageId.length ? { promptMessageId: messageId } : {}),
         ...(message.length ? { prompt: message } : {}),
         ...(!message.length
           ? isFirstSession
@@ -320,6 +301,7 @@ export const streamAitResponse = internalAction({
 export const sendMessageWorkflow = workflow.define({
   args: {
     message: v.string(),
+    messageId: v.string(),
     threadId: v.string(),
     userId: v.string(),
     userName: v.string(),
@@ -331,6 +313,7 @@ export const sendMessageWorkflow = workflow.define({
     step,
     {
       message,
+      messageId,
       threadId,
       userId,
       userName,
@@ -343,6 +326,7 @@ export const sendMessageWorkflow = workflow.define({
       internal.chat.streamAitResponse,
       {
         message,
+        messageId,
         threadId,
         userId,
         userName,
@@ -354,6 +338,27 @@ export const sendMessageWorkflow = workflow.define({
     );
 
     await step.runAction(internal.stats.handleUpdateUserStats, { userId });
+  },
+});
+
+export const sendPlaygroundMessageWorkflow = workflow.define({
+  args: {
+    message: v.string(),
+    messageId: v.string(),
+    threadId: v.string(),
+    language: v.optional(v.string()),
+  },
+  handler: async (step, { message, messageId, threadId, language }) => {
+    await step.runAction(
+      internal.chat.streamAitPlaygroundMessage,
+      {
+        message,
+        messageId,
+        threadId,
+        language,
+      },
+      { retry: true },
+    );
   },
 });
 
@@ -383,8 +388,24 @@ export const sendMessage = mutation({
       throw new ConvexError('Unauthorized');
     }
 
+    let messageId = '';
+
+    if (message.length) {
+      const { messageId: savedMessageId } = await saveMessage(
+        ctx,
+        components.agent,
+        {
+          threadId,
+          prompt: message,
+        },
+      );
+
+      messageId = savedMessageId;
+    }
+
     await workflow.start(ctx, internal.chat.sendMessageWorkflow, {
       message,
+      messageId,
       threadId,
       userId: identity?.subject,
       userName: userName || '',
@@ -395,13 +416,53 @@ export const sendMessage = mutation({
   },
 });
 
-export const sendPlaygroundMessage = action({
+export const sendPlaygroundMessage = mutation({
+  args: {
+    threadId: v.string(),
+    message: v.string(),
+    language: v.optional(v.string()),
+  },
+  handler: async (ctx, { message, threadId, language = 'en-US' }) => {
+    const identity = await ctx.auth.getUserIdentity();
+
+    if (identity) {
+      throw new ConvexError(
+        "User is logged in - can't send playground message",
+      );
+    }
+
+    let messageId = '';
+
+    if (message.length) {
+      const { messageId: savedMessageId } = await saveMessage(
+        ctx,
+        components.agent,
+        {
+          threadId,
+          prompt: message,
+        },
+      );
+
+      messageId = savedMessageId;
+    }
+
+    await workflow.start(ctx, internal.chat.sendPlaygroundMessageWorkflow, {
+      message,
+      messageId,
+      threadId,
+      language,
+    });
+  },
+});
+
+export const streamAitPlaygroundMessage = internalAction({
   args: {
     message: v.string(),
+    messageId: v.string(),
     threadId: v.string(),
     language: v.optional(v.string()),
   },
-  handler: async (ctx, { message, threadId, language }) => {
+  handler: async (ctx, { message, threadId, language, messageId }) => {
     const identity = await ctx.auth.getUserIdentity();
 
     if (identity) {
@@ -423,6 +484,7 @@ export const sendPlaygroundMessage = action({
         system: addValuesToJSONString(prompts.aitherapyPrompt, {
           language: language || 'en-US',
         }),
+        ...(messageId.length ? { promptMessageId: messageId } : {}),
         ...(message.length ? { prompt: message } : {}),
         ...(!message.length
           ? {
