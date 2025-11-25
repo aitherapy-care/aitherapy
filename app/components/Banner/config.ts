@@ -1,6 +1,6 @@
 export const bannerConfig = {
-  text: 'Back to School Special: 30% Off Premium with BTS30 — Limited Time',
-  mobileText: 'Get 30% Off Premium with BTS30',
+  text: 'Gratitude starts within. Enjoy 25% off through Thanksgiving.',
+  mobileText: 'Gratitude starts within. Enjoy 25% off through Thanksgiving.',
   linkText: 'Start Talking!',
   linkUrl: '/signup',
 };

@@ -1,10 +1,6 @@
 import { NextRequest } from 'next/server';
 
-import type {
-  CheckoutSessionCreateParams,
-  Plan,
-  PlanDetails,
-} from '@lib/stripe';
+import type { CheckoutSessionCreateParams, Plan } from '@lib/stripe';
 import AitStripe from '@lib/stripe';
 
 import { currentPromotionCode, returnUrl, successUrl } from './config';
@@ -27,23 +23,6 @@ const getCustomerId = async (customerEmail: string) => {
   return customerId;
 };
 
-const hasCustomerUsedPromotionCode = async (
-  customerId: string,
-  promotionCode: string,
-) => {
-  if (!customerId) return false;
-
-  const subscriptionsOfCustomer = await AitStripe.subscriptions.list({
-    customer: customerId,
-    status: 'all',
-    limit: 100,
-  });
-
-  return subscriptionsOfCustomer.data.some(subscription => {
-    return promotionCode === subscription.discount?.promotion_code;
-  });
-};
-
 // base checkout parameters - same for all customers
 const baseCheckoutParams: Partial<CheckoutSessionCreateParams> = {
   mode: 'subscription',
@@ -51,18 +30,17 @@ const baseCheckoutParams: Partial<CheckoutSessionCreateParams> = {
   success_url: successUrl,
   cancel_url: returnUrl,
   allow_promotion_codes: true,
-  // discounts: [
-  //   {
-  //     promotion_code: currentPromotionCode,
-  //   },
-  // ],
+  discounts: [
+    {
+      promotion_code: currentPromotionCode,
+    },
+  ],
 };
 
 // personalized checkout sesion parameters - may vary for each customer
 type PersonalizedCheckoutSessionInfo = {
   customerId: string;
   customerEmail: string;
-  hasUsedPromotionCode: boolean;
   plan: Plan;
   priceId: string;
   firebaseUID: string;
@@ -73,7 +51,6 @@ const generatePersonalizedCheckoutParams = ({
   plan,
   priceId,
   customerId,
-  hasUsedPromotionCode,
   firebaseUID,
 }: PersonalizedCheckoutSessionInfo): CheckoutSessionCreateParams => ({
   ...baseCheckoutParams,
@@ -86,9 +63,6 @@ const generatePersonalizedCheckoutParams = ({
   metadata: {
     plan,
     firebaseUID,
-    ...(hasUsedPromotionCode
-      ? { usedPromotionCode: currentPromotionCode }
-      : {}),
   },
   subscription_data: {
     metadata: { firebaseUID },
@@ -105,17 +79,12 @@ export const getCheckoutSessionCreateParamsFromRequest = async (
 
   const priceId = getPriceId(plan);
   const customerId = await getCustomerId(customerEmail);
-  const hasUsedPromotionCode = await hasCustomerUsedPromotionCode(
-    customerId,
-    currentPromotionCode,
-  );
 
   return generatePersonalizedCheckoutParams({
     priceId,
     customerId,
     customerEmail,
     plan,
-    hasUsedPromotionCode,
     firebaseUID: userId,
   });
 };

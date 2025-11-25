@@ -23,15 +23,38 @@ export const cancelUserSubscription = internalAction({
     const subscriptions = await AitStripe.subscriptions.list({
       customer: stripeCustomer.id,
       limit: 100,
-      status: 'active',
+      status: 'all',
     });
 
     if (!subscriptions?.data.length) return;
+
+    const invoices = await AitStripe.invoices.list({
+      customer: stripeCustomer.id,
+    });
+
+    const upcomingInvoices = invoices.data.filter(
+      invoiceData => invoiceData.status === 'draft',
+    );
+    const openInvoices = invoices.data.filter(
+      invoiceData => invoiceData.status === 'open',
+    );
 
     const deleteSubscriptions = subscriptions.data.map(subscription =>
       AitStripe.subscriptions.cancel(subscription.id),
     );
 
-    await Promise.allSettled(deleteSubscriptions);
+    const deleteUpcomingInvoices = upcomingInvoices.map(invoice =>
+      AitStripe.invoices.del(invoice.id),
+    );
+
+    const voidOpenInvoices = openInvoices.map(invoice =>
+      AitStripe.invoices.voidInvoice(invoice.id),
+    );
+
+    await Promise.allSettled([
+      ...deleteSubscriptions,
+      ...deleteUpcomingInvoices,
+      ...voidOpenInvoices,
+    ]);
   },
 });

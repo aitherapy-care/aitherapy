@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 
-// import Banner from '@components/Banner';
+import Banner from '@components/Banner/Banner';
 import Footer from '@components/Footer';
 import Topbar from '@components/Topbar';
 
@@ -15,7 +15,7 @@ const LandingPage = () => {
   return (
     <div className="relative flex max-w-screen flex-col scroll-smooth">
       <Topbar />
-      {/* <Banner /> */}
+      <Banner />
       <Hero />
       <Info />
       <Value />

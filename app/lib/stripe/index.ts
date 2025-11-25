@@ -3,16 +3,10 @@ import type {
   BillingPortalDetails,
   CheckoutSessionCreateParams,
   Plan,
-  PlanDetails,
 } from './types';
 
 export { trialPeriodDays } from './config';
 
-export type {
-  BillingPortalDetails,
-  CheckoutSessionCreateParams,
-  Plan,
-  PlanDetails,
-};
+export type { BillingPortalDetails, CheckoutSessionCreateParams, Plan };
 
 export default AitStripe;
