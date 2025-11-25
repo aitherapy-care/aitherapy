@@ -21,6 +21,7 @@ const ChatMessage = forwardRef<HTMLDivElement, ChatMessageProps>(function (
 ) {
   const [visibleText, streamState] = useSmoothText(message.text, {
     startStreaming: message.status === 'streaming',
+    charsPerSec: 32,
   });
 
   useEffect(() => {

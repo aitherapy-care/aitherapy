@@ -8,6 +8,7 @@ import {
   faClose,
   faInfinity,
   faSeedling,
+  faTag,
 } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { motion } from 'framer-motion';
@@ -65,16 +66,20 @@ function Header({ isUserInitiated = false }: HeaderProps) {
         </span>
 
         <article className="mt-2 flex flex-col items-start gap-2 pl-10">
-          <span className="text-sm font-medium text-pretty text-black md:text-base lg:text-lg 2xl:text-xl">
+          <span className="text-sm font-medium text-pretty text-black md:text-base 2xl:text-lg">
             <FontAwesomeIcon className="text-primary mr-2" icon={faInfinity} />
             {features.unlimitedMessaging}
           </span>
-          <span className="text-sm font-medium text-pretty text-black md:text-base lg:text-lg 2xl:text-xl">
+          <span className="text-sm font-medium text-pretty text-black md:text-base 2xl:text-lg">
             <FontAwesomeIcon
               className="text-primary mr-2"
               icon={faClockRotateLeft}
             />
             {features.conversationHistory}
+          </span>
+          <span className="text-sm font-medium text-pretty text-black md:text-base 2xl:text-lg">
+            <FontAwesomeIcon className="text-primary mr-2" icon={faTag} />
+            {features.discount}
           </span>
         </article>
       </article>
@@ -99,12 +104,15 @@ function Plans({ selectedPlan, setSelectedPlan }: PlansProps) {
           />
           <span className="text-base font-semibold 2xl:text-lg">Monthly</span>
         </div>
-        <span className="text-base font-semibold 2xl:text-lg">
-          ${monthlyPrice}/month
+        <span className="flex flex-col items-end gap-1">
+          <span className="text-sm line-through">$14.99/month</span>
+          <span className="text-base font-semibold 2xl:text-lg">
+            ${Number(monthlyPrice - 0.25 * monthlyPrice).toFixed(2)}/month
+          </span>
         </span>
       </button>
       <button
-        className="border-primary relative flex w-full items-center justify-between rounded-xl border-3 bg-white px-4 py-8 transition-opacity duration-300 active:opacity-80"
+        className="border-primary relative flex w-full items-center justify-between rounded-xl border-3 bg-white px-4 pt-8 pb-4 transition-opacity duration-300 active:opacity-80"
         onClick={() => setSelectedPlan('annual')}
       >
         <div className="bg-primary absolute -top-[1px] -right-[2px] rounded-tr-xl rounded-bl-xl p-1 px-2 text-center text-sm font-semibold text-white">
@@ -121,12 +129,14 @@ function Plans({ selectedPlan, setSelectedPlan }: PlansProps) {
           />
           <span className="text-base font-semibold 2xl:text-lg">Annual</span>
         </div>
-        <div className="flex flex-col gap-1">
+        <div className="flex flex-col items-end gap-1">
+          <span className="text-sm line-through">$12.49/month</span>
           <span className="text-base font-semibold 2xl:text-lg">
-            ${Number(yearlyPrice / 12).toFixed(2)}/month
+            ${Number((yearlyPrice - 0.25 * yearlyPrice) / 12).toFixed(2)}/month
           </span>
           <span className="text-xs font-normal text-slate-600">
-            (${Number(yearlyPrice).toFixed(2)} billed annually)
+            (${Number(yearlyPrice - 0.25 * yearlyPrice).toFixed(2)} billed
+            annually)
           </span>
         </div>
       </button>
@@ -170,7 +180,7 @@ export default function Subscribe({
 
   return (
     <motion.div
-      className="bg-light-base bg-chat-bg absolute inset-0 z-20 flex h-svh w-screen max-w-screen flex-col items-center gap-4 overflow-x-hidden overflow-y-auto bg-cover bg-top bg-no-repeat p-4 py-12"
+      className="bg-light-base bg-chat-bg absolute inset-0 z-20 flex h-svh w-screen max-w-screen flex-col items-center gap-3 overflow-x-hidden overflow-y-auto bg-cover bg-top bg-no-repeat p-4 py-12"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.6, delay: 0 }}

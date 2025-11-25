@@ -15,6 +15,7 @@ export const config = {
     unlimitedMessaging: 'Unlimited access to your AI CBT coach',
     conversationHistory:
       'Full history of your past conversations to track your progress',
+    discount: '25% Off for the Thanksgiving!',
     moneyBackGuarantee: '30-day money-back guarantee',
   },
 };

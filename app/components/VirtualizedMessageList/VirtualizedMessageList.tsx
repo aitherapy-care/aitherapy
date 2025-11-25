@@ -149,7 +149,10 @@ export default function VirtualizedMessageList({
             {...(idx === data.length - 1
               ? {
                   onStream: () => scrollToTheLastMessage(),
-                  className: 'animate-[enterSlideUp_0.3s_ease]',
+                  className:
+                    message.status === 'pending'
+                      ? 'animate-[enterSlideUp_0.3s_ease]'
+                      : '',
                 }
               : {})}
           />
@@ -175,7 +178,10 @@ export default function VirtualizedMessageList({
             {...(idx === data.length - 1
               ? {
                   onStream: () => scrollToTheLastMessage(),
-                  className: 'animate-[enterSlideUp_0.3s_ease]',
+                  className:
+                    message.status === 'pending'
+                      ? 'animate-[enterSlideUp_0.3s_ease]'
+                      : '',
                 }
               : {})}
           />
