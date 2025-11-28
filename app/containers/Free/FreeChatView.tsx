@@ -41,24 +41,22 @@ export default function FreeChatView({
   const { receiveAitPlaygroundMessage, receiveUserPlaygroundMessage } =
     useUserStore(state => state);
 
-  const userLanguage = navigator.language || 'en-US';
-
   const isVirtualKeyboardOpen = useVirtualKeyboard();
   const screenSize = useScreenSize();
 
   const isSmallScreen = screenSize.width < 768;
 
   const sendPlaygroundMessage = useMutation(
-    api.chat.sendPlaygroundMessage,
+    api.v2.chat.sendPlaygroundMessage,
   ).withOptimisticUpdate((store, args) => {
-    optimisticallySendMessage(api.chat.listPlaygroundChatMessages)(store, {
+    optimisticallySendMessage(api.v2.chat.listPlaygroundChatMessages)(store, {
       threadId: args.threadId,
       prompt: args.message,
     });
   });
 
   const { results, isLoading } = useThreadMessages(
-    api.chat.listPlaygroundChatMessages,
+    api.v2.chat.listPlaygroundChatMessages,
     { threadId },
     {
       initialNumItems: playgroundMaxMessageCount,
@@ -80,7 +78,6 @@ export default function FreeChatView({
     sendPlaygroundMessage({
       message: event.currentTarget.textContent.trim(),
       threadId: threadId,
-      language: userLanguage,
     });
 
     if (inputRef.current) {
@@ -126,7 +123,7 @@ export default function FreeChatView({
     }
 
     setIsAgentReplying(true);
-    sendPlaygroundMessage({ threadId, message: '', language: userLanguage });
+    sendPlaygroundMessage({ threadId, message: '' });
 
     isInitialLoadRef.current = false;
     // eslint-disable-next-line react-hooks/exhaustive-deps

@@ -21,18 +21,29 @@ const FreeHome = () => {
   const [mode, setMode] = useState<PlaygroundMode>('playground');
   const [showSpinner, setShowSpinner] = useState(true);
 
-  const createPlaygroundThread = useMutation(api.chat.createPlaygroundThread);
+  const createPlaygroundThread = useMutation(api.v2.chat.createPlaygroundThread);
 
   const { aitPlaygroundMessages, setPlaygroundThreadId, playgroundThreadId } =
     useUserStore(state => state);
   const [threadId, setThreadId] = useState(playgroundThreadId);
 
+  const userTimezoneOffset = new Date().getTimezoneOffset() / 60;
+  const userLanguage = navigator.language || 'en-US';
+
   const getThreadIdAndSet = useCallback(async () => {
-    const { threadId } = await createPlaygroundThread();
+    const { threadId } = await createPlaygroundThread({
+      userTimezoneOffset,
+      userLanguage,
+    });
     setThreadId(threadId);
     setPlaygroundThreadId(threadId);
     setShowSpinner(false);
-  }, [createPlaygroundThread, setPlaygroundThreadId]);
+  }, [
+    createPlaygroundThread,
+    setPlaygroundThreadId,
+    userLanguage,
+    userTimezoneOffset,
+  ]);
 
   useEffect(() => {
     if (aitPlaygroundMessages.length < MAX_ALLOWED_PLAYGROUND_MESSAGE_COUNT) {

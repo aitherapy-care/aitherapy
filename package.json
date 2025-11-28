@@ -16,8 +16,9 @@
   "dependencies": {
     "@ai-sdk/google": "^2.0.40",
     "@convex-dev/agent": "^0.2.12",
-    "@convex-dev/workflow": "^0.2.5",
-    "@convex-dev/workpool": "^0.2.17",
+    "@convex-dev/rag": "^0.6.1",
+    "@convex-dev/workflow": "^0.3.2",
+    "@convex-dev/workpool": "^0.3.0",
     "@fingerprintjs/fingerprintjs": "^5.0.1",
     "@fortawesome/fontawesome-svg-core": "^6.5.1",
     "@fortawesome/free-solid-svg-icons": "^6.5.1",

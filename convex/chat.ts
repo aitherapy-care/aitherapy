@@ -3,7 +3,7 @@ import { Agent, createTool, saveMessage, vStreamArgs } from '@convex-dev/agent';
 import { WorkflowManager } from '@convex-dev/workflow';
 import { ModelMessage } from 'ai';
 import { paginationOptsValidator } from 'convex/server';
-import { ConvexError, v } from 'convex/values';
+import { ConvexError, Infer, v } from 'convex/values';
 import z from 'zod';
 
 import { getTimeAgo } from './utils';
@@ -11,6 +11,7 @@ import { getTimeAgo } from './utils';
 import { api, components, internal } from './_generated/api';
 import { action, internalAction, mutation, query } from './_generated/server';
 import { prompts } from './prompts';
+import { RAG } from '@convex-dev/rag';
 
 const addValuesToJSONString = (
   jsonString: string,
@@ -27,6 +28,12 @@ const workflow = new WorkflowManager(components.workflow);
 
 const gemini = createGoogleGenerativeAI({
   apiKey: process.env.GEMINI_API_KEY!,
+});
+
+const rag = new RAG(components.rag, {
+  textEmbeddingModel: gemini.textEmbeddingModel('gemini-embedding-001'),
+  embeddingDimension: 3072,
+  filterNames: ['issueType'],
 });
 
 const getMessageDateApproximationTool = createTool({
@@ -55,11 +62,130 @@ const getMessageDateApproximationTool = createTool({
   },
 });
 
+const issues = [
+  'anxiety',
+  'stress',
+  'depression',
+  'burnout',
+  'overthinking',
+  'eating disorder',
+  'panic',
+  'worry',
+] as const;
+
+export const issueValidator = v.union(
+  v.literal('anxiety'),
+  v.literal('stress'),
+  v.literal('depression'),
+  v.literal('burnout'),
+  v.literal('overthinking'),
+  v.literal('eating disorder'),
+  v.literal('panic'),
+  v.literal('worry'),
+);
+
+export type Issue = Infer<typeof issueValidator>;
+
+const getInfoAboutIssueTool = createTool({
+  description: 'gets academic info about the specific issue user is facing',
+  args: z.object({
+    issueType: z
+      .enum(issues)
+      .describe(
+        `the issue type the user is predominantly facing, one of ${issues}`,
+      ),
+  }),
+  handler: async (ctx, { issueType }): Promise<string> => {
+    const result = await ctx.runAction(api.v2.chat.searchInformation, {
+      query: issueType,
+      issue: issueType,
+    });
+
+    return result.text;
+  },
+});
+
+const getSolutionOfIssueTool = createTool({
+  description:
+    'gets the possible methods to make the user feel better about the specific issue user is facing',
+  args: z.object({
+    issueType: z
+      .enum(issues)
+      .describe(
+        `the issue type the user is predominantly facing, one of ${issues}`,
+      ),
+  }),
+  handler: async (ctx, { issueType }): Promise<string> => {
+    const result = await ctx.runAction(api.v2.chat.searchSolution, {
+      query: issueType,
+      issue: issueType,
+    });
+
+    return result.text;
+  },
+});
+
 const aitherapy = new Agent(components.agent, {
   name: 'Aitherapy',
   languageModel: gemini('gemini-2.5-flash'),
   maxSteps: 10,
-  tools: { getMessageDateApproximationTool },
+  tools: {
+    getMessageDateApproximationTool,
+    getInfoAboutIssueTool,
+    getSolutionOfIssueTool,
+  },
+});
+
+export const insertInformation = action({
+  args: { content: v.string(), issue: issueValidator },
+  handler: async (ctx, { content, issue }) => {
+    const result = await rag.add(ctx, {
+      namespace: 'information',
+      text: content,
+      filterValues: [{ name: 'issueType', value: issue }],
+    });
+
+    return result;
+  },
+});
+
+export const insertSolution = action({
+  args: { content: v.string(), issue: issueValidator },
+  handler: async (ctx, { content, issue }) => {
+    const result = await rag.add(ctx, {
+      namespace: 'solution',
+      text: content,
+      filterValues: [{ name: 'issueType', value: issue }],
+    });
+
+    return result;
+  },
+});
+
+export const searchInformation = action({
+  args: { query: v.string(), issue: issueValidator },
+  handler: async (ctx, { query, issue }) => {
+    const result = await rag.search(ctx, {
+      namespace: 'information',
+      query,
+      filters: [{ name: 'issueType', value: issue }],
+    });
+
+    return result;
+  },
+});
+
+export const searchSolution = action({
+  args: { query: v.string(), issue: issueValidator },
+  handler: async (ctx, { query, issue }) => {
+    const result = await rag.search(ctx, {
+      namespace: 'solution',
+      query,
+      filters: [{ name: 'issueType', value: issue }],
+    });
+
+    return result;
+  },
 });
 
 export const createPlaygroundThread = mutation({

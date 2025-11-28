@@ -27,7 +27,6 @@ import VirtualizedMessageList from '@components/VirtualizedMessageList/Virtualiz
 import styles from './Home.module.css';
 
 type ChatViewProps = {
-  userName: string;
   subscriptionRequired: boolean;
   showSubscribe: boolean;
   setShowSubscribe: Dispatch<SetStateAction<boolean>>;
@@ -42,7 +41,6 @@ const messageCountPerPage = 20;
 const freemiumMessageCount = 3 + 1; // add 1 to get an extra message to blur for freemium users
 
 export default function ChatView({
-  userName,
   subscriptionRequired,
   showSubscribe,
   setShowSubscribe,
@@ -60,17 +58,14 @@ export default function ChatView({
   // behaviour tracking
   const isInitialLoadRef = useRef(true);
 
-  const userTimezoneOffset = new Date().getTimezoneOffset() / 60;
-  const userLanguage = navigator.language || 'en-US';
-
   const isVirtualKeyboardOpen = useVirtualKeyboard();
   const screenSize = useScreenSize();
 
   const isSmallScreen = screenSize.width < 768;
 
-  const sendMessage = useMutation(api.chat.sendMessage).withOptimisticUpdate(
+  const sendMessage = useMutation(api.v2.chat.sendMessage).withOptimisticUpdate(
     (store, args) => {
-      optimisticallySendMessage(api.chat.listChatMessages)(store, {
+      optimisticallySendMessage(api.v2.chat.listChatMessages)(store, {
         threadId: args.threadId,
         prompt: args.message,
       });
@@ -79,7 +74,7 @@ export default function ChatView({
   const hasPremiumAccess = isUserSubscriber || hasFreePremiumDays;
 
   const { isLoading, loadMore, status, results } = useThreadMessages(
-    api.chat.listChatMessages,
+    api.v2.chat.listChatMessages,
     { threadId },
     {
       initialNumItems:
@@ -109,10 +104,7 @@ export default function ChatView({
     setIsAgentReplying(true);
     sendMessage({
       message: event.currentTarget.textContent.trim(),
-      threadId: threadId,
-      userName,
-      userTimezoneOffset,
-      userLanguage,
+      threadId,
     });
 
     if (inputRef.current) {
@@ -168,10 +160,7 @@ export default function ChatView({
       sendMessage({
         threadId,
         message: '',
-        userName,
-        userTimezoneOffset,
         isFirstSession,
-        userLanguage,
       });
     }
 

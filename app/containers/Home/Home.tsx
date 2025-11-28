@@ -50,7 +50,7 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
     setPlaygroundThreadId,
   } = useUserStore(state => state);
 
-  const createOrGetThread = useMutation(api.chat.createOrGetUserThread);
+  const createOrGetThread = useMutation(api.v2.chat.createOrGetUserThread);
   const usageStats = useQuery(api.stats.queryUserStats, { userId: user.uid });
   const referralCodeData = useQuery(api.referralCodes.getReferralCodeOfUser, {
     userId: user.uid,
@@ -71,15 +71,27 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
 
   const [showSpinner, setShowSpinner] = useState(checkoutParam === 'success');
 
+  const userTimezoneOffset = new Date().getTimezoneOffset() / 60;
+  const userLanguage = navigator.language || 'en-US';
+
   const getThreadIdAndSet = useCallback(async () => {
-    const { threadId } = await createOrGetThread({ playgroundThreadId });
+    const { threadId } = await createOrGetThread({
+      playgroundThreadId,
+      userTimezoneOffset,
+      userLanguage,
+      userName: recordedUserName || (user.displayName as string),
+    });
     setMainChatThreadId(threadId);
     setPlaygroundThreadId('');
   }, [
     createOrGetThread,
     playgroundThreadId,
+    recordedUserName,
     setMainChatThreadId,
     setPlaygroundThreadId,
+    user.displayName,
+    userLanguage,
+    userTimezoneOffset,
   ]);
 
   const createMissingReferralCode = async () => {
@@ -209,7 +221,6 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
         {mainChatThreadId && !isPending ? (
           <Authenticated>
             <ChatView
-              userName={recordedUserName || (user.displayName as string)}
               subscriptionRequired={subscriptionRequired}
               showSubscribe={showSubscribe}
               setShowSubscribe={setShowSubscribe}
