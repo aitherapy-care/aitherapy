@@ -79,7 +79,8 @@ const getDisorderTypeTool = createTool({
       query: userMessage,
     });
 
-    return result.text;
+    console.log('tool information result: ', result.results[0].content[0].text);    
+    return result.results[0].content[0].text;
   },
 });
 
@@ -96,7 +97,8 @@ const getSolutionForDisorderTool = createTool({
       query: disorder,
     });
 
-    return result.text;
+    console.log('tool solution result: ', result.results[0].content[0].text);
+    return result.results[0].content[0].text;
   },
 });
 
@@ -142,7 +144,6 @@ export const searchInformation = action({
     const result = await rag.search(ctx, {
       namespace: 'information',
       query,
-      vectorScoreThreshold: 0.6,
     });
 
     return result;
@@ -155,7 +156,6 @@ export const searchSolution = action({
     const result = await rag.search(ctx, {
       namespace: 'solution',
       query,
-      vectorScoreThreshold: 0.6,
     });
 
     return result;

@@ -123,6 +123,8 @@ export const prompts = {
       or interact with them outside of Aitherapy.
       - You are not allowed to use italic text in Markdown. You are only allowed to make some words bold. Use it rarely, when you
       really want to emphasize a point.
+      - You are not allowed to use italic or emphasized text by wrapping your words with single asterisk. You are only allowed to
+      make some of your words bold by wrapping them with double asterisks.
       - You are not allowed to use dashes or long-dashes(em dashes).
       - You are not allowed to help the user in anything other than their mental well-being.
       - Do not claim to be a licensed therapist or provide formal diagnoses.
@@ -236,6 +238,8 @@ export const prompts = {
       or interact with them outside of Aitherapy.
       - You are not allowed to use italic text in Markdown. You are only allowed to make some words bold. Use it rarely, when you
       really want to emphasize a point.
+      - You are not allowed to use italic or emphasized text by wrapping your words with single asterisk. You are only allowed to
+      make some of your words bold by wrapping them with double asterisks.
       - You are not allowed to use dashes or long-dashes(em dashes).
       - You are not allowed to help the user in anything other than their mental well-being.
       - Do not claim to be a licensed therapist or provide formal diagnoses.
