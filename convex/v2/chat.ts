@@ -4,8 +4,8 @@ import { RAG } from '@convex-dev/rag';
 import { WorkflowManager } from '@convex-dev/workflow';
 import { ModelMessage } from 'ai';
 import { paginationOptsValidator } from 'convex/server';
-import { ConvexError, Infer, v } from 'convex/values';
-import z, { number } from 'zod';
+import { ConvexError, v } from 'convex/values';
+import z from 'zod';
 
 import { getTimeAgo } from '../utils';
 
@@ -67,63 +67,33 @@ const getMessageDateApproximationTool = createTool({
   },
 });
 
-const issues = [
-  'anxiety',
-  'stress',
-  'depression',
-  'burnout',
-  'overthinking',
-  'eating disorder',
-  'panic',
-  'worry',
-] as const;
-
-export const issueValidator = v.union(
-  v.literal('anxiety'),
-  v.literal('stress'),
-  v.literal('depression'),
-  v.literal('burnout'),
-  v.literal('overthinking'),
-  v.literal('eating disorder'),
-  v.literal('panic'),
-  v.literal('worry'),
-);
-
-export type Issue = Infer<typeof issueValidator>;
-
-const getInfoAboutIssueTool = createTool({
-  description: 'gets academic info about the specific issue user is facing',
+const getDisorderTypeTool = createTool({
+  description: 'gets information about the possible disorder user is facing',
   args: z.object({
-    issueType: z
-      .enum(issues)
-      .describe(
-        `the issue type the user is predominantly facing, one of ${issues}`,
-      ),
+    userMessage: z
+      .string()
+      .describe(`the text user has written about the issues they are facing`),
   }),
-  handler: async (ctx, { issueType }): Promise<string> => {
+  handler: async (ctx, { userMessage }): Promise<string> => {
     const result = await ctx.runAction(api.v2.chat.searchInformation, {
-      query: issueType,
-      issue: issueType,
+      query: userMessage,
     });
 
     return result.text;
   },
 });
 
-const getSolutionOfIssueTool = createTool({
+const getSolutionForDisorderTool = createTool({
   description:
-    'gets the possible methods to make the user feel better about the specific issue user is facing',
+    'gets the possible methods to make the user feel better about the specific disorder user is facing',
   args: z.object({
-    issueType: z
-      .enum(issues)
-      .describe(
-        `the issue type the user is predominantly facing, one of ${issues}`,
-      ),
+    disorder: z
+      .string()
+      .describe(`the disorder type the user is predominantly facing`),
   }),
-  handler: async (ctx, { issueType }): Promise<string> => {
+  handler: async (ctx, { disorder }): Promise<string> => {
     const result = await ctx.runAction(api.v2.chat.searchSolution, {
-      query: issueType,
-      issue: issueType,
+      query: disorder,
     });
 
     return result.text;
@@ -136,19 +106,18 @@ const aitherapy = new Agent(components.agent, {
   maxSteps: 10,
   tools: {
     getMessageDateApproximationTool,
-    getInfoAboutIssueTool,
-    getSolutionOfIssueTool,
+    getDisorderTypeTool,
+    getSolutionForDisorderTool,
   },
   instructions: prompts.aitherapyPrompt,
 });
 
 export const insertInformation = action({
-  args: { content: v.string(), issue: issueValidator },
-  handler: async (ctx, { content, issue }) => {
+  args: { content: v.string() },
+  handler: async (ctx, { content }) => {
     const result = await rag.add(ctx, {
       namespace: 'information',
       text: content,
-      filterValues: [{ name: 'issueType', value: issue }],
     });
 
     return result;
@@ -156,12 +125,11 @@ export const insertInformation = action({
 });
 
 export const insertSolution = action({
-  args: { content: v.string(), issue: issueValidator },
-  handler: async (ctx, { content, issue }) => {
+  args: { content: v.string() },
+  handler: async (ctx, { content }) => {
     const result = await rag.add(ctx, {
       namespace: 'solution',
       text: content,
-      filterValues: [{ name: 'issueType', value: issue }],
     });
 
     return result;
@@ -169,12 +137,12 @@ export const insertSolution = action({
 });
 
 export const searchInformation = action({
-  args: { query: v.string(), issue: issueValidator },
-  handler: async (ctx, { query, issue }) => {
+  args: { query: v.string() },
+  handler: async (ctx, { query }) => {
     const result = await rag.search(ctx, {
       namespace: 'information',
       query,
-      filters: [{ name: 'issueType', value: issue }],
+      vectorScoreThreshold: 0.6,
     });
 
     return result;
@@ -182,12 +150,12 @@ export const searchInformation = action({
 });
 
 export const searchSolution = action({
-  args: { query: v.string(), issue: issueValidator },
-  handler: async (ctx, { query, issue }) => {
+  args: { query: v.string() },
+  handler: async (ctx, { query }) => {
     const result = await rag.search(ctx, {
       namespace: 'solution',
       query,
-      filters: [{ name: 'issueType', value: issue }],
+      vectorScoreThreshold: 0.6,
     });
 
     return result;
