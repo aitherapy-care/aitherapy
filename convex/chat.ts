@@ -508,13 +508,13 @@ export const sendMessage = mutation({
   },
 });
 
-export const sendPlaygroundMessage = mutation({
+export const sendPlaygroundMessage = action({
   args: {
-    threadId: v.string(),
     message: v.string(),
+    threadId: v.string(),
     language: v.optional(v.string()),
   },
-  handler: async (ctx, { message, threadId, language = 'en-US' }) => {
+  handler: async (ctx, { message, threadId, language }) => {
     const identity = await ctx.auth.getUserIdentity();
 
     if (identity) {
@@ -523,27 +523,38 @@ export const sendPlaygroundMessage = mutation({
       );
     }
 
-    let messageId = '';
+    const { thread } = await aitherapy.continueThread(ctx, { threadId });
 
-    if (message.length) {
-      const { messageId: savedMessageId } = await saveMessage(
-        ctx,
-        components.agent,
-        {
-          threadId,
-          prompt: message,
-        },
-      );
+    const metadata = await thread.getMetadata();
 
-      messageId = savedMessageId;
+    if (metadata.userId) {
+      throw new ConvexError('This is a private conversation');
     }
 
-    await workflow.start(ctx, internal.chat.sendPlaygroundMessageWorkflow, {
-      message,
-      messageId,
-      threadId,
-      language,
-    });
+    const result = await thread.streamText(
+      {
+        system: addValuesToJSONString(prompts.aitherapyPrompt, {
+          language: language || 'en-US',
+        }),
+        ...(message.length ? { prompt: message } : {}),
+        ...(!message.length
+          ? {
+              messages: [
+                {
+                  content: prompts.playgroundGreetingPrompt,
+                  role: 'user',
+                  providerOptions: {
+                    hidden: { value: true },
+                  },
+                },
+              ],
+            }
+          : {}),
+      },
+      { saveStreamDeltas: true },
+    );
+
+    await result.consumeStream();
   },
 });
 
