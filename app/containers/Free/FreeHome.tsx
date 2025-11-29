@@ -85,26 +85,26 @@ const FreeHome = () => {
   return (
     <main className="bg-light-base bg-chat-bg flex h-svh w-screen flex-col items-center justify-between overflow-hidden bg-cover bg-top bg-no-repeat px-2 sm:px-6 md:bg-center">
       {showSpinner && <Loading />}
-      {mode === 'login' && (
+      {mode === 'login' ? (
         <motion.div
           initial={{ opacity: 0.6 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0 }}
-          className="bg-opacity-90 absolute z-50 flex h-screen w-screen items-center justify-center bg-white"
+          className="absolute z-50 flex h-screen w-screen px-2 sm:px-6 items-center justify-center bg-white/95"
         >
           <Login setSignupMode={setSignupMode} />
         </motion.div>
-      )}
-      {mode === 'signup' && (
+      ) : null}
+      {mode === 'signup' ? (
         <motion.div
           initial={{ opacity: 0.6 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0 }}
-          className="bg-opacity-90 absolute z-50 flex h-screen w-screen items-center justify-center bg-white"
+          className="absolute z-50 flex h-screen w-screen px-2 sm:px-6 items-center justify-center bg-white/95"
         >
           <Signup setLoginMode={setLoginMode} isPlayground />
         </motion.div>
-      )}
+      ) : null}
       <FreeHeader />
       {threadId && !showSpinner ? (
         <FreeChatView

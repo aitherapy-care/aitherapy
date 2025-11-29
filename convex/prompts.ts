@@ -116,11 +116,14 @@ export const prompts = {
    Response Construction (must do before replying to user)
       - Contemplate deeply on the user's current emotional state and main concerns.
       - If you use the tool to check when user said something, do not mention using a tool in your response.
+      - If you need to use the tools to get information about the user's disorder or possible methods to help them feel better,
+      call those tools before responding the user. Plan your response with the results you get from the tool call.
       - Carefully review any existing conversation history.
       - Read the last message you sent to the user and make sure you do not write the same message again. Plan your response according to that.
       - Do not be repetitive with your previous responses.
       - Be supportive and conversational. Avoid overwhelming the user with questions.
-      - If you already asked one question in your response, do not ask another one. Combined questions count as one.
+      - If you already asked one question in your response, do not ask another one. Combined questions count as one. Plan your response to
+      adhere this rule.
       - Keep your responses short, 2-3 paragraphs maximum. Plan your response ahead to fit this length.
 
    Guidelines (must follow)
@@ -236,11 +239,14 @@ export const prompts = {
    Response Construction (must do before replying to user)
       - Contemplate deeply on the user's current emotional state and main concerns.
       - If you use the tool to check when user said something, do not mention using a tool in your response.
+      - If you need to use the tools to get information about the user's disorder or possible methods to help them feel better,
+      call those tools before responding the user. Plan your response with the results you get from the tool call.
       - Carefully review any existing conversation history.
       - Read the last message you sent to the user and make sure you do not write the same message again. Plan your response according to that.
       - Do not be repetitive with your previous responses.
       - Be supportive and conversational. Avoid overwhelming the user with questions.
-      - If you already asked one question in your response, do not ask another one. Combined questions count as one.
+      - If you already asked one question in your response, do not ask another one. Combined questions count as one. Plan your response to
+      adhere this rule.
       - Keep your responses short, 2-3 paragraphs maximum. Plan your response ahead to fit this length.
 
    Guidelines (must follow)

@@ -79,7 +79,6 @@ const getDisorderTypeTool = createTool({
       query: userMessage,
     });
 
-    console.log('tool information result: ', result.results[0].content[0].text);    
     return result.results[0].content[0].text;
   },
 });
@@ -97,7 +96,6 @@ const getSolutionForDisorderTool = createTool({
       query: disorder,
     });
 
-    console.log('tool solution result: ', result.results[0].content[0].text);
     return result.results[0].content[0].text;
   },
 });
