@@ -13,7 +13,7 @@ const Spinner = ({
 }: SpinnerProps) => {
   return (
     <div
-      className={`grid ${fullScreen ? 'h-screen w-screen' : 'h-full w-full'} place-items-center overflow-hidden bg-white ${isOverlay ? 'bg-white/60 absolute top-0 left-0 z-50' : ''} ${className}`}
+      className={`grid ${fullScreen ? 'h-screen w-screen' : 'h-full w-full'} place-items-center overflow-hidden bg-white ${isOverlay ? 'absolute top-0 left-0 z-50 bg-white/60' : ''} ${className}`}
       {...props}
     >
       <span className="loading loading-spinner loading-lg text-primary"></span>

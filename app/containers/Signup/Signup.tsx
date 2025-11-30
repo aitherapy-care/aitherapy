@@ -39,7 +39,7 @@ export default function Signup({
         <h1 className="text-xl leading-normal font-medium md:text-[1.5rem]">
           {header}
         </h1>
-        <h2 className="text-light-text text-[14px] leading-6 -tracking-[0.28px] break-all max-w-xs">
+        <h2 className="text-light-text max-w-xs text-[14px] leading-6 -tracking-[0.28px] break-words">
           {subheader}
         </h2>
       </div>

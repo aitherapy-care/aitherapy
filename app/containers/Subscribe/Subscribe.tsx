@@ -135,8 +135,7 @@ function Plans({ selectedPlan, setSelectedPlan }: PlansProps) {
             ${Number((yearlyPrice - 0.25 * yearlyPrice) / 12).toFixed(2)}/month
           </span>
           <span className="text-xs font-normal text-slate-600">
-            ($112.42 billed
-            annually)
+            ($112.42 billed annually)
           </span>
         </div>
       </button>

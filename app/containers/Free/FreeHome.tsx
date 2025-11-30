@@ -21,7 +21,9 @@ const FreeHome = () => {
   const [mode, setMode] = useState<PlaygroundMode>('playground');
   const [showSpinner, setShowSpinner] = useState(true);
 
-  const createPlaygroundThread = useMutation(api.v2.chat.createPlaygroundThread);
+  const createPlaygroundThread = useMutation(
+    api.v2.chat.createPlaygroundThread,
+  );
 
   const { aitPlaygroundMessages, setPlaygroundThreadId, playgroundThreadId } =
     useUserStore(state => state);
@@ -90,7 +92,7 @@ const FreeHome = () => {
           initial={{ opacity: 0.6 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0 }}
-          className="absolute z-50 flex h-screen w-screen px-2 sm:px-6 items-center justify-center bg-white/95"
+          className="absolute z-50 flex h-screen w-screen items-center justify-center bg-white/95 px-2 sm:px-6"
         >
           <Login setSignupMode={setSignupMode} />
         </motion.div>
@@ -100,7 +102,7 @@ const FreeHome = () => {
           initial={{ opacity: 0.6 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0 }}
-          className="absolute z-50 flex h-screen w-screen px-2 sm:px-6 items-center justify-center bg-white/95"
+          className="absolute z-50 flex h-screen w-screen items-center justify-center bg-white/95 px-2 sm:px-6"
         >
           <Signup setLoginMode={setLoginMode} isPlayground />
         </motion.div>
