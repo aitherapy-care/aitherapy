@@ -1,9 +1,32 @@
 import Link from 'next/link';
 
-import { locations } from '@lib/locations';
+import locations from '@lib/locations';
 
 export async function generateStaticParams() {
   return locations.map(location => ({ location }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ location: string }>;
+}) {
+  const searchParams = await params;
+  const cityName = formatCityName(searchParams.location);
+
+  return {
+    title: `Affordable Mental Support in ${cityName} | Aitherapy`,
+    description: `Aitherapy offers 24/7 affordable, accessible mental support for residents in ${cityName}. Get instant help without waitlists or high therapy costs.`,
+    openGraph: {
+      title: `Affordable Mental Support in ${cityName} | Aitherapy`,
+      description: `24/7 mental health support in ${cityName}. A more affordable alternative to traditional therapy.`,
+      url: `https://aitherapy.care/affordable-therapy-alternative/${searchParams.location}`,
+    },
+  };
+}
+
+function formatCityName(city: string) {
+  return city.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
 }
 
 export default async function AffordableTherapyAlternativeInLocationPage({
@@ -12,9 +35,7 @@ export default async function AffordableTherapyAlternativeInLocationPage({
   params: Promise<{ location: string }>;
 }) {
   const searchParams = await params;
-  const locationName = searchParams.location
-    .replace(/-/g, ' ')
-    .replace(/\b\w/g, char => char.toUpperCase());
+  const locationName = formatCityName(searchParams.location);
 
   return (
     <article className="px-global-x-sm lg:px-global-x-lg prose-a:text-white prose-a:no-underline">

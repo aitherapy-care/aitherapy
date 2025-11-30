@@ -1,4 +1,4 @@
-export const locations = [
+const locations = [
   // --- USA ---
   'new-york',
   'los-angeles',
@@ -161,3 +161,5 @@ export const locations = [
   'helsinki',
   'tallinn',
 ];
+
+module.exports = locations;
