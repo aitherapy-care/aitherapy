@@ -9,7 +9,7 @@ export async function generateStaticParams() {
 export default async function AffordableTherapyAlternativeInLocationPage({
   params,
 }: {
-  params: { location: string };
+  params: Promise<{ location: string }>;
 }) {
   const searchParams = await params;
   const locationName = searchParams.location
