@@ -97,15 +97,6 @@ export default async function AffordableTherapyAlternativeInLocationPage({
         give you the conversational support you need in seconds, anytime and
         anywhere.
       </p>
-
-      <section className="flex w-full justify-center">
-        <Link
-          href="/free"
-          className="border-primary bg-primary rounded-full border-2 px-2 py-2 text-center text-sm font-semibold text-white transition duration-300 ease-in-out hover:brightness-90 xl:px-4 xl:text-base"
-        >
-          Start Talking!
-        </Link>
-      </section>
     </article>
   );
 }
