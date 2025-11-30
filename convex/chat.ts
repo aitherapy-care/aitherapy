@@ -1,5 +1,6 @@
 import { createGoogleGenerativeAI } from '@ai-sdk/google';
 import { Agent, createTool, saveMessage, vStreamArgs } from '@convex-dev/agent';
+import { RAG } from '@convex-dev/rag';
 import { WorkflowManager } from '@convex-dev/workflow';
 import { ModelMessage } from 'ai';
 import { paginationOptsValidator } from 'convex/server';
@@ -11,7 +12,6 @@ import { getTimeAgo } from './utils';
 import { api, components, internal } from './_generated/api';
 import { action, internalAction, mutation, query } from './_generated/server';
 import { prompts } from './prompts';
-import { RAG } from '@convex-dev/rag';
 
 const addValuesToJSONString = (
   jsonString: string,

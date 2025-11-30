@@ -7,11 +7,10 @@ import { paginationOptsValidator } from 'convex/server';
 import { ConvexError, v } from 'convex/values';
 import z from 'zod';
 
-import { getTimeAgo } from '../utils';
-
 import { api, components, internal } from '../_generated/api';
 import { action, internalAction, mutation, query } from '../_generated/server';
 import { prompts } from '../prompts';
+import { getTimeAgo } from '../utils';
 
 const addValuesToJSONString = (
   jsonString: string,

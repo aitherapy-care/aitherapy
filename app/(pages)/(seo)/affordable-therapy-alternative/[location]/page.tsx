@@ -1,5 +1,6 @@
-import { locations } from '@lib/locations';
 import Link from 'next/link';
+
+import { locations } from '@lib/locations';
 
 export async function generateStaticParams() {
   return locations.map(location => ({ location }));
