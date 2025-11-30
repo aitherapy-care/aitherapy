@@ -108,7 +108,7 @@ const aitherapy = new Agent(components.agent, {
     getDisorderTypeTool,
     getSolutionForDisorderTool,
   },
-  instructions: prompts.aitherapyPrompt,
+  instructions: prompts.newAitherapyPrompt,
 });
 
 export const insertInformation = action({
