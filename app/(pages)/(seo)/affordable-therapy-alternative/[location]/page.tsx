@@ -15,11 +15,11 @@ export async function generateMetadata({
   const cityName = formatCityName(searchParams.location);
 
   return {
-    title: `Affordable Mental Support in ${cityName} | Aitherapy`,
-    description: `Aitherapy offers 24/7 affordable, accessible mental support for residents in ${cityName}. Get instant help without waitlists or high therapy costs.`,
+    title: `24/7 Affordable Therapy Alternative in ${cityName} | Aitherapy`,
+    description: `Aitherapy offers 24/7 affordable, accessible therapy alternative for residents of ${cityName}. Get instant help without waitlists or high therapy costs.`,
     openGraph: {
-      title: `Affordable Mental Support in ${cityName} | Aitherapy`,
-      description: `24/7 mental health support in ${cityName}. A more affordable alternative to traditional therapy.`,
+      title: `24/7 Affordable Therapy Alternative in ${cityName} | Aitherapy`,
+      description: `24/7 affordable, accessible therapy alternative in ${cityName}. A more affordable alternative to traditional therapy.`,
       url: `https://aitherapy.care/affordable-therapy-alternative/${searchParams.location}`,
     },
   };
@@ -39,7 +39,7 @@ export default async function AffordableTherapyAlternativeInLocationPage({
 
   return (
     <article className="px-global-x-sm lg:px-global-x-lg prose-a:text-white prose-a:no-underline">
-      <h1>24/7 Affordable Mental Wellness Support in {locationName}</h1>
+      <h1>24/7 Affordable Therapy Alternative in {locationName}</h1>
       <p>
         If you live in {locationName} and need mental support without the long
         waiting times or high costs of traditional therapy, Aitherapy is here

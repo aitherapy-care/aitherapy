@@ -1,7 +1,5 @@
 export const monthlyPrice = 14.99;
 export const yearlyPrice = 149.9;
-export const discountedMonthlyPrice = 3.75;
-export const discountedYearlyPrice = 37.47;
 
 export const config = {
   headers: {
@@ -16,7 +14,7 @@ export const config = {
     conversationHistory:
       'Full history of your past conversations to track your progress',
     deeperInsights: 'Personalized insights that evolve as you chat',
-    discount: '25% Off for the Thanksgiving!',
+    discount: '25% Off until the new year!',
     moneyBackGuarantee: '30-day money-back guarantee',
   },
 };

@@ -83,7 +83,7 @@ export default function WelcomePage() {
         </article>
       </article>
       <article className="flex flex-col gap-4">
-        <span className="text-center text-sm font-medium text-balance text-black sm:text-base md:text-base lg:text-lg 2xl:text-xl">
+        <span className="text-center text-sm font-medium text-pretty text-black sm:text-base md:text-base lg:text-lg 2xl:text-xl">
           {ctaText}
         </span>
         <Link
