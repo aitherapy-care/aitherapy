@@ -21,7 +21,7 @@ const Drawer = () => {
   };
 
   return (
-    <div className="drawer-side z-50 lg:hidden">
+    <div className="drawer-side z-[51] lg:hidden">
       <ul className="menu text-base-content sm:px-global-x-sm z-50 flex min-h-full min-w-full flex-col justify-start gap-4 overflow-hidden bg-white p-4 py-5 text-base shadow-inner">
         <li className="mb-8 flex list-none flex-row items-center justify-between p-0">
           <span className="gap-2 p-0">
