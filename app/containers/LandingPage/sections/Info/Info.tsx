@@ -1,12 +1,12 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 
-import bgImage from '@/public/aitherapy-bg.svg';
-import phoneImage from '@/public/info-phone.png';
+import bgImage from '@public/aitherapy-bg.svg';
+import phoneImage from '@public/info-phone.png';
 
 const problems = [
   {
@@ -47,7 +47,18 @@ const problems = [
 
 const Info = () => {
   // const [selectedItem, setSelectedItem] = useState<IssueType | ''>('');
+  const [startLoadingVideo, setStartLoadingVideo] = useState(false);
   const router = useRouter();
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setStartLoadingVideo(true);
+      window.removeEventListener('scroll', handleScroll);
+    };
+
+    window.addEventListener('scroll', handleScroll, { once: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   return (
     <>
@@ -97,11 +108,12 @@ const Info = () => {
         loop
         muted
         onClick={() => router.push('/free')}
+        src={
+          startLoadingVideo
+            ? 'https://assets.aitherapy.care/ait-demo-phone.mp4'
+            : undefined
+        }
       >
-        <source
-          src="https://assets.aitherapy.care/ait-demo-phone.mp4"
-          type="video/mp4"
-        />
         Your browser does not support the video tag.
       </video>
     </>
