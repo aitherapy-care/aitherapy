@@ -22,7 +22,7 @@ const FreeHome = () => {
   const [showSpinner, setShowSpinner] = useState(true);
 
   const createPlaygroundThread = useMutation(
-    api.v2.chat.createPlaygroundThread,
+    api.chat.createPlaygroundThread,
   );
 
   const { aitPlaygroundMessages, setPlaygroundThreadId, playgroundThreadId } =

@@ -7,11 +7,10 @@ import { paginationOptsValidator } from 'convex/server';
 import { ConvexError, v } from 'convex/values';
 import z from 'zod';
 
-import { getTimeAgo } from './utils';
-
 import { api, components, internal } from './_generated/api';
 import { action, internalAction, mutation, query } from './_generated/server';
 import { prompts } from './prompts';
+import { getTimeAgo } from './utils';
 
 const addValuesToJSONString = (
   jsonString: string,
@@ -41,6 +40,11 @@ const getMessageDateApproximationTool = createTool({
     'gets an approximation of how much time have passed since a message',
   args: z.object({
     message: z.string().describe('the message text'),
+    // this doesn't affect the difference between now and previous data
+    // but it affects the interpretation of time in day or day of week
+    // e.g. without offset, tool might give "past Wednesday" thinking
+    // it is Wednesday 01AM, but for the user it could be Tuesday 22PM
+    // due to difference between their local time and UTC
     offsetMiliseconds: z
       .int()
       .describe('user timezone offset that is provided to you'),
@@ -70,7 +74,7 @@ const getDisorderTypeTool = createTool({
       .describe(`the text user has written about the issues they are facing`),
   }),
   handler: async (ctx, { userMessage }): Promise<string> => {
-    const result = await ctx.runAction(api.v2.chat.searchInformation, {
+    const result = await ctx.runAction(api.chat.searchInformation, {
       query: userMessage,
     });
 
@@ -87,7 +91,7 @@ const getSolutionForDisorderTool = createTool({
       .describe(`the disorder type the user is predominantly facing`),
   }),
   handler: async (ctx, { disorder }): Promise<string> => {
-    const result = await ctx.runAction(api.v2.chat.searchSolution, {
+    const result = await ctx.runAction(api.chat.searchSolution, {
       query: disorder,
     });
 
@@ -104,6 +108,7 @@ const aitherapy = new Agent(components.agent, {
     getDisorderTypeTool,
     getSolutionForDisorderTool,
   },
+  instructions: prompts.newAitherapyPrompt,
 });
 
 export const insertInformation = action({
@@ -155,18 +160,44 @@ export const searchSolution = action({
 });
 
 export const createPlaygroundThread = mutation({
-  handler: async (ctx): Promise<{ threadId: string }> => {
+  args: {
+    userTimezoneOffset: v.number(),
+    userLanguage: v.optional(v.string()),
+  },
+  handler: async (
+    ctx,
+    { userLanguage, userTimezoneOffset },
+  ): Promise<{ threadId: string }> => {
     const { threadId } = await aitherapy.createThread(ctx);
+
+    const offsetMiliseconds = userTimezoneOffset * 60 * 60 * 1000;
+
+    await aitherapy.saveMessage(ctx, {
+      threadId,
+      message: {
+        role: 'system',
+        content: addValuesToJSONString(prompts.playgroundContextPrompt, {
+          language: userLanguage || 'en-US',
+          offsetMiliseconds: `${offsetMiliseconds}`,
+        }),
+        providerOptions: { hidden: { value: true } },
+      },
+    });
 
     return { threadId };
   },
 });
 
 export const createOrGetUserThread = mutation({
-  args: { playgroundThreadId: v.string() },
+  args: {
+    playgroundThreadId: v.string(),
+    userTimezoneOffset: v.number(),
+    userLanguage: v.optional(v.string()),
+    userName: v.string(),
+  },
   handler: async (
     ctx,
-    { playgroundThreadId },
+    { playgroundThreadId, userTimezoneOffset, userLanguage, userName },
   ): Promise<{ threadId: string }> => {
     const identity = await ctx.auth.getUserIdentity();
 
@@ -196,10 +227,31 @@ export const createOrGetUserThread = mutation({
       title: chatThreadTitle,
     });
 
+    const offsetMiliseconds = userTimezoneOffset * 60 * 60 * 1000;
+
+    const summary = await ctx.runQuery(internal.summary.getSummary, {
+      userId: identity.subject,
+    });
+
+    await aitherapy.saveMessage(ctx, {
+      threadId,
+      message: {
+        role: 'system',
+        content: addValuesToJSONString(prompts.contextPrompt, {
+          language: userLanguage || '',
+          offsetMiliseconds: `${offsetMiliseconds}`,
+          summary: summary?.summary || '',
+          userName,
+        }),
+        providerOptions: { hidden: { value: true } },
+      },
+    });
+
     const prevStats = await ctx.runQuery(api.stats.queryUserStats, {
       userId: identity.subject,
     });
 
+    // if the user has used the playground but it's the first time they are using the main app
     if (playgroundThreadId && !prevStats) {
       const paginated = await aitherapy.listMessages(ctx, {
         threadId: playgroundThreadId,
@@ -290,25 +342,12 @@ export const streamAitResponse = internalAction({
     message: v.string(),
     messageId: v.string(),
     userId: v.string(),
-    userName: v.string(),
-    userTimezoneOffset: v.number(),
     isFirstSession: v.optional(v.boolean()),
-    userLanguage: v.optional(v.string()),
   },
   handler: async (
     ctx,
-    {
-      message,
-      messageId,
-      threadId,
-      userId,
-      userName,
-      userTimezoneOffset,
-      isFirstSession,
-      userLanguage,
-    },
+    { message, messageId, threadId, userId, isFirstSession },
   ) => {
-    const offsetMiliseconds = userTimezoneOffset * 60 * 60 * 1000;
     const { thread } = await aitherapy.continueThread(ctx, {
       threadId,
     });
@@ -319,32 +358,8 @@ export const streamAitResponse = internalAction({
       throw new ConvexError('User does not have access to this thread');
     }
 
-    const prevMessages = await ctx.runQuery(
-      aitherapy.component.messages.listMessagesByThreadId,
-      {
-        threadId,
-        order: 'desc',
-        excludeToolMessages: true,
-        paginationOpts: { cursor: null, numItems: 5 },
-      },
-    );
-
-    const lastAitMessage =
-      prevMessages.page.filter(
-        ({ message }) => message?.role === 'assistant',
-      )[0]?.text || '';
-
-    const summary = await ctx.runQuery(internal.summary.getSummary, { userId });
-
     const result = await thread.streamText(
       {
-        system: addValuesToJSONString(prompts.aitherapyPrompt, {
-          name: userName,
-          summary: summary?.summary || '',
-          lastMessage: lastAitMessage,
-          language: userLanguage || '',
-          offsetMiliseconds: `${offsetMiliseconds}`,
-        }),
         ...(messageId.length ? { promptMessageId: messageId } : {}),
         ...(message.length ? { prompt: message } : {}),
         ...(!message.length
@@ -352,7 +367,7 @@ export const streamAitResponse = internalAction({
             ? {
                 messages: [
                   {
-                    content: prompts.playgroundGreetingPrompt,
+                    content: prompts.greetingPrompt,
                     role: 'user',
                     providerOptions: {
                       hidden: { value: true },
@@ -396,23 +411,11 @@ export const sendMessageWorkflow = workflow.define({
     messageId: v.string(),
     threadId: v.string(),
     userId: v.string(),
-    userName: v.string(),
-    userTimezoneOffset: v.number(),
     isFirstSession: v.optional(v.boolean()),
-    userLanguage: v.optional(v.string()),
   },
   handler: async (
     step,
-    {
-      message,
-      messageId,
-      threadId,
-      userId,
-      userName,
-      userTimezoneOffset,
-      isFirstSession,
-      userLanguage,
-    },
+    { message, messageId, threadId, userId, isFirstSession },
   ) => {
     await step.runAction(
       internal.chat.streamAitResponse,
@@ -421,10 +424,7 @@ export const sendMessageWorkflow = workflow.define({
         messageId,
         threadId,
         userId,
-        userName,
-        userTimezoneOffset,
         isFirstSession,
-        userLanguage,
       },
       { retry: true },
     );
@@ -438,16 +438,14 @@ export const sendPlaygroundMessageWorkflow = workflow.define({
     message: v.string(),
     messageId: v.string(),
     threadId: v.string(),
-    language: v.optional(v.string()),
   },
-  handler: async (step, { message, messageId, threadId, language }) => {
+  handler: async (step, { message, messageId, threadId }) => {
     await step.runAction(
       internal.chat.streamAitPlaygroundMessage,
       {
         message,
         messageId,
         threadId,
-        language,
       },
       { retry: true },
     );
@@ -458,22 +456,9 @@ export const sendMessage = mutation({
   args: {
     threadId: v.string(),
     message: v.string(),
-    userName: v.optional(v.string()),
-    userTimezoneOffset: v.number(),
     isFirstSession: v.optional(v.boolean()),
-    userLanguage: v.optional(v.string()),
   },
-  handler: async (
-    ctx,
-    {
-      message,
-      threadId,
-      userName,
-      userTimezoneOffset,
-      isFirstSession = false,
-      userLanguage = 'en-US',
-    },
-  ) => {
+  handler: async (ctx, { message, threadId, isFirstSession = false }) => {
     const identity = await ctx.auth.getUserIdentity();
 
     if (!identity) {
@@ -500,21 +485,17 @@ export const sendMessage = mutation({
       messageId,
       threadId,
       userId: identity?.subject,
-      userName: userName || '',
-      userTimezoneOffset,
       isFirstSession,
-      userLanguage,
     });
   },
 });
 
-export const sendPlaygroundMessage = action({
+export const sendPlaygroundMessage = mutation({
   args: {
-    message: v.string(),
     threadId: v.string(),
-    language: v.optional(v.string()),
+    message: v.string(),
   },
-  handler: async (ctx, { message, threadId, language }) => {
+  handler: async (ctx, { message, threadId }) => {
     const identity = await ctx.auth.getUserIdentity();
 
     if (identity) {
@@ -523,38 +504,26 @@ export const sendPlaygroundMessage = action({
       );
     }
 
-    const { thread } = await aitherapy.continueThread(ctx, { threadId });
+    let messageId = '';
 
-    const metadata = await thread.getMetadata();
+    if (message.length) {
+      const { messageId: savedMessageId } = await saveMessage(
+        ctx,
+        components.agent,
+        {
+          threadId,
+          prompt: message,
+        },
+      );
 
-    if (metadata.userId) {
-      throw new ConvexError('This is a private conversation');
+      messageId = savedMessageId;
     }
 
-    const result = await thread.streamText(
-      {
-        system: addValuesToJSONString(prompts.aitherapyPrompt, {
-          language: language || 'en-US',
-        }),
-        ...(message.length ? { prompt: message } : {}),
-        ...(!message.length
-          ? {
-              messages: [
-                {
-                  content: prompts.playgroundGreetingPrompt,
-                  role: 'user',
-                  providerOptions: {
-                    hidden: { value: true },
-                  },
-                },
-              ],
-            }
-          : {}),
-      },
-      { saveStreamDeltas: true },
-    );
-
-    await result.consumeStream();
+    await workflow.start(ctx, internal.chat.sendPlaygroundMessageWorkflow, {
+      message,
+      messageId,
+      threadId,
+    });
   },
 });
 
@@ -563,9 +532,8 @@ export const streamAitPlaygroundMessage = internalAction({
     message: v.string(),
     messageId: v.string(),
     threadId: v.string(),
-    language: v.optional(v.string()),
   },
-  handler: async (ctx, { message, threadId, language, messageId }) => {
+  handler: async (ctx, { message, threadId, messageId }) => {
     const identity = await ctx.auth.getUserIdentity();
 
     if (identity) {
@@ -584,9 +552,6 @@ export const streamAitPlaygroundMessage = internalAction({
 
     const result = await thread.streamText(
       {
-        system: addValuesToJSONString(prompts.aitherapyPrompt, {
-          language: language || 'en-US',
-        }),
         ...(messageId.length ? { promptMessageId: messageId } : {}),
         ...(message.length ? { prompt: message } : {}),
         ...(!message.length

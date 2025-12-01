@@ -50,7 +50,7 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
     setPlaygroundThreadId,
   } = useUserStore(state => state);
 
-  const createOrGetThread = useMutation(api.v2.chat.createOrGetUserThread);
+  const createOrGetThread = useMutation(api.chat.createOrGetUserThread);
   const usageStats = useQuery(api.stats.queryUserStats, { userId: user.uid });
   const referralCodeData = useQuery(api.referralCodes.getReferralCodeOfUser, {
     userId: user.uid,
