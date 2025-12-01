@@ -66,7 +66,7 @@ export async function middleware(request: NextRequest) {
         if (!welcomeSeenCookie) {
           response.cookies.set({
             name: welcomePageSeenCookieName,
-            value: Date.now.toString(),
+            value: Date.now().toString(),
           });
           return setCSPHeadersToResponse(response);
         } else {
