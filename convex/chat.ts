@@ -67,7 +67,9 @@ const getDisorderTypeTool = createTool({
   args: z.object({
     userMessage: z
       .string()
-      .describe(`the exact text user has written about the issues they are facing`),
+      .describe(
+        `the exact text user has written about the issues they are facing`,
+      ),
   }),
   handler: async (ctx, { userMessage }): Promise<string> => {
     const result = await ctx.runAction(api.v2.chat.searchInformation, {

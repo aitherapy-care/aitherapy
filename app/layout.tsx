@@ -31,12 +31,12 @@ const faqStructuredData: FAQStructuredData = {
       acceptedAnswer: {
         '@type': 'Answer',
         text: `AI therapy is a form of mental health support that utilizes
-            artificial intelligence to provide personalized therapy sessions. At
-            Aitherapy, our chatbot is trained to simulate conversations with a
-            licensed therapist, offering guidance, coping strategies, and
-            emotional support. It's designed to provide accessible,
-            affordable, and effective therapy without needing a human therapist
-            present for every session.`,
+            artificial intelligence to provide personalized therapy sessions.
+            Aitherapy is trained to use Cognitive Behavioral Therapy techniques
+            under the guidance of professional therapists. At Aitherapy, we are
+            using proven Cognitive Behavioral Therapy techniques that are backed
+            by science. Aitherapy is designed to provide accessible,
+            affordable, and effective mental wellness support at any given time.`,
       },
     },
     {
@@ -63,7 +63,7 @@ const faqStructuredData: FAQStructuredData = {
             information is handled with the utmost care. You have complete
             control over your data on our platform, and we're committed to
             continuously evolving our security practices to safeguard your
-            privacy. For any queries, please feel free to reach out to us.`,
+            privacy. For any questions, please feel free to reach out to us.`,
       },
     },
   ],
@@ -86,7 +86,7 @@ const siteUrl =
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: 'AI CBT Coach - Free 24/7 Chat | Aitherapy',
+  title: 'Free AI Therapist | Aitherapy Helps You Feel Better',
   formatDetection: {
     email: true,
     telephone: false,
@@ -99,24 +99,24 @@ export const metadata: Metadata = {
     title: 'Aitherapy',
   },
   description:
-    'Talk to an AI CBT Coach anytime. Private, secure and free to start. Get instant support 24/7.',
+    'Get free daily support from Aitherapy, your CBT based and HIPAA aligned AI therapist. Manage anxiety, talk anytime, and feel better with private and compassionate support.',
   alternates: {
     canonical: 'https://www.aitherapy.care/',
   },
   openGraph: {
-    title: 'AI CBT Coach - Free 24/7 Chat | Aitherapy',
+    title: 'Free AI Therapist | Aitherapy Helps You Feel Better',
     description:
-      'Talk to an AI CBT Coach anytime. Private, secure and free to start. Get instant support 24/7.',
+      'Get free daily support from Aitherapy, your CBT based and HIPAA aligned AI therapist. Manage anxiety, talk anytime, and feel better with private and compassionate support.',
     url: siteUrl,
     siteName: 'aitherapy',
     locale: 'en-US',
     type: 'website',
   },
   twitter: {
-    title: 'AI CBT Coach - Free 24/7 Chat | Aitherapy',
+    title: 'Free AI Therapist | Aitherapy Helps You Feel Better',
     card: 'summary_large_image',
     description:
-      'Talk to an AI CBT Coach anytime. Private, secure and free to start. Get instant support 24/7.',
+      'Get free daily support from Aitherapy, your CBT based and HIPAA aligned AI therapist. Manage anxiety, talk anytime, and feel better with private and compassionate support.',
     creator: '@aitherapy',
   },
 };

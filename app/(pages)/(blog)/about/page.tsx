@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default function AboutAITPage() {
   return (
     <>
-      <h1>Aitherapy: Your 24/7 AI CBT Coach for Emotional Growth</h1>
+      <h1>Aitherapy: Your 24/7 AI Therapist for Emotional Growth</h1>
 
       <p>
         At Aitherapy, we believe that emotional support shouldn&apos;t be

@@ -58,7 +58,7 @@ export default async function AffordableTherapyAlternativeInLocationPage({
       </p>
       <ul className="list-check">
         <li>
-          <strong>Always-on support:</strong> talk to your AI-powered CBT coach
+          <strong>Always-on support:</strong> talk to your AI-powered therapist
           anytime, day or night
         </li>
         <li>

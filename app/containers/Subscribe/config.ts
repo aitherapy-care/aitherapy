@@ -5,16 +5,16 @@ export const config = {
   headers: {
     limitHeader:
       'You’ve hit today’s limit, but your growth doesn’t have to wait.',
-    subscribeHeader: 'Take the Next Step Toward a Clear Mind',
+    subscribeHeader: 'Feel Better, Starting Today',
     subheader:
-      'You came here to feel calmer, clearer, and more in control, so you can break free from stress and start building the life you want today.',
+      'Take control of your emotions with science-backed support.',
   },
   features: {
-    unlimitedMessaging: 'Unlimited access to your AI CBT coach',
+    unlimitedMessaging: 'Unlimited access to your AI therapist',
     conversationHistory:
       'Full history of your past conversations to track your progress',
     deeperInsights: 'Personalized insights that evolve as you chat',
-    discount: '25% Off until the new year!',
+    discount: '25% Off for a limited time!',
     moneyBackGuarantee: '30-day money-back guarantee',
   },
 };

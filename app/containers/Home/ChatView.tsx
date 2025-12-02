@@ -71,6 +71,7 @@ export default function ChatView({
       });
     },
   );
+
   const hasPremiumAccess = isUserSubscriber || hasFreePremiumDays;
 
   const { isLoading, loadMore, status, results } = useThreadMessages(

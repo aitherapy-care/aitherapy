@@ -70,7 +70,7 @@ const FAQ = () => {
             id="aitherapy-definition-content"
             className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8 [&>a]:text-blue-500"
           >
-            Aitherapy is an AI CBT coach that offers mental wellness support
+            Aitherapy is an AI therapist that offers mental wellness support
             powered by artificial intelligence. It uses CBT-inspired techniques
             to create meaningful, supportive conversations. Aitherapy doesn’t
             replace licensed therapists, instead, it provides on-demand,

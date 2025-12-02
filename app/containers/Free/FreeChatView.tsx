@@ -116,7 +116,7 @@ export default function FreeChatView({
   ]);
 
   useEffect(() => {
-    if (!isInitialLoadRef.current || isDisabled) return;
+    if (!isInitialLoadRef.current || isDisabled) return;
 
     if (inputRef.current) {
       inputRef.current.focus();
