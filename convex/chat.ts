@@ -2,7 +2,7 @@ import { createGoogleGenerativeAI } from '@ai-sdk/google';
 import { Agent, createTool, saveMessage, vStreamArgs } from '@convex-dev/agent';
 import { RAG } from '@convex-dev/rag';
 import { WorkflowManager } from '@convex-dev/workflow';
-import { ModelMessage } from 'ai';
+import { ModelMessage, stepCountIs } from 'ai';
 import { paginationOptsValidator } from 'convex/server';
 import { ConvexError, v } from 'convex/values';
 import z from 'zod';
@@ -63,11 +63,11 @@ const getMessageDateApproximationTool = createTool({
 });
 
 const getDisorderTypeTool = createTool({
-  description: 'gets information about the possible disorder user is facing',
+  description: 'gets information about the possible difficulty user is facing',
   args: z.object({
     userMessage: z
       .string()
-      .describe(`the text user has written about the issues they are facing`),
+      .describe(`the exact text user has written about the issues they are facing`),
   }),
   handler: async (ctx, { userMessage }): Promise<string> => {
     const result = await ctx.runAction(api.v2.chat.searchInformation, {
@@ -80,11 +80,11 @@ const getDisorderTypeTool = createTool({
 
 const getSolutionForDisorderTool = createTool({
   description:
-    'gets the possible methods to make the user feel better about the specific disorder user is facing',
+    'gets the possible methods to make the user feel better about the specific problem user is facing',
   args: z.object({
     disorder: z
       .string()
-      .describe(`the disorder type the user is predominantly facing`),
+      .describe(`the problem the user is predominantly facing`),
   }),
   handler: async (ctx, { disorder }): Promise<string> => {
     const result = await ctx.runAction(api.v2.chat.searchSolution, {
@@ -99,6 +99,7 @@ const aitherapy = new Agent(components.agent, {
   name: 'Aitherapy',
   languageModel: gemini('gemini-2.5-flash'),
   maxSteps: 10,
+  stopWhen: stepCountIs(10),
   tools: {
     getMessageDateApproximationTool,
     getDisorderTypeTool,
@@ -352,7 +353,7 @@ export const streamAitResponse = internalAction({
             ? {
                 messages: [
                   {
-                    content: prompts.playgroundGreetingPrompt,
+                    content: prompts.greetingPrompt,
                     role: 'user',
                     providerOptions: {
                       hidden: { value: true },
