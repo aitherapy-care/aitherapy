@@ -100,6 +100,7 @@ const aitherapy = new Agent(components.agent, {
   languageModel: gemini('gemini-2.5-flash'),
   maxSteps: 10,
   stopWhen: stepCountIs(10),
+  callSettings: { maxOutputTokens: 65535 },
   tools: {
     getMessageDateApproximationTool,
     getDisorderTypeTool,
