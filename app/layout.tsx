@@ -10,6 +10,7 @@ import {
 
 import { config } from '@fortawesome/fontawesome-svg-core';
 import type { UserRecord } from 'firebase-admin/auth';
+
 import type { FAQStructuredData } from '@ait-types/seo';
 
 import { clientConfig, serverConfig } from '@lib/firebase';
