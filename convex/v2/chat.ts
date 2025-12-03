@@ -365,32 +365,19 @@ export const streamAitResponse = internalAction({
     const result = await thread.streamText(
       {
         ...(messageId.length ? { promptMessageId: messageId } : {}),
-        ...(message.length ? { prompt: message } : {}),
-        ...(!message.length
-          ? isFirstSession
-            ? {
-                messages: [
-                  {
-                    content: prompts.greetingPrompt,
-                    role: 'user',
-                    providerOptions: {
-                      hidden: { value: true },
-                    },
+        ...(message.length
+          ? { prompt: message }
+          : {
+              messages: [
+                {
+                  content: prompts.greetingPrompt,
+                  role: 'user',
+                  providerOptions: {
+                    hidden: { value: true },
                   },
-                ],
-              }
-            : {
-                messages: [
-                  {
-                    content: prompts.greetingPrompt,
-                    role: 'user',
-                    providerOptions: {
-                      hidden: { value: true },
-                    },
-                  },
-                ],
-              }
-          : {}),
+                },
+              ],
+            }),
       },
       {
         saveStreamDeltas: true,

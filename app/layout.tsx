@@ -10,7 +10,6 @@ import {
 
 import { config } from '@fortawesome/fontawesome-svg-core';
 import type { UserRecord } from 'firebase-admin/auth';
-
 import type { FAQStructuredData } from '@ait-types/seo';
 
 import { clientConfig, serverConfig } from '@lib/firebase';
@@ -87,6 +86,8 @@ const siteUrl =
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: 'Free AI Therapist | Aitherapy Helps You Feel Better',
+  description:
+    'Get free daily support from Aitherapy, your CBT based and HIPAA aligned AI therapist. Manage anxiety, talk anytime, and feel better with private and compassionate support.',
   formatDetection: {
     email: true,
     telephone: false,
@@ -94,14 +95,34 @@ export const metadata: Metadata = {
     address: false,
     date: false,
   },
+  viewport: {
+    width: 'device-width',
+    initialScale: 1,
+    maximumScale: 1,
+  },
+  themeColor: '#3664FD',
   appleWebApp: {
     capable: true,
     title: 'Aitherapy',
   },
-  description:
-    'Get free daily support from Aitherapy, your CBT based and HIPAA aligned AI therapist. Manage anxiety, talk anytime, and feel better with private and compassionate support.',
   alternates: {
     canonical: 'https://www.aitherapy.care/',
+  },
+  icons: {
+    icon: [
+      { url: '/metadata/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/metadata/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
+    ],
+    other: [
+      {
+        rel: 'mask-icon',
+        url: '/metadata/safari-pinned-tab.svg',
+        color: '#5bbad5',
+      },
+    ],
+  },
+  other: {
+    'msapplication-TileColor': '#da532c',
   },
   openGraph: {
     title: 'Free AI Therapist | Aitherapy Helps You Feel Better',
@@ -133,9 +154,7 @@ async function getAuthenticatedUserData(): Promise<{
       serviceAccount: serverConfig.serviceAccount,
     });
 
-    if (!tokens) {
-      return { tokens: null, user: null };
-    }
+    if (!tokens) return { tokens: null, user: null };
 
     const { getUser } = getFirebaseAuth({
       apiKey: clientConfig.apiKey,
@@ -145,10 +164,7 @@ async function getAuthenticatedUserData(): Promise<{
     const userRecord = await getUser(tokens.decodedToken.uid);
     const user = userRecord?.toJSON() as UserRecord;
 
-    return {
-      tokens,
-      user,
-    };
+    return { tokens, user };
   } catch (error) {
     console.error(error);
   }
@@ -162,35 +178,11 @@ export default async function RootLayout({
   children: React.ReactNode;
 }) {
   const nonce = (await headers()).get('x-nonce')?.toString() || '';
-
   const { tokens, user } = await getAuthenticatedUserData();
 
   return (
     <html lang="en" data-theme="aitherapy">
-      <head key="root head">
-        <link
-          rel="icon"
-          type="image/png"
-          sizes="32x32"
-          href="../public/metadata/favicon-32x32.png"
-        />
-        <link
-          rel="icon"
-          type="image/png"
-          sizes="16x16"
-          href="../public/metadata/favicon-16x16.png"
-        />
-        <link
-          rel="mask-icon"
-          href="../public/metadata/safari-pinned-tab.svg"
-          color="#5bbad5"
-        />
-        <meta name="msapplication-TileColor" content="#da532c" />
-        <meta name="theme-color" content="#3664FD" />
-        <meta
-          name="viewport"
-          content="width=device-width, initial-scale=1, maximum-scale=1"
-        />
+      <body className={`${poppins.variable} font-sans`}>
         <Script
           id="structured-data"
           nonce={nonce}
@@ -199,28 +191,22 @@ export default async function RootLayout({
             __html: JSON.stringify(faqStructuredData),
           }}
         />
-        {/* <Script
-          id="Cookiebot"
-          src="https://consent.cookiebot.com/uc.js"
-          data-cbid="2202d3e4-ba1e-47bf-8d8f-1452d4ba032f"
-          data-blockingmode="auto"
-          nonce={nonce}
-          type="text/javascript"
-        /> */}
+
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-K77S6ZNEBK"
+          strategy="afterInteractive"
           nonce={nonce}
         />
-        <Script id="google-analytics" nonce={nonce}>
+        <Script id="google-analytics" strategy="afterInteractive" nonce={nonce}>
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
-
             gtag('config', 'G-K77S6ZNEBK');
           `}
         </Script>
-        <Script id="google-tag" nonce={nonce}>
+
+        <Script id="google-tag" strategy="afterInteractive" nonce={nonce}>
           {`
             (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
             new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -229,8 +215,16 @@ export default async function RootLayout({
             })(window,document,'script','dataLayer','GTM-M9WTHNJW');
           `}
         </Script>
-      </head>
-      <body className={`${poppins.variable} font-sans`}>
+
+        <noscript>
+          <iframe
+            src="https://www.googletagmanager.com/ns.html?id=GTM-M9WTHNJW"
+            height="0"
+            width="0"
+            style={{ display: 'none', visibility: 'hidden' }}
+          />
+        </noscript>
+
         <AuthProvider user={user} tokens={tokens}>
           <ConvexClientProvider>{children}</ConvexClientProvider>
         </AuthProvider>
