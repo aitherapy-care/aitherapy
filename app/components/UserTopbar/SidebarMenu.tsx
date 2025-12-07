@@ -31,7 +31,7 @@ type SidebarMenuProps = {
   email: string;
   referralCode: string;
   setSidebarMode: Dispatch<SetStateAction<SidebarMode>>;
-  labelRef: RefObject<HTMLLabelElement>;
+  labelRef: RefObject<HTMLLabelElement | null>;
 };
 
 export default function SidebarMenu({

@@ -12,10 +12,10 @@ import type { SidebarMode } from './UserSidebar';
 type AccountMenuProps = {
   email: string;
   providerId: AuthProvider;
-  labelRef: RefObject<HTMLLabelElement>;
+  labelRef: RefObject<HTMLLabelElement | null>;
   isUserPremium: boolean;
   setSidebarMode: Dispatch<SetStateAction<SidebarMode>>;
-  reauthenticationModalRef: RefObject<HTMLDialogElement>;
+  reauthenticationModalRef: RefObject<HTMLDialogElement | null>;
 };
 
 export default function AccountMenu({

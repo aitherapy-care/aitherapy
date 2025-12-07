@@ -21,7 +21,7 @@ type InputProps = {
       | React.ChangeEvent<HTMLTextAreaElement>,
   ) => void;
   isDisabled?: boolean;
-  ref?: RefObject<HTMLTextAreaElement>;
+  ref?: RefObject<HTMLTextAreaElement | null>;
   showAnimatedPlaceholder: boolean;
 };
 
@@ -54,8 +54,8 @@ export default function Input({
   const [input, setInput] = useState('');
 
   const formRef = useRef<HTMLFormElement>(null);
-  const timeoutIdRef = useRef<NodeJS.Timeout>();
-  const prevScrollHeightRef = useRef<number>();
+  const timeoutIdRef = useRef<NodeJS.Timeout>(null);
+  const prevScrollHeightRef = useRef<number>(0);
 
   useLayoutEffect(() => {
     if (!ref || !ref.current) return;
@@ -70,6 +70,8 @@ export default function Input({
   }, [input, isDisabled]);
 
   useEffect(() => {
+    if (!timeoutIdRef.current) return;
+
     if (!showAnimatedPlaceholder) {
       setPlaceholder('Talk about anything');
       clearTimeout(timeoutIdRef.current);
@@ -98,6 +100,8 @@ export default function Input({
 
       setPlaceholder(current.slice(0, charIndex));
 
+      if (!timeoutIdRef.current) return;
+
       if (!isDeleting && charIndex === current.length) {
         isDeleting = true;
 
@@ -123,6 +127,8 @@ export default function Input({
     timeoutIdRef.current = setTimeout(type, delay);
 
     return () => {
+      if (!timeoutIdRef.current) return;
+
       clearTimeout(timeoutIdRef.current);
     };
   }, [isDisabled, input, showAnimatedPlaceholder]);

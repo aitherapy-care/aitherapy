@@ -1,5 +1,5 @@
 import Footer from '@components/Footer';
-import Topbar from '@components/Topbar';
+import VisitorTopbar from '@components/VisitorTopbar/VisitorTopbar';
 
 export default function PoliciesLayout({
   children,
@@ -8,7 +8,7 @@ export default function PoliciesLayout({
 }) {
   return (
     <>
-      <Topbar />
+      <VisitorTopbar />
       {children}
       <Footer />
     </>

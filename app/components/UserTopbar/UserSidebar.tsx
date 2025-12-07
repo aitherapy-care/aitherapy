@@ -35,7 +35,7 @@ function SidebarCloseToggle({
   labelRef,
   setSidebarMode,
 }: {
-  labelRef: RefObject<HTMLLabelElement>;
+  labelRef: RefObject<HTMLLabelElement> | null;
   setSidebarMode: Dispatch<SetStateAction<SidebarMode>>;
 }) {
   return (

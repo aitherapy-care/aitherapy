@@ -6,12 +6,12 @@ import FAQ from '@containers/LandingPage/sections/FAQ';
 import UserReviews from '@containers/LandingPage/sections/UserReviews';
 
 import Footer from '@components/Footer';
-import Topbar from '@components/Topbar';
+import VisitorTopbar from '@components/VisitorTopbar/VisitorTopbar';
 
 export default function SeoLayout({ children }: { children: ReactNode }) {
   return (
     <>
-      <Topbar />
+      <VisitorTopbar />
       <main className="pt-32">
         <article className="prose prose-headings:leading-9 prose-h1:mb-2 prose-h1:text-2xl prose-h1:font-bold prose-h2:text-[20px] prose-h2:font-semibold prose-h3:text-[16px] prose-h3:font-semibold prose-a:text-primary prose-img:mb-0 prose-img:mt-0 mb-12 py-8 md:max-w-none">
           {children}
