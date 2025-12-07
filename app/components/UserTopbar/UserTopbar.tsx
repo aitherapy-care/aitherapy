@@ -138,9 +138,9 @@ export default function UserTopbar({
               >
                 Invite a Friend
               </button>
-              {!isSubscriber && (
+              {!isSubscriber && pathname !== '/affiliates' && (
                 <button
-                  className={`btn btn-primary xsm:px-3 xsm:text-sm ${pathname === '/affiliates' ? 'hidden' : ''} rounded-full px-3 py-1 text-center text-xs font-semibold text-white transition duration-300 ease-in-out hover:brightness-90 md:px-4 md:text-base lg:inline-block`}
+                  className="btn btn-primary xsm:px-3 xsm:text-sm rounded-full px-3 py-1 text-center text-xs font-semibold text-white transition duration-300 ease-in-out hover:brightness-90 md:px-4 md:text-base"
                   onClick={handleSubscribeClick}
                 >
                   Upgrade to Premium
