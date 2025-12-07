@@ -10,7 +10,7 @@ import {
 } from 'react';
 
 type TextInputProps = React.ComponentPropsWithoutRef<'input'> & {
-  mustBeSameWith?: RefObject<TextInputHandle>;
+  mustBeSameWith?: RefObject<TextInputHandle | null>;
   fullWidth?: boolean;
 };
 export type TextInputHandle = {

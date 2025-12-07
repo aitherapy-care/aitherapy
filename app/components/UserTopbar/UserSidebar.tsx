@@ -9,7 +9,6 @@ import {
 import { faArrowLeft, faXmark } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { useQuery } from 'convex/react';
-import type { UserInfo } from 'firebase/auth';
 import type { UserRecord } from 'firebase-admin/auth';
 
 import ReauthenticationModal, {
@@ -35,7 +34,7 @@ function SidebarCloseToggle({
   labelRef,
   setSidebarMode,
 }: {
-  labelRef: RefObject<HTMLLabelElement> | null;
+  labelRef: RefObject<HTMLLabelElement | null>;
   setSidebarMode: Dispatch<SetStateAction<SidebarMode>>;
 }) {
   return (
