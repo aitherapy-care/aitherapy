@@ -3,9 +3,9 @@
 import {
   faCheckCircle,
   faCoins,
+  faInfoCircle,
   faMoneyBillTransfer,
   faUserPlus,
-  faInfoCircle,
 } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { useQuery } from 'convex/react';
