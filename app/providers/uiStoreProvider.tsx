@@ -15,10 +15,7 @@ type UIStoreProviderProps = {
 };
 
 export const UIStoreProvider = ({ children }: UIStoreProviderProps) => {
-  const storeRef = useRef<UIStoreApi>();
-  if (!storeRef.current) {
-    storeRef.current = createUIStore(initUIStore());
-  }
+  const storeRef = useRef<UIStoreApi>(createUIStore(initUIStore()));
 
   return (
     <UIStoreContext.Provider value={storeRef.current}>

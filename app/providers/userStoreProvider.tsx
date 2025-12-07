@@ -25,10 +25,9 @@ export const UserStoreProvider = ({
   children,
   messageCount = 0,
 }: UserStoreProviderProps) => {
-  const storeRef = useRef<UserStoreApi>();
-  if (!storeRef.current) {
-    storeRef.current = createUserStore(initUserStore(messageCount));
-  }
+  const storeRef = useRef<UserStoreApi>(
+    createUserStore(initUserStore(messageCount)),
+  );
 
   return (
     <UserStoreContext.Provider value={storeRef.current}>

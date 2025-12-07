@@ -23,10 +23,9 @@ type ReferralStoreProviderProps = {
 export const ReferralStoreProvider = ({
   children,
 }: ReferralStoreProviderProps) => {
-  const storeRef = useRef<ReferralStoreApi>();
-  if (!storeRef.current) {
-    storeRef.current = createReferralStore(initReferralStore());
-  }
+  const storeRef = useRef<ReferralStoreApi>(
+    createReferralStore(initReferralStore()),
+  );
 
   return (
     <ReferralStoreContext.Provider value={storeRef.current}>
