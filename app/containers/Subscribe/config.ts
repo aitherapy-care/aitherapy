@@ -6,8 +6,7 @@ export const config = {
     limitHeader:
       'You’ve hit today’s limit, but your growth doesn’t have to wait.',
     subscribeHeader: 'Feel Better, Starting Today',
-    subheader:
-      'Take control of your emotions with science-backed support.',
+    subheader: 'Take control of your emotions with science-backed support.',
   },
   features: {
     unlimitedMessaging: 'Unlimited access to your AI therapist',

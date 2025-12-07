@@ -11,7 +11,7 @@ type SidebarContactProps = {
 export default function ContactMenu({ email, name }: SidebarContactProps) {
   return (
     <>
-      <span className="px-8 mt-16 text-center text-lg font-semibold md:text-left">
+      <span className="mt-16 px-8 text-center text-lg font-semibold md:text-left">
         Contact Aitherapy
       </span>
       <div className="flex flex-col gap-4 px-8">
@@ -40,7 +40,10 @@ export default function ContactMenu({ email, name }: SidebarContactProps) {
           Talk to the Team Behind Aitherapy
         </Link>
       </div>
-      <p className='text-center mt-4 px-4 text-balance'>For any questions or suggestions, feel free to reach out to us at <strong>support@aitherapy.care</strong>.</p>
+      <p className="mt-4 px-4 text-center text-balance">
+        For any questions or suggestions, feel free to reach out to us at{' '}
+        <strong>support@aitherapy.care</strong>.
+      </p>
     </>
   );
 }

@@ -108,7 +108,7 @@ export const createUniqueReferralCode = mutation({
   },
 });
 
-const adminEmails = ['berkay@aitherapy.care', 'ali@aitherapy.care', 'chtest04@aitherapy.care'];
+const adminEmails = ['berkay@aitherapy.care', 'ali@aitherapy.care'];
 
 export const completePaymentForReferralsOfThisCode = mutation({
   args: { referralCode: v.string() },

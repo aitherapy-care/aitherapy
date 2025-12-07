@@ -63,8 +63,8 @@ export default function AdminReferralsPage() {
     ));
 
   return (
-    <main className="prose max-w-none px-global-x-lg py-global-x-lg w-screen flex flex-col items-center justify-center gap-6">
-      <h1 className='w-full text-center'>Referrals With Unpaid Payments</h1>
+    <main className="prose px-global-x-lg py-global-x-lg flex w-screen max-w-none flex-col items-center justify-center gap-6">
+      <h1 className="w-full text-center">Referrals With Unpaid Payments</h1>
       <dialog
         ref={confirmPaymentModalRef}
         className="modal md:modal-middle items-start"
