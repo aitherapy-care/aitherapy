@@ -18,7 +18,6 @@ export const ReferralStoreContext = createContext<ReferralStoreApi | undefined>(
 
 type ReferralStoreProviderProps = {
   children: ReactNode;
-  messageCount?: number;
 };
 
 export const ReferralStoreProvider = ({
@@ -39,13 +38,13 @@ export const ReferralStoreProvider = ({
 export const useReferralStore = <T,>(
   selector: (store: ReferralStore) => T,
 ): T => {
-  const counterStoreContext = useContext(ReferralStoreContext);
+  const referralStoreContext = useContext(ReferralStoreContext);
 
-  if (!counterStoreContext) {
+  if (!referralStoreContext) {
     throw new Error(
       `useReferralStore must be used within ReferralStoreProvider`,
     );
   }
 
-  return useStore(counterStoreContext, selector);
+  return useStore(referralStoreContext, selector);
 };

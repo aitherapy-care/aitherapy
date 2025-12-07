@@ -4,12 +4,33 @@ import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 
+import { faBars } from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+
 import logo from '@public/aitherapy-logo.svg';
 
-import Drawer from '../Drawer';
-import HamburgerMenu from '../HamburgerMenu';
+import { labelId } from './config';
 
-export default function Topbar() {
+import VisitorSidebar from './VisitorSidebar';
+
+function HamburgerMenu() {
+  return (
+    <>
+      <input type="checkbox" className="drawer-toggle" id={labelId} />
+      <label
+        htmlFor={labelId}
+        className="flex items-center justify-center lg:hidden"
+      >
+        <FontAwesomeIcon
+          className="swap-on text-primary text-xl hover:cursor-pointer sm:text-2xl"
+          icon={faBars}
+        ></FontAwesomeIcon>
+      </label>
+    </>
+  );
+}
+
+export default function VisitorTopbar() {
   const [isUserLoggedIn, setIsUserLoggedIn] = useState<string | null>(null);
 
   useEffect(() => {
@@ -92,7 +113,7 @@ export default function Topbar() {
       {!isUserLoggedIn ? (
         <>
           <HamburgerMenu />
-          <Drawer />
+          <VisitorSidebar />
         </>
       ) : null}
     </header>

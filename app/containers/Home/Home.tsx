@@ -10,8 +10,7 @@ import type { UserRecord } from 'firebase-admin/auth';
 
 import { getUserDocumentReferenceByUserId } from '@lib/firebase/firestore';
 
-import { getUserFingerprint } from '@utils';
-
+import { useUIStore } from '@providers/uiStoreProvider';
 import { useUserStore } from '@providers/userStoreProvider';
 
 import { revalidateHome } from '@actions';
@@ -19,12 +18,12 @@ import { revalidateHome } from '@actions';
 import Subscribe from '@containers/Subscribe';
 
 import Spinner from '@components/Spinner';
+import UserTopbar from '@components/UserTopbar/UserTopbar';
 import WelcomeAnimation from '@components/WelcomeAnimation';
 
 import { MAX_ALLOWED_FREE_MESSAGE_COUNT } from '@config/freemium';
 
 import ChatView from './ChatView';
-import HomeHeader from './HomeHeader';
 
 type HomeProps = {
   user: UserRecord;
@@ -33,7 +32,6 @@ type HomeProps = {
 };
 
 const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
-  const [showSubscribe, setShowSubscribe] = useState(false);
   const [isUserPremium, setIsUserPremium] = useState(isUserSubscriber);
   const [subscriptionRequired, setSubscriptionRequired] = useState(false);
   const [isFirstSession, setIsFirstSession] = useState(false);
@@ -42,6 +40,9 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
 
   const welcomeAnimationShown = useRef(false);
   const isInitialLoad = useRef(true);
+
+  const { isSubscribeOverlayVisible, setIsSubscribeOverlayVisible } =
+    useUIStore(state => state);
 
   const {
     playgroundThreadId,
@@ -52,19 +53,6 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
 
   const createOrGetThread = useMutation(api.v2.chat.createOrGetUserThread);
   const usageStats = useQuery(api.stats.queryUserStats, { userId: user.uid });
-  const referralCodeData = useQuery(api.referralCodes.getReferralCodeOfUser, {
-    userId: user.uid,
-  });
-  const freePremiumData = useQuery(
-    api.freePremiumDays.getFreePremiumDaysOfUser,
-    { userId: user.uid },
-  );
-  const createReferralCode = useMutation(
-    api.referralCodes.createUniqueReferralCode,
-  );
-
-  const hasFreePremiumDays =
-    (freePremiumData?.remainingFreePremiumDayCount ?? 0) > 0;
 
   const searchParams = useSearchParams();
   const checkoutParam = searchParams.get('checkout');
@@ -93,11 +81,6 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
     userLanguage,
     userTimezoneOffset,
   ]);
-
-  const createMissingReferralCode = async () => {
-    const fingerprint = await getUserFingerprint();
-    createReferralCode({ fingerprint, userId: user.uid });
-  };
 
   useEffect(() => {
     const userDocReference = getUserDocumentReferenceByUserId(user.uid);
@@ -139,13 +122,6 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
   }, [getThreadIdAndSet]);
 
   useEffect(() => {
-    if (referralCodeData !== null) return;
-
-    createMissingReferralCode();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [referralCodeData]);
-
-  useEffect(() => {
     if (!usageStats) return;
 
     if (
@@ -162,23 +138,18 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
 
     if (
       usageStats.lastDayMessages < MAX_ALLOWED_FREE_MESSAGE_COUNT ||
-      isUserPremium ||
-      hasFreePremiumDays
+      isUserPremium
     ) {
       setSubscriptionRequired(false);
-      setShowSubscribe(false);
+      setIsSubscribeOverlayVisible(false);
       return;
     }
 
     setSubscriptionRequired(true);
-
-    if (freePremiumData?.expired) return;
-
-    setShowSubscribe(true);
+    setIsSubscribeOverlayVisible(true);
   }, [
-    freePremiumData?.expired,
-    hasFreePremiumDays,
     isUserPremium,
+    setIsSubscribeOverlayVisible,
     usageStats,
     usageStats?.lastDayMessages,
   ]);
@@ -187,33 +158,25 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
     <>
       {showSpinner && <Spinner fullScreen isOverlay />}
       <main className="bg-light-base bg-chat-bg relative flex h-svh w-screen flex-col items-center justify-between overflow-hidden bg-cover bg-top bg-no-repeat px-2 sm:px-6 md:bg-center">
-        {subscriptionRequired && showSubscribe ? (
+        {subscriptionRequired && isSubscribeOverlayVisible ? (
           <Subscribe
             userEmail={user.email as string}
             userId={user.uid}
             usedAllFreeMessagesBefore
-            setShowSubscribe={setShowSubscribe}
           />
         ) : null}
-        {showSubscribe && !subscriptionRequired ? (
+        {isSubscribeOverlayVisible && !subscriptionRequired ? (
           <Subscribe
             userEmail={user.email as string}
             userId={user.uid}
             usedAllFreeMessagesBefore={false}
             isUserInitiated
-            setShowSubscribe={setShowSubscribe}
           />
         ) : null}
-        <HomeHeader
+        <UserTopbar
           user={user}
           isSubscriber={isUserPremium}
-          setShowSubscribe={setShowSubscribe}
           recordedUserName={recordedUserName}
-          userReferralCode={referralCodeData?.code || ''}
-          remainingFreePremiumDayCount={
-            freePremiumData?.remainingFreePremiumDayCount ?? 0
-          }
-          freePremiumExpired={!!freePremiumData?.expired}
         />
         {!welcomeAnimationShown.current && (
           <WelcomeAnimation removeBackground />
@@ -222,12 +185,9 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
           <Authenticated>
             <ChatView
               subscriptionRequired={subscriptionRequired}
-              showSubscribe={showSubscribe}
-              setShowSubscribe={setShowSubscribe}
               isUserSubscriber={isUserPremium}
               threadId={mainChatThreadId}
               isFirstSession={isFirstSession}
-              hasFreePremiumDays={hasFreePremiumDays}
             />
           </Authenticated>
         ) : null}

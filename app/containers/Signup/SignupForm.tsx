@@ -42,7 +42,9 @@ export default function SignupForm({ center = false }: SignupFormProps) {
   const { clearPlaygroundMessages, playgroundThreadId } = useUserStore(
     state => state,
   );
-  const { setInviterReferralCode } = useReferralStore(state => state);
+  const { setInviterReferralCode, inviterReferralCode } = useReferralStore(
+    state => state,
+  );
 
   const { isEmbeddedBrowser } = useEmbeddedBrowsers();
 
@@ -51,12 +53,11 @@ export default function SignupForm({ center = false }: SignupFormProps) {
   const router = useRouter();
 
   const email = searchParams.get('email') || '';
-  const inviterReferralCode = searchParams.get('ref') || '';
+  const referralCodeParam = searchParams.get('ref') || '';
 
-  const referralCodeApplicable = useQuery(
-    api.referralCodes.checkReferralCodeApplicable,
-    { code: inviterReferralCode, referralFingerprint: fingerprint },
-  );
+  if (!inviterReferralCode) {
+    setInviterReferralCode(referralCodeParam);
+  }
 
   const getFingerprint = async () => {
     const clientFingerprint = await getUserFingerprint();
@@ -71,27 +72,8 @@ export default function SignupForm({ center = false }: SignupFormProps) {
   }, [fingerprint.length]);
 
   useEffect(() => {
-    if (!fingerprint.length) return;
-
-    if (referralCodeApplicable === null) return;
-
-    if (!referralCodeApplicable) return;
-
-    toast.success(
-      'When you sign up, your friend will get free Aitherapy Premium as a thank-you for inviting you!',
-      {
-        position: 'top-right',
-        duration: 4000,
-      },
-    );
-
     setInviterReferralCode(inviterReferralCode);
-  }, [
-    fingerprint.length,
-    inviterReferralCode,
-    referralCodeApplicable,
-    setInviterReferralCode,
-  ]);
+  }, [inviterReferralCode, setInviterReferralCode]);
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -121,7 +103,6 @@ export default function SignupForm({ center = false }: SignupFormProps) {
         ...(pathname === '/signup' && inviterReferralCode.length
           ? {
               inviterReferralCode,
-              referralClaimedAtUTCHour: new Date().getUTCHours(),
             }
           : {}),
       });

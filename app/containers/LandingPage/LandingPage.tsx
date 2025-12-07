@@ -3,7 +3,7 @@ import Link from 'next/link';
 
 import Banner from '@components/Banner/Banner';
 import Footer from '@components/Footer';
-import Topbar from '@components/Topbar';
+import VisitorTopbar from '@components/VisitorTopbar/VisitorTopbar';
 
 import FAQ from './sections/FAQ';
 import Hero from './sections/Hero';
@@ -14,7 +14,7 @@ import Value from './sections/Value/Value';
 const LandingPage = () => {
   return (
     <div className="relative flex max-w-screen flex-col scroll-smooth">
-      <Topbar />
+      <VisitorTopbar />
       <Banner />
       <Hero />
       <Info />

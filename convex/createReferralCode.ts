@@ -26,8 +26,8 @@ export const createReferralCode = internalAction({
 });
 
 export const createUniqueReferralCodeForUser = internalAction({
-  args: { userId: v.string(), fingerprint: v.string() },
-  handler: async (ctx, { fingerprint, userId }) => {
+  args: { userId: v.string(), fingerprint: v.string(), userEmail: v.string() },
+  handler: async (ctx, { fingerprint, userId, userEmail }) => {
     let referralCode = await ctx.runAction(
       internal.createReferralCode.createReferralCode,
       {},
@@ -52,7 +52,7 @@ export const createUniqueReferralCodeForUser = internalAction({
     await referralPool.enqueueMutation(
       ctx,
       internal.referralCodes.setNewReferralCodeData,
-      { code: referralCode, fingerprint, userId },
+      { code: referralCode, fingerprint, userId, userEmail },
     );
   },
 });

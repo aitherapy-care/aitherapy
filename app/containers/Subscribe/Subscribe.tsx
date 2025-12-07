@@ -15,6 +15,8 @@ import { motion } from 'framer-motion';
 
 import type { Plan } from '@lib/stripe';
 
+import { useUIStore } from '@providers/uiStoreProvider';
+
 import logo from '@public/aitherapy-logo.svg';
 
 import { config, monthlyPrice, yearlyPrice } from './config';
@@ -25,7 +27,6 @@ import SocialProof from './SocialProof';
 type SubscribeProps = {
   userEmail: string;
   userId: string;
-  setShowSubscribe: Dispatch<SetStateAction<boolean>>;
   usedAllFreeMessagesBefore?: boolean;
   isUserInitiated?: boolean;
 };
@@ -149,11 +150,12 @@ export default function Subscribe({
   userEmail,
   userId,
   usedAllFreeMessagesBefore,
-  setShowSubscribe,
   isUserInitiated,
 }: SubscribeProps) {
   const [selectedPlan, setSelectedPlan] = useState<Plan>('annual');
   const [isPending, setIsPending] = useState(false);
+
+  const { setIsSubscribeOverlayVisible } = useUIStore(state => state);
 
   const handleCTAClick = async () => {
     const data = {
@@ -187,7 +189,7 @@ export default function Subscribe({
       <FontAwesomeIcon
         className="absolute top-4 right-4 z-50 text-2xl text-gray-500 hover:cursor-pointer sm:top-8 sm:right-8"
         icon={faClose}
-        onClick={() => setShowSubscribe(false)}
+        onClick={() => setIsSubscribeOverlayVisible(false)}
       />
 
       <Header

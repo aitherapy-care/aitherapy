@@ -39,12 +39,10 @@ export const getUserDocumentFromAdmin = async (
   return userDocument;
 };
 
-export const getUserDBFieldFromAdmin = async (
+export const getUserDBFieldFromAdmin = async <K extends keyof FirebaseUser>(
   userId: string,
-  fieldPath: keyof FirebaseUser,
-): Promise<Partial<FirebaseUser>> => {
+  fieldPath: K,
+): Promise<FirebaseUser[K]> => {
   const userDocument = await getUserDocumentFromAdmin(userId);
-  const retrievedData = userDocument.get(fieldPath);
-
-  return retrievedData;
+  return userDocument.get(fieldPath) as FirebaseUser[K];
 };

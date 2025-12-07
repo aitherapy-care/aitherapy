@@ -11,11 +11,12 @@ crons.cron(
   internal.stats.clearLastDayUsage,
   {},
 );
-// run at every hour
+
 crons.cron(
-  'expire free premium days',
-  '0 * * * *',
-  internal.freePremiumDays.expireFreePremiumDays,
+  'reward affiliate conversions',
+  '0 6 * * *',
+  internal.referrals.rewardConversions,
+  {},
 );
 
 export default crons;

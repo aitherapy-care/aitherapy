@@ -1,5 +1,7 @@
 'use client';
 
+import { useEffect } from 'react';
+
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -10,16 +12,30 @@ import {
   faRocket,
 } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { useMutation } from 'convex/react';
 import { motion } from 'framer-motion';
+
+import { useAuth } from '@providers/authProvider';
 
 import logo from '@public/aitherapy-logo.svg';
 
 import { welcomeConfig } from './config';
 
 import MeditationLottie from './MeditationLottie';
+import { api } from '@/convex/_generated/api';
 
 export default function WelcomePage() {
   const { features, header, subheader, ctaText, ctaButtonText } = welcomeConfig;
+
+  const { uid } = useAuth();
+
+  const subscribeReferral = useMutation(api.referrals.subscribeReferral);
+
+  useEffect(() => {
+    if (!uid) return;
+
+    subscribeReferral({ userId: uid });
+  }, [subscribeReferral, uid]);
 
   return (
     <motion.main

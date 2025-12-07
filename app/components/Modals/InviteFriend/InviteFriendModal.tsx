@@ -58,12 +58,12 @@ export default function InviteFriendModal({
   };
 
   return (
-    <dialog ref={ref} className="modal md:modal-middle items-start">
+    <dialog ref={ref} className="modal modal-middle">
       <Toaster toasterId={toasterId} position="top-right" />
       <div className="modal-box sm:max-w-xl">
         <Header />
 
-        <div className="modal-action flex-col items-center justify-center gap-6">
+        <div className="modal-action flex-col items-center justify-center gap-6 px-4">
           <span className="rounded-md bg-slate-200 px-2 py-1">
             {inviteLink}
           </span>

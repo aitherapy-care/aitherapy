@@ -38,11 +38,11 @@ export const UserStoreProvider = ({
 };
 
 export const useUserStore = <T,>(selector: (store: UserStore) => T): T => {
-  const counterStoreContext = useContext(UserStoreContext);
+  const userStoreContext = useContext(UserStoreContext);
 
-  if (!counterStoreContext) {
+  if (!userStoreContext) {
     throw new Error(`useUserStore must be used within UserStoreProvider`);
   }
 
-  return useStore(counterStoreContext, selector);
+  return useStore(userStoreContext, selector);
 };

@@ -1,12 +1,6 @@
 'use client';
 
-import {
-  type Dispatch,
-  type SetStateAction,
-  useEffect,
-  useRef,
-  useState,
-} from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import Link from 'next/link';
 
@@ -25,15 +19,13 @@ import { Input } from '@components/Chat';
 import VirtualizedMessageList from '@components/VirtualizedMessageList/VirtualizedMessageList';
 
 import styles from './Home.module.css';
+import { useUIStore } from '@/app/providers/uiStoreProvider';
 
 type ChatViewProps = {
   subscriptionRequired: boolean;
-  showSubscribe: boolean;
-  setShowSubscribe: Dispatch<SetStateAction<boolean>>;
   threadId: string;
   isUserSubscriber: boolean;
   isFirstSession: boolean;
-  hasFreePremiumDays: boolean;
 };
 
 const FIFTEEN_MINUTES_IN_MILLISECONDS = 900_000;
@@ -42,12 +34,9 @@ const freemiumMessageCount = 3 + 1; // add 1 to get an extra message to blur for
 
 export default function ChatView({
   subscriptionRequired,
-  showSubscribe,
-  setShowSubscribe,
   threadId,
   isUserSubscriber,
   isFirstSession,
-  hasFreePremiumDays,
 }: ChatViewProps) {
   const [isAgentReplying, setIsAgentReplying] = useState(false);
   const [sessionMessageCount, setSessionMessageCount] =
@@ -57,6 +46,9 @@ export default function ChatView({
   const inputRef = useRef<HTMLTextAreaElement>(null);
   // behaviour tracking
   const isInitialLoadRef = useRef(true);
+
+  const { isSubscribeOverlayVisible, setIsSubscribeOverlayVisible } =
+    useUIStore(state => state);
 
   const isVirtualKeyboardOpen = useVirtualKeyboard();
   const screenSize = useScreenSize();
@@ -72,7 +64,7 @@ export default function ChatView({
     },
   );
 
-  const hasPremiumAccess = isUserSubscriber || hasFreePremiumDays;
+  const hasPremiumAccess = isUserSubscriber;
 
   const { isLoading, loadMore, status, results } = useThreadMessages(
     api.v2.chat.listChatMessages,
@@ -129,13 +121,13 @@ export default function ChatView({
   useEffect(() => {
     if (!inputRef.current) return;
 
-    if (showSubscribe) {
+    if (isSubscribeOverlayVisible) {
       inputRef.current.blur();
       return;
     }
 
     inputRef.current.focus();
-  }, [showSubscribe]);
+  }, [isSubscribeOverlayVisible]);
 
   const lastMessage = uiMessages.at(-1);
 
@@ -199,8 +191,6 @@ export default function ChatView({
           data={uiMessages}
           isLoading={isLoading}
           loadMore={loadMore}
-          setShowSubscribe={setShowSubscribe}
-          showSubscribe={showSubscribe}
           showUnlockHistory={showUnlockHistory}
         />
       </section>
@@ -211,7 +201,7 @@ export default function ChatView({
         {subscriptionRequired ? (
           <button
             className="btn btn-primary btn-lg rounded-full text-xl text-white"
-            onClick={() => setShowSubscribe(true)}
+            onClick={() => setIsSubscribeOverlayVisible(true)}
           >
             Get Unlimited Messaging!
           </button>

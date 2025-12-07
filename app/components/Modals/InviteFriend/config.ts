@@ -1,7 +1,7 @@
 export const config = {
   inviteModal: {
-    header: `Let's Grow Together`,
-    subheader: `Share Aitherapy with friends to support their growth and unlock a free day of Aitherapy Premium for yourself when they sign up using your link.`,
+    header: `Help Friends Feel Better and Get Paid Doing It`,
+    subheader: `Encourage friends to take a positive step toward their well-being with Aitherapy, and earn a reward whenever they upgrade.`,
     CTA: 'Copy Link',
   },
   firstTimeRewardModal: {

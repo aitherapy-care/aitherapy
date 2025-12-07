@@ -1,18 +1,14 @@
 'use client';
 
-import {
-  type Dispatch,
-  type SetStateAction,
-  useEffect,
-  useRef,
-  useState,
-} from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useOnInView } from 'react-intersection-observer';
 
 import type { UIMessage } from '@convex-dev/agent';
 import { VList, type VListHandle } from 'virtua';
 
 import { formatDate } from '@utils';
+
+import { useUIStore } from '@providers/uiStoreProvider';
 
 import { ChatMessage } from '@components/Chat';
 
@@ -22,23 +18,20 @@ type VirtualizedMessageListProps = {
   loadMore?: (numItems: number) => void;
   isLoading: boolean;
   showUnlockHistory?: boolean;
-  showSubscribe?: boolean;
-  setShowSubscribe?: Dispatch<SetStateAction<boolean>>;
 };
 
 type MessageWithPaywallProps = {
   message: UIMessage;
-  setShowSubscribe: Dispatch<SetStateAction<boolean>>;
 };
 
 const messageCountPerPage = 20;
 const loadMoreMessagesThresholdIndex = 3;
 const userScrollingThresholdPx = 350;
 
-function MessageWithPaywall({
-  message,
-  setShowSubscribe,
-}: MessageWithPaywallProps) {
+function MessageWithPaywall({ message }: MessageWithPaywallProps) {
+  const setIsSubscribeOverlayVisible = useUIStore(
+    state => state.setIsSubscribeOverlayVisible,
+  );
   return (
     <div className="my-5 grid">
       <div className="col-start-1 row-start-1">
@@ -52,7 +45,7 @@ function MessageWithPaywall({
         <p className="text-2xl font-medium">Unlock full chat history.</p>
         <button
           className="border-primary bg-primary xsm:px-2 xsm:text-sm rounded-full border-2 px-1 py-2 text-center text-xs font-semibold text-white transition duration-300 ease-in-out hover:cursor-pointer hover:brightness-90 md:px-4 md:text-base"
-          onClick={() => setShowSubscribe(true)}
+          onClick={() => setIsSubscribeOverlayVisible(true)}
         >
           Upgrade to Premium
         </button>
@@ -67,8 +60,6 @@ export default function VirtualizedMessageList({
   loadMore,
   isLoading,
   showUnlockHistory = false,
-  showSubscribe,
-  setShowSubscribe,
 }: VirtualizedMessageListProps) {
   // need 2 pieces of state for the date to keep showing the date while fading out when it should no longer be visible
   const [isDateVisible, setIsDateVisible] = useState(false);
@@ -79,6 +70,10 @@ export default function VirtualizedMessageList({
   // behaviour tracking
   const isUserScrollingRef = useRef(false);
   const scrollTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const isSubscribeOverlayVisible = useUIStore(
+    state => state.isSubscribeOverlayVisible,
+  );
 
   const lastMessage = data.at(-1);
 
@@ -121,14 +116,8 @@ export default function VirtualizedMessageList({
     data.map((message, idx) => {
       if (!message._creationTime) return;
 
-      if (idx === 0 && showUnlockHistory && setShowSubscribe) {
-        return (
-          <MessageWithPaywall
-            key={message.key}
-            message={message}
-            setShowSubscribe={setShowSubscribe}
-          />
-        );
+      if (idx === 0 && showUnlockHistory) {
+        return <MessageWithPaywall key={message.key} message={message} />;
       }
 
       const addDayIndicator =
@@ -216,7 +205,7 @@ export default function VirtualizedMessageList({
 
   return (
     <>
-      {!showSubscribe ? (
+      {!isSubscribeOverlayVisible ? (
         <div
           className={`bg-primary-light/80 fixed top-18 left-1/2 z-20 -translate-x-1/2 rounded-full px-3 py-1 text-sm text-neutral-700 backdrop-blur-xs transition-opacity duration-300 md:top-24 ${
             isDateVisible ? 'opacity-100' : 'opacity-0'

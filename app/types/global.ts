@@ -1,4 +1,4 @@
-type AuthProvider = 'google.com' | 'password' | '';
+type AuthProvider = 'google.com' | 'password' | 'apple.com';
 
 type Environment = 'development' | 'staging' | 'production';
 

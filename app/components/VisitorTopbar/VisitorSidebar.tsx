@@ -9,7 +9,9 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
 import aitherapyLogo from '@public/aitherapy-logo.svg';
 
-const Drawer = () => {
+import { labelId } from './config';
+
+export default function VisitorSidebar() {
   const labelRef = useRef<HTMLLabelElement>(null);
 
   const toggleDrawer = () => {
@@ -37,7 +39,7 @@ const Drawer = () => {
             </span>
           </span>
           <label
-            htmlFor="sidebar"
+            htmlFor={labelId}
             aria-label="close sidebar"
             className="drawer-overlay p-0"
             ref={labelRef}
@@ -118,6 +120,4 @@ const Drawer = () => {
       </ul>
     </div>
   );
-};
-
-export default Drawer;
+}

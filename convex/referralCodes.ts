@@ -29,28 +29,33 @@ export const getReferralCodeOfUser = query({
   },
 });
 
-export const checkReferralCodeApplicable = query({
-  args: { code: v.string(), referralFingerprint: v.string() },
-  handler: async (ctx, { code, referralFingerprint }) => {
-    if (!referralFingerprint.length) return true;
+// export const checkReferralCodeApplicable = query({
+//   args: { code: v.string(), referralFingerprint: v.string() },
+//   handler: async (ctx, { code, referralFingerprint }) => {
+//     if (!referralFingerprint.length) return true;
 
-    const referralCodeData = await ctx.db
-      .query('referralCodes')
-      .withIndex('by_code', q => q.eq('code', code))
-      .unique();
+//     const referralCodeData = await ctx.db
+//       .query('referralCodes')
+//       .withIndex('by_code', q => q.eq('code', code))
+//       .unique();
 
-    if (!referralCodeData) return false;
+//     if (!referralCodeData) return false;
 
-    return (
-      referralCodeData.fingerprint !== referralFingerprint &&
-      !referralCodeData.usedFingerprints.includes(referralFingerprint)
-    );
-  },
-});
+//     return (
+//       referralCodeData.fingerprint !== referralFingerprint &&
+//       !(referralCodeData?.usedFingerprints?.includes(referralFingerprint))
+//     );
+//   },
+// });
 
 export const setNewReferralCodeData = internalMutation({
-  args: { code: v.string(), fingerprint: v.string(), userId: v.string() },
-  handler: async (ctx, { code, fingerprint, userId }) => {
+  args: {
+    code: v.string(),
+    fingerprint: v.string(),
+    userId: v.string(),
+    userEmail: v.string(),
+  },
+  handler: async (ctx, { code, fingerprint, userId, userEmail }) => {
     const userReferralCodeData = await ctx.runQuery(
       api.referralCodes.getReferralCodeOfUser,
       { userId },
@@ -65,13 +70,17 @@ export const setNewReferralCodeData = internalMutation({
       fingerprint,
       usedFingerprints: [],
       userId,
+      unpaidConversionCount: 0,
+      totalConversionCount: 0,
+      signupCount: 0,
+      userEmail,
     });
   },
 });
 
 export const createUniqueReferralCode = mutation({
-  args: { userId: v.string(), fingerprint: v.string() },
-  handler: async (ctx, { fingerprint, userId }) => {
+  args: { userId: v.string(), fingerprint: v.string(), userEmail: v.string() },
+  handler: async (ctx, { fingerprint, userId, userEmail }) => {
     if (!userId.length) {
       throw new ConvexError('Required params not provided');
     }
@@ -94,27 +103,110 @@ export const createUniqueReferralCode = mutation({
     await ctx.scheduler.runAfter(
       0,
       internal.createReferralCode.createUniqueReferralCodeForUser,
-      { fingerprint, userId },
+      { fingerprint, userId, userEmail },
     );
   },
 });
 
-export const addUsedFingerprintToReferralCode = internalMutation({
-  args: { code: v.string(), fingerprint: v.string() },
-  handler: async (ctx, { code, fingerprint }) => {
-    const referralCodeData = await ctx.db
-      .query('referralCodes')
-      .withIndex('by_code', q => q.eq('code', code))
-      .unique();
+const adminEmails = ['berkay@aitherapy.care', 'ali@aitherapy.care', 'chtest04@aitherapy.care'];
 
-    if (!referralCodeData) {
-      throw new ConvexError('No referral code found to update');
+export const completePaymentForReferralsOfThisCode = mutation({
+  args: { referralCode: v.string() },
+  handler: async (ctx, { referralCode }) => {
+    const identity = await ctx.auth.getUserIdentity();
+
+    if (!identity || !identity.email || !adminEmails.includes(identity.email)) {
+      throw new ConvexError('Unauthorized');
     }
 
-    await ctx.db.patch(referralCodeData._id, {
-      usedFingerprints: [
-        ...new Set([...referralCodeData.usedFingerprints, fingerprint]),
-      ],
-    });
+    const referralCodeData = await ctx.runQuery(
+      api.referralCodes.getReferralCodeData,
+      { referralCode },
+    );
+
+    if (!referralCodeData) {
+      throw new ConvexError(
+        `This referral code does not exist: ${referralCode}`,
+      );
+    }
+
+    await ctx.db.patch(referralCodeData._id, { unpaidConversionCount: 0 });
   },
 });
+
+export const getReferralCodesWithUnpaid = query({
+  handler: async ctx => {
+    const identity = await ctx.auth.getUserIdentity();
+
+    if (!identity || !identity.email || !adminEmails.includes(identity.email)) {
+      throw new ConvexError('Unauthorized');
+    }
+
+    const referralCodes = await ctx.db
+      .query('referralCodes')
+      .withIndex('by_unpaid', q => q.gt('unpaidConversionCount', 0))
+      .collect();
+
+    return referralCodes;
+  },
+});
+
+// export const addUsedFingerprintToReferralCode = mutation({
+//   args: { code: v.string(), fingerprint: v.string() },
+//   handler: async (ctx, { code, fingerprint }) => {
+//     const referralCodeData = await ctx.db
+//       .query('referralCodes')
+//       .withIndex('by_code', q => q.eq('code', code))
+//       .unique();
+
+//     if (!referralCodeData) {
+//       throw new ConvexError('No referral code found to update');
+//     }
+
+//     await ctx.db.patch(referralCodeData._id, {
+//       usedFingerprints: [
+//         ...new Set([...(referralCodeData.usedFingerprints ?? []), fingerprint]),
+//       ],
+//     });
+//   },
+// });
+
+// export const signupWithReferralCode = mutation({
+//   args: { code: v.string(), userId: v.string(), userEmail: v.string() },
+//   handler: async (ctx, { code, userId, userEmail }) => {
+//     const referralCodeData = await ctx.runQuery(api.referralCodes.getReferralCodeData, { referralCode: code });
+
+//     if (!referralCodeData) {
+//       throw new ConvexError(`This referral code does not exist: ${code}`);
+//     }
+
+//     await ctx.runMutation(api.referrals.addNewReferral, {
+//       usedReferralCode: code,
+//       userEmail,
+//       userId,
+//     });
+
+//     await ctx.db.patch(referralCodeData._id, {
+//       signupUseCount: (referralCodeData.signupUseCount ?? 0) + 1,
+//     });
+//   },
+// });
+
+// export const addNewConversionForReferralCode = mutation({
+//   args: { code: v.string() },
+//   handler: async (ctx, { code }) => {
+//     const referralCodeData = await ctx.db
+//       .query('referralCodes')
+//       .withIndex('by_code', q => q.eq('code', code))
+//       .unique();
+
+//     if (!referralCodeData) {
+//       throw new ConvexError('No referral code found to update');
+//     }
+
+//     await ctx.db.patch(referralCodeData._id, {
+//       unpaidConversion: (referralCodeData.unpaidConversion ?? 0) + 1,
+//       totalConversion: (referralCodeData.totalConversion ?? 0) + 1,
+//     });
+//   },
+// });

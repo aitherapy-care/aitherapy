@@ -50,6 +50,7 @@ export async function middleware(request: NextRequest) {
     refreshTokenPath: '/api/refresh-token',
     ...commonOptions,
     handleValidToken: async ({ decodedToken }) => {
+      console.log('decodedToken :>> ', decodedToken);
       const isServerAction =
         request.headers.has('next-action') || request.headers.has('x-action');
 
@@ -72,6 +73,15 @@ export async function middleware(request: NextRequest) {
         } else {
           return redirectToHome(request);
         }
+      }
+
+      console.log('decodedToken :>> ', decodedToken);
+
+      if (
+        request.nextUrl.pathname.includes('admin') &&
+        !decodedToken?.isAdmin
+      ) {
+        return redirectToHome(request);
       }
 
       if (
@@ -100,7 +110,10 @@ export async function middleware(request: NextRequest) {
         return NextResponse.next();
       }
 
-      if (request.nextUrl.pathname === '/welcome') {
+      if (
+        request.nextUrl.pathname === '/welcome' ||
+        request.nextUrl.pathname.includes('admin')
+      ) {
         return redirectToHome(request);
       }
 
@@ -126,6 +139,8 @@ export async function middleware(request: NextRequest) {
 export const config = {
   matcher: [
     '/',
+    '/admin/:path*',
+    '/affiliates',
     '/welcome',
     '/((?!_next|favicon.ico|__/auth|__/firebase|api|.*\\.).*)',
     '/api/login',
