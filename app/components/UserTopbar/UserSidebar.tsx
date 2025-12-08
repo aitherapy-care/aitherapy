@@ -11,6 +11,8 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { useQuery } from 'convex/react';
 import type { UserRecord } from 'firebase-admin/auth';
 
+import { useUIStore } from '@providers/uiStoreProvider';
+
 import ReauthenticationModal, {
   type ProviderId,
 } from '@components/Modals/DeleteAccount/ReauthenticationModal';
@@ -32,17 +34,17 @@ export type SidebarMode = 'menu' | 'account' | 'contact';
 
 function SidebarCloseToggle({
   labelRef,
-  setSidebarMode,
+  onSidebarCloseClick,
 }: {
   labelRef: RefObject<HTMLLabelElement | null>;
-  setSidebarMode: Dispatch<SetStateAction<SidebarMode>>;
+  onSidebarCloseClick: () => void;
 }) {
   return (
     <label
       htmlFor={labelId}
       aria-label="close menu"
       className="drawer-overlay absolute top-6 right-4 z-20 p-0 hover:cursor-pointer md:right-8"
-      onClick={() => setSidebarMode('menu')}
+      onClick={onSidebarCloseClick}
       ref={labelRef}
     >
       <FontAwesomeIcon
@@ -83,12 +85,19 @@ export default function UserSidebar({
   const labelRef = useRef<HTMLLabelElement>(null);
   const reauthenticationModalRef = useRef<HTMLDialogElement>(null);
 
+  const setIsSidebarOpen = useUIStore(state => state.setIsSidebarOpen);
+
   const providerId = user.providerData[0]?.providerId as AuthProvider;
   const userName = recordedUserName || user.displayName;
 
   const referralCodeData = useQuery(api.referralCodes.getReferralCodeOfUser, {
     userId: user.uid,
   });
+
+  const handleCloseSidebarClick = () => {
+    setIsSidebarOpen(false);
+    setSidebarMode('menu');
+  };
 
   if (!referralCodeData?.code || !userName || !user?.email) return;
 
@@ -98,12 +107,12 @@ export default function UserSidebar({
         ref={reauthenticationModalRef}
         providers={user.providerData.map(data => data.providerId as ProviderId)}
       />
-      <div className="drawer-side">
+      <div className="drawer-side z-30">
         <label
           htmlFor={labelId}
           aria-label="close sidebar"
           className="drawer-overlay"
-          onClick={() => setSidebarMode('menu')}
+          onClick={handleCloseSidebarClick}
         ></label>
         <div className="menu text-base-content flex min-h-full w-full flex-col justify-start gap-4 overflow-hidden bg-white px-0 py-2 text-base shadow-inner md:w-[60vw] lg:w-[33vw] [&>li]:cursor-none">
           {sidebarMode !== 'menu' ? (
@@ -111,7 +120,7 @@ export default function UserSidebar({
           ) : null}
           <SidebarCloseToggle
             labelRef={labelRef}
-            setSidebarMode={setSidebarMode}
+            onSidebarCloseClick={handleCloseSidebarClick}
           />
           {sidebarMode === 'menu' ? (
             <SidebarMenu

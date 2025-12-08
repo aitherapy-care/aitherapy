@@ -16,6 +16,7 @@ import { motion } from 'framer-motion';
 import type { Plan } from '@lib/stripe';
 
 import { useUIStore } from '@providers/uiStoreProvider';
+import { useUserStore } from '@providers/userStoreProvider';
 
 import logo from '@public/aitherapy-logo.svg';
 
@@ -27,26 +28,21 @@ import SocialProof from './SocialProof';
 type SubscribeProps = {
   userEmail: string;
   userId: string;
-  usedAllFreeMessagesBefore?: boolean;
-  isUserInitiated?: boolean;
 };
-
-type HeaderProps = Pick<
-  SubscribeProps,
-  'isUserInitiated' | 'usedAllFreeMessagesBefore'
->;
 
 type PlansProps = {
   selectedPlan: Plan;
   setSelectedPlan: Dispatch<SetStateAction<Plan>>;
 };
 
-function Header({ isUserInitiated = false }: HeaderProps) {
+function Header() {
   const { features, headers } = config;
 
-  const header = isUserInitiated
-    ? headers.subscribeHeader
-    : headers.limitHeader;
+  const hasHitTodaysLimit = useUserStore(state => state.hasHitTodaysLimit);
+
+  const header = hasHitTodaysLimit
+    ? headers.limitHeader
+    : headers.subscribeHeader;
   const subheader = headers.subheader;
 
   return (
@@ -146,12 +142,7 @@ function Plans({ selectedPlan, setSelectedPlan }: PlansProps) {
 
 const stripeCheckoutDomain = '/api/stripe/checkout';
 
-export default function Subscribe({
-  userEmail,
-  userId,
-  usedAllFreeMessagesBefore,
-  isUserInitiated,
-}: SubscribeProps) {
+export default function Subscribe({ userEmail, userId }: SubscribeProps) {
   const [selectedPlan, setSelectedPlan] = useState<Plan>('annual');
   const [isPending, setIsPending] = useState(false);
 
@@ -192,10 +183,7 @@ export default function Subscribe({
         onClick={() => setIsSubscribeOverlayVisible(false)}
       />
 
-      <Header
-        usedAllFreeMessagesBefore={usedAllFreeMessagesBefore}
-        isUserInitiated={isUserInitiated}
-      />
+      <Header />
       <SocialProof />
       <Plans selectedPlan={selectedPlan} setSelectedPlan={setSelectedPlan} />
 

@@ -15,6 +15,8 @@ import { getUserFingerprint } from '@utils';
 
 import { useUIStore } from '@providers/uiStoreProvider';
 
+import Subscribe from '@containers/Subscribe';
+
 import InviteFriendModal from '@components/Modals/InviteFriend/InviteFriendModal';
 
 import logo from '@public/aitherapy-logo.svg';
@@ -49,6 +51,8 @@ function AitherapyLogo() {
 }
 
 function SidebarOpenToggle() {
+  const setIsSidebarOpen = useUIStore(state => state.setIsSidebarOpen);
+
   return (
     <label
       htmlFor={labelId}
@@ -57,6 +61,7 @@ function SidebarOpenToggle() {
       <FontAwesomeIcon
         className="swap-on text-primary text-xl hover:cursor-pointer sm:text-2xl"
         icon={faBars}
+        onClick={() => setIsSidebarOpen(true)}
       ></FontAwesomeIcon>
     </label>
   );
@@ -67,7 +72,11 @@ export default function UserTopbar({
   isSubscriber,
   recordedUserName,
 }: UserTopbarProps) {
-  const { setIsSubscribeOverlayVisible } = useUIStore(state => state);
+  const {
+    setIsSubscribeOverlayVisible,
+    isSubscribeOverlayVisible,
+    setIsSidebarOpen,
+  } = useUIStore(state => state);
 
   const referralCodeData = useQuery(api.referralCodes.getReferralCodeOfUser, {
     userId: user.uid,
@@ -117,8 +126,18 @@ export default function UserTopbar({
         infoText={inviteTooltipText}
         ref={inviteFriendModalRef}
       />
+      {isSubscribeOverlayVisible && !isSubscriber ? (
+        <Subscribe userEmail={user.email as string} userId={user.uid} />
+      ) : null}
       <header className="drawer drawer-end fixed top-0 z-10 w-full bg-white px-4 shadow-xs md:px-8">
-        <input type="checkbox" className="drawer-toggle" id={labelId} />
+        <input
+          type="checkbox"
+          onChange={event => {
+            setIsSidebarOpen(event.target.checked);
+          }}
+          className="drawer-toggle"
+          id={labelId}
+        />
         <div className="drawer-content flex flex-col">
           <div className="navbar w-full bg-white p-0 py-6">
             <AitherapyLogo />
@@ -138,9 +157,9 @@ export default function UserTopbar({
               >
                 Invite a Friend
               </button>
-              {!isSubscriber && pathname !== '/affiliates' && (
+              {!isSubscriber && (
                 <button
-                  className="btn btn-primary xsm:px-3 xsm:text-sm rounded-full px-3 py-1 text-center text-xs font-semibold text-white transition duration-300 ease-in-out hover:brightness-90 md:px-4 md:text-base"
+                  className={`btn btn-primary xsm:px-3 xsm:text-sm rounded-full px-3 py-1 text-center text-xs font-semibold text-white transition duration-300 ease-in-out hover:brightness-90 md:px-4 md:text-base ${pathname === '/affiliates' ? 'hidden md:block' : ''}`}
                   onClick={handleSubscribeClick}
                 >
                   Upgrade to Premium

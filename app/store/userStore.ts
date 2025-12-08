@@ -3,6 +3,7 @@ import { createStore } from 'zustand/vanilla';
 
 export type UserState = {
   todaysMessages: number;
+  hasHitTodaysLimit: boolean;
   aitPlaygroundMessages: string[];
   userPlaygroundMessages: string[];
   playgroundThreadId: string;
@@ -12,6 +13,7 @@ export type UserState = {
 
 export type UserActions = {
   receiveAitMessage: () => void;
+  setHasHitTodaysLimit: (hitLimit: boolean) => void;
   setPlaygroundThreadId: (threadId: string) => void;
   setMainChatThreadId: (threadId: string) => void;
   receiveAitPlaygroundMessage: (message: string) => void;
@@ -25,6 +27,7 @@ export type UserStore = UserState & UserActions;
 
 export const initUserStore = (messageCount?: number): UserState => {
   return {
+    hasHitTodaysLimit: false,
     todaysMessages: messageCount || 0,
     aitPlaygroundMessages: [],
     userPlaygroundMessages: [],
@@ -35,6 +38,7 @@ export const initUserStore = (messageCount?: number): UserState => {
 };
 
 export const defaultInitState: UserState = {
+  hasHitTodaysLimit: false,
   todaysMessages: 0,
   aitPlaygroundMessages: [],
   userPlaygroundMessages: [],
@@ -82,6 +86,10 @@ export const createUserStore = (initState: UserState = defaultInitState) => {
         setAccountDeletedRecently: (isDeletedRecently: boolean) =>
           set(() => ({
             isAccountDeletedRecently: isDeletedRecently,
+          })),
+        setHasHitTodaysLimit: (hitLimit: boolean) =>
+          set(() => ({
+            hasHitTodaysLimit: hitLimit,
           })),
       }),
       { name: 'user-storage' },

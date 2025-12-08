@@ -1,9 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import {
-  authMiddleware,
-  redirectToHome,
-  redirectToLogin,
-} from 'next-firebase-auth-edge';
+import { authMiddleware, redirectToHome } from 'next-firebase-auth-edge';
 import { refreshCredentials } from 'next-firebase-auth-edge/lib/next/cookies';
 
 import { clientConfig, serverConfig } from '@lib/firebase';
@@ -50,7 +46,6 @@ export async function middleware(request: NextRequest) {
     refreshTokenPath: '/api/refresh-token',
     ...commonOptions,
     handleValidToken: async ({ decodedToken }) => {
-      console.log('decodedToken :>> ', decodedToken);
       const isServerAction =
         request.headers.has('next-action') || request.headers.has('x-action');
 
@@ -74,8 +69,6 @@ export async function middleware(request: NextRequest) {
           return redirectToHome(request);
         }
       }
-
-      console.log('decodedToken :>> ', decodedToken);
 
       if (
         request.nextUrl.pathname.includes('admin') &&
@@ -107,14 +100,14 @@ export async function middleware(request: NextRequest) {
 
       const ua = request.headers.get('user-agent') || '';
       if (ua.includes('Googlebot')) {
-        return NextResponse.next();
+        return setCSPHeadersToResponse(NextResponse.next());
       }
 
       if (
         request.nextUrl.pathname === '/welcome' ||
         request.nextUrl.pathname.includes('admin')
       ) {
-        return redirectToHome(request);
+        return setCSPHeadersToResponse(redirectToHome(request));
       }
 
       request.cookies
@@ -126,12 +119,7 @@ export async function middleware(request: NextRequest) {
     handleError: async error => {
       console.error('Unhandled authentication error', { error });
 
-      return setCSPHeadersToResponse(
-        redirectToLogin(request, {
-          path: '/login',
-          publicPaths: PUBLIC_PATHS,
-        }),
-      );
+      return setCSPHeadersToResponse(redirectToHome(request));
     },
   });
 }

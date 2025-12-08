@@ -15,8 +15,6 @@ import { useUserStore } from '@providers/userStoreProvider';
 
 import { revalidateHome } from '@actions';
 
-import Subscribe from '@containers/Subscribe';
-
 import Spinner from '@components/Spinner';
 import UserTopbar from '@components/UserTopbar/UserTopbar';
 import WelcomeAnimation from '@components/WelcomeAnimation';
@@ -41,14 +39,14 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
   const welcomeAnimationShown = useRef(false);
   const isInitialLoad = useRef(true);
 
-  const { isSubscribeOverlayVisible, setIsSubscribeOverlayVisible } =
-    useUIStore(state => state);
+  const { setIsSubscribeOverlayVisible } = useUIStore(state => state);
 
   const {
     playgroundThreadId,
     mainChatThreadId,
     setMainChatThreadId,
     setPlaygroundThreadId,
+    setHasHitTodaysLimit,
   } = useUserStore(state => state);
 
   const createOrGetThread = useMutation(api.v2.chat.createOrGetUserThread);
@@ -146,9 +144,11 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
     }
 
     setSubscriptionRequired(true);
+    setHasHitTodaysLimit(true);
     setIsSubscribeOverlayVisible(true);
   }, [
     isUserPremium,
+    setHasHitTodaysLimit,
     setIsSubscribeOverlayVisible,
     usageStats,
     usageStats?.lastDayMessages,
@@ -158,21 +158,6 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
     <>
       {showSpinner && <Spinner fullScreen isOverlay />}
       <main className="bg-light-base bg-chat-bg relative flex h-svh w-screen flex-col items-center justify-between overflow-hidden bg-cover bg-top bg-no-repeat px-2 sm:px-6 md:bg-center">
-        {subscriptionRequired && isSubscribeOverlayVisible ? (
-          <Subscribe
-            userEmail={user.email as string}
-            userId={user.uid}
-            usedAllFreeMessagesBefore
-          />
-        ) : null}
-        {isSubscribeOverlayVisible && !subscriptionRequired ? (
-          <Subscribe
-            userEmail={user.email as string}
-            userId={user.uid}
-            usedAllFreeMessagesBefore={false}
-            isUserInitiated
-          />
-        ) : null}
         <UserTopbar
           user={user}
           isSubscriber={isUserPremium}

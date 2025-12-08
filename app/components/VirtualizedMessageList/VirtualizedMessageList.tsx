@@ -71,8 +71,8 @@ export default function VirtualizedMessageList({
   const isUserScrollingRef = useRef(false);
   const scrollTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const isSubscribeOverlayVisible = useUIStore(
-    state => state.isSubscribeOverlayVisible,
+  const { isSidebarOpen, isSubscribeOverlayVisible } = useUIStore(
+    state => state,
   );
 
   const lastMessage = data.at(-1);
@@ -205,7 +205,7 @@ export default function VirtualizedMessageList({
 
   return (
     <>
-      {!isSubscribeOverlayVisible ? (
+      {!isSubscribeOverlayVisible && !isSidebarOpen ? (
         <div
           className={`bg-primary-light/80 fixed top-18 left-1/2 z-20 -translate-x-1/2 rounded-full px-3 py-1 text-sm text-neutral-700 backdrop-blur-xs transition-opacity duration-300 md:top-24 ${
             isDateVisible ? 'opacity-100' : 'opacity-0'
