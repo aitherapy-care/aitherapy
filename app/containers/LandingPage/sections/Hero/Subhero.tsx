@@ -55,13 +55,13 @@ const Subhero = () => {
         <article>
           <header>
             <h2 className="text-dark-text mb-[6px] text-base font-semibold md:text-[1.25rem]">
-              Clinically Validated
+              Powered by CBT
             </h2>
           </header>
           <p className="text-light-text text-xs leading-5 text-balance md:text-[0.875rem] xl:leading-6">
-            Aitherapy is designed based on the latest research available in the
-            mental health field to provide users with the most effective
-            solutions.&nbsp;
+            Aitherapy brings the core tools of CBT into simple, supportive
+            conversations that make it easy to feel better and think more
+            clearly.&nbsp;
             <Link
               className="text-primary"
               href={AIT_HELP_HEADER_ID}

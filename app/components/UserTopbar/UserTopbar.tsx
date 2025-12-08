@@ -116,7 +116,7 @@ export default function UserTopbar({
         />
         <div className="drawer-content flex flex-col">
           <div className="navbar w-full bg-white p-0 py-6">
-            <AitherapyLogo size='lg' />
+            <AitherapyLogo size="lg" />
             <div className="flex-1"></div>
             <div className="mr-4 flex items-center justify-start gap-2 md:mr-6 md:gap-4">
               {pathname !== '/' ? (

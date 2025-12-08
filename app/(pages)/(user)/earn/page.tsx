@@ -47,7 +47,7 @@ export default function EarnWithAitherapy() {
 
   return (
     <section className="prose flex max-w-none flex-1 flex-col justify-between">
-      <div className='prose-p:my-1.5 prose-h1:my-2'>
+      <div className="prose-p:my-1.5 prose-h1:my-2">
         <h1 className="text-center text-xl md:text-left lg:text-2xl">
           Earn with Aitherapy
         </h1>
@@ -62,7 +62,7 @@ export default function EarnWithAitherapy() {
           </span>{' '}
         </p>
         <button
-          className="btn mb-6 btn-primary btn-sm rounded-full text-white"
+          className="btn btn-primary btn-sm mb-6 rounded-full text-white"
           onClick={handleCopyInviteLinkClick}
         >
           Copy Link
