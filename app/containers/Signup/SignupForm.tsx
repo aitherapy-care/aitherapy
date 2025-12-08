@@ -1,12 +1,8 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import toast from 'react-hot-toast';
 
 import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-
-import { api } from '@ait-convex/_generated/api';
-import { useQuery } from 'convex/react';
 
 import { signUpUserWithEmailAndPassword } from '@lib/firebase/auth';
 
@@ -55,10 +51,6 @@ export default function SignupForm({ center = false }: SignupFormProps) {
   const email = searchParams.get('email') || '';
   const referralCodeParam = searchParams.get('ref') || '';
 
-  if (!inviterReferralCode) {
-    setInviterReferralCode(referralCodeParam);
-  }
-
   const getFingerprint = async () => {
     const clientFingerprint = await getUserFingerprint();
 
@@ -66,14 +58,16 @@ export default function SignupForm({ center = false }: SignupFormProps) {
   };
 
   useEffect(() => {
+    if (!inviterReferralCode) {
+      setInviterReferralCode(referralCodeParam);
+    }
+  }, [inviterReferralCode, referralCodeParam, setInviterReferralCode]);
+
+  useEffect(() => {
     if (fingerprint.length) return;
 
     getFingerprint();
   }, [fingerprint.length]);
-
-  useEffect(() => {
-    setInviterReferralCode(inviterReferralCode);
-  }, [inviterReferralCode, setInviterReferralCode]);
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
