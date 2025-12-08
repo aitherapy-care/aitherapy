@@ -8,10 +8,9 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
 import {
-  faEnvelope,
+  faComment,
+  faComments,
   faHome,
-  faInfoCircle,
-  faUser,
   faUserGear,
   faUserPlus,
 } from '@fortawesome/free-solid-svg-icons';
@@ -21,14 +20,13 @@ import { signoutUser } from '@utils';
 
 import { useUserStore } from '@providers/userStoreProvider';
 
-import useScreenSize from '@hooks/useScreenSize';
-
 import logo from '@public/aitherapy-logo.svg';
 
 import type { SidebarMode } from './UserSidebar';
 
 type SidebarMenuProps = {
   email: string;
+  name: string;
   referralCode: string;
   setSidebarMode: Dispatch<SetStateAction<SidebarMode>>;
   labelRef: RefObject<HTMLLabelElement | null>;
@@ -36,6 +34,7 @@ type SidebarMenuProps = {
 
 export default function SidebarMenu({
   referralCode,
+  name,
   setSidebarMode,
   email,
   labelRef,
@@ -44,12 +43,7 @@ export default function SidebarMenu({
 
   const router = useRouter();
 
-  const screenSize = useScreenSize();
-  const isSmallScreen = screenSize.width < 768;
-
   const inviteLink = `https://invite.aitherapy.care/pQsR/refer?ref=${referralCode}`;
-  const inviteTooltipText =
-    'Once your referrals upgrade to Premium and stay active for 30 days, you earn $10 for each upgrade.';
 
   const handleCopyInviteLinkClick = async () => {
     if (!navigator.clipboard) {
@@ -93,10 +87,6 @@ export default function SidebarMenu({
     setSidebarMode('menu');
   };
 
-  const handleContactClick = () => {
-    setSidebarMode('contact');
-  };
-
   return (
     <>
       <div className="relative flex flex-col items-center justify-start gap-2 px-8 pt-8">
@@ -108,32 +98,21 @@ export default function SidebarMenu({
         />
         <p className="break-all whitespace-normal">{email}</p>
       </div>
+      <div className="text-center text-sm text-balance">
+        Share Aitherapy and earn $10 for each person who becomes a Premium
+        member through your link. Check{' '}
+        <Link onClick={closeSidebar} className="text-primary" href="/earn">
+          Earn with Aitherapy
+        </Link>{' '}
+        for more details.
+      </div>
       <div className="flex flex-col gap-4 px-8">
         <div className="flex flex-col items-center gap-2">
-          <div className="flex flex-col items-center">
-            <div>
-              <div className="text-center text-sm text-balance">
-                Share your link and get paid for every friend who upgrades to
-                Aitherapy Premium through it.
-                <span className="tooltip tooltip-primary tooltip-left inline after:-mr-4 lg:after:-mr-2">
-                  <div
-                    className={`tooltip-content ${isSmallScreen ? 'max-w-60' : ''} -mr-4 px-1 text-sm text-white! lg:-mr-2`}
-                  >
-                    {inviteTooltipText}
-                  </div>
-                  <FontAwesomeIcon
-                    icon={faInfoCircle}
-                    className="ml-2 text-slate-700 lg:ml-1"
-                  />
-                </span>
-              </div>
-            </div>
-          </div>
           <span className="rounded-md bg-slate-200 px-2 py-1 text-sm">
             {inviteLink}
           </span>
           <button
-            className="btn btn-primary rounded-full text-white"
+            className="btn btn-sm btn-primary rounded-full text-white"
             onClick={handleCopyInviteLinkClick}
           >
             Copy Link
@@ -157,20 +136,37 @@ export default function SidebarMenu({
         </button>
         <Link
           className="rounded-lg border border-slate-200 px-4 py-2 hover:bg-slate-200"
-          href="/affiliates"
+          href="/earn"
           prefetch
           onClick={closeSidebar}
         >
           <FontAwesomeIcon icon={faUserPlus} className="text-primary mr-2" />
-          My Affiliates
+          Earn with Aitherapy
         </Link>
-        <button
-          onClick={handleContactClick}
-          className="rounded-md border border-slate-200 px-4 py-2 text-start hover:cursor-pointer hover:bg-slate-200"
+        <Link
+          href={`https://form.jotform.com/242607579855168?name=${name || ''}&email=${email}`}
+          className="rounded-lg border border-slate-200 px-4 py-2 hover:bg-slate-200"
+          rel="noopener noreferrer"
+          target="_blank"
         >
-          <FontAwesomeIcon icon={faEnvelope} className="text-primary mr-2" />
-          Contact
-        </button>
+          <FontAwesomeIcon
+            className="text-primary mr-2"
+            icon={faComment}
+          ></FontAwesomeIcon>
+          Give Feedback
+        </Link>
+        <Link
+          href="https://calendly.com/ali-aitherapy/15min"
+          className="rounded-lg border border-slate-200 px-4 py-2 hover:bg-slate-200"
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          <FontAwesomeIcon
+            className="text-primary mr-2"
+            icon={faComments}
+          ></FontAwesomeIcon>
+          Talk to the Aitherapy Team
+        </Link>
       </div>
       <div className="flex-1"></div>
       <div className="flex list-none flex-col items-center justify-end gap-4 self-center">
@@ -180,8 +176,7 @@ export default function SidebarMenu({
         >
           Log Out
         </button>
-        <span className="text-base font-bold">Anytime, Anywhere</span>
-        <div className="flex items-end">
+        <div className="flex items-end pb-2">
           <Image
             src={logo}
             alt="aitherapy logo"

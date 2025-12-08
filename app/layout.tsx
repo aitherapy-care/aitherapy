@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Poppins } from 'next/font/google';
 import { cookies, headers } from 'next/headers';
 import Script from 'next/script';
@@ -84,6 +84,12 @@ const siteUrl =
     ? 'https://aitherapy.care'
     : 'https://staging.aitherapy.care';
 
+export const viewport: Viewport = {
+  initialScale: 1,
+  maximumScale: 1,
+  width: 'device-width',
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: 'Free AI Therapist | Aitherapy Helps You Feel Better',
@@ -95,11 +101,6 @@ export const metadata: Metadata = {
     url: true,
     address: false,
     date: false,
-  },
-  viewport: {
-    width: 'device-width',
-    initialScale: 1,
-    maximumScale: 1,
   },
   themeColor: '#3664FD',
   appleWebApp: {

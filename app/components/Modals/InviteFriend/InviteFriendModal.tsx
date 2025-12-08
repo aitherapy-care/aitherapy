@@ -9,7 +9,6 @@ import { config } from './config';
 
 type InviteFriendModalProps = {
   referralCode: string;
-  infoText: string;
   ref?: Ref<HTMLDialogElement>;
 };
 
@@ -30,7 +29,6 @@ function Header() {
 
 export default function InviteFriendModal({
   referralCode,
-  infoText,
   ref,
 }: InviteFriendModalProps) {
   const { CTA } = config.inviteModal;
@@ -64,7 +62,7 @@ export default function InviteFriendModal({
         <Header />
 
         <div className="modal-action flex-col items-center justify-center gap-6 px-4">
-          <span className="rounded-md bg-slate-200 px-2 py-1">
+          <span className="rounded-md inline-block bg-slate-200 mx-4 px-2 py-1">
             {inviteLink}
           </span>
           <button
@@ -75,7 +73,7 @@ export default function InviteFriendModal({
           </button>
           <p className="text-center text-xs text-balance text-slate-500">
             <FontAwesomeIcon className="mr-2" icon={faInfoCircle} />
-            {infoText}
+            Refunded subscriptions are excluded.
           </p>
         </div>
       </div>

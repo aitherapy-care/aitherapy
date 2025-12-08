@@ -2,7 +2,6 @@
 
 import { useEffect, useRef } from 'react';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
@@ -17,9 +16,8 @@ import { useUIStore } from '@providers/uiStoreProvider';
 
 import Subscribe from '@containers/Subscribe';
 
+import AitherapyLogo from '@components/AitherapyLogo/AitherapyLogo';
 import InviteFriendModal from '@components/Modals/InviteFriend/InviteFriendModal';
-
-import logo from '@public/aitherapy-logo.svg';
 
 import { labelId } from './config';
 
@@ -31,24 +29,6 @@ type UserTopbarProps = {
   isSubscriber: boolean;
   recordedUserName: string;
 };
-
-function AitherapyLogo() {
-  return (
-    <div className="flex flex-none items-center gap-2">
-      <Image
-        src={logo}
-        width={0}
-        height={0}
-        className="h-6 w-6 lg:h-8 lg:w-8"
-        alt="aitherapy logo"
-      />
-      <span className="text-base font-bold md:text-xl">
-        <span className="text-primary">ai</span>
-        <span>therapy</span>
-      </span>
-    </div>
-  );
-}
 
 function SidebarOpenToggle() {
   const setIsSidebarOpen = useUIStore(state => state.setIsSidebarOpen);
@@ -88,9 +68,6 @@ export default function UserTopbar({
   const pathname = usePathname();
   const inviteFriendModalRef = useRef<HTMLDialogElement>(null);
 
-  const inviteTooltipText =
-    'Once your referrals upgrade to Premium and stay active for 30 days, you earn $10 for each upgrade.';
-
   const createMissingReferralCode = async () => {
     const fingerprint = await getUserFingerprint();
     createReferralCode({
@@ -123,7 +100,6 @@ export default function UserTopbar({
     <>
       <InviteFriendModal
         referralCode={referralCodeData.code}
-        infoText={inviteTooltipText}
         ref={inviteFriendModalRef}
       />
       {isSubscribeOverlayVisible && !isSubscriber ? (
@@ -140,7 +116,7 @@ export default function UserTopbar({
         />
         <div className="drawer-content flex flex-col">
           <div className="navbar w-full bg-white p-0 py-6">
-            <AitherapyLogo />
+            <AitherapyLogo size='lg' />
             <div className="flex-1"></div>
             <div className="mr-4 flex items-center justify-start gap-2 md:mr-6 md:gap-4">
               {pathname !== '/' ? (
@@ -152,14 +128,14 @@ export default function UserTopbar({
                 </Link>
               ) : null}
               <button
-                className={`btn btn-primary xsm:text-sm xsm:px-3 rounded-full px-3 py-1 text-center text-xs font-semibold text-white transition duration-300 ease-in-out hover:brightness-90 md:px-4 md:text-base ${pathname !== '/affiliates' ? 'hidden md:block' : ''}`}
+                className={`btn btn-primary xsm:text-sm xsm:px-3 rounded-full px-3 py-1 text-center text-xs font-semibold text-white transition duration-300 ease-in-out hover:brightness-90 md:px-4 md:text-base ${pathname !== '/earn' ? 'hidden md:block' : ''}`}
                 onClick={handleInviteFriendClick}
               >
                 Invite a Friend
               </button>
               {!isSubscriber && (
                 <button
-                  className={`btn btn-primary xsm:px-3 xsm:text-sm rounded-full px-3 py-1 text-center text-xs font-semibold text-white transition duration-300 ease-in-out hover:brightness-90 md:px-4 md:text-base ${pathname === '/affiliates' ? 'hidden md:block' : ''}`}
+                  className={`btn btn-primary xsm:px-3 xsm:text-sm rounded-full px-3 py-1 text-center text-xs font-semibold text-white transition duration-300 ease-in-out hover:brightness-90 md:px-4 md:text-base ${pathname === '/earn' ? 'hidden md:block' : ''}`}
                   onClick={handleSubscribeClick}
                 >
                   Upgrade to Premium

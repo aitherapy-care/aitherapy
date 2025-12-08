@@ -1,7 +1,11 @@
+import { Toaster } from 'react-hot-toast';
+
 import { redirect } from 'next/navigation';
 
 import { getUserDBFieldFromAdmin } from '@lib/firebase/admin/firestore';
 
+import { AuthProvider } from '@providers/authProvider';
+import { ConvexClientProvider } from '@providers/convexClientProvider';
 import { ReferralStoreProvider } from '@providers/referralStoreProvider';
 import { UIStoreProvider } from '@providers/uiStoreProvider';
 import { UserStoreProvider } from '@providers/userStoreProvider';
@@ -26,19 +30,24 @@ export default async function UserLayout({
   const userName = await getUserDBFieldFromAdmin(user.uid, 'name');
 
   return (
-    <UserStoreProvider>
-      <ReferralStoreProvider>
-        <UIStoreProvider>
-          <UserTopbar
-            user={user}
-            isSubscriber={isUserPremium}
-            recordedUserName={userName}
-          />
-          <main className="bg-light-base p-global-x-sm mt-[88px] flex min-h-[calc(100dvh-88px)] w-screen flex-col lg:px-16">
-            {children}
-          </main>
-        </UIStoreProvider>
-      </ReferralStoreProvider>
-    </UserStoreProvider>
+    <AuthProvider user={user} tokens={tokens}>
+      <ConvexClientProvider>
+        <UserStoreProvider>
+          <ReferralStoreProvider>
+            <UIStoreProvider>
+              <Toaster />
+              <UserTopbar
+                user={user}
+                isSubscriber={isUserPremium}
+                recordedUserName={userName}
+              />
+              <main className="bg-light-base p-global-x-sm mt-[88px] flex min-h-[calc(100dvh-88px)] w-screen flex-col lg:px-16">
+                {children}
+              </main>
+            </UIStoreProvider>
+          </ReferralStoreProvider>
+        </UserStoreProvider>
+      </ConvexClientProvider>
+    </AuthProvider>
   );
 }

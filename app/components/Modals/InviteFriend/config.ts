@@ -1,7 +1,7 @@
 export const config = {
   inviteModal: {
     header: `Help Friends Feel Better and Get Paid Doing It`,
-    subheader: `Encourage friends to take a positive step toward their well-being with Aitherapy, and earn a reward whenever they upgrade.`,
+    subheader: `Encourage friends to take a positive step toward their well-being with Aitherapy, and earn $10 per each person you bring when they become Premium.`,
     CTA: 'Copy Link',
   },
   firstTimeRewardModal: {

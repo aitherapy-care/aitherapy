@@ -128,7 +128,7 @@ export const config = {
   matcher: [
     '/',
     '/admin/:path*',
-    '/affiliates',
+    '/earn',
     '/welcome',
     '/((?!_next|favicon.ico|__/auth|__/firebase|api|.*\\.).*)',
     '/api/login',

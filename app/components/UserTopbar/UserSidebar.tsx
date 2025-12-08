@@ -20,7 +20,6 @@ import ReauthenticationModal, {
 import { labelId } from './config';
 
 import AccountMenu from './AccountMenu';
-import ContactMenu from './ContactMenu';
 import SidebarMenu from './SidebarMenu';
 import { api } from '@/convex/_generated/api';
 
@@ -30,7 +29,7 @@ type UserSidebarProps = {
   recordedUserName: string;
 };
 
-export type SidebarMode = 'menu' | 'account' | 'contact';
+export type SidebarMode = 'menu' | 'account';
 
 function SidebarCloseToggle({
   labelRef,
@@ -128,6 +127,7 @@ export default function UserSidebar({
               referralCode={referralCodeData.code}
               setSidebarMode={setSidebarMode}
               labelRef={labelRef}
+              name={userName}
             />
           ) : null}
           {sidebarMode === 'account' ? (
@@ -139,9 +139,6 @@ export default function UserSidebar({
               setSidebarMode={setSidebarMode}
               reauthenticationModalRef={reauthenticationModalRef}
             />
-          ) : null}
-          {sidebarMode === 'contact' ? (
-            <ContactMenu email={user.email} name={userName} />
           ) : null}
         </div>
       </div>
