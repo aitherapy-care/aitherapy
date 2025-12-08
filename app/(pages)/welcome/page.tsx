@@ -16,6 +16,7 @@ import { useMutation } from 'convex/react';
 import { motion } from 'framer-motion';
 
 import { useAuth } from '@providers/authProvider';
+import { useReferralStore } from '@providers/referralStoreProvider';
 
 import logo from '@public/aitherapy-logo.svg';
 
@@ -27,15 +28,19 @@ import { api } from '@/convex/_generated/api';
 export default function WelcomePage() {
   const { features, header, subheader, ctaText, ctaButtonText } = welcomeConfig;
 
+  const inviterReferralCode = useReferralStore(
+    state => state.inviterReferralCode,
+  );
+
   const { uid } = useAuth();
 
   const subscribeReferral = useMutation(api.referrals.subscribeReferral);
 
   useEffect(() => {
-    if (!uid) return;
+    if (!uid || !inviterReferralCode) return;
 
     subscribeReferral({ userId: uid });
-  }, [subscribeReferral, uid]);
+  }, [inviterReferralCode, subscribeReferral, uid]);
 
   return (
     <motion.main
