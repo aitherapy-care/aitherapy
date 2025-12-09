@@ -387,9 +387,9 @@ export const streamAitResponse = internalAction({
         saveStreamDeltas: true,
         contextOptions: {
           excludeToolMessages: true,
-          recentMessages: 1000,
+          recentMessages: 400,
           searchOptions: {
-            limit: 1000,
+            limit: 400,
             textSearch: true,
           },
         },
