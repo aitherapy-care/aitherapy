@@ -1,3 +1,4 @@
+import { createAnthropic } from '@ai-sdk/anthropic';
 import { createGoogleGenerativeAI } from '@ai-sdk/google';
 import { Agent, createTool, saveMessage, vStreamArgs } from '@convex-dev/agent';
 import { RAG } from '@convex-dev/rag';
@@ -28,6 +29,10 @@ const workflow = new WorkflowManager(components.workflow);
 
 const gemini = createGoogleGenerativeAI({
   apiKey: process.env.GEMINI_API_KEY!,
+});
+
+const anthropic = createAnthropic({
+  apiKey: process.env.ANTHROPIC_API_KEY!,
 });
 
 const rag = new RAG(components.rag, {
@@ -99,10 +104,9 @@ const getSolutionForDisorderTool = createTool({
 
 const aitherapy = new Agent(components.agent, {
   name: 'Aitherapy',
-  languageModel: gemini('gemini-2.5-flash'),
-  maxSteps: 10,
-  stopWhen: stepCountIs(10),
-  callSettings: { maxOutputTokens: 65535 },
+  languageModel: anthropic('claude-3-5-haiku-latest'),
+  maxSteps: 20,
+  stopWhen: stepCountIs(20),
   tools: {
     getMessageDateApproximationTool,
     getDisorderTypeTool,

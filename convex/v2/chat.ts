@@ -384,7 +384,7 @@ export const streamAitResponse = internalAction({
             }),
       },
       {
-        saveStreamDeltas: true,
+        saveStreamDeltas: { chunking: /[^.!?]+[.!?]*\s*/g, throttleMs: 1000 },
         contextOptions: {
           excludeToolMessages: true,
           recentMessages: 400,
@@ -563,7 +563,7 @@ export const streamAitPlaygroundMessage = internalAction({
             }
           : {}),
       },
-      { saveStreamDeltas: true },
+      { saveStreamDeltas: { chunking: /[^.!?]+[.!?]*\s*/g, throttleMs: 1000 } },
     );
 
     await result.consumeStream();

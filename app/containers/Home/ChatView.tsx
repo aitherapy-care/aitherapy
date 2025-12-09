@@ -184,7 +184,7 @@ export default function ChatView({
   return (
     <>
       <section
-        className={`${styles.customScrollbar} relative mt-20 flex h-full w-full flex-1 flex-col items-center gap-y-5 overflow-x-hidden overflow-y-auto [&>*:first-child]:mt-auto`}
+        className={`${styles.customScrollbar} relative flex h-full w-full flex-1 flex-col items-start mt-20 gap-y-5 overflow-x-hidden overflow-y-auto`}
       >
         <VirtualizedMessageList
           canLoadMore={canLoadMoreMessages}
