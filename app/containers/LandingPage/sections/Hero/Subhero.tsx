@@ -52,7 +52,7 @@ const Subhero = () => {
       </div>
       <div className="border-border-dark flex flex-1 items-center gap-4 rounded-3xl border p-5">
         <Image className="h-8 w-8" src={verifiedIcon} alt="check icon" />
-        <article>
+        <article className='self-start'>
           <header>
             <h2 className="text-dark-text mb-[6px] text-base font-semibold md:text-[1.25rem]">
               Powered by CBT

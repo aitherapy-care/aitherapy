@@ -26,7 +26,6 @@ const CTASection = ({ userAgent }: CTASectionProps) => {
         {isPending && <Spinner isOverlay />}
         <EmailInput />
         <HeroSSO userAgent={userAgent} setIsPending={setIsPending} />
-        <span className="w-80 text-center">It&apos;s Free, Forever!</span>
       </div>
     </div>
   );
