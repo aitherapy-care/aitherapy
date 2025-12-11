@@ -66,6 +66,8 @@ export default function VirtualizedMessageList({
   const [visibleDate, setVisibleDate] = useState('');
 
   const messageListRef = useRef<VListHandle>(null);
+  const lastMessageRef = useRef<HTMLDivElement>(null);
+  const bottomSentinelRef = useRef<HTMLDivElement>(null);
 
   // behaviour tracking
   const isUserScrollingRef = useRef(false);
@@ -107,74 +109,85 @@ export default function VirtualizedMessageList({
   };
 
   const scrollToTheLastMessage = () => {
-    if (!messageListRef?.current || isUserScrollingRef.current) return;
+    if (!messageListRef.current || isUserScrollingRef.current) return;
 
-    messageListRef.current.scrollToIndex(data.length - 1, { align: 'center' });
+    messageListRef.current.scrollTo(messageListRef.current.scrollSize);
   };
 
-  const mapVirtualItems = () =>
-    data.map((message, idx) => {
-      if (!message._creationTime) return;
+  const mapVirtualItems = () => {
+    const messageItems = data
+      .filter(
+        message =>
+          message.text.length ||
+          (message.status === 'pending' && message.role === 'assistant'),
+      )
+      .map((message, idx) => {
+        if (!message._creationTime) return;
 
-      if (idx === 0 && showUnlockHistory) {
-        return <MessageWithPaywall key={message.key} message={message} />;
-      }
+        if (idx === 0 && showUnlockHistory) {
+          return <MessageWithPaywall key={message.key} message={message} />;
+        }
 
-      const addDayIndicator =
-        idx === 0 ||
-        (data[idx - 1] &&
-          new Date(message._creationTime).getDay() !==
-            new Date(data[idx - 1]._creationTime).getDay());
+        const addDayIndicator =
+          idx === 0 ||
+          (data[idx - 1] &&
+            new Date(message._creationTime).getDay() !==
+              new Date(data[idx - 1]._creationTime).getDay());
 
-      if (!addDayIndicator) {
+        if (!addDayIndicator) {
+          return (
+            <ChatMessage
+              key={message.key}
+              message={message}
+              data-message-id={message.key}
+              {...(idx === loadMoreMessagesThresholdIndex
+                ? { ref: loadMoreThresholdRef }
+                : {})}
+              {...(idx === data.length - 1
+                ? {
+                    className:
+                      message.status === 'pending'
+                        ? 'animate-[enterSlideUp_0.3s_ease]'
+                        : '',
+                    ref: lastMessageRef,
+                  }
+                : {})}
+            />
+          );
+        }
+
+        const formattedDate = formatDate(new Date(message._creationTime));
+
         return (
-          <ChatMessage
-            key={message.key}
-            message={message}
-            data-message-id={message.key}
-            {...(idx === loadMoreMessagesThresholdIndex
-              ? { ref: loadMoreThresholdRef }
-              : {})}
-            {...(idx === data.length - 1
-              ? {
-                  className:
-                    message.status === 'pending'
-                      ? 'animate-[enterSlideUp_0.3s_ease]'
-                      : '',
-                }
-              : {})}
-          />
-        );
-      }
-
-      const formattedDate = formatDate(new Date(message._creationTime));
-
-      return (
-        <div
-          className="mt-4 flex w-full flex-col gap-8"
-          key={`${formattedDate}-indicator-container`}
-        >
-          <div className="max-w-fit self-center rounded-full bg-neutral-50 px-3 py-1 text-xs font-semibold text-neutral-700 backdrop-blur-xs transition-opacity duration-300 md:text-sm">
-            {formattedDate}
+          <div
+            className="mt-4 flex w-full flex-col gap-8"
+            key={`${formattedDate}-indicator-container`}
+          >
+            <div className="max-w-fit self-center rounded-full bg-neutral-50 px-3 py-1 text-xs font-semibold text-neutral-700 backdrop-blur-xs transition-opacity duration-300 md:text-sm">
+              {formattedDate}
+            </div>
+            <ChatMessage
+              message={message}
+              data-message-id={message.key}
+              {...(idx === loadMoreMessagesThresholdIndex
+                ? { ref: loadMoreThresholdRef }
+                : {})}
+              {...(idx === data.length - 1
+                ? {
+                    className:
+                      message.status === 'pending'
+                        ? 'animate-[enterSlideUp_0.3s_ease]'
+                        : '',
+                    ref: lastMessageRef,
+                  }
+                : {})}
+            />
           </div>
-          <ChatMessage
-            message={message}
-            data-message-id={message.key}
-            {...(idx === loadMoreMessagesThresholdIndex
-              ? { ref: loadMoreThresholdRef }
-              : {})}
-            {...(idx === data.length - 1
-              ? {
-                  className:
-                    message.status === 'pending'
-                      ? 'animate-[enterSlideUp_0.3s_ease]'
-                      : '',
-                }
-              : {})}
-          />
-        </div>
-      );
-    });
+        );
+      });
+
+    return messageItems;
+  };
 
   const handleScroll = (offset: number) => {
     if (!messageListRef?.current) return;
@@ -195,7 +208,27 @@ export default function VirtualizedMessageList({
 
   // scroll to bottom with the new message if the user is not scrolling
   useEffect(() => {
-    if (isUserScrollingRef.current || !data.length) return;
+    if (
+      isUserScrollingRef.current ||
+      !data.length ||
+      !bottomSentinelRef.current ||
+      !messageListRef.current ||
+      !lastMessageRef.current
+    )
+      return;
+
+    if (
+      data.length === 1 ||
+      lastMessage?.role === 'user' ||
+      data.some(message => message.status === 'pending')
+    ) {
+      const emptySpace =
+        messageListRef.current.viewportSize -
+        lastMessageRef.current.scrollHeight -
+        24;
+
+      bottomSentinelRef.current.style.height = `${Math.max(emptySpace, 0)}px`;
+    }
 
     scrollToTheLastMessage();
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -220,6 +253,7 @@ export default function VirtualizedMessageList({
         shift={isUserScrollingRef.current && lastMessage?.status === 'success'}
       >
         {mapVirtualItems()}
+        <div id="bottom-sentinel" className='absolute bottom-0' ref={bottomSentinelRef} />
       </VList>
     </>
   );

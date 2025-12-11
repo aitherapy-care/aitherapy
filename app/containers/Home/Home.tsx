@@ -58,7 +58,8 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
   const [showSpinner, setShowSpinner] = useState(checkoutParam === 'success');
 
   const userTimezoneOffset = new Date().getTimezoneOffset() / 60;
-  const userLanguage = navigator.language || 'en-US';
+  const userLanguage =
+    typeof window !== 'undefined' ? window.navigator.language : 'en-US';
 
   const getThreadIdAndSet = useCallback(async () => {
     const { threadId } = await createOrGetThread({

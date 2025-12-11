@@ -23,7 +23,7 @@ const firebaseApp =
 const auth = getAuth(firebaseApp);
 
 if (typeof window !== 'undefined') {
-  const isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
+  const isSafari = /^((?!chrome|android).)*safari/i.test(navigator?.userAgent);
 
   const persistence = isSafari
     ? indexedDBLocalPersistence

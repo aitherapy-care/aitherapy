@@ -6,7 +6,7 @@ export default function useEmbeddedBrowsers() {
   const [userAgent, setUserAgent] = useState<string>('');
 
   useEffect(() => {
-    setUserAgent(navigator.userAgent);
+    setUserAgent(navigator?.userAgent);
   }, []);
 
   const embeddedAgents = [

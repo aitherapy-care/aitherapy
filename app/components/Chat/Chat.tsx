@@ -1,109 +1,47 @@
-import { type ComponentPropsWithoutRef, forwardRef } from 'react';
+'use client';
 
-import { type UIMessage } from '@convex-dev/agent/react';
-import DOMPurify from 'dompurify';
-import { AnimatePresence, motion } from 'framer-motion';
-import { marked } from 'marked';
+import {
+  forwardRef,
+  type HTMLAttributes,
+  type ReactNode,
+  type Ref,
+} from 'react';
+import { AnimatedMarkdown } from '@nvq/flowtoken';
+import type { UIMessage } from '@convex-dev/agent/react';
 
-import { splitHtmlBySentence } from '@utils';
+import "@nvq/flowtoken/dist/styles.css";
 
 type ChatMessageProps = {
   message: UIMessage;
-} & ComponentPropsWithoutRef<'section'>;
+  className?: string;
+};
+
+type MessageWrapperProps = {
+  message: UIMessage;
+  ref: Ref<HTMLDivElement>;
+  children: ReactNode;
+} & HTMLAttributes<HTMLDivElement>;
 
 function getInTwoDigits(num?: string) {
   if (!num) return;
   return ('0' + num).slice(-2);
 }
 
-const ChatMessage = forwardRef<HTMLDivElement, ChatMessageProps>(function (
-  { message, ...props },
+function MessageWrapper({
+  message,
   ref,
-) {
-  const messageText = message.text;
-
-  console.log('messageText :>> ', messageText);
-
-  const sanitizedHtml = DOMPurify.sanitize(
-    marked.parse(messageText, { async: false }),
-  );
-
-  // Our per-sentence chunks
-  const sentenceChunks = splitHtmlBySentence(sanitizedHtml);
-
-  console.log('sentenceChunks :>> ', sentenceChunks);
-
-  const isStreaming =
-    message.status === 'pending' && message.role === 'assistant';
-
+  children,
+  className,
+}: MessageWrapperProps) {
   return (
     <div
       ref={ref}
-      {...props}
-      className={`${
-        message.role === 'user'
-          ? 'ml-auto bg-white'
-          : 'bg-primary-light mr-auto'
-      } mb-4 flex w-fit flex-col gap-2 rounded-xl px-4 py-3 md:max-w-[70%] ${
-        props.className || ''
-      }`}
+      className={`${message.role === 'user' ? 'ml-auto bg-white' : 'bg-primary-light mr-auto'} prose lg:prose-md prose-pre:p-0 prose-pre:m-0 prose-pre:bg-transparent prose-p:mb-4 prose-ol:my-0 prose-ol:-mt-1 prose-ol:leading-5 prose-ul:my-0 prose-ul:-mt-1 prose-ul:leading-5 mb-4 flex w-fit flex-col gap-0 rounded-xl p-4 text-sm! md:max-w-[70%] md:text-base! ${className || ''}`}
+      style={{ transition: 'width 300ms, height 300ms' }}
     >
-      {/* ----- ASSISTANT: animated per-sentence fade-ins ----- */}
-      {message.role === 'assistant' && !isStreaming && (
-        <div className="text-sm break-words whitespace-pre-wrap md:text-base [&_strong]:font-semibold">
-          <AnimatePresence initial={false}>
-            {sentenceChunks.map((html, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 4 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.25, delay: i * 0.05 }}
-                dangerouslySetInnerHTML={{ __html: html }}
-              />
-            ))}
-          </AnimatePresence>
-        </div>
-      )}
-
-      {/* ----- ASSISTANT STREAMING: still fade per sentence ----- */}
-      {message.role === 'assistant' && isStreaming && (
-        <div className="text-sm break-words whitespace-pre-wrap md:text-base [&_strong]:font-semibold">
-          <AnimatePresence initial={false}>
-            {sentenceChunks.map((html, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 4 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.25, delay: i * 0.05 }}
-                dangerouslySetInnerHTML={{ __html: html }}
-              />
-            ))}
-
-            {/* blinking loader for still-streaming text */}
-            <motion.span
-              key="loader"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="inline-block"
-            >
-              <span className="loading loading-dots text-primary"></span>
-            </motion.span>
-          </AnimatePresence>
-        </div>
-      )}
-
-      {/* ----- USER MESSAGE (no animation) ----- */}
-      {message.role === 'user' && (
-        <p
-          className="text-sm break-words whitespace-pre-wrap md:text-base [&_strong]:font-semibold"
-          dangerouslySetInnerHTML={{ __html: sanitizedHtml }}
-        />
-      )}
-
-      {/* timestamp */}
-      {message._creationTime && messageText.length ? (
-        <span className="self-end text-xs text-gray-600 md:text-sm">
+      {children}
+      {message._creationTime && message.text.length ? (
+        <span className="mt-2 ml-4 self-end text-xs text-gray-600 md:text-sm">
           {getInTwoDigits(
             new Date(message._creationTime).getHours().toString(),
           )}
@@ -115,7 +53,37 @@ const ChatMessage = forwardRef<HTMLDivElement, ChatMessageProps>(function (
       ) : null}
     </div>
   );
-});
+}
+
+const ChatMessage = forwardRef<HTMLDivElement, ChatMessageProps>(
+  ({ message, className }, ref) => {
+    const isLoading =
+      message.status === 'pending' && message.role === 'assistant';
+
+    let messageContent: string | React.JSX.Element;
+
+    if (isLoading) {
+      messageContent = (
+        <span className="loading loading-ring text-primary"></span>
+      );
+    } else {
+      messageContent = (
+        <AnimatedMarkdown
+          content={message.text}
+          animation={message.status === 'streaming' ? 'fadeIn' : null}
+          animationDuration="0.6s"
+          animationTimingFunction="ease-in-out"
+        />
+      );
+    }
+
+    return (
+      <MessageWrapper message={message} ref={ref} className={className}>
+        {messageContent}
+      </MessageWrapper>
+    );
+  },
+);
 
 ChatMessage.displayName = 'ChatMessage';
 

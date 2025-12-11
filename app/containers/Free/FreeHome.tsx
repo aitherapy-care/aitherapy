@@ -1,4 +1,5 @@
 'use client';
+
 import { useCallback, useEffect, useState } from 'react';
 
 import { api } from '@ait-convex/_generated/api';
@@ -30,7 +31,8 @@ const FreeHome = () => {
   const [threadId, setThreadId] = useState(playgroundThreadId);
 
   const userTimezoneOffset = new Date().getTimezoneOffset() / 60;
-  const userLanguage = navigator.language || 'en-US';
+  const userLanguage =
+    typeof window !== 'undefined' ? window.navigator.language : 'en-US';
 
   const getThreadIdAndSet = useCallback(async () => {
     const { threadId } = await createPlaygroundThread({
