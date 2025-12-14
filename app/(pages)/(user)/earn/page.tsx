@@ -103,8 +103,8 @@ export default function EarnWithAitherapy() {
                 </span>
                 <span className="tooltip tooltip-primary tooltip-bottom inline-block text-xs md:text-sm">
                   <div className="tooltip-content max-w-32 px-1 text-sm text-white! md:max-w-40">
-                    Number of people that became a Premium member after signing
-                    up with your link
+                    Number of people who became Premium through your link and
+                    stayed subscribed for 30 days without a refund
                   </div>
                   <FontAwesomeIcon
                     icon={faInfoCircle}
@@ -184,7 +184,7 @@ export default function EarnWithAitherapy() {
             icon={faInfoCircle}
           ></FontAwesomeIcon>
           Please contact us at <strong>earn@aitherapy.care</strong> to provide
-          your account information to receive payments for your earnings.
+          your PayPal account information to receive payments for your earnings.
         </p>
       </div>
     </section>
