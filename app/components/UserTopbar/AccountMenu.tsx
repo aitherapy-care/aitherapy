@@ -7,7 +7,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
 import { useUIStore } from '@providers/uiStoreProvider';
 
-import type { SidebarMode } from './UserSidebar';
+import type { SidebarMode } from './types';
 
 type AccountMenuProps = {
   email: string;

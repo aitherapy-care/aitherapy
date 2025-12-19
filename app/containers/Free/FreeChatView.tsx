@@ -130,7 +130,7 @@ export default function FreeChatView({
   }, []);
 
   useEffect(() => {
-    if (lastMessage?.status !== 'pending') {
+    if (lastMessage?.status !== 'pending' && lastMessage?.status !== 'streaming') {
       setIsAgentReplying(false);
       inputRef.current?.focus();
     }
@@ -151,9 +151,6 @@ export default function FreeChatView({
         />
       </section>
       <section className="3xl:w-[45vw] mb-4 flex max-h-[20vh] w-full flex-col gap-4 pt-1 sm:px-16 md:px-20 lg:w-[60vw]">
-        {showIndicator ? (
-          <span className="loading loading-dots loading-sm text-primary"></span>
-        ) : null}
         <Input
           onSubmit={handleMessageSubmit}
           ref={inputRef}

@@ -22,7 +22,7 @@ import { useUserStore } from '@providers/userStoreProvider';
 
 import logo from '@public/aitherapy-logo.svg';
 
-import type { SidebarMode } from './UserSidebar';
+import type { SidebarMode } from './types';
 
 type SidebarMenuProps = {
   email: string;

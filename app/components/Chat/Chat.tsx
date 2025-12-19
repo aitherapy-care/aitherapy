@@ -6,10 +6,11 @@ import {
   type ReactNode,
   type Ref,
 } from 'react';
-import { AnimatedMarkdown } from '@nvq/flowtoken';
-import type { UIMessage } from '@convex-dev/agent/react';
 
-import "@nvq/flowtoken/dist/styles.css";
+import type { UIMessage } from '@convex-dev/agent/react';
+import { AnimatedMarkdown } from '@nvq/flowtoken';
+
+import '@nvq/flowtoken/dist/styles.css';
 
 type ChatMessageProps = {
   message: UIMessage;

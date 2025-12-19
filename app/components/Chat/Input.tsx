@@ -70,10 +70,13 @@ export default function Input({
   }, [input, isDisabled]);
 
   useEffect(() => {
-    if (!timeoutIdRef.current) return;
-
+    if (typeof window === 'undefined') return;
+     
     if (!showAnimatedPlaceholder) {
       setPlaceholder('Talk about anything');
+
+      if (!timeoutIdRef.current) return;
+
       clearTimeout(timeoutIdRef.current);
 
       return;
@@ -81,6 +84,9 @@ export default function Input({
 
     if (isDisabled || input.length) {
       setPlaceholder('');
+
+      if (!timeoutIdRef.current) return;
+
       clearTimeout(timeoutIdRef.current);
 
       return;

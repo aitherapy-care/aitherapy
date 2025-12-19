@@ -1,6 +1,6 @@
 import { createAnthropic } from '@ai-sdk/anthropic';
 import { createGoogleGenerativeAI } from '@ai-sdk/google';
-import { Agent, createTool, saveMessage, vStreamArgs } from '@convex-dev/agent';
+import { Agent, createTool, saveMessage, saveMessages, vStreamArgs } from '@convex-dev/agent';
 import { RAG } from '@convex-dev/rag';
 import { WorkflowManager } from '@convex-dev/workflow';
 import { ModelMessage, stepCountIs } from 'ai';
@@ -201,7 +201,7 @@ export const createOrGetUserThread = mutation({
     playgroundThreadId: v.string(),
     userTimezoneOffset: v.number(),
     userLanguage: v.optional(v.string()),
-    userName: v.string(),
+    userName: v.optional(v.string()),
   },
   handler: async (
     ctx,
@@ -249,7 +249,7 @@ export const createOrGetUserThread = mutation({
           language: userLanguage || '',
           offsetMiliseconds: `${offsetMiliseconds}`,
           summary: summary?.summary || '',
-          userName,
+          userName: userName || '',
         }),
         providerOptions: { hidden: { value: true } },
       },
@@ -384,8 +384,7 @@ export const streamAitResponse = internalAction({
             }),
       },
       {
-        saveStreamDeltas: true,
-        // saveStreamDeltas: { chunking: 'line', throttleMs: 600 },
+        saveStreamDeltas: { returnImmediately: true },
         contextOptions: {
           excludeToolMessages: true,
           recentMessages: 400,
@@ -464,7 +463,7 @@ export const sendMessage = mutation({
     let messageId = '';
 
     if (message.length) {
-      const { messageId: savedMessageId } = await saveMessage(
+      const { messageId: promptMessageId } = await saveMessage(
         ctx,
         components.agent,
         {
@@ -473,7 +472,7 @@ export const sendMessage = mutation({
         },
       );
 
-      messageId = savedMessageId;
+      messageId = promptMessageId;
     }
 
     await workflow.start(ctx, internal.v2.chat.sendMessageWorkflow, {

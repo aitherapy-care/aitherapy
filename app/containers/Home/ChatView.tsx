@@ -184,7 +184,7 @@ export default function ChatView({
   return (
     <>
       <section
-        className={`${styles.customScrollbar} relative flex h-full w-full flex-1 flex-col items-start mt-20 gap-y-5 overflow-x-hidden overflow-y-auto`}
+        className={`${styles.customScrollbar} relative mt-20 flex h-full w-full flex-1 flex-col items-start gap-y-5 overflow-x-hidden overflow-y-auto`}
       >
         <VirtualizedMessageList
           canLoadMore={canLoadMoreMessages}
@@ -195,9 +195,6 @@ export default function ChatView({
         />
       </section>
       <section className="3xl:w-[45vw] mb-4 flex max-h-[20vh] w-full flex-col items-center justify-center gap-4 pt-1 sm:px-16 md:px-20 lg:w-[60vw]">
-        {showIndicator ? (
-          <span className="loading loading-dots loading-sm text-primary self-start"></span>
-        ) : null}
         {subscriptionRequired ? (
           <button
             className="btn btn-primary btn-lg rounded-full text-xl text-white"

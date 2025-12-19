@@ -21,6 +21,7 @@ import { labelId } from './config';
 
 import AccountMenu from './AccountMenu';
 import SidebarMenu from './SidebarMenu';
+import type { SidebarMode } from './types';
 import { api } from '@/convex/_generated/api';
 
 type UserSidebarProps = {
@@ -28,8 +29,6 @@ type UserSidebarProps = {
   isUserPremium: boolean;
   recordedUserName: string;
 };
-
-export type SidebarMode = 'menu' | 'account';
 
 function SidebarCloseToggle({
   labelRef,

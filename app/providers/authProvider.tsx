@@ -6,7 +6,6 @@ import {
   type FunctionComponent,
   type ReactNode,
   type SetStateAction,
-  useCallback,
   useContext,
   useState,
 } from 'react';
@@ -50,27 +49,28 @@ export const AuthProvider: FunctionComponent<AuthProviderProps> = ({
 }) => {
   const [isLoading, setIsLoading] = useState(false);
 
-  const fetchAccessToken = useCallback(
-    async ({ forceRefreshToken }: { forceRefreshToken: boolean }) => {
-      if (!tokens) return null;
+  const fetchAccessToken = async ({
+    forceRefreshToken,
+  }: {
+    forceRefreshToken: boolean;
+  }) => {
+    if (!tokens) return null;
 
-      const { token: serverIdToken } = tokens;
+    const { token: serverIdToken } = tokens;
 
-      if (!serverIdToken) return null;
+    if (!serverIdToken) return null;
 
-      if (forceRefreshToken) {
-        const idToken = await getValidIdToken({
-          serverIdToken,
-          refreshTokenUrl: '/api/refresh-token',
-        });
+    if (forceRefreshToken) {
+      const idToken = await getValidIdToken({
+        serverIdToken,
+        refreshTokenUrl: '/api/refresh-token',
+      });
 
-        return idToken;
-      }
+      return idToken;
+    }
 
-      return serverIdToken;
-    },
-    [tokens],
-  );
+    return serverIdToken;
+  };
 
   return (
     <AuthContext.Provider
