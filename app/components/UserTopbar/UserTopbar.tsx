@@ -1,28 +1,20 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
-
-import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
-import { faBars, faHome } from '@fortawesome/free-solid-svg-icons';
+import { faBars } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { useMutation, useQuery } from 'convex/react';
 import type { UserRecord } from 'firebase-admin/auth';
-
-import { getUserFingerprint } from '@utils';
 
 import { useUIStore } from '@providers/uiStoreProvider';
 
 import Subscribe from '@containers/Subscribe';
 
 import AitherapyLogo from '@components/AitherapyLogo/AitherapyLogo';
-import InviteFriendModal from '@components/Modals/InviteFriend/InviteFriendModal';
 
 import { labelId } from './config';
 
 import UserSidebar from './UserSidebar';
-import { api } from '@/convex/_generated/api';
 
 type UserTopbarProps = {
   user: UserRecord;
@@ -58,50 +50,14 @@ export default function UserTopbar({
     setIsSidebarOpen,
   } = useUIStore(state => state);
 
-  const referralCodeData = useQuery(api.referralCodes.getReferralCodeOfUser, {
-    userId: user.uid,
-  });
-  const createReferralCode = useMutation(
-    api.referralCodes.createUniqueReferralCode,
-  );
-
   const pathname = usePathname();
-  const inviteFriendModalRef = useRef<HTMLDialogElement>(null);
-
-  const createMissingReferralCode = async () => {
-    const fingerprint = await getUserFingerprint();
-    createReferralCode({
-      fingerprint,
-      userId: user.uid,
-      userEmail: user.email || '',
-    });
-  };
-
-  const handleInviteFriendClick = () => {
-    if (!inviteFriendModalRef.current) return;
-
-    inviteFriendModalRef.current.showModal();
-  };
 
   const handleSubscribeClick = () => {
     setIsSubscribeOverlayVisible(true);
   };
 
-  useEffect(() => {
-    if (referralCodeData !== null) return;
-
-    createMissingReferralCode();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [referralCodeData]);
-
-  if (!referralCodeData) return;
-
   return (
     <>
-      <InviteFriendModal
-        referralCode={referralCodeData.code}
-        ref={inviteFriendModalRef}
-      />
       {isSubscribeOverlayVisible && !isSubscriber ? (
         <Subscribe userEmail={user.email as string} userId={user.uid} />
       ) : null}
@@ -119,20 +75,6 @@ export default function UserTopbar({
             <AitherapyLogo size="lg" />
             <div className="flex-1"></div>
             <div className="mr-4 flex items-center justify-start gap-2 md:mr-6 md:gap-4">
-              {pathname !== '/' ? (
-                <Link
-                  className="btn btn-primary btn-circle border-primary bg-primary xsm:px-2 xsm:text-sm rounded-full px-1 py-2 text-center text-xs font-semibold text-white transition duration-300 ease-in-out hover:brightness-90 md:px-4 md:text-base"
-                  href="/"
-                >
-                  <FontAwesomeIcon icon={faHome} className="text-white" />
-                </Link>
-              ) : null}
-              <button
-                className={`btn btn-primary xsm:text-sm xsm:px-3 rounded-full px-3 py-1 text-center text-xs font-semibold text-white transition duration-300 ease-in-out hover:brightness-90 md:px-4 md:text-base ${pathname !== '/earn' ? 'hidden md:block' : ''}`}
-                onClick={handleInviteFriendClick}
-              >
-                Invite a Friend
-              </button>
               {!isSubscriber && (
                 <button
                   className={`btn btn-primary xsm:px-3 xsm:text-sm rounded-full px-3 py-1 text-center text-xs font-semibold text-white transition duration-300 ease-in-out hover:brightness-90 md:px-4 md:text-base ${pathname === '/earn' ? 'hidden md:block' : ''}`}

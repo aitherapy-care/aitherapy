@@ -8,7 +8,6 @@ import {
 
 import { faArrowLeft, faXmark } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { useQuery } from 'convex/react';
 import type { UserRecord } from 'firebase-admin/auth';
 
 import { useUIStore } from '@providers/uiStoreProvider';
@@ -22,7 +21,6 @@ import { labelId } from './config';
 import AccountMenu from './AccountMenu';
 import SidebarMenu from './SidebarMenu';
 import type { SidebarMode } from './types';
-import { api } from '@/convex/_generated/api';
 
 type UserSidebarProps = {
   user: UserRecord;
@@ -88,16 +86,12 @@ export default function UserSidebar({
   const providerId = user.providerData[0]?.providerId as AuthProvider;
   const userName = recordedUserName || user.displayName;
 
-  const referralCodeData = useQuery(api.referralCodes.getReferralCodeOfUser, {
-    userId: user.uid,
-  });
-
   const handleCloseSidebarClick = () => {
     setIsSidebarOpen(false);
     setSidebarMode('menu');
   };
 
-  if (!referralCodeData?.code || !userName || !user?.email) return;
+  if (!user?.email) return;
 
   return (
     <>
@@ -112,7 +106,7 @@ export default function UserSidebar({
           className="drawer-overlay"
           onClick={handleCloseSidebarClick}
         ></label>
-        <div className="menu text-base-content flex min-h-full w-full flex-col justify-start gap-4 overflow-hidden bg-white px-0 py-2 text-base shadow-inner md:w-[60vw] lg:w-[33vw] [&>li]:cursor-none">
+        <div className="menu text-base-content flex min-h-full w-full flex-col justify-start gap-8 overflow-hidden bg-white px-0 py-2 text-base shadow-inner md:w-[60vw] lg:w-[33vw] [&>li]:cursor-none">
           {sidebarMode !== 'menu' ? (
             <GoBackButton setSidebarMode={setSidebarMode} />
           ) : null}
@@ -123,10 +117,9 @@ export default function UserSidebar({
           {sidebarMode === 'menu' ? (
             <SidebarMenu
               email={user.email}
-              referralCode={referralCodeData.code}
               setSidebarMode={setSidebarMode}
               labelRef={labelRef}
-              name={userName}
+              name={userName || ''}
             />
           ) : null}
           {sidebarMode === 'account' ? (

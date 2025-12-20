@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 'use client';
 
 import {
@@ -6,22 +7,20 @@ import {
   useLayoutEffect,
   useRef,
   useState,
-  useTransition,
 } from 'react';
 import { useOnInView } from 'react-intersection-observer';
 
 import type { UIMessage } from '@convex-dev/agent';
+import { faArrowDown } from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { AnimatePresence, motion } from 'framer-motion';
 import { VList, type VListHandle } from 'virtua';
 
 import { formatDate } from '@utils';
 
 import { useUIStore } from '@providers/uiStoreProvider';
 
-import { AnimatePresence, motion } from 'framer-motion';
-
 import { ChatMessage } from '@components/Chat';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faArrowDown } from '@fortawesome/free-solid-svg-icons';
 
 type VirtualizedMessageListProps = {
   data: UIMessage[];
@@ -35,6 +34,7 @@ type MessageWithPaywallProps = {
   message: UIMessage;
 };
 
+const padding = 16;
 const messageCountPerPage = 20;
 const loadMoreMessagesThresholdIndex = 3;
 const userScrollingThresholdPx = 350;
@@ -94,11 +94,10 @@ export default function VirtualizedMessageList({
   const [visibleDate, setVisibleDate] = useState('');
   const [bottomSpacerHeight, setBottomSpacerHeight] = useState(0);
 
-  const [isPending, startTransition] = useTransition();
-
   const messageListRef = useRef<VListHandle>(null);
   const lastMessageRef = useRef<HTMLDivElement>(null);
   const secondLastMessageRef = useRef<HTMLDivElement>(null);
+  const spacerRef = useRef<HTMLDivElement>(null);
 
   const isUserScrollingRef = useRef(false);
   const hasInitialScrolledRef = useRef(false);
@@ -191,10 +190,10 @@ export default function VirtualizedMessageList({
   };
 
   // Scroll to bottom on initial load
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!messageListRef.current || !data.length) return;
 
-    if (hasInitialScrolledRef.current && !isLoading) return;
+    if (hasInitialScrolledRef.current) return;
 
     messageListRef.current.scrollToIndex(data.length - 1, {
       align: 'end',
@@ -202,130 +201,78 @@ export default function VirtualizedMessageList({
     });
 
     hasInitialScrolledRef.current = true;
-  }, [data.length, isLoading]);
+  }, [data.length]);
 
   useLayoutEffect(() => {
     if (
+      typeof window === 'undefined' ||
       !messageListRef.current ||
-      !lastMessage ||
-      !secondLastMessage ||
-      !lastMessageRef.current
+      !lastMessage
     )
       return;
 
-    if (lastMessage.role === 'user' && lastMessage.status !== 'pending') return;
-
-    const viewportHeight = messageListRef.current.viewportSize;
+    const viewport = messageListRef.current;
+    const viewportHeight = viewport.viewportSize;
     if (!viewportHeight) return;
 
-    let activeContentHeight = 0;
-    const padding = 16;
+    const lastIdx = data.length - 1;
+    const lastHeight =
+      lastMessageRef.current?.getBoundingClientRect().height ??
+      viewport.getItemSize(lastIdx) ??
+      0;
 
-    const lastMessageHeight = lastMessageRef.current.offsetHeight;
-    const secondLastMessageHeight =
-      secondLastMessageRef.current?.offsetHeight ?? 0;
-    const anchorMessageHeight =
-      lastMessage.role === 'user' ? lastMessageHeight : secondLastMessageHeight;
+    const secondLastHeight =
+      secondLastMessageRef.current?.getBoundingClientRect().height ??
+      (lastIdx > 0 ? viewport.getItemSize(lastIdx - 1) : 0);
 
-    const differentDay =
-      new Date(lastMessage._creationTime).getDay() !==
-      new Date(secondLastMessage?._creationTime).getDay();
-
-    const isAnchorMessageBiggerThanHalf =
-      anchorMessageHeight + padding > viewportHeight / 2;
+    let newSpacerHeight = bottomSpacerHeight;
 
     if (lastMessage.role === 'user') {
-      if (isAnchorMessageBiggerThanHalf) {
-        activeContentHeight = 0;
-      } else {
-        activeContentHeight = lastMessageHeight + padding;
-        messageListRef.current.scrollToIndex(data.length - 1, {
-          align: 'start',
-          smooth: false,
-        });
+      newSpacerHeight = viewportHeight - 3 * padding;
+
+      if (spacerRef.current) {
+        spacerRef.current.style.height = `${newSpacerHeight}px`;
       }
+
+      viewport.scrollToIndex(lastIdx, {
+        align: 'start',
+        smooth: false,
+      });
     }
 
     if (lastMessage.role === 'assistant') {
-      if (isAnchorMessageBiggerThanHalf) {
-        activeContentHeight = lastMessageHeight + padding;
+      const isLongUserMessage = secondLastHeight > viewportHeight * 0.5;
+
+      if (isLongUserMessage) {
+        newSpacerHeight = viewportHeight - 3 * padding;
+
+        if (spacerRef.current) {
+          spacerRef.current.style.height = `${newSpacerHeight}px`;
+        }
+
+        if (lastMessage.text.length < 10) {
+          viewport.scrollToIndex(lastIdx, {
+            align: 'start',
+            smooth: false,
+          });
+        }
       } else {
-        activeContentHeight =
-          lastMessageHeight + padding + secondLastMessageHeight + padding;
+        const neededSpace = Math.max(
+          0,
+          viewportHeight - (lastHeight + secondLastHeight + 2 * padding),
+        );
+        newSpacerHeight = neededSpace;
+
+        if (spacerRef.current) {
+          spacerRef.current.style.height = `${newSpacerHeight}px`;
+        }
       }
     }
 
-    if (differentDay) {
-      activeContentHeight += 64;
+    if (Math.abs(bottomSpacerHeight - newSpacerHeight) > 1) {
+      setBottomSpacerHeight(newSpacerHeight);
     }
-
-    const neededSpacer = viewportHeight - (activeContentHeight + padding);
-    startTransition(() => {
-      setBottomSpacerHeight(Math.max(0, neededSpacer));
-    });
-  }, [
-    lastMessage?.key,
-    lastMessage?.role,
-    lastMessage?.status,
-    lastMessage?.text,
-    secondLastMessage?.key,
-  ]);
-
-  useEffect(() => {
-    if (
-      isPending ||
-      !messageListRef.current ||
-      !lastMessage ||
-      !lastMessageRef.current
-    )
-      return;
-
-    if (lastMessage.role === 'user' && lastMessage.status !== 'pending') return;
-
-    if (lastMessage.role === 'assistant' && isUserScrollingRef.current) return;
-
-    const viewportHeight = messageListRef.current.viewportSize;
-    if (!viewportHeight) return;
-
-    const padding = 16;
-
-    const lastMessageHeight = lastMessageRef.current.offsetHeight;
-    const secondLastMessageHeight =
-      secondLastMessageRef.current?.offsetHeight ?? 0;
-    const anchorMessageHeight =
-      lastMessage.role === 'user' ? lastMessageHeight : secondLastMessageHeight;
-
-    const isAnchorMessageBiggerThanHalf =
-      anchorMessageHeight + padding > viewportHeight / 2;
-
-    if (lastMessage.role === 'user') {
-      if (isAnchorMessageBiggerThanHalf) {
-        messageListRef.current.scrollToIndex(data.length - 1, {
-          align: 'end',
-          smooth: false,
-        });
-      } else {
-        messageListRef.current.scrollToIndex(data.length - 1, {
-          align: 'start',
-          smooth: false,
-        });
-      }
-    }
-
-    if (lastMessage.role === 'assistant' && secondLastMessageHeight) {
-      if (isAnchorMessageBiggerThanHalf) {
-        messageListRef.current.scrollToIndex(data.length - 1, {
-          align: 'start',
-          smooth: false,
-        });
-      } else {
-        messageListRef.current.scrollToIndex(data.length - 2, {
-          align: 'start',
-          smooth: false,
-        });
-      }
-    }
-  }, [bottomSpacerHeight, lastMessage?.role, secondLastMessageRef.current]);
+  }, [data.length, lastMessage?.status, lastMessage?.role, lastMessage?.key]);
 
   // Scroll to bottom for new user messages OR unprompted assistant messages
   useEffect(() => {
@@ -410,8 +357,9 @@ export default function VirtualizedMessageList({
     items.push(
       <div
         key="bottom-spacer"
-        style={{ height: bottomSpacerHeight, width: '100%' }}
-        className="shrink-0 animate-[enterSlideUp_0.3s_ease]"
+        ref={spacerRef}
+        style={{ height: bottomSpacerHeight }}
+        className="pointer-events-none w-full shrink-0 transition-none"
       />,
     );
 
@@ -422,15 +370,19 @@ export default function VirtualizedMessageList({
 
   return (
     <>
-      {!isSubscribeOverlayVisible && !isSidebarOpen ? (
-        <div
-          className={`bg-primary-light/80 fixed top-18 left-1/2 z-20 -translate-x-1/2 rounded-full px-3 py-1 text-sm text-neutral-700 backdrop-blur-xs transition-opacity duration-300 md:top-24 ${
-            isDateVisible ? 'opacity-100' : 'opacity-0'
-          }`}
-        >
-          {visibleDate}
-        </div>
-      ) : null}
+      <AnimatePresence>
+        {!isSubscribeOverlayVisible && !isSidebarOpen && isDateVisible ? (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+            className="bg-primary-light/80 fixed top-18 left-1/2 z-20 -translate-x-1/2 rounded-full px-3 py-1 text-sm text-neutral-700 backdrop-blur-xs transition-opacity duration-300 md:top-24"
+          >
+            {visibleDate}
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
 
       <VList
         ref={messageListRef}
@@ -444,7 +396,13 @@ export default function VirtualizedMessageList({
         {showScrollToBottomButton ? (
           <ScrollToBottomButton
             onClick={() => {
-              scrollToTheLastMessage(true);
+              if (!messageListRef.current) return;
+
+              messageListRef.current.scrollToIndex(data.length - 1, {
+                align: 'end',
+                offset: bottomSpacerHeight,
+                smooth: true,
+              });
             }}
           />
         ) : null}

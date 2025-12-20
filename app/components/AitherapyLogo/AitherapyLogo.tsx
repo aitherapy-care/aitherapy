@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 
 import logo from '@public/aitherapy-logo.svg';
 
@@ -8,14 +9,15 @@ type AitherapyLogoProps = {
 
 export default function AitherapyLogo({ size = 'lg' }: AitherapyLogoProps) {
   return (
-    <div
-      className={`inline-flex flex-none ${size === 'sm' ? 'items-baseline gap-0.5' : ''} ${size === 'md' ? 'items-baseline gap-0.5' : ''} ${size === 'lg' ? 'items-center gap-2' : ''}`}
+    <Link
+      href="/"
+      className={`inline-flex flex-none no-underline ${size === 'sm' ? 'items-baseline gap-0.5' : ''} ${size === 'md' ? 'items-baseline gap-0.5' : ''} ${size === 'lg' ? 'items-center gap-1' : ''}`}
     >
       <Image
         src={logo}
         width={0}
         height={0}
-        className={`${size === 'sm' ? 'h-3.5 w-3.5 pt-1' : ''} ${size === 'md' ? 'h-4 w-4 pt-1' : ''} ${size === 'lg' ? 'h-6 w-6 lg:h-8 lg:w-8' : ''}`}
+        className={`not-prose ${size === 'sm' ? 'h-3.5 w-3.5 pt-1' : ''} ${size === 'md' ? 'h-4 w-4 pt-1' : ''} ${size === 'lg' ? 'h-6 w-6' : ''}`}
         alt="aitherapy logo"
       />
       <span
@@ -24,6 +26,6 @@ export default function AitherapyLogo({ size = 'lg' }: AitherapyLogoProps) {
         <span className="text-primary">ai</span>
         <span className="text-black">therapy</span>
       </span>
-    </div>
+    </Link>
   );
 }

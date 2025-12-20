@@ -384,7 +384,7 @@ export const streamAitResponse = internalAction({
             }),
       },
       {
-        saveStreamDeltas: { returnImmediately: true },
+        saveStreamDeltas: true,
         contextOptions: {
           excludeToolMessages: true,
           recentMessages: 400,

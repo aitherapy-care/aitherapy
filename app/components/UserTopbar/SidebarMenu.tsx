@@ -1,7 +1,6 @@
 'use client';
 
 import type { Dispatch, RefObject, SetStateAction } from 'react';
-import toast from 'react-hot-toast';
 
 import Image from 'next/image';
 import Link from 'next/link';
@@ -10,7 +9,6 @@ import { useRouter } from 'next/navigation';
 import {
   faComment,
   faComments,
-  faHome,
   faUserGear,
   faUserPlus,
 } from '@fortawesome/free-solid-svg-icons';
@@ -27,13 +25,11 @@ import type { SidebarMode } from './types';
 type SidebarMenuProps = {
   email: string;
   name: string;
-  referralCode: string;
   setSidebarMode: Dispatch<SetStateAction<SidebarMode>>;
   labelRef: RefObject<HTMLLabelElement | null>;
 };
 
 export default function SidebarMenu({
-  referralCode,
   name,
   setSidebarMode,
   email,
@@ -42,29 +38,6 @@ export default function SidebarMenu({
   const setMainChatThreadId = useUserStore(state => state.setMainChatThreadId);
 
   const router = useRouter();
-
-  const inviteLink = `https://invite.aitherapy.care/pQsR/refer?ref=${referralCode}`;
-
-  const handleCopyInviteLinkClick = async () => {
-    if (!navigator.clipboard) {
-      toast.error('Could not copy to the clipboard', {
-        position: 'top-right',
-      });
-
-      return;
-    }
-
-    try {
-      await navigator.clipboard.writeText(inviteLink);
-      toast.success('Link copied successfully', {
-        position: 'top-right',
-      });
-    } catch (err) {
-      toast.error('Could not copy to the clipboard', {
-        position: 'top-right',
-      });
-    }
-  };
 
   const handleSignoutClick = async () => {
     await signoutUser();
@@ -90,43 +63,17 @@ export default function SidebarMenu({
   return (
     <>
       <div className="relative flex flex-col items-center justify-start gap-2 px-8 pt-8">
-        <Image
-          src={logo}
-          width={48}
-          alt="aitherapy logo"
-          className="inline-block"
-        />
+        <Link href="/">
+          <Image
+            src={logo}
+            width={48}
+            alt="aitherapy logo"
+            className="inline-block"
+          />
+        </Link>
         <p className="break-all whitespace-normal">{email}</p>
       </div>
-      <div className="text-center text-sm text-balance">
-        Share Aitherapy and earn $10 for each person who becomes a Premium
-        member through your link. Check{' '}
-        <Link onClick={closeSidebar} className="text-primary" href="/earn">
-          Earn with Aitherapy
-        </Link>{' '}
-        for more details.
-      </div>
       <div className="flex flex-col gap-4 px-8">
-        <div className="flex flex-col items-center gap-2">
-          <span className="rounded-md bg-slate-200 px-2 py-1 text-sm">
-            {inviteLink}
-          </span>
-          <button
-            className="btn btn-sm btn-primary rounded-full text-white"
-            onClick={handleCopyInviteLinkClick}
-          >
-            Copy Link
-          </button>
-        </div>
-        <Link
-          className="rounded-lg border border-slate-200 px-4 py-2 hover:bg-slate-200"
-          href="/"
-          onClick={closeSidebar}
-          prefetch
-        >
-          <FontAwesomeIcon icon={faHome} className="text-primary mr-2" />
-          Home
-        </Link>
         <button
           onClick={handleAccountClick}
           className="rounded-md border border-slate-200 px-4 py-2 text-start hover:cursor-pointer hover:bg-slate-200"

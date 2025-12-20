@@ -1,1 +1,1 @@
-export type SidebarMode = 'menu' | 'account';
+export type SidebarMode = 'account' | 'menu';

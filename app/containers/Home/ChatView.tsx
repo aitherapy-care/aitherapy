@@ -12,6 +12,8 @@ import {
 } from '@convex-dev/agent/react';
 import { useMutation } from 'convex/react';
 
+import { useUIStore } from '@providers/uiStoreProvider';
+
 import useScreenSize from '@hooks/useScreenSize';
 import useVirtualKeyboard from '@hooks/useVirtualKeyboard';
 
@@ -19,7 +21,6 @@ import { Input } from '@components/Chat';
 import VirtualizedMessageList from '@components/VirtualizedMessageList/VirtualizedMessageList';
 
 import styles from './Home.module.css';
-import { useUIStore } from '@/app/providers/uiStoreProvider';
 
 type ChatViewProps = {
   subscriptionRequired: boolean;

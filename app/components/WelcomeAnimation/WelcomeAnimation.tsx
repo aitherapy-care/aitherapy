@@ -5,19 +5,11 @@ import { motion } from 'framer-motion';
 
 import welcomeBg from '@public/welcome-bg.svg';
 
-type WelcomeAnimationProps = {
-  removeBackground?: boolean;
-};
-
-const WelcomeAnimation = ({
-  removeBackground = false,
-}: WelcomeAnimationProps) => (
+const WelcomeAnimation = () => (
   <motion.div
-    className={`fixed top-0 right-0 bottom-0 left-0 ${removeBackground ? 'z-50' : '-z-50'} flex h-svh max-h-svh min-h-full w-screen flex-col items-center justify-center overflow-hidden bg-white`}
-    animate={
-      removeBackground && { opacity: 0, transitionEnd: { display: 'none' } }
-    }
-    transition={removeBackground ? { delay: 4, duration: 1.5 } : {}}
+    className="fixed top-0 right-0 bottom-0 left-0 z-50 flex h-svh max-h-svh min-h-full w-screen flex-col items-center justify-center overflow-hidden bg-white"
+    animate={{ opacity: 0, transitionEnd: { display: 'none' } }}
+    transition={{ delay: 4, duration: 1.5 }}
   >
     <Image
       src={welcomeBg}
