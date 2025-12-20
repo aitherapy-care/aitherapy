@@ -13,7 +13,7 @@ export default function Value() {
         side
       </h2>
       <p className="text-center text-base font-normal text-balance text-black">
-        Discover a safe way to get mental wellness support with powerful memory,
+        Discover a safe way to get mental health support with powerful memory,
         HIPAA-aligned security, and evidence-based CBT guidance.
       </p>
       <div className="flex-col items-center justify-start lg:mt-2 lg:grid lg:grid-cols-3 lg:grid-rows-4 lg:items-stretch lg:justify-start lg:gap-4">
@@ -65,7 +65,7 @@ export default function Value() {
                 Affordable Pricing
               </h1>
               <p className="text-center text-sm font-medium">
-                Mental wellness support that fits your budget.
+                Mental health support that fits your budget.
               </p>
             </div>
           </div>

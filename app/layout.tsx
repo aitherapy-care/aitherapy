@@ -92,7 +92,7 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: 'Free AI Therapist | Aitherapy Helps You Feel Better',
+  title: 'AI Therapy for Stress, Anxiety, and Overthinking | Aitherapy',
   description:
     'Get free daily support from Aitherapy, your CBT based and HIPAA aligned AI therapist. Manage anxiety, talk anytime, and feel better with private and compassionate support.',
   formatDetection: {
@@ -127,7 +127,7 @@ export const metadata: Metadata = {
     'msapplication-TileColor': '#da532c',
   },
   openGraph: {
-    title: 'Free AI Therapist | Aitherapy Helps You Feel Better',
+    title: 'AI Therapy for Stress, Anxiety, and Overthinking | Aitherapy',
     description:
       'Get free daily support from Aitherapy, your CBT based and HIPAA aligned AI therapist. Manage anxiety, talk anytime, and feel better with private and compassionate support.',
     url: siteUrl,
@@ -136,7 +136,7 @@ export const metadata: Metadata = {
     type: 'website',
   },
   twitter: {
-    title: 'Free AI Therapist | Aitherapy Helps You Feel Better',
+    title: 'AI Therapy for Stress, Anxiety, and Overthinking | Aitherapy',
     card: 'summary_large_image',
     description:
       'Get free daily support from Aitherapy, your CBT based and HIPAA aligned AI therapist. Manage anxiety, talk anytime, and feel better with private and compassionate support.',
