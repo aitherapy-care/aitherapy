@@ -130,7 +130,10 @@ export default function FreeChatView({
   }, []);
 
   useEffect(() => {
-    if (lastMessage?.status !== 'pending' && lastMessage?.status !== 'streaming') {
+    if (
+      lastMessage?.status !== 'pending' &&
+      lastMessage?.status !== 'streaming'
+    ) {
       setIsAgentReplying(false);
       inputRef.current?.focus();
     }

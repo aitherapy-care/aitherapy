@@ -9,7 +9,7 @@ const Hero = async () => {
   const agent = userAgent({ headers: await headers() });
 
   return (
-    <main className="py-global-y xl:mb-40 mt-8 flex flex-col gap-4 px-4 sm:mt-16 sm:gap-8 sm:px-global-x-sm md:mt-16 md:min-h-[85vh] md:gap-8 md:py-6 lg:mb-48 lg:px-global-x-lg lg:py-0 xl:mt-16 2xl:px-global-x-xl">
+    <main className="py-global-y sm:px-global-x-sm lg:px-global-x-lg 2xl:px-global-x-xl mt-8 flex flex-col gap-4 px-4 sm:mt-16 sm:gap-8 md:mt-16 md:min-h-[85vh] md:gap-8 md:py-6 lg:mb-48 lg:py-0 xl:mt-16 xl:mb-40">
       <header className="flex flex-col items-center justify-center gap-2 sm:flex-row sm:items-center sm:justify-between">
         <CTASection userAgent={agent.browser.name || ''} />
         <CTAVideo />

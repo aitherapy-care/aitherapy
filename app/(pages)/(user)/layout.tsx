@@ -41,7 +41,7 @@ export default async function UserLayout({
                 isSubscriber={isUserPremium}
                 recordedUserName={userName}
               />
-              <main className="bg-light-base p-global-x-sm mt-[72px] md:mt-[88px] flex min-h-[calc(100dvh-88px)] w-screen flex-col lg:px-16">
+              <main className="bg-light-base p-global-x-sm mt-[72px] flex min-h-[calc(100dvh-88px)] w-screen flex-col md:mt-[88px] lg:px-16">
                 {children}
               </main>
             </UIStoreProvider>

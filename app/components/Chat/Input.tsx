@@ -71,7 +71,7 @@ export default function Input({
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
-     
+
     if (!showAnimatedPlaceholder) {
       setPlaceholder('Talk about anything');
 

@@ -51,7 +51,9 @@ export default function EarnWithAitherapy() {
     <section className="prose flex max-w-none flex-1 flex-col justify-between">
       <div className="prose-p:my-1.5 prose-h1:my-2">
         <h1 className="text-center text-xl md:text-left lg:text-2xl">
-          <span className='inline-flex items-center gap-2'>Earn with <AitherapyLogo size='lg' /></span>
+          <span className="inline-flex items-center gap-2">
+            Earn with <AitherapyLogo size="lg" />
+          </span>
         </h1>
         <p>
           Share Aitherapy with your link and earn $10 for every person who

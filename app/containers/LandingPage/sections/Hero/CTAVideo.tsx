@@ -11,7 +11,7 @@ export default function CTAVideo() {
     <div className="hidden w-48 overflow-hidden outline-hidden focus:outline-hidden sm:block lg:w-64 xl:w-80 2xl:w-96">
       <Suspense fallback={<VideoSkeleton />}>
         <video
-          className="h-full w-full object-cover relative bottom-px"
+          className="relative bottom-px h-full w-full object-cover"
           autoPlay
           playsInline
           loop

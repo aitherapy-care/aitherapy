@@ -164,9 +164,7 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
           isSubscriber={isUserPremium}
           recordedUserName={recordedUserName}
         />
-        {!welcomeAnimationShown.current && (
-          <WelcomeAnimation />
-        )}
+        {!welcomeAnimationShown.current && <WelcomeAnimation />}
         {mainChatThreadId && !isPending ? (
           <Authenticated>
             <ChatView
