@@ -1,10 +1,5 @@
 import { createGoogleGenerativeAI } from '@ai-sdk/google';
-import {
-  Agent,
-  createTool,
-  saveMessage,
-  vStreamArgs,
-} from '@convex-dev/agent';
+import { Agent, createTool, saveMessage, vStreamArgs } from '@convex-dev/agent';
 import { RAG } from '@convex-dev/rag';
 import { WorkflowManager } from '@convex-dev/workflow';
 import { ModelMessage, stepCountIs } from 'ai';
@@ -388,7 +383,11 @@ export const streamAitResponse = internalAction({
             }),
       },
       {
-        saveStreamDeltas: { chunking: 'line', returnImmediately: true, throttleMs: 0 },
+        saveStreamDeltas: {
+          chunking: 'line',
+          returnImmediately: true,
+          throttleMs: 0,
+        },
         contextOptions: {
           excludeToolMessages: true,
           recentMessages: 400,
