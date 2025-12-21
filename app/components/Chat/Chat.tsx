@@ -7,7 +7,7 @@ import {
   type Ref,
 } from 'react';
 
-import type { UIMessage } from '@convex-dev/agent/react';
+import { type UIMessage, useSmoothText } from '@convex-dev/agent/react';
 import { AnimatedMarkdown } from '@nvq/flowtoken';
 
 import '@nvq/flowtoken/dist/styles.css';
@@ -58,8 +58,12 @@ function MessageWrapper({
 
 const ChatMessage = forwardRef<HTMLDivElement, ChatMessageProps>(
   ({ message, className }, ref) => {
+    const [visibleText] = useSmoothText(message.text, {
+      startStreaming: message.status === 'streaming',
+      charsPerSec: 32,
+    });
     const isLoading =
-      message.status === 'pending' && message.role === 'assistant';
+      message.role === 'assistant' && message.status === 'pending';
 
     let messageContent: string | React.JSX.Element;
 
@@ -69,12 +73,7 @@ const ChatMessage = forwardRef<HTMLDivElement, ChatMessageProps>(
       );
     } else {
       messageContent = (
-        <AnimatedMarkdown
-          content={message.text}
-          animation={message.status === 'streaming' ? 'fadeIn' : null}
-          animationDuration="0.6s"
-          animationTimingFunction="ease-in-out"
-        />
+        <AnimatedMarkdown content={visibleText} animation={null} />
       );
     }
 

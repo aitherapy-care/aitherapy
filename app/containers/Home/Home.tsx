@@ -110,10 +110,6 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
 
   useEffect(() => {
     welcomeAnimationShown.current = true;
-
-    if (!window.localStorage) return;
-
-    window.localStorage.setItem('userLoggedIn', 'true');
   }, []);
 
   useEffect(() => {

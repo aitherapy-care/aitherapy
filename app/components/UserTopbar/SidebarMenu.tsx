@@ -41,7 +41,6 @@ export default function SidebarMenu({
 
   const handleSignoutClick = async () => {
     await signoutUser();
-    window.localStorage.removeItem('userLoggedIn');
     router.refresh();
     setSidebarMode('menu');
     setMainChatThreadId('');

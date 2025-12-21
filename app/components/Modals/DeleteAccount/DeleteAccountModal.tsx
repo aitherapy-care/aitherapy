@@ -41,8 +41,6 @@ function DeleteAccountModal({ setIsPending }: DeleteAccountModalProps) {
       setPlaygroundThreadId('');
       setAccountDeletedRecently(true);
 
-      window.localStorage.removeItem('userLoggedIn');
-
       window.location.reload();
     } catch (error: any) {
       console.error(error);

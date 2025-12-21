@@ -1,6 +1,4 @@
 'use client';
-import { useEffect, useState } from 'react';
-
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -12,6 +10,7 @@ import logo from '@public/aitherapy-logo.svg';
 import { labelId } from './config';
 
 import VisitorSidebar from './VisitorSidebar';
+import { useAuth } from '@/app/providers/authProvider';
 
 function HamburgerMenu() {
   return (
@@ -31,11 +30,7 @@ function HamburgerMenu() {
 }
 
 export default function VisitorTopbar() {
-  const [isUserLoggedIn, setIsUserLoggedIn] = useState<string | null>(null);
-
-  useEffect(() => {
-    setIsUserLoggedIn(window.localStorage.getItem('userLoggedIn'));
-  }, []);
+  const { isAuthenticated } = useAuth();
 
   return (
     <header className="drawer drawer-end sm:px-global-x-sm lg:px-global-x-sm 2xl:px-global-x-xl fixed top-0 z-50 flex w-screen max-w-screen items-center justify-between bg-white p-4">
@@ -78,7 +73,7 @@ export default function VisitorTopbar() {
         </Link>
       </nav>
       <>
-        {isUserLoggedIn ? (
+        {isAuthenticated ? (
           <Link
             href="/"
             className="border-primary bg-primary mr-4 rounded-full border-2 px-2 py-2 text-center text-sm font-semibold text-white transition duration-300 ease-in-out hover:brightness-90 xl:mr-8 xl:px-4 xl:text-base"
@@ -110,7 +105,7 @@ export default function VisitorTopbar() {
           </>
         )}
       </>
-      {!isUserLoggedIn ? (
+      {!isAuthenticated ? (
         <>
           <HamburgerMenu />
           <VisitorSidebar />
