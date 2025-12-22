@@ -58,7 +58,7 @@ function Header() {
         <span className="inline-block text-center text-xl font-bold text-balance sm:text-[1.5rem] lg:text-2xl 2xl:text-3xl">
           {header}
         </span>
-        <span className="text-center text-sm font-medium text-balance text-black sm:text-base md:text-base lg:text-lg 2xl:text-xl">
+        <span className="hidden text-center text-sm font-medium text-balance text-black sm:text-base md:inline md:text-base lg:text-lg 2xl:text-xl">
           {subheader}
         </span>
 
@@ -74,10 +74,6 @@ function Header() {
             />
             {features.conversationHistory}
           </span>
-          <span className="text-sm font-medium text-pretty text-black md:text-base 2xl:text-lg">
-            <FontAwesomeIcon className="text-primary mr-2" icon={faTag} />
-            {features.discount}
-          </span>
         </article>
       </article>
     </>
@@ -86,11 +82,15 @@ function Header() {
 
 function Plans({ selectedPlan, setSelectedPlan }: PlansProps) {
   return (
-    <article className="flex w-full flex-col items-center justify-center gap-2 px-4 sm:mt-4 sm:max-w-(--breakpoint-3xl) sm:flex-row sm:gap-4 sm:px-0 lg:w-4/5 lg:max-w-(--breakpoint-lg) lg:px-2">
+    <article className="mt-4 flex w-full flex-col items-center justify-center gap-2 px-4 sm:max-w-(--breakpoint-3xl) sm:flex-row sm:gap-4 sm:px-0 lg:w-4/5 lg:max-w-(--breakpoint-lg) lg:px-2">
       <button
-        className="flex w-full items-center justify-between rounded-xl border-3 border-black bg-white px-4 py-4 transition-opacity duration-300 active:opacity-80 sm:h-full lg:py-2"
+        className="relative flex w-full items-center justify-between rounded-xl border-3 border-black bg-white px-4 py-8 transition-opacity duration-300 active:opacity-80 sm:h-full"
         onClick={() => setSelectedPlan('monthly')}
       >
+        <div className="absolute -top-[1px] -right-[2px] rounded-tr-xl rounded-bl-xl bg-black p-1 px-2 text-center text-sm font-semibold text-white">
+          <FontAwesomeIcon className="mr-1 text-white" icon={faTag} />
+          Save 25%
+        </div>
         <div className="flex items-center justify-start gap-2">
           <input
             type="radio"
@@ -113,8 +113,8 @@ function Plans({ selectedPlan, setSelectedPlan }: PlansProps) {
         onClick={() => setSelectedPlan('annual')}
       >
         <div className="bg-primary absolute -top-[1px] -right-[2px] rounded-tr-xl rounded-bl-xl p-1 px-2 text-center text-sm font-semibold text-white">
-          <FontAwesomeIcon className="mr-1 text-white" icon={faSeedling} />
-          Grow all year
+          <FontAwesomeIcon className="mr-1 text-white" icon={faTag} />
+          Save 40%
         </div>
         <div className="flex items-center justify-start gap-2">
           <input
@@ -172,7 +172,7 @@ export default function Subscribe({ userEmail, userId }: SubscribeProps) {
 
   return (
     <motion.div
-      className="bg-light-base bg-chat-bg absolute inset-0 z-20 flex h-svh w-screen max-w-screen flex-col items-center gap-3 overflow-x-hidden overflow-y-auto bg-cover bg-top bg-no-repeat p-4 py-12"
+      className="bg-light-base bg-chat-bg absolute inset-0 z-20 flex h-svh w-screen max-w-screen flex-col items-center gap-3 overflow-x-hidden overflow-y-auto bg-cover bg-top bg-no-repeat p-4 py-6 md:py-12"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.6, delay: 0 }}
@@ -184,10 +184,8 @@ export default function Subscribe({ userEmail, userId }: SubscribeProps) {
       />
 
       <Header />
-      <SocialProof />
       <Plans selectedPlan={selectedPlan} setSelectedPlan={setSelectedPlan} />
-
-      <div className="flex w-full flex-col items-center gap-1">
+      <div className="mt-4 flex w-full flex-col items-center gap-1">
         <GrowthLottie />
         <button
           className="btn btn-primary btn-lg motion-safe:animate-highlight lg:btn-xl rounded-full px-4 py-2 text-xl text-white 2xl:px-8 2xl:text-2xl"
@@ -203,6 +201,7 @@ export default function Subscribe({ userEmail, userId }: SubscribeProps) {
           30-day money-back guarantee
         </span>
       </div>
+      <SocialProof />
     </motion.div>
   );
 }
