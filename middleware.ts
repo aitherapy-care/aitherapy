@@ -119,7 +119,10 @@ export async function middleware(request: NextRequest) {
     handleError: async error => {
       console.error('Unhandled authentication error', { error });
 
-      return redirectToHome(request);
+      const response = redirectToHome(request);
+      response.cookies.delete(commonOptions.cookieName);
+
+      return setCSPHeadersToResponse(response);
     },
   });
 }

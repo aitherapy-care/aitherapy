@@ -381,18 +381,15 @@ export const streamAitResponse = internalAction({
                 },
               ],
             }),
+            
       },
       {
-        saveStreamDeltas: {
-          chunking: 'line',
-          returnImmediately: true,
-          throttleMs: 0,
-        },
+        saveStreamDeltas: true,
         contextOptions: {
           excludeToolMessages: true,
-          recentMessages: 400,
+          recentMessages: 1000,
           searchOptions: {
-            limit: 400,
+            limit: 1000,
             textSearch: true,
           },
         },

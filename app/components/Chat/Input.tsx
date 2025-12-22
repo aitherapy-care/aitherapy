@@ -96,7 +96,7 @@ export default function Input({
     let charIndex = 0;
     let isDeleting = false;
 
-    const delay = 2000;
+    const delay = 3000;
 
     const type = () => {
       const current = placeholders[messageIndex];

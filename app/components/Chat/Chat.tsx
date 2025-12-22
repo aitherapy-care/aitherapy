@@ -59,7 +59,7 @@ function MessageWrapper({
 const ChatMessage = forwardRef<HTMLDivElement, ChatMessageProps>(
   ({ message, className }, ref) => {
     const [visibleText] = useSmoothText(message.text, {
-      startStreaming: message.status === 'streaming',
+      startStreaming: message.role === 'assistant' && (message.status === 'pending' || message.status === 'streaming'),
       charsPerSec: 32,
     });
     const isLoading =

@@ -110,6 +110,7 @@ export default function VirtualizedMessageList({
   const virtualizedItems = data.filter(
     message =>
       message.text.length ||
+      message.status === 'streaming' ||
       (message.status === 'pending' && message.role === 'assistant'),
   );
 
@@ -152,10 +153,17 @@ export default function VirtualizedMessageList({
   const handleScroll = (offset: number) => {
     if (!messageListRef.current) return;
 
+    const spacerHeight = Number.isNaN(
+      Number(spacerRef.current?.style.height.split('px')[0]),
+    )
+      ? 0
+      : Number(spacerRef.current?.style.height.split('px')[0]);
+
     const distanceFromBottom =
       messageListRef.current.scrollSize -
       offset -
-      messageListRef.current.viewportSize;
+      messageListRef.current.viewportSize -
+      spacerHeight;
 
     setShowScrollToBottomButton(false);
 
@@ -215,79 +223,81 @@ export default function VirtualizedMessageList({
     )
       return;
 
+    if (lastMessage.role === 'user' && lastMessage.status !== 'pending') return;
+
     const viewport = messageListRef.current;
     const viewportHeight = viewport.viewportSize;
     if (!viewportHeight) return;
 
     const lastIdx = virtualizedItems.length - 1;
 
+    const secondLastHeight =
+      lastIdx > 0 && secondLastMessageRef.current
+        ? secondLastMessageRef.current?.scrollHeight ||
+          secondLastMessageRef.current?.getBoundingClientRect().height ||
+          viewport.getItemSize(lastIdx - 1)
+        : 0;
+
+    let newSpacerHeight = Number.isNaN(
+      Number(spacerRef.current?.style.height.split('px')[0]),
+    )
+      ? 0
+      : Number(spacerRef.current?.style.height.split('px')[0]);
+
     const lastHeight =
       lastMessageRef.current?.scrollHeight ??
-      viewport.getItemSize(lastIdx) ??
+      messageListRef.current?.getItemSize(virtualizedItems.length - 1) ??
       0;
-
-    const secondLastHeight =
-      secondLastMessageRef.current?.scrollHeight ??
-      (lastIdx > 0
-        ? (secondLastMessageRef.current?.getBoundingClientRect().height ??
-          viewport.getItemSize(lastIdx - 1))
-        : 0);
-
-    let newSpacerHeight =
-      Number(spacerRef.current?.style.height.split('px')[0]) ?? 0;
 
     if (lastMessage.role === 'user') {
       const isLongUserMessage = lastHeight > viewportHeight * 0.5;
-      newSpacerHeight = isLongUserMessage
-        ? viewportHeight - 3 * padding
-        : viewportHeight - lastHeight - padding;
+
+      newSpacerHeight = viewportHeight - lastHeight - 2 * padding;
 
       if (spacerRef.current) {
         spacerRef.current.style.height = `${newSpacerHeight}px`;
       }
 
-      if (lastMessage.status === 'pending') {
-        viewport.scrollToIndex(lastIdx, {
-          align: 'start',
-          smooth: false,
-        });
-      }
+      viewport.scrollToIndex(lastIdx, {
+        align: isLongUserMessage ? 'end' : 'start',
+        smooth: false,
+      });
+
+      return;
     }
 
-    if (lastMessage.role === 'assistant') {
-      const isLongUserMessage = secondLastHeight > viewportHeight * 0.5;
+    // ----- last message is an Aitherapy message -----
+    const isLongUserMessage = secondLastHeight > viewportHeight * 0.5;
 
-      if (isLongUserMessage) {
-        newSpacerHeight = viewportHeight - 3 * padding;
+    if (isLongUserMessage) {
+      newSpacerHeight = viewportHeight - lastHeight - padding;
 
-        if (!isUserScrollingRef.current) {
-          viewport.scrollToIndex(lastIdx, {
-            align: 'start',
-            smooth: false,
-          });
-        }
-      } else if (!isLongUserMessage) {
-        const neededSpace = Math.max(
-          0,
-          viewportHeight - (lastHeight + secondLastHeight + 2 * padding),
-        );
-        newSpacerHeight = neededSpace;
-
-        if (spacerRef.current) {
-          spacerRef.current.style.height = `${newSpacerHeight}px`;
-        }
-
-        if (
-          !isUserScrollingRef.current &&
-          hasInitialScrolledRef.current &&
-          lastMessage.status === 'success'
-        ) {
-          viewport.scrollToIndex(lastIdx - 1, {
-            align: 'start',
-            smooth: false,
-          });
-        }
+      if (spacerRef.current) {
+        spacerRef.current.style.height = `${newSpacerHeight}px`;
       }
+
+      if (!isUserScrollingRef.current) {
+        viewport.scrollToIndex(lastIdx, {
+          align: 'start',
+          smooth: true,
+        });
+      }
+    } else if (!isLongUserMessage && secondLastHeight !== 0) {
+      const neededSpace = Math.max(
+        0,
+        viewportHeight - (lastHeight + secondLastHeight + 3 * padding),
+      );
+
+      newSpacerHeight = neededSpace;
+
+      if (spacerRef.current) {
+        spacerRef.current.style.height = `${newSpacerHeight}px`;
+      }
+
+      viewport.scrollToIndex(lastIdx - 1, {
+        align: 'start',
+        smooth: false,
+      });
     }
   }, [
     virtualizedItems.length,
