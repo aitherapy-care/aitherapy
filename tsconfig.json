@@ -36,7 +36,10 @@
       "@providers/*": ["./app/providers/*"],
       "@public/*": ["./public/*"],
       "@store/*": ["./app/store/*"],
-      "@utils": ["./app/lib/utils.ts"]
+      "@utils": ["./app/lib/utils.ts"],
+      "@next/third-parties/google": [
+        "./node_modules/@next/third-parties/dist/google"
+      ]
     }
   },
   "include": [
