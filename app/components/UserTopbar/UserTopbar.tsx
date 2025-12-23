@@ -2,9 +2,8 @@
 
 import { usePathname } from 'next/navigation';
 
-import { faBars } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import type { UserRecord } from 'firebase-admin/auth';
+import { Menu } from 'lucide-react';
 
 import { useUIStore } from '@providers/uiStoreProvider';
 
@@ -30,11 +29,10 @@ function SidebarOpenToggle() {
       htmlFor={labelId}
       className="flex flex-none items-center justify-center"
     >
-      <FontAwesomeIcon
+      <Menu
         className="swap-on text-primary text-xl hover:cursor-pointer sm:text-2xl"
-        icon={faBars}
         onClick={() => setIsSidebarOpen(true)}
-      ></FontAwesomeIcon>
+      />
     </label>
   );
 }

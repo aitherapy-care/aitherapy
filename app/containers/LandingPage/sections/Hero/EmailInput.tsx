@@ -4,8 +4,7 @@ import { useRef } from 'react';
 
 import { useRouter } from 'next/navigation';
 
-import { faArrowRightLong } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { ArrowRight } from 'lucide-react';
 
 import TextInput, { TextInputHandle } from '@components/TextInput';
 
@@ -39,10 +38,7 @@ const EmailInput = () => {
         aria-label="Sign Up"
         type="submit"
       >
-        <FontAwesomeIcon
-          className="text-lg md:text-xl"
-          icon={faArrowRightLong}
-        ></FontAwesomeIcon>
+        <ArrowRight className="text-lg md:text-xl" />
       </button>
     </form>
   );

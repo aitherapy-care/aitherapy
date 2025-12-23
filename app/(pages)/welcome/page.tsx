@@ -5,15 +5,9 @@ import { useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 
-import {
-  faClockRotateLeft,
-  faInfinity,
-  faLightbulb,
-  faRocket,
-} from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { useMutation } from 'convex/react';
 import { motion } from 'framer-motion';
+import { History, Infinity, Lightbulb, Rocket } from 'lucide-react';
 
 import { useAuth } from '@providers/authProvider';
 import { useReferralStore } from '@providers/referralStoreProvider';
@@ -71,34 +65,22 @@ export default function WelcomePage() {
             With Aitherapy Premium, you now have access to:
           </p>
           <span className="flex items-center text-sm font-medium text-pretty text-black md:text-base 2xl:text-lg">
-            <FontAwesomeIcon
-              className="text-primary mr-2 w-5 text-center"
-              icon={faInfinity}
-            />
+            <Infinity className="text-primary mr-2 w-5 text-center" size={18} />
             {features.unlimitedSupport}
           </span>
 
           <span className="flex items-center text-sm font-medium text-pretty text-black md:text-base 2xl:text-lg">
-            <FontAwesomeIcon
-              className="text-primary mr-2 w-5 text-center"
-              icon={faClockRotateLeft}
-            />
+            <History className="text-primary mr-2 w-5 text-center" size={18} />
             {features.fullChatHistory}
           </span>
 
           <span className="flex items-center text-sm font-medium text-pretty text-black md:text-base 2xl:text-lg">
-            <FontAwesomeIcon
-              className="text-primary mr-2 w-5 text-center"
-              icon={faLightbulb}
-            />
+            <Lightbulb className="text-primary mr-2 w-5 text-center" size={18} />
             {features.deeperInsights}
           </span>
 
           <span className="flex items-center text-sm font-medium text-pretty text-black md:text-base 2xl:text-lg">
-            <FontAwesomeIcon
-              className="text-primary mr-2 w-5 text-center"
-              icon={faRocket}
-            />
+            <Rocket className="text-primary mr-2 w-5 text-center" size={18} />
             {features.moreOnTheWay}
           </span>
         </article>

@@ -1,15 +1,12 @@
-'use client';
-
 import Image from 'next/image';
 import Link from 'next/link';
 
-import { faMinus } from '@fortawesome/free-solid-svg-icons/faMinus';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import * as Accordion from '@radix-ui/react-accordion';
 
 import { MAX_ALLOWED_FREE_MESSAGE_COUNT } from '@config/freemium';
 
-import faqPlus from '@/public/faq-plus.svg';
+import faqMinus from '@public/faq-minus.svg';
+import faqPlus from '@public/faq-plus.svg';
 
 const FAQ = () => {
   return (
@@ -56,14 +53,15 @@ const FAQ = () => {
               </h3>
               <Image
                 src={faqPlus}
-                alt="Plus icon"
-                className="inline-block group-data-[state=closed]:visible group-data-[state=open]:hidden"
+                alt="Open FAQ answer icon"
+                className="inline-block h-6 w-6 group-data-[state=closed]:visible group-data-[state=open]:hidden"
                 aria-hidden
               />
-              <FontAwesomeIcon
-                className="text-primary h-6 w-6 pt-2 group-data-[state=closed]:hidden group-data-[state=open]:visible"
-                icon={faMinus}
-              ></FontAwesomeIcon>
+              <Image
+                src={faqMinus}
+                alt="Close FAQ answer icon"
+                className="inline-block h-6 w-6 group-data-[state=closed]:hidden group-data-[state=open]:visible"
+              />
             </Accordion.Trigger>
           </Accordion.Header>
           <Accordion.Content
@@ -90,14 +88,15 @@ const FAQ = () => {
               </h3>
               <Image
                 src={faqPlus}
-                alt="Plus icon"
-                className="inline-block group-data-[state=closed]:visible group-data-[state=open]:hidden"
+                alt="Open FAQ answer icon"
+                className="inline-block h-6 w-6 group-data-[state=closed]:visible group-data-[state=open]:hidden"
                 aria-hidden
               />
-              <FontAwesomeIcon
-                className="text-primary h-6 w-6 pt-2 group-data-[state=closed]:hidden group-data-[state=open]:visible"
-                icon={faMinus}
-              ></FontAwesomeIcon>
+              <Image
+                src={faqMinus}
+                alt="Close FAQ answer icon"
+                className="inline-block h-6 w-6 group-data-[state=closed]:hidden group-data-[state=open]:visible"
+              />
             </Accordion.Trigger>
           </Accordion.Header>
           <Accordion.Content
@@ -127,14 +126,15 @@ const FAQ = () => {
               </h3>
               <Image
                 src={faqPlus}
-                alt="Plus icon"
-                className="inline-block group-data-[state=closed]:visible group-data-[state=open]:hidden"
+                alt="Open FAQ answer icon"
+                className="inline-block h-6 w-6 group-data-[state=closed]:visible group-data-[state=open]:hidden"
                 aria-hidden
               />
-              <FontAwesomeIcon
-                className="text-primary h-6 w-6 pt-2 group-data-[state=closed]:hidden group-data-[state=open]:visible"
-                icon={faMinus}
-              ></FontAwesomeIcon>
+              <Image
+                src={faqMinus}
+                alt="Close FAQ answer icon"
+                className="inline-block h-6 w-6 group-data-[state=closed]:hidden group-data-[state=open]:visible"
+              />
             </Accordion.Trigger>
           </Accordion.Header>
           <Accordion.Content
@@ -179,14 +179,15 @@ const FAQ = () => {
               </h3>
               <Image
                 src={faqPlus}
-                alt="Plus icon"
-                className="inline-block group-data-[state=closed]:visible group-data-[state=open]:hidden"
+                alt="Open FAQ answer icon"
+                className="inline-block h-6 w-6 group-data-[state=closed]:visible group-data-[state=open]:hidden"
                 aria-hidden
               />
-              <FontAwesomeIcon
-                className="text-primary h-6 w-6 pt-2 group-data-[state=closed]:hidden group-data-[state=open]:visible"
-                icon={faMinus}
-              ></FontAwesomeIcon>
+              <Image
+                src={faqMinus}
+                alt="Close FAQ answer icon"
+                className="inline-block h-6 w-6 group-data-[state=closed]:hidden group-data-[state=open]:visible"
+              />
             </Accordion.Trigger>
           </Accordion.Header>
           <Accordion.Content
@@ -215,14 +216,15 @@ const FAQ = () => {
               </h3>
               <Image
                 src={faqPlus}
-                alt="Plus icon"
-                className="inline-block group-data-[state=closed]:visible group-data-[state=open]:hidden"
+                alt="Open FAQ answer icon"
+                className="inline-block h-6 w-6 group-data-[state=closed]:visible group-data-[state=open]:hidden"
                 aria-hidden
               />
-              <FontAwesomeIcon
-                className="text-primary h-6 w-6 pt-2 group-data-[state=closed]:hidden group-data-[state=open]:visible"
-                icon={faMinus}
-              ></FontAwesomeIcon>
+              <Image
+                src={faqMinus}
+                alt="Close FAQ answer icon"
+                className="inline-block h-6 w-6 group-data-[state=closed]:hidden group-data-[state=open]:visible"
+              />
             </Accordion.Trigger>
           </Accordion.Header>
           <Accordion.Content
@@ -251,14 +253,15 @@ const FAQ = () => {
               </h3>
               <Image
                 src={faqPlus}
-                alt="Plus icon"
-                className="inline-block group-data-[state=closed]:visible group-data-[state=open]:hidden"
+                alt="Open FAQ answer icon"
+                className="inline-block h-6 w-6 group-data-[state=closed]:visible group-data-[state=open]:hidden"
                 aria-hidden
               />
-              <FontAwesomeIcon
-                className="text-primary h-6 w-6 pt-2 group-data-[state=closed]:hidden group-data-[state=open]:visible"
-                icon={faMinus}
-              ></FontAwesomeIcon>
+              <Image
+                src={faqMinus}
+                alt="Close FAQ answer icon"
+                className="inline-block h-6 w-6 group-data-[state=closed]:hidden group-data-[state=open]:visible"
+              />
             </Accordion.Trigger>
           </Accordion.Header>
           <Accordion.Content
@@ -289,14 +292,15 @@ const FAQ = () => {
               </h3>
               <Image
                 src={faqPlus}
-                alt="Plus icon"
-                className="inline-block group-data-[state=closed]:visible group-data-[state=open]:hidden"
+                alt="Open FAQ answer icon"
+                className="inline-block h-6 w-6 group-data-[state=closed]:visible group-data-[state=open]:hidden"
                 aria-hidden
               />
-              <FontAwesomeIcon
-                className="text-primary h-6 w-6 pt-2 group-data-[state=closed]:hidden group-data-[state=open]:visible"
-                icon={faMinus}
-              ></FontAwesomeIcon>
+              <Image
+                src={faqMinus}
+                alt="Close FAQ answer icon"
+                className="inline-block h-6 w-6 group-data-[state=closed]:hidden group-data-[state=open]:visible"
+              />
             </Accordion.Trigger>
           </Accordion.Header>
           <Accordion.Content
@@ -326,14 +330,15 @@ const FAQ = () => {
               </h3>
               <Image
                 src={faqPlus}
-                alt="Plus icon"
-                className="inline-block group-data-[state=closed]:visible group-data-[state=open]:hidden"
+                alt="Open FAQ answer icon"
+                className="inline-block h-6 w-6 group-data-[state=closed]:visible group-data-[state=open]:hidden"
                 aria-hidden
               />
-              <FontAwesomeIcon
-                className="text-primary h-6 w-6 pt-2 group-data-[state=closed]:hidden group-data-[state=open]:visible"
-                icon={faMinus}
-              ></FontAwesomeIcon>
+              <Image
+                src={faqMinus}
+                alt="Close FAQ answer icon"
+                className="inline-block h-6 w-6 group-data-[state=closed]:hidden group-data-[state=open]:visible"
+              />
             </Accordion.Trigger>
           </Accordion.Header>
           <Accordion.Content
@@ -364,14 +369,15 @@ const FAQ = () => {
               </h3>
               <Image
                 src={faqPlus}
-                alt="Plus icon"
-                className="inline-block group-data-[state=closed]:visible group-data-[state=open]:hidden"
+                alt="Open FAQ answer icon"
+                className="inline-block h-6 w-6 group-data-[state=closed]:visible group-data-[state=open]:hidden"
                 aria-hidden
               />
-              <FontAwesomeIcon
-                className="text-primary h-6 w-6 pt-2 group-data-[state=closed]:hidden group-data-[state=open]:visible"
-                icon={faMinus}
-              ></FontAwesomeIcon>
+              <Image
+                src={faqMinus}
+                alt="Close FAQ answer icon"
+                className="inline-block h-6 w-6 group-data-[state=closed]:hidden group-data-[state=open]:visible"
+              />
             </Accordion.Trigger>
           </Accordion.Header>
           <Accordion.Content
@@ -406,14 +412,15 @@ const FAQ = () => {
               </h3>
               <Image
                 src={faqPlus}
-                alt="Plus icon"
-                className="inline-block group-data-[state=closed]:visible group-data-[state=open]:hidden"
+                alt="Open FAQ answer icon"
+                className="inline-block h-6 w-6 group-data-[state=closed]:visible group-data-[state=open]:hidden"
                 aria-hidden
               />
-              <FontAwesomeIcon
-                className="text-primary h-6 w-6 pt-2 group-data-[state=closed]:hidden group-data-[state=open]:visible"
-                icon={faMinus}
-              ></FontAwesomeIcon>
+              <Image
+                src={faqMinus}
+                alt="Close FAQ answer icon"
+                className="inline-block h-6 w-6 group-data-[state=closed]:hidden group-data-[state=open]:visible"
+              />
             </Accordion.Trigger>
           </Accordion.Header>
           <Accordion.Content
@@ -446,14 +453,15 @@ const FAQ = () => {
               </h3>
               <Image
                 src={faqPlus}
-                alt="Plus icon"
-                className="inline-block group-data-[state=closed]:visible group-data-[state=open]:hidden"
+                alt="Open FAQ answer icon"
+                className="inline-block h-6 w-6 group-data-[state=closed]:visible group-data-[state=open]:hidden"
                 aria-hidden
               />
-              <FontAwesomeIcon
-                className="text-primary h-6 w-6 pt-2 group-data-[state=closed]:hidden group-data-[state=open]:visible"
-                icon={faMinus}
-              ></FontAwesomeIcon>
+              <Image
+                src={faqMinus}
+                alt="Close FAQ answer icon"
+                className="inline-block h-6 w-6 group-data-[state=closed]:hidden group-data-[state=open]:visible"
+              />
             </Accordion.Trigger>
           </Accordion.Header>
           <Accordion.Content
@@ -481,14 +489,15 @@ const FAQ = () => {
               </h3>
               <Image
                 src={faqPlus}
-                alt="Plus icon"
-                className="inline-block group-data-[state=closed]:visible group-data-[state=open]:hidden"
+                alt="Open FAQ answer icon"
+                className="inline-block h-6 w-6 group-data-[state=closed]:visible group-data-[state=open]:hidden"
                 aria-hidden
               />
-              <FontAwesomeIcon
-                className="text-primary h-6 w-6 pt-2 group-data-[state=closed]:hidden group-data-[state=open]:visible"
-                icon={faMinus}
-              ></FontAwesomeIcon>
+              <Image
+                src={faqMinus}
+                alt="Close FAQ answer icon"
+                className="inline-block h-6 w-6 group-data-[state=closed]:hidden group-data-[state=open]:visible"
+              />
             </Accordion.Trigger>
           </Accordion.Header>
           <Accordion.Content
@@ -523,14 +532,15 @@ const FAQ = () => {
               </h3>
               <Image
                 src={faqPlus}
-                alt="Plus icon"
-                className="inline-block group-data-[state=closed]:visible group-data-[state=open]:hidden"
+                alt="Open FAQ answer icon"
+                className="inline-block h-6 w-6 group-data-[state=closed]:visible group-data-[state=open]:hidden"
                 aria-hidden
               />
-              <FontAwesomeIcon
-                className="text-primary h-6 w-6 pt-2 group-data-[state=closed]:hidden group-data-[state=open]:visible"
-                icon={faMinus}
-              ></FontAwesomeIcon>
+              <Image
+                src={faqMinus}
+                alt="Close FAQ answer icon"
+                className="inline-block h-6 w-6 group-data-[state=closed]:hidden group-data-[state=open]:visible"
+              />
             </Accordion.Trigger>
           </Accordion.Header>
           <Accordion.Content
@@ -560,14 +570,15 @@ const FAQ = () => {
               </h3>
               <Image
                 src={faqPlus}
-                alt="Plus icon"
-                className="inline-block group-data-[state=closed]:visible group-data-[state=open]:hidden"
+                alt="Open FAQ answer icon"
+                className="inline-block h-6 w-6 group-data-[state=closed]:visible group-data-[state=open]:hidden"
                 aria-hidden
               />
-              <FontAwesomeIcon
-                className="text-primary h-6 w-6 pt-2 group-data-[state=closed]:hidden group-data-[state=open]:visible"
-                icon={faMinus}
-              ></FontAwesomeIcon>
+              <Image
+                src={faqMinus}
+                alt="Close FAQ answer icon"
+                className="inline-block h-6 w-6 group-data-[state=closed]:hidden group-data-[state=open]:visible"
+              />
             </Accordion.Trigger>
           </Accordion.Header>
           <Accordion.Content
@@ -598,14 +609,15 @@ const FAQ = () => {
               </h3>
               <Image
                 src={faqPlus}
-                alt="Plus icon"
-                className="inline-block group-data-[state=closed]:visible group-data-[state=open]:hidden"
+                alt="Open FAQ answer icon"
+                className="inline-block h-6 w-6 group-data-[state=closed]:visible group-data-[state=open]:hidden"
                 aria-hidden
               />
-              <FontAwesomeIcon
-                className="text-primary h-6 w-6 pt-2 group-data-[state=closed]:hidden group-data-[state=open]:visible"
-                icon={faMinus}
-              ></FontAwesomeIcon>
+              <Image
+                src={faqMinus}
+                alt="Close FAQ answer icon"
+                className="inline-block h-6 w-6 group-data-[state=closed]:hidden group-data-[state=open]:visible"
+              />
             </Accordion.Trigger>
           </Accordion.Header>
           <Accordion.Content
@@ -636,14 +648,15 @@ const FAQ = () => {
               </h3>
               <Image
                 src={faqPlus}
-                alt="Plus icon"
-                className="inline-block group-data-[state=closed]:visible group-data-[state=open]:hidden"
+                alt="Open FAQ answer icon"
+                className="inline-block h-6 w-6 group-data-[state=closed]:visible group-data-[state=open]:hidden"
                 aria-hidden
               />
-              <FontAwesomeIcon
-                className="text-primary h-6 w-6 pt-2 group-data-[state=closed]:hidden group-data-[state=open]:visible"
-                icon={faMinus}
-              ></FontAwesomeIcon>
+              <Image
+                src={faqMinus}
+                alt="Close FAQ answer icon"
+                className="inline-block h-6 w-6 group-data-[state=closed]:hidden group-data-[state=open]:visible"
+              />
             </Accordion.Trigger>
           </Accordion.Header>
           <Accordion.Content
@@ -673,14 +686,15 @@ const FAQ = () => {
               </h3>
               <Image
                 src={faqPlus}
-                alt="Plus icon"
-                className="inline-block group-data-[state=closed]:visible group-data-[state=open]:hidden"
+                alt="Open FAQ answer icon"
+                className="inline-block h-6 w-6 group-data-[state=closed]:visible group-data-[state=open]:hidden"
                 aria-hidden
               />
-              <FontAwesomeIcon
-                className="text-primary h-6 w-6 pt-2 group-data-[state=closed]:hidden group-data-[state=open]:visible"
-                icon={faMinus}
-              ></FontAwesomeIcon>
+              <Image
+                src={faqMinus}
+                alt="Close FAQ answer icon"
+                className="inline-block h-6 w-6 group-data-[state=closed]:hidden group-data-[state=open]:visible"
+              />
             </Accordion.Trigger>
           </Accordion.Header>
           <Accordion.Content

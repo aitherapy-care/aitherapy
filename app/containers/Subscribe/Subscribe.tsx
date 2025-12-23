@@ -3,15 +3,8 @@ import { type Dispatch, type SetStateAction, useState } from 'react';
 
 import Image from 'next/image';
 
-import {
-  faClockRotateLeft,
-  faClose,
-  faInfinity,
-  faSeedling,
-  faTag,
-} from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { motion } from 'framer-motion';
+import { History, Infinity, Tag, X } from 'lucide-react';
 
 import type { Plan } from '@lib/stripe';
 
@@ -64,14 +57,11 @@ function Header() {
 
         <article className="mt-2 flex flex-col items-start gap-2 pl-10">
           <span className="text-sm font-medium text-pretty text-black md:text-base 2xl:text-lg">
-            <FontAwesomeIcon className="text-primary mr-2" icon={faInfinity} />
+            <Infinity className="text-primary mr-2 inline-block" size={20} />
             {features.unlimitedMessaging}
           </span>
           <span className="text-sm font-medium text-pretty text-black md:text-base 2xl:text-lg">
-            <FontAwesomeIcon
-              className="text-primary mr-2"
-              icon={faClockRotateLeft}
-            />
+            <History className="text-primary mr-2 inline-block" size={20} />
             {features.conversationHistory}
           </span>
         </article>
@@ -88,7 +78,7 @@ function Plans({ selectedPlan, setSelectedPlan }: PlansProps) {
         onClick={() => setSelectedPlan('monthly')}
       >
         <div className="absolute -top-[1px] -right-[2px] rounded-tr-xl rounded-bl-xl bg-black p-1 px-2 text-center text-sm font-semibold text-white">
-          <FontAwesomeIcon className="mr-1 text-white" icon={faTag} />
+          <Tag className="mr-1.5 inline-block text-white" size={16} />
           Save 25%
         </div>
         <div className="flex items-center justify-start gap-2">
@@ -113,7 +103,7 @@ function Plans({ selectedPlan, setSelectedPlan }: PlansProps) {
         onClick={() => setSelectedPlan('annual')}
       >
         <div className="bg-primary absolute -top-[1px] -right-[2px] rounded-tr-xl rounded-bl-xl p-1 px-2 text-center text-sm font-semibold text-white">
-          <FontAwesomeIcon className="mr-1 text-white" icon={faTag} />
+          <Tag className="mr-1.5 inline-block text-white" size={16} />
           Save 40%
         </div>
         <div className="flex items-center justify-start gap-2">
@@ -177,9 +167,8 @@ export default function Subscribe({ userEmail, userId }: SubscribeProps) {
       animate={{ opacity: 1 }}
       transition={{ duration: 0.6, delay: 0 }}
     >
-      <FontAwesomeIcon
+      <X
         className="absolute top-4 right-4 z-50 text-2xl text-gray-500 hover:cursor-pointer sm:top-8 sm:right-8"
-        icon={faClose}
         onClick={() => setIsSubscribeOverlayVisible(false)}
       />
 

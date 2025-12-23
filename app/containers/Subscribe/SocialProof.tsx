@@ -1,7 +1,6 @@
 import Image, { type StaticImageData } from 'next/image';
 
-import { faStar } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { Star } from 'lucide-react';
 import { Autoplay, Navigation } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
@@ -27,11 +26,11 @@ type ReviewCardProps = {
 };
 
 const stars = [...Array(5)].map((_, index) => (
-  <FontAwesomeIcon
+  <Star
     key={`star-${index}`}
-    className="mr-1 inline"
-    color="#3664FD"
-    icon={faStar}
+    className="text-primary mr-1 inline"
+    fill="#3664FD"
+    size={20}
   />
 ));
 

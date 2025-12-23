@@ -2,15 +2,14 @@
 
 import toast from 'react-hot-toast';
 
-import {
-  faCheckCircle,
-  faCoins,
-  faInfoCircle,
-  faMoneyBillTransfer,
-  faUserPlus,
-} from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { useQuery } from 'convex/react';
+import {
+  BanknoteArrowUp,
+  Coins,
+  Info,
+  UserRoundCheck,
+  UserRoundPlus,
+} from 'lucide-react';
 
 import { useAuth } from '@providers/authProvider';
 
@@ -73,10 +72,7 @@ export default function EarnWithAitherapy() {
         </button>
         <div className="grid grid-cols-1 gap-4 px-2 md:grid-cols-2 xl:grid-cols-4">
           <div className="border-primary flex items-center justify-start gap-4 rounded-md border-2 bg-white p-4">
-            <FontAwesomeIcon
-              className="text-primary text-[18px] md:text-[24px] lg:text-[36px]"
-              icon={faUserPlus}
-            ></FontAwesomeIcon>
+            <UserRoundPlus className="text-primary text-[18px] md:text-[24px] lg:text-[36px]" />
             <div className="flex flex-col">
               <div className="flex items-center gap-2">
                 <span className="text-base font-semibold md:text-lg">
@@ -86,20 +82,14 @@ export default function EarnWithAitherapy() {
                   <div className="tooltip-content max-w-32 px-1 text-sm text-white! md:max-w-40">
                     Number of people signed up to Aitherapy using your link
                   </div>
-                  <FontAwesomeIcon
-                    icon={faInfoCircle}
-                    className="text-slate-700"
-                  />
+                  <Info className="text-slate-700" size={16} />
                 </span>
               </div>
               <span>{referralCodeData?.signupCount ?? 0}</span>
             </div>
           </div>
           <div className="border-primary flex items-center justify-start gap-4 rounded-md border-2 bg-white p-4">
-            <FontAwesomeIcon
-              className="text-primary text-[18px] md:text-[24px] lg:text-[36px]"
-              icon={faCheckCircle}
-            ></FontAwesomeIcon>
+            <UserRoundCheck className="text-primary text-[18px] md:text-[24px] lg:text-[36px]" />
             <div className="flex flex-col">
               <div className="flex items-center gap-2">
                 <span className="text-base font-semibold md:text-lg">
@@ -110,20 +100,14 @@ export default function EarnWithAitherapy() {
                     Number of people who became Premium through your link and
                     stayed subscribed for 30 days without a refund
                   </div>
-                  <FontAwesomeIcon
-                    icon={faInfoCircle}
-                    className="text-slate-700"
-                  />
+                  <Info className="text-slate-700" size={16} />
                 </span>
               </div>
               <span>{referralCodeData?.totalConversionCount ?? 0}</span>
             </div>
           </div>
           <div className="border-primary flex items-center justify-start gap-4 rounded-md border-2 bg-white p-4">
-            <FontAwesomeIcon
-              className="text-primary text-[18px] md:text-[24px] lg:text-[36px]"
-              icon={faCoins}
-            ></FontAwesomeIcon>
+            <Coins className="text-primary text-[18px] md:text-[24px] lg:text-[36px]" />
             <div className="flex flex-col">
               <div className="flex items-center gap-2">
                 <span className="text-base font-semibold md:text-lg">
@@ -134,10 +118,7 @@ export default function EarnWithAitherapy() {
                     Total payout you received for the number of subscribers you
                     brought
                   </div>
-                  <FontAwesomeIcon
-                    icon={faInfoCircle}
-                    className="text-slate-700"
-                  />
+                  <Info className="text-slate-700" size={16} />
                 </span>
               </div>
               <span>
@@ -148,10 +129,7 @@ export default function EarnWithAitherapy() {
             </div>
           </div>
           <div className="border-primary flex items-center justify-start gap-4 rounded-md border-2 bg-white p-4">
-            <FontAwesomeIcon
-              className="text-primary text-[18px] md:text-[24px] lg:text-[36px]"
-              icon={faMoneyBillTransfer}
-            ></FontAwesomeIcon>
+            <BanknoteArrowUp className="text-primary text-[18px] md:text-[24px] lg:text-[36px]" />
             <div className="flex flex-col">
               <div className="flex items-center gap-2">
                 <span className="text-base font-semibold md:text-lg">
@@ -161,10 +139,7 @@ export default function EarnWithAitherapy() {
                   <div className="tooltip-content max-w-32 px-1 text-sm text-white! md:max-w-40">
                     Payout you will receive in the next payment cycle
                   </div>
-                  <FontAwesomeIcon
-                    icon={faInfoCircle}
-                    className="text-slate-700"
-                  />
+                  <Info className="text-slate-700" size={16} />
                 </span>
               </div>
               <span>${referralCodeData?.unpaidConversionCount ?? 0}</span>
@@ -174,19 +149,13 @@ export default function EarnWithAitherapy() {
       </div>
       <div>
         <p className="text-sm lg:text-base">
-          <FontAwesomeIcon
-            className="mr-2"
-            icon={faInfoCircle}
-          ></FontAwesomeIcon>
+          <Info className="mr-2 inline-block" size={16} />
           Referred users generate earnings for you when they become a Premium
           member and remain a Premium member without requesting a refund for 30
           days. All eligible payments are processed on the 25th of each month.
         </p>
         <p className="text-sm lg:text-base">
-          <FontAwesomeIcon
-            className="mr-2"
-            icon={faInfoCircle}
-          ></FontAwesomeIcon>
+          <Info className="mr-2 inline-block" size={16} />
           Please contact us at <strong>earn@aitherapy.care</strong> to provide
           your PayPal account information to receive payments for your earnings.
         </p>

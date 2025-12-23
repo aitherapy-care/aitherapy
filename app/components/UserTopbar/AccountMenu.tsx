@@ -2,8 +2,7 @@ import type { Dispatch, RefObject, SetStateAction } from 'react';
 
 import Link from 'next/link';
 
-import { faKey, faStar, faUserMinus } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { KeyRound, Star, UserRoundMinus } from 'lucide-react';
 
 import { useUIStore } from '@providers/uiStoreProvider';
 
@@ -77,34 +76,25 @@ export default function AccountMenu({
       <div className="flex flex-col gap-4 px-8">
         <button
           onClick={handleManageSubscriptionClick}
-          className="rounded-md border border-slate-200 px-4 py-2 text-start hover:cursor-pointer hover:bg-slate-200"
+          className="rounded-md border inline-flex items-center border-slate-200 px-4 py-2 text-start hover:cursor-pointer hover:bg-slate-200"
         >
-          <FontAwesomeIcon
-            className="text-primary mr-2"
-            icon={faStar}
-          ></FontAwesomeIcon>
+          <Star className="text-primary mr-2" size={16} fill="#3664FD" />
           Manage My Subscription
         </button>
         {providerId === 'password' && (
           <Link
             href={`/reset-password?userMail=${email}`}
-            className="rounded-md border border-slate-200 px-4 py-2 hover:bg-slate-200"
+            className="rounded-md border inline-flex items-center border-slate-200 px-4 py-2 hover:bg-slate-200"
           >
-            <FontAwesomeIcon
-              className="text-primary mr-2"
-              icon={faKey}
-            ></FontAwesomeIcon>
+            <KeyRound className="text-primary mr-2" size={16} />
             Reset Password
           </Link>
         )}
         <button
           onClick={handleDeleteAccountModalClick}
-          className="rounded-md border border-red-400 px-4 py-2 text-start text-red-400 hover:cursor-pointer hover:bg-red-50"
+          className="rounded-md border inline-flex items-center border-red-400 px-4 py-2 text-start text-red-400 hover:cursor-pointer hover:bg-red-50"
         >
-          <FontAwesomeIcon
-            className="mr-2 text-red-400"
-            icon={faUserMinus}
-          ></FontAwesomeIcon>
+          <UserRoundMinus className="mr-2 text-red-400" size={16} />
           Delete Account
         </button>
       </div>

@@ -7,12 +7,11 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
 import {
-  faComment,
-  faComments,
-  faUserGear,
-  faUserPlus,
-} from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+  MessageCircleHeart,
+  Phone,
+  UserRoundCog,
+  UserRoundPlus,
+} from 'lucide-react';
 
 import { signoutUser } from '@utils';
 
@@ -77,7 +76,7 @@ export default function SidebarMenu({
           onClick={handleAccountClick}
           className="rounded-md border border-slate-200 px-4 py-2 text-start hover:cursor-pointer hover:bg-slate-200"
         >
-          <FontAwesomeIcon icon={faUserGear} className="text-primary mr-2" />
+          <UserRoundCog className="text-primary mr-2 inline-block" size={16} />
           Account
         </button>
         <Link
@@ -86,7 +85,7 @@ export default function SidebarMenu({
           prefetch
           onClick={closeSidebar}
         >
-          <FontAwesomeIcon icon={faUserPlus} className="text-primary mr-2" />
+          <UserRoundPlus className="text-primary mr-2 inline-block" size={16} />
           Earn with Aitherapy
         </Link>
         <Link
@@ -95,10 +94,7 @@ export default function SidebarMenu({
           rel="noopener noreferrer"
           target="_blank"
         >
-          <FontAwesomeIcon
-            className="text-primary mr-2"
-            icon={faComment}
-          ></FontAwesomeIcon>
+          <MessageCircleHeart className="text-primary mr-2 inline-block" size={16} />
           Give Feedback
         </Link>
         <Link
@@ -107,10 +103,7 @@ export default function SidebarMenu({
           rel="noopener noreferrer"
           target="_blank"
         >
-          <FontAwesomeIcon
-            className="text-primary mr-2"
-            icon={faComments}
-          ></FontAwesomeIcon>
+          <Phone className="text-primary mr-2 inline-block" size={16} />
           Talk to the Aitherapy Team
         </Link>
       </div>

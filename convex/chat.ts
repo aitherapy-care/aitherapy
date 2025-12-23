@@ -2,10 +2,10 @@ import { createGoogleGenerativeAI } from '@ai-sdk/google';
 import { Agent, createTool, saveMessage, vStreamArgs } from '@convex-dev/agent';
 import { RAG } from '@convex-dev/rag';
 import { WorkflowManager } from '@convex-dev/workflow';
-import { ModelMessage, stepCountIs } from 'ai';
+import { type ModelMessage, stepCountIs } from 'ai';
 import { paginationOptsValidator } from 'convex/server';
 import { ConvexError, v } from 'convex/values';
-import z from 'zod';
+import z from 'zod/v3';
 
 import { getTimeAgo } from './utils';
 
@@ -46,7 +46,7 @@ const getMessageDateApproximationTool = createTool({
   args: z.object({
     message: z.string().describe('the message text'),
     offsetMiliseconds: z
-      .int()
+      .number()
       .describe('user timezone offset that is provided to you'),
   }),
   handler: async (ctx, { message, offsetMiliseconds }): Promise<string> => {
@@ -104,7 +104,6 @@ const getSolutionForDisorderTool = createTool({
 const aitherapy = new Agent(components.agent, {
   name: 'Aitherapy',
   languageModel: googleGenAi('gemini-2.5-flash'),
-  maxSteps: 20,
   stopWhen: stepCountIs(20),
   tools: {
     getMessageDateApproximationTool,

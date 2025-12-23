@@ -8,7 +8,6 @@ import {
   type Tokens,
 } from 'next-firebase-auth-edge';
 
-import { config } from '@fortawesome/fontawesome-svg-core';
 import { GoogleAnalytics, GoogleTagManager } from '@next/third-parties/google';
 import type { UserRecord } from 'firebase-admin/auth';
 
@@ -20,7 +19,6 @@ import { AuthProvider } from '@providers/authProvider';
 import { ConvexClientProvider } from '@providers/convexClientProvider';
 
 import './globals.css';
-import '@fortawesome/fontawesome-svg-core/styles.css';
 
 const faqStructuredData: FAQStructuredData = {
   '@context': 'https://schema.org',
@@ -69,8 +67,6 @@ const faqStructuredData: FAQStructuredData = {
     },
   ],
 };
-
-config.autoAddCss = false;
 
 const poppins = Poppins({
   subsets: ['latin'],

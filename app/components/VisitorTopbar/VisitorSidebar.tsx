@@ -4,8 +4,7 @@ import { useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 
-import { faXmark } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { X } from 'lucide-react';
 
 import aitherapyLogo from '@public/aitherapy-logo.svg';
 
@@ -44,10 +43,7 @@ export default function VisitorSidebar() {
             className="drawer-overlay p-0"
             ref={labelRef}
           >
-            <FontAwesomeIcon
-              className="swap-on text-primary text-2xl hover:cursor-pointer active:bg-white sm:text-3xl"
-              icon={faXmark}
-            ></FontAwesomeIcon>
+            <X className="swap-on text-primary text-2xl hover:cursor-pointer active:bg-white sm:text-3xl" />
           </label>
         </li>
         <li>

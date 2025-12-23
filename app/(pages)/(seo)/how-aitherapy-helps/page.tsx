@@ -4,12 +4,11 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import {
-  faGraduationCap,
-  faPersonRunning,
-  faShieldHeart,
-  faUserTie,
-} from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+  BriefcaseBusiness,
+  GraduationCap,
+  HandHeart,
+  Medal,
+} from 'lucide-react';
 
 import categories from './howAitherapyHelps.json';
 
@@ -43,24 +42,16 @@ const categoryNames = {
 };
 
 const categoryIcons: Record<keyof typeof categories, ReactNode> = {
-  students: (
-    <FontAwesomeIcon className="mr-2 text-white" icon={faGraduationCap} />
-  ),
-  professionals: (
-    <FontAwesomeIcon className="mr-2 text-white" icon={faUserTie} />
-  ),
-  caregivers: (
-    <FontAwesomeIcon className="mr-2 text-white" icon={faShieldHeart} />
-  ),
-  athletes_and_performers: (
-    <FontAwesomeIcon className="mr-2 text-white" icon={faPersonRunning} />
-  ),
+  students: <GraduationCap className="mr-2 text-white" />,
+  professionals: <BriefcaseBusiness className="mr-2 text-white" />,
+  caregivers: <HandHeart className="mr-2 text-white" />,
+  athletes_and_performers: <Medal className="mr-2 text-white" />,
 };
 
 function Category({ category }: { category: keyof typeof categories }) {
   return (
     <section key={category} className="flex flex-col gap-2">
-      <h2>
+      <h2 className='inline-flex items-center'>
         {categoryIcons[category]}
         {categoryNames[category]}
       </h2>

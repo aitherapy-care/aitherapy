@@ -1,8 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 
-import { faBars } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { Menu } from 'lucide-react';
 
 import { getAuthenticatedUserData } from '@actions';
 
@@ -20,10 +19,7 @@ function HamburgerMenu() {
         htmlFor={labelId}
         className="flex items-center justify-center lg:hidden"
       >
-        <FontAwesomeIcon
-          className="swap-on text-primary text-xl hover:cursor-pointer sm:text-2xl"
-          icon={faBars}
-        ></FontAwesomeIcon>
+        <Menu className="swap-on text-primary text-xl hover:cursor-pointer sm:text-2xl" />
       </label>
     </>
   );

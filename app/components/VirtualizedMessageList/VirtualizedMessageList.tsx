@@ -11,9 +11,8 @@ import {
 import { useOnInView } from 'react-intersection-observer';
 
 import type { UIMessage } from '@convex-dev/agent';
-import { faArrowDown } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowDown } from 'lucide-react';
 import { VList, type VListHandle } from 'virtua';
 
 import { formatDate } from '@utils';
@@ -74,9 +73,9 @@ function ScrollToBottomButton({ onClick }: { onClick: () => void }) {
       exit={{ opacity: 0 }}
       transition={{ duration: 0.3 }}
       onClick={onClick}
-      className="bg-primary/80 hover:bg-primary absolute bottom-6 left-1/2 h-12 w-12 -translate-x-1/2 rounded-full shadow-xl transition-all hover:cursor-pointer active:shadow-md sm:right-6 sm:translate-none"
+      className="bg-primary/80 flex items-center justify-center hover:bg-primary absolute bottom-6 left-1/2 h-12 w-12 -translate-x-1/2 rounded-full shadow-xl transition-all hover:cursor-pointer active:shadow-md sm:right-6 sm:translate-none"
     >
-      <FontAwesomeIcon icon={faArrowDown} className="text-white" />
+      <ArrowDown className="text-white" />
     </motion.button>
   );
 }

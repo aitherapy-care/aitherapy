@@ -1,6 +1,5 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  reactStrictMode: false,
   images: {
     dangerouslyAllowSVG: true,
     qualities: [25, 50, 75, 100],

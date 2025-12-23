@@ -6,9 +6,8 @@ import {
   useState,
 } from 'react';
 
-import { faArrowLeft, faXmark } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import type { UserRecord } from 'firebase-admin/auth';
+import { ChevronLeft, X } from 'lucide-react';
 
 import { useUIStore } from '@providers/uiStoreProvider';
 
@@ -43,10 +42,7 @@ function SidebarCloseToggle({
       onClick={onSidebarCloseClick}
       ref={labelRef}
     >
-      <FontAwesomeIcon
-        className="swap-on text-primary text-2xl hover:cursor-pointer sm:text-3xl"
-        icon={faXmark}
-      ></FontAwesomeIcon>
+      <X className="swap-on text-primary text-2xl hover:cursor-pointer sm:text-3xl" />
     </label>
   );
 }
@@ -62,10 +58,7 @@ function GoBackButton({
       className="absolute top-6 left-4 z-20 flex items-center rounded-lg p-0 px-2 py-1 hover:cursor-pointer hover:bg-slate-200 md:left-8"
       onClick={() => setSidebarMode('menu')}
     >
-      <FontAwesomeIcon
-        className="text-primary mr-2 text-lg hover:cursor-pointer sm:text-xl"
-        icon={faArrowLeft}
-      ></FontAwesomeIcon>
+      <ChevronLeft className="text-primary mr-2 text-lg hover:cursor-pointer sm:text-xl" />
       <span className="text-primary text-base">Go Back</span>
     </button>
   );
