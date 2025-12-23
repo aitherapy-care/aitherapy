@@ -1,16 +1,16 @@
-'use client';
 import Image from 'next/image';
 import Link from 'next/link';
 
 import { faBars } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
+import { getAuthenticatedUserData } from '@actions';
+
 import logo from '@public/aitherapy-logo.svg';
 
 import { labelId } from './config';
 
 import VisitorSidebar from './VisitorSidebar';
-import { useAuth } from '@/app/providers/authProvider';
 
 function HamburgerMenu() {
   return (
@@ -29,8 +29,10 @@ function HamburgerMenu() {
   );
 }
 
-export default function VisitorTopbar() {
-  const { isAuthenticated } = useAuth();
+export default async function VisitorTopbar() {
+  const { tokens, user } = await getAuthenticatedUserData();
+
+  const isAuthenticated = tokens && user && user.email;
 
   return (
     <header className="drawer drawer-end sm:px-global-x-sm lg:px-global-x-sm 2xl:px-global-x-xl fixed top-0 z-50 flex w-screen max-w-screen items-center justify-between bg-white p-4">
