@@ -75,7 +75,10 @@ export default function WelcomePage() {
           </span>
 
           <span className="flex items-center text-sm font-medium text-pretty text-black md:text-base 2xl:text-lg">
-            <Lightbulb className="text-primary mr-2 w-5 text-center" size={18} />
+            <Lightbulb
+              className="text-primary mr-2 w-5 text-center"
+              size={18}
+            />
             {features.deeperInsights}
           </span>
 

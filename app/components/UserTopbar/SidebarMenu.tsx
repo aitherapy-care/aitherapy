@@ -94,7 +94,10 @@ export default function SidebarMenu({
           rel="noopener noreferrer"
           target="_blank"
         >
-          <MessageCircleHeart className="text-primary mr-2 inline-block" size={16} />
+          <MessageCircleHeart
+            className="text-primary mr-2 inline-block"
+            size={16}
+          />
           Give Feedback
         </Link>
         <Link

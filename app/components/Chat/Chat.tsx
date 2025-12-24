@@ -8,9 +8,8 @@ import {
 } from 'react';
 
 import { type UIMessage, useSmoothText } from '@convex-dev/agent/react';
-import { AnimatedMarkdown } from '@nvq/flowtoken';
-
-import '@nvq/flowtoken/dist/styles.css';
+import DOMPurify from 'dompurify';
+import { marked } from 'marked';
 
 type ChatMessageProps = {
   message: UIMessage;
@@ -37,7 +36,7 @@ function MessageWrapper({
   return (
     <div
       ref={ref}
-      className={`${message.role === 'user' ? 'ml-auto bg-white' : 'bg-primary-light mr-auto'} prose lg:prose-md prose-pre:p-0 prose-pre:m-0 prose-pre:bg-transparent prose-p:mb-4 prose-ol:my-0 prose-ol:-mt-1 prose-ol:leading-5 prose-ul:my-0 prose-ul:-mt-1 prose-ul:leading-5 mb-4 flex w-fit flex-col gap-0 rounded-xl p-4 text-sm! md:max-w-[70%] md:text-base! ${className || ''}`}
+      className={`${message.role === 'user' ? 'ml-auto bg-white' : 'bg-primary-light mr-auto'} prose lg:prose-md prose-pre:p-0 prose-pre:m-0 prose-pre:bg-transparent prose-p:mb-1 prose-p:mt-0 prose-ol:my-0 prose-ol:-mt-1 prose-ol:leading-5 prose-ul:my-0 prose-ul:-mt-1 prose-ul:leading-5 mb-4 flex w-fit flex-col gap-0 rounded-xl p-4 text-sm! md:max-w-[70%] md:text-base! ${className || ''}`}
       style={{ transition: 'width 300ms, height 300ms' }}
     >
       {children}
@@ -74,8 +73,11 @@ const ChatMessage = forwardRef<HTMLDivElement, ChatMessageProps>(
         <span className="loading loading-ring text-primary"></span>
       );
     } else {
+      const sanitizedText = DOMPurify.sanitize(
+        marked.parse(visibleText, { async: false }),
+      );
       messageContent = (
-        <AnimatedMarkdown content={visibleText} animation={null} />
+        <p dangerouslySetInnerHTML={{ __html: sanitizedText }} />
       );
     }
 

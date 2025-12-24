@@ -51,7 +51,7 @@ const categoryIcons: Record<keyof typeof categories, ReactNode> = {
 function Category({ category }: { category: keyof typeof categories }) {
   return (
     <section key={category} className="flex flex-col gap-2">
-      <h2 className='inline-flex items-center'>
+      <h2 className="inline-flex items-center">
         {categoryIcons[category]}
         {categoryNames[category]}
       </h2>

@@ -73,7 +73,7 @@ function ScrollToBottomButton({ onClick }: { onClick: () => void }) {
       exit={{ opacity: 0 }}
       transition={{ duration: 0.3 }}
       onClick={onClick}
-      className="bg-primary/80 flex items-center justify-center hover:bg-primary absolute bottom-6 left-1/2 h-12 w-12 -translate-x-1/2 rounded-full shadow-xl transition-all hover:cursor-pointer active:shadow-md sm:right-6 sm:translate-none"
+      className="bg-primary/80 hover:bg-primary absolute bottom-6 left-1/2 flex h-12 w-12 -translate-x-1/2 items-center justify-center rounded-full shadow-xl transition-all hover:cursor-pointer active:shadow-md sm:right-6 sm:translate-none"
     >
       <ArrowDown className="text-white" />
     </motion.button>
@@ -320,9 +320,9 @@ export default function VirtualizedMessageList({
   const getRefForIndex = (idx: number, total: number) => {
     if (idx === total - 1) return lastMessageRef;
 
-    if (idx === total - 2) return secondLastMessageRef;
-
     if (idx === loadMoreMessagesThresholdIndex) return loadMoreThresholdRef;
+
+    if (idx === total - 2) return secondLastMessageRef;
   };
 
   const mapVirtualItems = () => {
