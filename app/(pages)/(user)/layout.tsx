@@ -1,7 +1,12 @@
 import { Toaster } from 'react-hot-toast';
 
+import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
+import { getFirebaseAuth, getTokens, Tokens } from 'next-firebase-auth-edge';
 
+import type { UserRecord } from 'firebase-admin/auth';
+
+import { clientConfig, serverConfig } from '@lib/firebase';
 import { getUserDBFieldFromAdmin } from '@lib/firebase/admin/firestore';
 
 import { AuthProvider } from '@providers/authProvider';
@@ -10,9 +15,43 @@ import { ReferralStoreProvider } from '@providers/referralStoreProvider';
 import { UIStoreProvider } from '@providers/uiStoreProvider';
 import { UserStoreProvider } from '@providers/userStoreProvider';
 
-import { getAuthenticatedUserData } from '@actions';
-
 import UserTopbar from '@components/UserTopbar/UserTopbar';
+
+async function getAuthenticatedUserData(): Promise<{
+  user: UserRecord | null;
+  tokens: Tokens | null;
+}> {
+  try {
+    const tokens = await getTokens(await cookies(), {
+      apiKey: clientConfig.apiKey,
+      cookieName: serverConfig.cookieName,
+      cookieSignatureKeys: serverConfig.cookieSignatureKeys,
+      serviceAccount: serverConfig.serviceAccount,
+    });
+
+    if (!tokens) {
+      return { tokens: null, user: null };
+    }
+
+    const { getUser } = getFirebaseAuth({
+      apiKey: clientConfig.apiKey,
+      serviceAccount: serverConfig.serviceAccount,
+    });
+
+    const userRecord = await getUser(tokens.decodedToken.uid);
+
+    const user = userRecord?.toJSON() as UserRecord;
+
+    return {
+      tokens,
+      user,
+    };
+  } catch (error) {
+    console.error(error);
+  }
+
+  return { tokens: null, user: null };
+}
 
 export default async function UserLayout({
   children,
