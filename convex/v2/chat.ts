@@ -23,7 +23,15 @@ const addValuesToJSONString = (
 
 const chatThreadTitle = 'Main Chat';
 
-const workflow = new WorkflowManager(components.workflow);
+const workflow = new WorkflowManager(components.workflow, {
+  workpoolOptions: {
+    defaultRetryBehavior: {
+      base: 1,
+      initialBackoffMs: 1000,
+      maxAttempts: 5,
+    },
+  },
+});
 
 const gemini = createGoogleGenerativeAI({
   apiKey: process.env.GEMINI_API_KEY!,
@@ -395,6 +403,23 @@ export const streamAitResponse = internalAction({
     );
 
     await result.consumeStream();
+
+    const threadMessages = await ctx.runQuery(
+      aitherapy.component.messages.listMessagesByThreadId,
+      { threadId, order: 'desc', excludeToolMessages: true },
+    );
+    const lastMessage = threadMessages.page[0];
+
+    const emptyResponse =
+      !lastMessage.tool &&
+      lastMessage.status === 'success' &&
+      ((lastMessage.text?.trim()?.length ?? 0) < 1 ||
+        !lastMessage.message?.content ||
+        !lastMessage.message?.content[0]);
+
+    if (emptyResponse) {
+      throw new ConvexError('Empty LLM response detected');
+    }
   },
 });
 
@@ -434,7 +459,7 @@ export const sendPlaygroundMessageWorkflow = workflow.define({
   },
   handler: async (step, { message, messageId, threadId }) => {
     await step.runAction(
-      internal.chat.streamAitPlaygroundMessage,
+      internal.v2.chat.streamAitPlaygroundMessage,
       {
         message,
         messageId,
@@ -512,7 +537,7 @@ export const sendPlaygroundMessage = mutation({
       messageId = savedMessageId;
     }
 
-    await workflow.start(ctx, internal.chat.sendPlaygroundMessageWorkflow, {
+    await workflow.start(ctx, internal.v2.chat.sendPlaygroundMessageWorkflow, {
       message,
       messageId,
       threadId,
@@ -561,7 +586,7 @@ export const streamAitPlaygroundMessage = internalAction({
             }
           : {}),
       },
-      { saveStreamDeltas: { chunking: 'line', throttleMs: 600 } },
+      { saveStreamDeltas: true },
     );
 
     await result.consumeStream();

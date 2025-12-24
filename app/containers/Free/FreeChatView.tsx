@@ -55,7 +55,7 @@ export default function FreeChatView({
     });
   });
 
-  const { results, isLoading } = useThreadMessages(
+  const { results, isLoading, status } = useThreadMessages(
     api.v2.chat.listPlaygroundChatMessages,
     { threadId },
     {
@@ -116,7 +116,12 @@ export default function FreeChatView({
   ]);
 
   useEffect(() => {
-    if (!isInitialLoadRef.current || isDisabled) return;
+    if (
+      !isInitialLoadRef.current ||
+      isDisabled ||
+      status === 'LoadingFirstPage'
+    )
+      return;
 
     if (inputRef.current) {
       inputRef.current.focus();
@@ -127,7 +132,7 @@ export default function FreeChatView({
 
     isInitialLoadRef.current = false;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [status, lastMessage]);
 
   useEffect(() => {
     if (

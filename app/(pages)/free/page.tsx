@@ -4,7 +4,7 @@ import { UserStoreProvider } from '@providers/userStoreProvider';
 
 import FreeHome from '@containers/Free/FreeHome';
 
-const Free = () => {
+export default function Free() {
   return (
     <UserStoreProvider>
       <UIStoreProvider>
@@ -14,6 +14,4 @@ const Free = () => {
       </UIStoreProvider>
     </UserStoreProvider>
   );
-};
-
-export default Free;
+}

@@ -1,22 +1,11 @@
 import type { Metadata, Viewport } from 'next';
 import { Poppins } from 'next/font/google';
-import { cookies, headers } from 'next/headers';
+import { headers } from 'next/headers';
 import Script from 'next/script';
-import {
-  getFirebaseAuth,
-  getTokens,
-  type Tokens,
-} from 'next-firebase-auth-edge';
 
 import { GoogleAnalytics, GoogleTagManager } from '@next/third-parties/google';
-import type { UserRecord } from 'firebase-admin/auth';
 
 import type { FAQStructuredData } from '@ait-types/seo';
-
-import { clientConfig, serverConfig } from '@lib/firebase';
-
-import { AuthProvider } from '@providers/authProvider';
-import { ConvexClientProvider } from '@providers/convexClientProvider';
 
 import './globals.css';
 
@@ -141,52 +130,18 @@ export const metadata: Metadata = {
   },
 };
 
-async function getAuthenticatedUserData(): Promise<{
-  user: UserRecord | null;
-  tokens: Tokens | null;
-}> {
-  try {
-    const tokens = await getTokens(await cookies(), {
-      apiKey: clientConfig.apiKey,
-      cookieName: serverConfig.cookieName,
-      cookieSignatureKeys: serverConfig.cookieSignatureKeys,
-      serviceAccount: serverConfig.serviceAccount,
-    });
-
-    if (!tokens) return { tokens: null, user: null };
-
-    const { getUser } = getFirebaseAuth({
-      apiKey: clientConfig.apiKey,
-      serviceAccount: serverConfig.serviceAccount,
-    });
-
-    const userRecord = await getUser(tokens.decodedToken.uid);
-    const user = userRecord?.toJSON() as UserRecord;
-
-    return { tokens, user };
-  } catch (error) {
-    console.error(error);
-  }
-
-  return { tokens: null, user: null };
-}
-
 export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   const nonce = (await headers()).get('x-nonce')?.toString() || '';
-  const { tokens, user } = await getAuthenticatedUserData();
 
   return (
     <html lang="en" data-theme="aitherapy">
       <body className={`${poppins.variable} font-sans`}>
-        <AuthProvider user={user} tokens={tokens}>
-          <ConvexClientProvider>{children}</ConvexClientProvider>
-        </AuthProvider>
-
-        <GoogleTagManager nonce={nonce} gtmId="GTM-M9WTHNJW" />
+        {children}
+        <GoogleTagManager gtmId="GTM-M9WTHNJW" nonce={nonce} />
         <GoogleAnalytics gaId="G-K77S6ZNEBK" nonce={nonce} />
         <Script
           id="structured-data"

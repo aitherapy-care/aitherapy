@@ -76,7 +76,7 @@ const getDisorderTypeTool = createTool({
       ),
   }),
   handler: async (ctx, { userMessage }): Promise<string> => {
-    const result = await ctx.runAction(api.v2.chat.searchInformation, {
+    const result = await ctx.runAction(api.chat.searchInformation, {
       query: userMessage,
     });
 
@@ -93,7 +93,7 @@ const getSolutionForDisorderTool = createTool({
       .describe(`the problem the user is predominantly facing`),
   }),
   handler: async (ctx, { disorder }): Promise<string> => {
-    const result = await ctx.runAction(api.v2.chat.searchSolution, {
+    const result = await ctx.runAction(api.chat.searchSolution, {
       query: disorder,
     });
 
