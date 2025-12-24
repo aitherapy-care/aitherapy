@@ -13,7 +13,7 @@ import { useUserStore } from '@providers/userStoreProvider';
 
 import logo from '@public/aitherapy-logo.svg';
 
-import { config, monthlyPrice, yearlyPrice } from './config';
+import { monthlyPrice, subscribeConfig, yearlyPrice } from './config';
 
 import GrowthLottie from './GrowthLottie';
 import SocialProof from './SocialProof';
@@ -29,7 +29,7 @@ type PlansProps = {
 };
 
 function Header() {
-  const { features, headers } = config;
+  const { features, headers } = subscribeConfig;
 
   const hasHitTodaysLimit = useUserStore(state => state.hasHitTodaysLimit);
 

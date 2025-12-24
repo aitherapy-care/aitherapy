@@ -23,15 +23,7 @@ const addValuesToJSONString = (
 
 const chatThreadTitle = 'Main Chat';
 
-const workflow = new WorkflowManager(components.workflow, {
-  workpoolOptions: {
-    defaultRetryBehavior: {
-      base: 1,
-      initialBackoffMs: 1000,
-      maxAttempts: 5,
-    },
-  },
-});
+const workflow = new WorkflowManager(components.workflow);
 
 const gemini = createGoogleGenerativeAI({
   apiKey: process.env.GEMINI_API_KEY!,
@@ -117,6 +109,9 @@ const aitherapy = new Agent(components.agent, {
   name: 'Aitherapy',
   languageModel: googleGenAi('gemini-2.5-flash'),
   stopWhen: stepCountIs(20),
+  callSettings: {
+    maxOutputTokens: 8092,
+  },
   tools: {
     getMessageDateApproximationTool,
     getDisorderTypeTool,
@@ -418,6 +413,10 @@ export const streamAitResponse = internalAction({
         !lastMessage.message?.content[0]);
 
     if (emptyResponse) {
+      await ctx.runMutation(aitherapy.component.messages.deleteByIds, {
+        messageIds: [lastMessage._id],
+      });
+
       throw new ConvexError('Empty LLM response detected');
     }
   },

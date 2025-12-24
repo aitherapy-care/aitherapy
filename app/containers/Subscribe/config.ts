@@ -1,7 +1,7 @@
 export const monthlyPrice = 14.99;
 export const yearlyPrice = 149.9;
 
-export const config = {
+export const subscribeConfig = {
   headers: {
     limitHeader:
       'You’ve hit today’s limit, but your growth doesn’t have to wait.',
