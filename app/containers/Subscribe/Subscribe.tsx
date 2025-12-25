@@ -15,7 +15,6 @@ import logo from '@public/aitherapy-logo.svg';
 
 import { monthlyPrice, subscribeConfig, yearlyPrice } from './config';
 
-import GrowthLottie from './GrowthLottie';
 import SocialProof from './SocialProof';
 
 type SubscribeProps = {
@@ -175,7 +174,6 @@ export default function Subscribe({ userEmail, userId }: SubscribeProps) {
       <Header />
       <Plans selectedPlan={selectedPlan} setSelectedPlan={setSelectedPlan} />
       <div className="mt-4 flex w-full flex-col items-center gap-1">
-        <GrowthLottie />
         <button
           className="btn btn-primary btn-lg motion-safe:animate-highlight lg:btn-xl rounded-full px-4 py-2 text-xl text-white 2xl:px-8 2xl:text-2xl"
           onClick={handleCTAClick}

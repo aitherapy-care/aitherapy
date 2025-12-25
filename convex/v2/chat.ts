@@ -5,7 +5,7 @@ import { WorkflowManager } from '@convex-dev/workflow';
 import { type ModelMessage, stepCountIs } from 'ai';
 import { paginationOptsValidator } from 'convex/server';
 import { ConvexError, v } from 'convex/values';
-import z from 'zod/v3';
+import z from 'zod';
 
 import { api, components, internal } from '../_generated/api';
 import { action, internalAction, mutation, query } from '../_generated/server';

@@ -1,5 +1,3 @@
-import Link from 'next/link';
-
 import locations from '@lib/locations';
 
 export async function generateStaticParams() {

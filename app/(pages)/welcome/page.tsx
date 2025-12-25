@@ -16,7 +16,6 @@ import logo from '@public/aitherapy-logo.svg';
 
 import { welcomeConfig } from './config';
 
-import MeditationLottie from './MeditationLottie';
 import { api } from '@/convex/_generated/api';
 
 export default function WelcomePage() {
@@ -58,10 +57,8 @@ export default function WelcomePage() {
           {subheader}
         </span>
 
-        <MeditationLottie />
-
-        <article className="mt-2 flex flex-col items-start gap-2 pl-10">
-          <p className="mb-4 -ml-2 text-left text-sm font-medium text-balance text-black sm:text-sm md:text-base 2xl:text-xl">
+        <article className="mt-8 flex flex-col items-start gap-2 pl-10">
+          <p className="mb-4 -ml-2 text-left text-sm font-medium text-pretty text-black sm:text-sm md:text-base 2xl:text-xl">
             With Aitherapy Premium, you now have access to:
           </p>
           <span className="flex items-center text-sm font-medium text-pretty text-black md:text-base 2xl:text-lg">

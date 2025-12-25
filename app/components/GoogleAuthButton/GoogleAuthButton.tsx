@@ -3,7 +3,11 @@ import { type Dispatch, type SetStateAction, useCallback } from 'react';
 
 import Image from 'next/image';
 
-import { GoogleAuthProvider, signInWithRedirect } from 'firebase/auth';
+import {
+  browserPopupRedirectResolver,
+  GoogleAuthProvider,
+  signInWithRedirect,
+} from 'firebase/auth';
 
 import { auth } from '@lib/firebase/auth';
 
@@ -25,7 +29,7 @@ export default function GoogleAuthButton({
     try {
       const provider = new GoogleAuthProvider();
 
-      await signInWithRedirect(auth, provider);
+      await signInWithRedirect(auth, provider, browserPopupRedirectResolver);
     } catch (error) {
       console.error(error);
       setIsPending(false);

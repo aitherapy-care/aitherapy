@@ -74,6 +74,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 1,
   width: 'device-width',
+  themeColor: '#3664FD',
 };
 
 export const metadata: Metadata = {
@@ -88,7 +89,6 @@ export const metadata: Metadata = {
     address: false,
     date: false,
   },
-  themeColor: '#3664FD',
   appleWebApp: {
     capable: true,
     title: 'Aitherapy',
