@@ -34,12 +34,12 @@ const Subhero = () => {
               Private and Secure
             </h2>
           </header>
-          <p className="text-light-text text-xs leading-5 text-balance md:text-[0.875rem] xl:leading-6">
+          <p className="text-slate-700 text-xs leading-5 text-balance md:text-[0.875rem] xl:leading-6">
             Keeping conversations private and safe is our top priority. We use{' '}
             <strong>HIPAA-inspired safeguards</strong> and will never sell or
             share users&apos; data under any circumstance.&nbsp;
             <Link
-              className="text-primary"
+              className="text-blue-800"
               href={DATA_SECURE_HEADER_ID}
               onClick={event =>
                 handleInternalLinkClick(event, DATA_SECURE_HEADER_ID)
@@ -58,12 +58,12 @@ const Subhero = () => {
               Powered by CBT
             </h2>
           </header>
-          <p className="text-light-text text-xs leading-5 text-balance md:text-[0.875rem] xl:leading-6">
+          <p className="text-slate-700 text-xs leading-5 text-balance md:text-[0.875rem] xl:leading-6">
             Aitherapy brings the core tools of CBT into simple, supportive
             conversations that make it easy to feel better and think more
             clearly.&nbsp;
             <Link
-              className="text-primary"
+              className="text-blue-800"
               href={AIT_HELP_HEADER_ID}
               onClick={event =>
                 handleInternalLinkClick(event, AIT_HELP_HEADER_ID)
