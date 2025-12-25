@@ -44,7 +44,10 @@ const FAQ = () => {
           className="group mb-8 bg-white"
         >
           <Accordion.Header className="mb-8">
-            <Accordion.Trigger className="group flex w-full justify-between">
+            <Accordion.Trigger
+              className="group flex w-full justify-between"
+              aria-controls={undefined}
+            >
               <h3
                 className="text-lg font-semibold lg:text-xl"
                 id="aitherapy-definition-header"
@@ -79,7 +82,10 @@ const FAQ = () => {
         </Accordion.Item>
         <Accordion.Item value="aitherapy-help" className="group mb-8 bg-white">
           <Accordion.Header className="mb-8">
-            <Accordion.Trigger className="group flex w-full justify-between">
+            <Accordion.Trigger
+              className="group flex w-full justify-between"
+              aria-controls={undefined}
+            >
               <h3
                 className="text-lg font-semibold lg:text-xl"
                 id="aitherapy-help-header"
@@ -117,7 +123,10 @@ const FAQ = () => {
           className="group mb-8 bg-white"
         >
           <Accordion.Header className="mb-8">
-            <Accordion.Trigger className="group flex w-full justify-between">
+            <Accordion.Trigger
+              className="group flex w-full justify-between"
+              aria-controls={undefined}
+            >
               <h3
                 className="text-lg font-semibold lg:text-xl"
                 id="aitherapy-reasons-header"
@@ -170,7 +179,10 @@ const FAQ = () => {
           className="group mb-8 bg-white"
         >
           <Accordion.Header className="mb-8">
-            <Accordion.Trigger className="group flex w-full justify-between">
+            <Accordion.Trigger
+              className="group flex w-full justify-between"
+              aria-controls={undefined}
+            >
               <h3
                 className="text-lg font-semibold lg:text-xl"
                 id="aitherapy-effective-header"
@@ -207,7 +219,10 @@ const FAQ = () => {
           className="group mb-8 bg-white"
         >
           <Accordion.Header className="mb-8">
-            <Accordion.Trigger className="group flex w-full justify-between">
+            <Accordion.Trigger
+              className="group flex w-full justify-between"
+              aria-controls={undefined}
+            >
               <h3
                 className="text-left text-lg font-semibold lg:text-xl"
                 id="aitherapy-customization-header"
@@ -244,7 +259,10 @@ const FAQ = () => {
         </Accordion.Item>
         <Accordion.Item value="data-safety" className="group mb-8 bg-white">
           <Accordion.Header className="mb-8">
-            <Accordion.Trigger className="group flex w-full justify-between">
+            <Accordion.Trigger
+              className="group flex w-full justify-between"
+              aria-controls={undefined}
+            >
               <h3
                 className="text-lg font-semibold lg:text-xl"
                 id="data-secure-header"
@@ -283,7 +301,10 @@ const FAQ = () => {
         </Accordion.Item>
         <Accordion.Item value="multilingual" className="group mb-8 bg-white">
           <Accordion.Header className="mb-8">
-            <Accordion.Trigger className="group flex w-full justify-between">
+            <Accordion.Trigger
+              className="group flex w-full justify-between"
+              aria-controls={undefined}
+            >
               <h3
                 className="text-left text-lg font-semibold lg:text-xl"
                 id="multilingual-header"
@@ -321,7 +342,10 @@ const FAQ = () => {
         </Accordion.Item>
         <Accordion.Item value="pricing" className="group mb-8 bg-white">
           <Accordion.Header className="mb-8">
-            <Accordion.Trigger className="group flex w-full justify-between">
+            <Accordion.Trigger
+              className="group flex w-full justify-between"
+              aria-controls={undefined}
+            >
               <h3
                 className="text-left text-lg font-semibold lg:text-xl"
                 id="pricing-header"
@@ -360,7 +384,10 @@ const FAQ = () => {
           className="group mb-8 bg-white"
         >
           <Accordion.Header className="mb-8">
-            <Accordion.Trigger className="group flex w-full justify-between">
+            <Accordion.Trigger
+              className="group flex w-full justify-between"
+              aria-controls={undefined}
+            >
               <h3
                 className="text-left text-lg font-semibold lg:text-xl"
                 id="different-than-human-header"
@@ -403,7 +430,10 @@ const FAQ = () => {
           className="group mb-8 bg-white"
         >
           <Accordion.Header className="mb-8">
-            <Accordion.Trigger className="group flex w-full justify-between">
+            <Accordion.Trigger
+              className="group flex w-full justify-between"
+              aria-controls={undefined}
+            >
               <h3
                 className="text-left text-lg font-semibold lg:text-xl"
                 id="understand-emotions-header"
@@ -444,7 +474,10 @@ const FAQ = () => {
           className="group mb-8 bg-white"
         >
           <Accordion.Header className="mb-8">
-            <Accordion.Trigger className="group flex w-full justify-between">
+            <Accordion.Trigger
+              className="group flex w-full justify-between"
+              aria-controls={undefined}
+            >
               <h3
                 className="text-left text-lg font-semibold lg:text-xl"
                 id="safe-for-mental-health-header"
@@ -480,7 +513,10 @@ const FAQ = () => {
         </Accordion.Item>
         <Accordion.Item value="topics-to-talk" className="group mb-8 bg-white">
           <Accordion.Header className="mb-8">
-            <Accordion.Trigger className="group flex w-full justify-between">
+            <Accordion.Trigger
+              className="group flex w-full justify-between"
+              aria-controls={undefined}
+            >
               <h3
                 className="text-left text-lg font-semibold lg:text-xl"
                 id="topics-to-talk-header"
@@ -523,7 +559,10 @@ const FAQ = () => {
           className="group mb-8 bg-white"
         >
           <Accordion.Header className="mb-8">
-            <Accordion.Trigger className="group flex w-full justify-between">
+            <Accordion.Trigger
+              className="group flex w-full justify-between"
+              aria-controls={undefined}
+            >
               <h3
                 className="text-left text-lg font-semibold lg:text-xl"
                 id="good-for-anxiety-header"
@@ -561,7 +600,10 @@ const FAQ = () => {
           className="group mb-8 bg-white"
         >
           <Accordion.Header className="mb-8">
-            <Accordion.Trigger className="group flex w-full justify-between">
+            <Accordion.Trigger
+              className="group flex w-full justify-between"
+              aria-controls={undefined}
+            >
               <h3
                 className="text-left text-lg font-semibold lg:text-xl"
                 id="compare-to-others-header"
@@ -600,7 +642,10 @@ const FAQ = () => {
         </Accordion.Item>
         <Accordion.Item value="trustworthy" className="group mb-8 bg-white">
           <Accordion.Header className="mb-8">
-            <Accordion.Trigger className="group flex w-full justify-between">
+            <Accordion.Trigger
+              className="group flex w-full justify-between"
+              aria-controls={undefined}
+            >
               <h3
                 className="text-left text-lg font-semibold lg:text-xl"
                 id="trustworthy-header"
@@ -639,7 +684,10 @@ const FAQ = () => {
         </Accordion.Item>
         <Accordion.Item value="helpful-for-men" className="group mb-8 bg-white">
           <Accordion.Header className="mb-8">
-            <Accordion.Trigger className="group flex w-full justify-between">
+            <Accordion.Trigger
+              className="group flex w-full justify-between"
+              aria-controls={undefined}
+            >
               <h3
                 className="text-left text-lg font-semibold lg:text-xl"
                 id="helpful-for-men-header"
@@ -677,7 +725,10 @@ const FAQ = () => {
           className="group mb-8 bg-white"
         >
           <Accordion.Header className="mb-8">
-            <Accordion.Trigger className="group flex w-full justify-between">
+            <Accordion.Trigger
+              className="group flex w-full justify-between"
+              aria-controls={undefined}
+            >
               <h3
                 className="text-left text-lg font-semibold lg:text-xl"
                 id="alongside-human-therapy-header"

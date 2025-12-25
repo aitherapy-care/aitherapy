@@ -1,9 +1,9 @@
 import Image from 'next/image';
 
-import affordableImage from '@public/landing-page/value/affordable.svg';
-import cbtImage from '@public/landing-page/value/cbt.svg';
-import memoryImage from '@public/landing-page/value/memory.svg';
-import securityImage from '@public/landing-page/value/security.svg';
+import affordableImage from '@public/landing-page/value/affordable.png';
+import cbtImage from '@public/landing-page/value/cbt.png';
+import memoryImage from '@public/landing-page/value/memory.png';
+import securityImage from '@public/landing-page/value/security.png';
 
 export default function Value() {
   return (
@@ -29,6 +29,8 @@ export default function Value() {
             </div>
             <Image
               className="aspect-auto w-1/2 lg:w-4/5"
+              sizes="(max-width: 1024px) 50vw, 33vw"
+              quality={100}
               src={securityImage}
               alt="lock icon"
             />
@@ -39,6 +41,8 @@ export default function Value() {
           <div className="flex h-full w-full flex-col items-center justify-between rounded-md border border-black/10 bg-[#fffbf7] pb-3">
             <Image
               className="aspect-auto w-1/2 lg:w-4/5"
+              sizes="(max-width: 1024px) 50vw, 33vw"
+              quality={100}
               src={memoryImage}
               alt="brain icon"
             />
@@ -57,6 +61,7 @@ export default function Value() {
           <div className="flex h-full w-full flex-col items-center justify-between rounded-md border border-black/10 bg-[#fffbf7] pb-3">
             <Image
               className="aspect-auto w-1/2 lg:aspect-square lg:w-full"
+              sizes="(max-width: 1024px) 50vw, 33vw"
               src={affordableImage}
               alt="wallet icon with a heart on it"
             />
@@ -75,6 +80,7 @@ export default function Value() {
           <div className="flex h-full w-full flex-col items-center justify-between rounded-md border border-black/10 bg-[#fffefd] pb-3">
             <Image
               className="aspect-auto w-1/2 lg:w-1/3"
+              sizes="(max-width: 1024px) 50vw, 33vw"
               src={cbtImage}
               alt="book with a green check on one of its pages"
             />

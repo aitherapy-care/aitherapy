@@ -8,7 +8,7 @@ import VisitorTopbar from '@components/VisitorTopbar/VisitorTopbar';
 import FAQ from './sections/FAQ';
 import Hero from './sections/Hero';
 import Info from './sections/Info';
-import UserReviews from './sections/UserReviews';
+import DynamicUserReviews from './sections/UserReviews';
 import Value from './sections/Value/Value';
 
 const LandingPage = () => {
@@ -19,7 +19,7 @@ const LandingPage = () => {
       <Hero />
       <Info />
       <Value />
-      <UserReviews />
+      <DynamicUserReviews />
       <FAQ />
       <Link
         className="self-center"

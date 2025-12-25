@@ -1,4 +1,5 @@
 'use client';
+import dynamic from 'next/dynamic';
 
 import { Autoplay, Navigation } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
@@ -23,7 +24,7 @@ import 'swiper/css/navigation';
 import ReviewCard from './ReviewCard';
 import quotes from './reviews.json';
 
-const UserReviews = () => {
+function UserReviews() {
   const avatars = [
     avatarOne,
     avatarTwo,
@@ -68,6 +69,10 @@ const UserReviews = () => {
       </section>
     </>
   );
-};
+}
 
-export default UserReviews;
+const DynamicUserReviews = dynamic(() => Promise.resolve(UserReviews), {
+  ssr: false,
+});
+
+export default DynamicUserReviews;
