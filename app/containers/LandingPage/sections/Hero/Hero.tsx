@@ -5,7 +5,7 @@ import CTASection from './CTASection';
 import CTAVideo from './CTAVideo';
 import Subhero from './Subhero';
 
-const Hero = async () => {
+export default async function Hero() {
   const agent = userAgent({ headers: await headers() });
 
   return (
@@ -17,6 +17,4 @@ const Hero = async () => {
       <Subhero />
     </main>
   );
-};
-
-export default Hero;
+}

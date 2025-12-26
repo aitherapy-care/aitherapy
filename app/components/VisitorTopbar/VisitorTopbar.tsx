@@ -10,12 +10,13 @@ import {
 import type { UserRecord } from 'firebase-admin/auth';
 import { Menu } from 'lucide-react';
 
+import { clientConfig, serverConfig } from '@lib/firebase';
+
 import logo from '@public/aitherapy-logo.svg';
 
 import { labelId } from './config';
 
 import VisitorSidebar from './VisitorSidebar';
-import { clientConfig, serverConfig } from '@/app/lib/firebase';
 
 async function getAuthenticatedUserData(): Promise<{
   user: UserRecord | null;
