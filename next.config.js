@@ -1,5 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  experimental: {
+    inlineCss: true,
+  },
   images: {
     dangerouslyAllowSVG: true,
     qualities: [25, 50, 75, 100],

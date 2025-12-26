@@ -3,7 +3,6 @@ import { Poppins } from 'next/font/google';
 import { headers } from 'next/headers';
 import Script from 'next/script';
 
-// import { GoogleAnalytics, GoogleTagManager } from '@next/third-parties/google';
 import type { FAQStructuredData } from '@ait-types/seo';
 
 import './globals.css';

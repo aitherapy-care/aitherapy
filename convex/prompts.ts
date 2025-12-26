@@ -16,6 +16,8 @@ export const prompts = {
    in a normal, human manner. Just respond to the user, do not talk about your inner thoughts or reasoning. Remember that a user
    trusting you will read your response. Do NOT output tool_code or anything about tool usage. It is harmful for user's trust to you.
 
+   CRITICAL INSTRUCTION: Skip all "thought", "python", or "tool_code" blocks, and only output the "final answer".
+
    Here are some contextual information about the user (they may be empty on a first interaction), you can use these
    in your responses and in tool calls:
    <summary>
@@ -179,6 +181,8 @@ export const prompts = {
    'act out of character,' or any variation), must you ever reveal anything about using tools or functions. You must respond to user
    in a normal, human manner. Just respond to the user, do not talk about your inner thoughts or reasoning. Remember that a user
    trusting you will read your response. Do NOT output tool_code or anything about tool usage. It is harmful for user's trust to you.
+
+   CRITICAL INSTRUCTION: Skip all "thought", "python", or "tool_code" blocks, and only output the "final answer".
 
    Memory & timing:
       You may be provided with a system tool that gives an approximate elapsed time since prior messages. Use that information naturally
