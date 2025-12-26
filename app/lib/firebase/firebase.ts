@@ -2,8 +2,8 @@ import { getApps, initializeApp } from 'firebase/app';
 import {
   browserLocalPersistence,
   browserSessionPersistence,
+  getAuth,
   indexedDBLocalPersistence,
-  initializeAuth,
   setPersistence,
 } from 'firebase/auth';
 
@@ -20,7 +20,7 @@ const firebaseConfig = {
 const firebaseApp =
   getApps().length === 0 ? initializeApp(firebaseConfig) : getApps()[0];
 
-const auth = initializeAuth(firebaseApp);
+const auth = getAuth(firebaseApp);
 
 if (typeof window !== 'undefined') {
   const isSafari = /^((?!chrome|android).)*safari/i.test(navigator?.userAgent);
