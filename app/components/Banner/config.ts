@@ -1,6 +1,6 @@
 export const bannerConfig = {
-  text: 'Give yourself a gift you can feel: 25% off for Christmas.',
-  mobileText: 'Give yourself a gift: 25% OFF!',
+  text: 'Step into the new year with clarity and care. Enjoy 25% off!',
+  mobileText: 'Start new year with clarity. 25% off!',
   linkText: 'Sign Up',
   linkUrl: '/signup',
 };
