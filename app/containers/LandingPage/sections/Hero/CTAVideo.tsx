@@ -1,4 +1,7 @@
+"use client";
 import { Suspense } from 'react';
+
+import useScreenSize from '@hooks/useScreenSize';
 
 function VideoSkeleton() {
   return (
@@ -7,8 +10,13 @@ function VideoSkeleton() {
 }
 
 export default function CTAVideo() {
+  const screenSize = useScreenSize();
+  const isSmallScreen = screenSize.width < 640;
+
+  if (isSmallScreen) return null;
+  
   return (
-    <div className="hidden w-48 overflow-hidden outline-hidden focus:outline-hidden sm:block lg:w-64 xl:w-80 2xl:w-96">
+    <div className="w-48 overflow-hidden outline-hidden focus:outline-hidden lg:w-64 xl:w-80 2xl:w-96">
       <Suspense fallback={<VideoSkeleton />}>
         <video
           className="relative bottom-px h-full w-full object-cover"

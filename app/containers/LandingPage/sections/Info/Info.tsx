@@ -5,6 +5,8 @@ import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 
+import useScreenSize from '@hooks/useScreenSize';
+
 import bgImage from '@public/aitherapy-bg.svg';
 import phoneImage from '@public/info-phone.png';
 
@@ -49,6 +51,9 @@ const Info = () => {
   // const [selectedItem, setSelectedItem] = useState<IssueType | ''>('');
   const [startLoadingVideo, setStartLoadingVideo] = useState(false);
   const router = useRouter();
+
+  const screenSize = useScreenSize();
+  const isSmallScreen = screenSize.width < 640;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -101,21 +106,23 @@ const Info = () => {
           className="absolute -right-[30%] bottom-4 sm:top-16 sm:-right-[6%] lg:top-32"
         />
       </section>
-      <video
-        className="my-8 sm:hidden"
-        autoPlay
-        playsInline
-        loop
-        muted
-        onClick={() => router.push('/free')}
-        src={
-          startLoadingVideo
-            ? 'https://assets.aitherapy.care/ait-demo-phone.mp4'
-            : undefined
-        }
-      >
-        Your browser does not support the video tag.
-      </video>
+      {isSmallScreen ? (
+        <video
+          className="my-8"
+          autoPlay
+          playsInline
+          loop
+          muted
+          onClick={() => router.push('/free')}
+          src={
+            startLoadingVideo
+              ? 'https://assets.aitherapy.care/ait-demo-phone.mp4'
+              : undefined
+          }
+        >
+          Your browser does not support the video tag.
+        </video>
+      ) : null}
     </>
   );
 };
