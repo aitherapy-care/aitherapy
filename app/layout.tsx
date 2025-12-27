@@ -3,7 +3,7 @@ import { Poppins } from 'next/font/google';
 import { headers } from 'next/headers';
 import Script from 'next/script';
 
-import { GoogleAnalytics, GoogleTagManager } from '@next/third-parties/google';
+import { GoogleTagManager } from '@next/third-parties/google';
 
 import type { FAQStructuredData } from '@ait-types/seo';
 
@@ -141,7 +141,6 @@ export default async function RootLayout({
     <html lang="en" data-theme="aitherapy">
       <body className={`${poppins.variable} font-sans`}>
         {children}
-        <GoogleAnalytics gaId="G-K77S6ZNEBK" nonce={nonce} />
         <GoogleTagManager gtmId="GTM-M9WTHNJW" nonce={nonce} />
         <Script
           id="structured-data"
