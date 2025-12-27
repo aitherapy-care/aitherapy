@@ -113,7 +113,7 @@ const getSolutionForDisorderTool = createTool({
 const aitherapy = new Agent(components.agent, {
   name: 'Aitherapy',
   // languageModel: googleGenAi('gemini-2.5-flash'),
-  languageModel: anthropic('claude-3-5-haiku-latest'),
+  languageModel: anthropic('claude-haiku-4-5'),
   stopWhen: stepCountIs(20),
   callSettings: {
     maxOutputTokens: 8092,
