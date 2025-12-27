@@ -8,6 +8,7 @@ import { Authenticated, useMutation, useQuery } from 'convex/react';
 import { onSnapshot } from 'firebase/firestore';
 import type { UserRecord } from 'firebase-admin/auth';
 
+import { auth } from '@lib/firebase/firebase';
 import { getUserDocumentReferenceByUserId } from '@lib/firebase/firestore';
 
 import { useUIStore } from '@providers/uiStoreProvider';

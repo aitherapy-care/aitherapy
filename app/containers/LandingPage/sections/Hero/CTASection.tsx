@@ -1,12 +1,7 @@
-'use client';
-
-import { useState } from 'react';
 import { Toaster } from 'react-hot-toast';
 
 import { ReferralStoreProvider } from '@providers/referralStoreProvider';
 import { UserStoreProvider } from '@providers/userStoreProvider';
-
-import Spinner from '@components/Spinner';
 
 import EmailInput from './EmailInput';
 import HeroSSO from './HeroSSO';
@@ -15,9 +10,7 @@ type CTASectionProps = {
   userAgent: string;
 };
 
-const CTASection = ({ userAgent }: CTASectionProps) => {
-  const [isPending, setIsPending] = useState(false);
-
+export default function CTASection({ userAgent }: CTASectionProps) {
   return (
     <>
       <Toaster />
@@ -29,11 +22,10 @@ const CTASection = ({ userAgent }: CTASectionProps) => {
           Talk through your problems at your own pace, without judgment.
         </p>
         <div className="relative flex w-[clamp(20rem,75%,50rem)] flex-col items-center gap-4 md:items-start">
-          {isPending && <Spinner isOverlay />}
           <EmailInput />
           <ReferralStoreProvider>
             <UserStoreProvider>
-              <HeroSSO userAgent={userAgent} setIsPending={setIsPending} />
+              <HeroSSO userAgent={userAgent} />
             </UserStoreProvider>
           </ReferralStoreProvider>
           <span className="w-sm text-center text-sm text-slate-600 md:text-left">
@@ -43,6 +35,4 @@ const CTASection = ({ userAgent }: CTASectionProps) => {
       </div>
     </>
   );
-};
-
-export default CTASection;
+}
