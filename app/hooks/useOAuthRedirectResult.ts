@@ -4,7 +4,7 @@ import { type Dispatch, type SetStateAction, useEffect } from 'react';
 
 import { usePathname, useRouter } from 'next/navigation';
 
-import { getRedirectResult } from 'firebase/auth';
+import { browserPopupRedirectResolver, getRedirectResult } from 'firebase/auth';
 
 import { auth, handleRedirectResult } from '@lib/firebase/auth';
 
@@ -34,7 +34,10 @@ export default function useOAuthRedirectResult({
       }
 
       try {
-        const result = await getRedirectResult(auth);
+        const result = await getRedirectResult(
+          auth,
+          browserPopupRedirectResolver,
+        );
         if (!result) {
           sessionStorage.removeItem('auth_redirect_pending');
         }

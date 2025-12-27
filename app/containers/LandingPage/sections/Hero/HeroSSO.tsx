@@ -1,5 +1,5 @@
 'use client';
-import type { Dispatch, SetStateAction } from 'react';
+import { useState } from 'react';
 import toast from 'react-hot-toast';
 
 import { checkEmbeddedBrowser } from '@utils';
@@ -10,13 +10,15 @@ import useOAuthRedirectResult from '@hooks/useOAuthRedirectResult';
 
 import AppleAuthButton from '@components/AppleAuthButton';
 import GoogleAuthButton from '@components/GoogleAuthButton';
+import Spinner from '@components/Spinner';
 
 type HeroSSOProps = {
   userAgent: string;
-  setIsPending: Dispatch<SetStateAction<boolean>>;
 };
 
-export default function HeroSSO({ userAgent, setIsPending }: HeroSSOProps) {
+export default function HeroSSO({ userAgent }: HeroSSOProps) {
+  const [isPending, setIsPending] = useState(false);
+
   useOAuthRedirectResult({ setIsPending });
 
   const isEmbeddedBrowser = checkEmbeddedBrowser(userAgent);
@@ -39,7 +41,8 @@ export default function HeroSSO({ userAgent, setIsPending }: HeroSSOProps) {
       <div className="divider max-w-80 before:h-px before:bg-[rgba(0,0,0,0.3)] after:h-px after:bg-[rgba(0,0,0,0.3)]">
         or
       </div>
-      <div className="flex flex-col items-center gap-4 self-start">
+      <div className="relative flex flex-col items-center gap-4 self-start">
+        {isPending ? <Spinner isOverlay /> : null}
         <GoogleAuthButton setIsPending={setIsPending} />
         <AppleAuthButton setIsPending={setIsPending} />
       </div>

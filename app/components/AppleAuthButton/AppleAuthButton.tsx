@@ -4,7 +4,11 @@ import { type Dispatch, type SetStateAction, useCallback } from 'react';
 
 import Image from 'next/image';
 
-import { OAuthProvider, signInWithRedirect } from 'firebase/auth';
+import {
+  browserPopupRedirectResolver,
+  OAuthProvider,
+  signInWithRedirect,
+} from 'firebase/auth';
 
 import { auth } from '@lib/firebase/auth';
 
@@ -28,7 +32,7 @@ export default function AppleAuthButton({
       provider.addScope('email');
       provider.addScope('name');
 
-      await signInWithRedirect(auth, provider);
+      await signInWithRedirect(auth, provider, browserPopupRedirectResolver);
     } catch (error) {
       console.error(error);
       setIsPending(false);
