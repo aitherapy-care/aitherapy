@@ -7,7 +7,7 @@ type WindowSize = {
   height: number;
 };
 
-const useScreenSize = () => {
+export default function useScreenSize() {
   const [screenSize, setScreenSize] = useState<WindowSize>({
     width: 0,
     height: 0,
@@ -32,6 +32,4 @@ const useScreenSize = () => {
   }, []);
 
   return screenSize;
-};
-
-export default useScreenSize;
+}
