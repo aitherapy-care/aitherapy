@@ -50,12 +50,15 @@ const problems = [
 const Info = () => {
   // const [selectedItem, setSelectedItem] = useState<IssueType | ''>('');
   const [startLoadingVideo, setStartLoadingVideo] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
   const router = useRouter();
 
   const screenSize = useScreenSize();
   const isSmallScreen = screenSize.width < 640;
 
   useEffect(() => {
+    setIsMounted(true);
+
     const handleScroll = () => {
       setStartLoadingVideo(true);
       window.removeEventListener('scroll', handleScroll);
@@ -106,7 +109,7 @@ const Info = () => {
           className="absolute -right-[30%] bottom-4 sm:top-16 sm:-right-[6%] lg:top-32"
         />
       </section>
-      {isSmallScreen ? (
+      {isSmallScreen && isMounted ? (
         <video
           className="my-8"
           autoPlay
