@@ -5,7 +5,6 @@ import {
   type Tokens,
 } from 'next-firebase-auth-edge';
 
-import { api } from '@ait-convex/_generated/api';
 import type { UserRecord } from 'firebase-admin/auth';
 
 import { clientConfig, serverConfig } from '@lib/firebase';
@@ -70,6 +69,7 @@ export default async function Root() {
   const { ConvexClientProvider } = await import(
     '@providers/convexClientProvider'
   );
+  const { api } = await import('@ait-convex/_generated/api');
   const { AuthProvider } = await import('@providers/authProvider');
   const { Toaster } = await import('react-hot-toast');
   const Home = (await import('./containers/Home')).default;

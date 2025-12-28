@@ -87,8 +87,8 @@ const FAQ = () => {
               aria-controls={undefined}
             >
               <h3
-                className="text-lg font-semibold lg:text-xl"
-                id="aitherapy-help-header"
+                className="scroll-mt-[120px] text-lg font-semibold lg:text-xl"
+                id="how-can-aitherapy-help-me"
               >
                 How Can Aitherapy Help Me?
               </h3>
@@ -264,8 +264,8 @@ const FAQ = () => {
               aria-controls={undefined}
             >
               <h3
-                className="text-lg font-semibold lg:text-xl"
-                id="data-secure-header"
+                className="scroll-mt-[120px] text-lg font-semibold lg:text-xl"
+                id="data-safe-with-aitherapy"
               >
                 Is My Data Safe with Aitherapy?
               </h3>

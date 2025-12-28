@@ -1,11 +1,11 @@
 import Image from 'next/image';
 import Link from 'next/link';
 
-import logoLight from '@/public/aitherapy-logo-light.svg';
-import facebookIcon from '@/public/facebook-icon.svg';
-import instagramIcon from '@/public/instagram-icon.svg';
-import tiktokIcon from '@/public/tiktok-icon.svg';
-import xIcon from '@/public/x-icon.svg';
+import logoLight from '@public/aitherapy-logo-light.svg';
+import facebookIcon from '@public/facebook-icon.svg';
+import instagramIcon from '@public/instagram-icon.svg';
+import tiktokIcon from '@public/tiktok-icon.svg';
+import xIcon from '@public/x-icon.svg';
 
 const Footer = () => {
   return (
