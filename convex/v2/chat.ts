@@ -30,10 +30,6 @@ const gemini = createGoogleGenerativeAI({
   apiKey: process.env.GEMINI_API_KEY!,
 });
 
-const googleGenAi = createGoogleGenerativeAI({
-  apiKey: process.env.GEMINI_API_KEY!,
-});
-
 const anthropic = createAnthropic({
   apiKey: process.env.ANTHROPIC_API_KEY!,
 });
@@ -115,9 +111,6 @@ const aitherapy = new Agent(components.agent, {
   // languageModel: googleGenAi('gemini-2.5-flash'),
   languageModel: anthropic('claude-haiku-4-5'),
   stopWhen: stepCountIs(20),
-  callSettings: {
-    maxOutputTokens: 8092,
-  },
   tools: {
     getMessageDateApproximationTool,
     getDisorderTypeTool,
