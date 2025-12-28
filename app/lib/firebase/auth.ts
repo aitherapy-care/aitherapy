@@ -19,9 +19,10 @@ import {
 } from 'firebase/auth';
 import { arrayUnion, serverTimestamp } from 'firebase/firestore';
 
+import type { ProviderId } from '@components/Modals/DeleteAccount/ReauthenticationModal';
+
 import { auth } from './firebase';
 import { getUserDocumentByUserId, setUserDocument } from './firestore';
-import type { ProviderId } from '@/app/components/Modals/DeleteAccount/ReauthenticationModal';
 
 export { auth };
 const convexClient = new ConvexHttpClient(process.env.NEXT_PUBLIC_CONVEX_URL!);
