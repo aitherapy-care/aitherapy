@@ -137,7 +137,7 @@ export default async function RootLayout({
 
   return (
     <html lang="en" data-theme="aitherapy">
-      <body className={`${poppins.variable} font-sans`}>
+      <body className={`${poppins.variable} scroll-smooth font-sans`}>
         {children}
         <Script
           id="structured-data"

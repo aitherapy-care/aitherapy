@@ -1,3 +1,2 @@
-export const AIT_HELP_HEADER_ID = '#aitherapy-help-header';
-export const DATA_SECURE_HEADER_ID = '#data-secure-header';
-export const TOPBAR_OFFSET = 120;
+export const AIT_HELP_HEADER_ID = '#how-can-aitherapy-help-me';
+export const DATA_SECURE_HEADER_ID = '#data-safe-with-aitherapy';
