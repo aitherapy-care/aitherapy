@@ -28,9 +28,6 @@ export default function CTASection({ userAgent }: CTASectionProps) {
               <HeroSSO userAgent={userAgent} />
             </UserStoreProvider>
           </ReferralStoreProvider>
-          <span className="w-sm text-center text-sm text-slate-600 md:text-left">
-            Built with Cognitive Behavioral Therapy (CBT)
-          </span>
         </div>
       </div>
     </>
