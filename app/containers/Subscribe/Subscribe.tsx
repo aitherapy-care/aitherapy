@@ -4,7 +4,7 @@ import { type Dispatch, type SetStateAction, useState } from 'react';
 import Image from 'next/image';
 
 import { motion } from 'framer-motion';
-import { History, Infinity, Tag, X } from 'lucide-react';
+import { HandHeart, History, Infinity, Tag, X } from 'lucide-react';
 
 import type { Plan } from '@lib/stripe';
 
@@ -73,12 +73,12 @@ function Plans({ selectedPlan, setSelectedPlan }: PlansProps) {
   return (
     <article className="mt-4 flex w-full flex-col items-center justify-center gap-2 px-4 sm:max-w-(--breakpoint-3xl) sm:flex-row sm:gap-4 sm:px-0 lg:w-4/5 lg:max-w-(--breakpoint-lg) lg:px-2">
       <button
-        className="relative flex w-full items-center justify-between rounded-xl border-3 border-black bg-white px-4 py-8 transition-opacity duration-300 active:opacity-80 sm:h-full"
+        className="relative flex w-full items-center justify-between rounded-xl border-3 border-black bg-white px-2 lg:px-4 py-8 transition-opacity duration-300 active:opacity-80 sm:h-full"
         onClick={() => setSelectedPlan('monthly')}
       >
         <div className="absolute -top-[1px] -right-[2px] rounded-tr-xl rounded-bl-xl bg-black p-1 px-2 text-center text-sm font-semibold text-white">
-          <Tag className="mr-1.5 inline-block text-white" size={16} />
-          Save 25%
+          <HandHeart className="mr-1.5 inline-block text-white" size={16} />
+          Unlimited Support
         </div>
         <div className="flex items-center justify-start gap-2">
           <input
@@ -91,19 +91,18 @@ function Plans({ selectedPlan, setSelectedPlan }: PlansProps) {
           <span className="text-base font-semibold 2xl:text-lg">Monthly</span>
         </div>
         <span className="flex flex-col items-end gap-1">
-          <span className="text-sm line-through">$14.99/month</span>
           <span className="text-base font-semibold 2xl:text-lg">
-            ${Number(monthlyPrice - 0.25 * monthlyPrice).toFixed(2)}/month
+            ${Number(monthlyPrice).toFixed(2)}/month
           </span>
         </span>
       </button>
       <button
-        className="border-primary relative flex w-full items-center justify-between rounded-xl border-3 bg-white px-4 pt-8 pb-4 transition-opacity duration-300 active:opacity-80"
+        className="border-primary relative flex w-full items-center justify-between rounded-xl border-3 bg-white px-2 lg:px-4 py-8 transition-opacity duration-300 active:opacity-80"
         onClick={() => setSelectedPlan('annual')}
       >
         <div className="bg-primary absolute -top-[1px] -right-[2px] rounded-tr-xl rounded-bl-xl p-1 px-2 text-center text-sm font-semibold text-white">
           <Tag className="mr-1.5 inline-block text-white" size={16} />
-          Save 40%
+          Best Deal - Save 17%
         </div>
         <div className="flex items-center justify-start gap-2">
           <input
@@ -116,12 +115,11 @@ function Plans({ selectedPlan, setSelectedPlan }: PlansProps) {
           <span className="text-base font-semibold 2xl:text-lg">Annual</span>
         </div>
         <div className="flex flex-col items-end gap-1">
-          <span className="text-sm line-through">$12.49/month</span>
           <span className="text-base font-semibold 2xl:text-lg">
-            ${Number((yearlyPrice - 0.25 * yearlyPrice) / 12).toFixed(2)}/month
+            ${Number(yearlyPrice / 12).toFixed(2)}/month
           </span>
           <span className="text-xs font-normal text-slate-600">
-            ($112.42 billed annually)
+            ($149.90 billed annually)
           </span>
         </div>
       </button>
