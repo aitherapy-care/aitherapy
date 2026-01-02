@@ -137,6 +137,7 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
       isUserPremium
     ) {
       setSubscriptionRequired(false);
+      setHasHitTodaysLimit(false);
       setIsSubscribeOverlayVisible(false);
       return;
     }
