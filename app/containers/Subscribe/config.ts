@@ -6,14 +6,14 @@ export const subscribeConfig = {
     limitHeader:
       'You’ve hit today’s limit, but your growth doesn’t have to wait.',
     subscribeHeader: 'Feel Better, Starting Today',
-    subheader: 'Take control of your emotions with science-backed support.',
+    subheader: 'Take control of your emotions with science-backed support and make the most out of this year.',
   },
   features: {
     unlimitedMessaging: 'Unlimited access to your AI therapist',
     conversationHistory:
       'Full history of your past conversations to track your progress',
     deeperInsights: 'Personalized insights that evolve as you chat',
-    discount: '25% Off for a limited time!',
+    discount: '50% Off on Annual Plan for a limited time!',
     moneyBackGuarantee: '30-day money-back guarantee',
   },
 };
