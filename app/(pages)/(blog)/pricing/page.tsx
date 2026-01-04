@@ -3,14 +3,14 @@ import { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'Aitherapy Pricing | Affordable AI Therapy Plans',
   description:
-    'When 10 free messages a day aren&apos;t enough, upgrade to Aitherapy Premium. Get unlimited 24/7 AI therapy powered by CBT.',
+    `When 10 free messages a day aren't enough, upgrade to Aitherapy Premium. Get unlimited 24/7 AI therapy powered by CBT.`,
   alternates: {
     canonical: 'https://www.aitherapy.care/pricing',
   },
   openGraph: {
     title: 'Aitherapy Pricing | Affordable AI Therapy Plans',
     description:
-      'When 10 free messages a day aren&apos;t enough, upgrade to Aitherapy Premium. Get unlimited 24/7 AI therapy powered by CBT.',
+      `When 10 free messages a day aren't enough, upgrade to Aitherapy Premium. Get unlimited 24/7 AI therapy powered by CBT.`,
   },
 };
 
