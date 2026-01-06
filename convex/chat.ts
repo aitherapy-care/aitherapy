@@ -81,7 +81,7 @@ const getDisorderTypeTool = createTool({
       ),
   }),
   handler: async (ctx, { userMessage }): Promise<string> => {
-    const result = await ctx.runAction(api.chat.searchInformation, {
+    const result = await ctx.runAction(api.v2.chat.searchInformation, {
       query: userMessage,
     });
 
@@ -98,7 +98,25 @@ const getSolutionForDisorderTool = createTool({
       .describe(`the problem the user is predominantly facing`),
   }),
   handler: async (ctx, { disorder }): Promise<string> => {
-    const result = await ctx.runAction(api.chat.searchSolution, {
+    const result = await ctx.runAction(api.v2.chat.searchSolution, {
+      query: disorder,
+    });
+
+    return result.results[0].content[0].text;
+  },
+});
+
+const getHomeworkForDisorderTool = createTool({
+  description: 'gets homework ideas for you to suggest to the user',
+  args: z.object({
+    disorder: z
+      .string()
+      .describe(
+        `the problem the user is predominantly facing, the value you get by using getDisorderTypeTool tool`,
+      ),
+  }),
+  handler: async (ctx, { disorder }): Promise<string> => {
+    const result = await ctx.runAction(api.v2.chat.searchHomework, {
       query: disorder,
     });
 
@@ -115,6 +133,7 @@ const aitherapy = new Agent(components.agent, {
     getMessageDateApproximationTool,
     getDisorderTypeTool,
     getSolutionForDisorderTool,
+    getHomeworkForDisorderTool,
   },
   instructions: prompts.newAitherapyPrompt,
 });
@@ -143,6 +162,19 @@ export const insertSolution = action({
   },
 });
 
+export const insertHomework = action({
+  args: { content: v.string(), issueType: v.string() },
+  handler: async (ctx, { content, issueType }) => {
+    const result = await rag.add(ctx, {
+      namespace: 'homework',
+      text: content,
+      filterValues: [{ name: 'issueType', value: issueType }],
+    });
+
+    return result;
+  },
+});
+
 export const searchInformation = action({
   args: { query: v.string() },
   handler: async (ctx, { query }) => {
@@ -161,6 +193,20 @@ export const searchSolution = action({
     const result = await rag.search(ctx, {
       namespace: 'solution',
       query,
+    });
+
+    return result;
+  },
+});
+
+export const searchHomework = action({
+  args: { query: v.string() },
+  handler: async (ctx, { query }) => {
+    const result = await rag.search(ctx, {
+      namespace: 'homework',
+      // vectorScoreThreshold: 0.55,
+      query,
+      filters: [{ name: 'issueType', value: query }],
     });
 
     return result;
