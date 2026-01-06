@@ -72,7 +72,8 @@ const getMessageDateApproximationTool = createTool({
 });
 
 const getDisorderTypeTool = createTool({
-  description: 'gets information about the possible difficulty user is facing',
+  description:
+    'gets the name and information about the possible difficulty user is facing',
   args: z.object({
     userMessage: z
       .string()
@@ -85,7 +86,7 @@ const getDisorderTypeTool = createTool({
       query: userMessage,
     });
 
-    return result.results[0].content[0].text;
+    return `This user is facing ${result.entries[0].filterValues[0].value}. Here is academic information about ${result.entries[0].filterValues[0].value} that might be useful: ${result.results[0].content[0].text}`;
   },
 });
 
@@ -95,7 +96,9 @@ const getSolutionForDisorderTool = createTool({
   args: z.object({
     disorder: z
       .string()
-      .describe(`the problem the user is predominantly facing`),
+      .describe(
+        `the problem the user is predominantly facing, the name you got from getDisorderTypeTool`,
+      ),
   }),
   handler: async (ctx, { disorder }): Promise<string> => {
     const result = await ctx.runAction(api.v2.chat.searchSolution, {
@@ -107,12 +110,13 @@ const getSolutionForDisorderTool = createTool({
 });
 
 const getHomeworkForDisorderTool = createTool({
-  description: 'gets homework ideas for you to suggest to the user',
+  description:
+    'gets homework ideas for you to suggest to the user that can be helpful for the difficulty they are facing',
   args: z.object({
     disorder: z
       .string()
       .describe(
-        `the problem the user is predominantly facing, the value you get by using getDisorderTypeTool tool`,
+        `the problem the user is predominantly facing, the name you got from getDisorderTypeTool`,
       ),
   }),
   handler: async (ctx, { disorder }): Promise<string> => {
