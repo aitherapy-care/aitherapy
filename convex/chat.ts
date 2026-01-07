@@ -72,7 +72,8 @@ const getMessageDateApproximationTool = createTool({
 });
 
 const getDisorderTypeTool = createTool({
-  description: 'gets information about the possible difficulty user is facing',
+  description:
+    'gets the name and information about the possible difficulty user is facing',
   args: z.object({
     userMessage: z
       .string()
@@ -81,11 +82,11 @@ const getDisorderTypeTool = createTool({
       ),
   }),
   handler: async (ctx, { userMessage }): Promise<string> => {
-    const result = await ctx.runAction(api.chat.searchInformation, {
+    const result = await ctx.runAction(api.v2.chat.searchInformation, {
       query: userMessage,
     });
 
-    return result.results[0].content[0].text;
+    return `This user is facing ${result.entries[0].filterValues[0].value}. Here is academic information about ${result.entries[0].filterValues[0].value} that might be useful: ${result.results[0].content[0].text}`;
   },
 });
 
@@ -95,11 +96,44 @@ const getSolutionForDisorderTool = createTool({
   args: z.object({
     disorder: z
       .string()
-      .describe(`the problem the user is predominantly facing`),
+      .describe(
+        `the problem the user is predominantly facing, the name you got from getDisorderTypeTool`,
+      ),
+    userMessage: z
+      .string()
+      .describe(
+        'the exact message user sent to you where they talk about their issues most clearly',
+      ),
   }),
-  handler: async (ctx, { disorder }): Promise<string> => {
-    const result = await ctx.runAction(api.chat.searchSolution, {
-      query: disorder,
+  handler: async (ctx, { disorder, userMessage }): Promise<string> => {
+    const result = await ctx.runAction(api.v2.chat.searchSolution, {
+      query: userMessage,
+      issueType: disorder,
+    });
+
+    return result.results[0].content[0].text;
+  },
+});
+
+const getHomeworkForDisorderTool = createTool({
+  description:
+    'gets homework ideas for you to suggest to the user that can be helpful for the difficulty they are facing',
+  args: z.object({
+    disorder: z
+      .string()
+      .describe(
+        `the problem the user is predominantly facing, the name you got from getDisorderTypeTool`,
+      ),
+    userMessage: z
+      .string()
+      .describe(
+        'the exact message user sent to you where they talk about their issues most clearly',
+      ),
+  }),
+  handler: async (ctx, { disorder, userMessage }): Promise<string> => {
+    const result = await ctx.runAction(api.v2.chat.searchHomework, {
+      query: userMessage,
+      issueType: disorder,
     });
 
     return result.results[0].content[0].text;
@@ -115,56 +149,9 @@ const aitherapy = new Agent(components.agent, {
     getMessageDateApproximationTool,
     getDisorderTypeTool,
     getSolutionForDisorderTool,
+    getHomeworkForDisorderTool,
   },
   instructions: prompts.newAitherapyPrompt,
-});
-
-export const insertInformation = action({
-  args: { content: v.string() },
-  handler: async (ctx, { content }) => {
-    const result = await rag.add(ctx, {
-      namespace: 'information',
-      text: content,
-    });
-
-    return result;
-  },
-});
-
-export const insertSolution = action({
-  args: { content: v.string() },
-  handler: async (ctx, { content }) => {
-    const result = await rag.add(ctx, {
-      namespace: 'solution',
-      text: content,
-    });
-
-    return result;
-  },
-});
-
-export const searchInformation = action({
-  args: { query: v.string() },
-  handler: async (ctx, { query }) => {
-    const result = await rag.search(ctx, {
-      namespace: 'information',
-      query,
-    });
-
-    return result;
-  },
-});
-
-export const searchSolution = action({
-  args: { query: v.string() },
-  handler: async (ctx, { query }) => {
-    const result = await rag.search(ctx, {
-      namespace: 'solution',
-      query,
-    });
-
-    return result;
-  },
 });
 
 export const createPlaygroundThread = mutation({
