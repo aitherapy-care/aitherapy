@@ -465,26 +465,26 @@ export const streamAitResponse = internalAction({
 
     await result.consumeStream();
 
-    const threadMessages = await ctx.runQuery(
-      aitherapy.component.messages.listMessagesByThreadId,
-      { threadId, order: 'desc', excludeToolMessages: true },
-    );
-    const lastMessage = threadMessages.page[0];
+    // const threadMessages = await ctx.runQuery(
+    //   aitherapy.component.messages.listMessagesByThreadId,
+    //   { threadId, order: 'desc', excludeToolMessages: true },
+    // );
+    // const lastMessage = threadMessages.page[0];
 
-    const emptyResponse =
-      !lastMessage.tool &&
-      lastMessage.status === 'success' &&
-      ((lastMessage.text?.trim()?.length ?? 0) < 1 ||
-        !lastMessage.message?.content ||
-        !lastMessage.message?.content[0]);
+    // const emptyResponse =
+    //   !lastMessage.tool &&
+    //   lastMessage.status === 'success' &&
+    //   ((lastMessage.text?.trim()?.length ?? 0) < 1 ||
+    //     !lastMessage.message?.content ||
+    //     !lastMessage.message?.content[0]);
 
-    if (emptyResponse) {
-      await ctx.runMutation(aitherapy.component.messages.deleteByIds, {
-        messageIds: [lastMessage._id],
-      });
+    // if (emptyResponse) {
+    //   await ctx.runMutation(aitherapy.component.messages.deleteByIds, {
+    //     messageIds: [lastMessage._id],
+    //   });
 
-      throw new ConvexError('Empty LLM response detected');
-    }
+    //   throw new ConvexError('Empty LLM response detected');
+    // }
   },
 });
 
