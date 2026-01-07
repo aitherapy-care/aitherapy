@@ -72,7 +72,8 @@ const getMessageDateApproximationTool = createTool({
 });
 
 const getDisorderTypeTool = createTool({
-  description: 'gets the name and information about the possible difficulty user is facing',
+  description:
+    'gets the name and information about the possible difficulty user is facing',
   args: z.object({
     userMessage: z
       .string()
@@ -95,11 +96,19 @@ const getSolutionForDisorderTool = createTool({
   args: z.object({
     disorder: z
       .string()
-      .describe(`the problem the user is predominantly facing, the name you got from getDisorderTypeTool`),
+      .describe(
+        `the problem the user is predominantly facing, the name you got from getDisorderTypeTool`,
+      ),
+    userMessage: z
+      .string()
+      .describe(
+        'the exact message user sent to you where they talk about their issues most clearly',
+      ),
   }),
-  handler: async (ctx, { disorder }): Promise<string> => {
+  handler: async (ctx, { disorder, userMessage }): Promise<string> => {
     const result = await ctx.runAction(api.v2.chat.searchSolution, {
-      query: disorder,
+      query: userMessage,
+      issueType: disorder,
     });
 
     return result.results[0].content[0].text;
@@ -107,17 +116,24 @@ const getSolutionForDisorderTool = createTool({
 });
 
 const getHomeworkForDisorderTool = createTool({
-  description: 'gets homework ideas for you to suggest to the user that can be helpful for the difficulty they are facing',
+  description:
+    'gets homework ideas for you to suggest to the user that can be helpful for the difficulty they are facing',
   args: z.object({
     disorder: z
       .string()
       .describe(
         `the problem the user is predominantly facing, the name you got from getDisorderTypeTool`,
       ),
+    userMessage: z
+      .string()
+      .describe(
+        'the exact message user sent to you where they talk about their issues most clearly',
+      ),
   }),
-  handler: async (ctx, { disorder }): Promise<string> => {
+  handler: async (ctx, { disorder, userMessage }): Promise<string> => {
     const result = await ctx.runAction(api.v2.chat.searchHomework, {
-      query: disorder,
+      query: userMessage,
+      issueType: disorder,
     });
 
     return result.results[0].content[0].text;
@@ -191,12 +207,12 @@ export const searchInformation = action({
 });
 
 export const searchSolution = action({
-  args: { query: v.string() },
-  handler: async (ctx, { query }) => {
+  args: { query: v.string(), issueType: v.string() },
+  handler: async (ctx, { query, issueType }) => {
     const result = await rag.search(ctx, {
       namespace: 'solution',
       query,
-      filters: [{ name: 'issueType', value: query }],
+      filters: [{ name: 'issueType', value: issueType }],
       // vectorScoreThreshold: 0.55,
     });
 
@@ -205,13 +221,13 @@ export const searchSolution = action({
 });
 
 export const searchHomework = action({
-  args: { query: v.string() },
-  handler: async (ctx, { query }) => {
+  args: { query: v.string(), issueType: v.string() },
+  handler: async (ctx, { query, issueType }) => {
     const result = await rag.search(ctx, {
       namespace: 'homework',
       // vectorScoreThreshold: 0.55,
       query,
-      filters: [{ name: 'issueType', value: query }],
+      filters: [{ name: 'issueType', value: issueType }],
     });
 
     return result;

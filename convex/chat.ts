@@ -99,10 +99,16 @@ const getSolutionForDisorderTool = createTool({
       .describe(
         `the problem the user is predominantly facing, the name you got from getDisorderTypeTool`,
       ),
+    userMessage: z
+      .string()
+      .describe(
+        'the exact message user sent to you where they talk about their issues most clearly',
+      ),
   }),
-  handler: async (ctx, { disorder }): Promise<string> => {
+  handler: async (ctx, { disorder, userMessage }): Promise<string> => {
     const result = await ctx.runAction(api.v2.chat.searchSolution, {
-      query: disorder,
+      query: userMessage,
+      issueType: disorder,
     });
 
     return result.results[0].content[0].text;
@@ -118,10 +124,16 @@ const getHomeworkForDisorderTool = createTool({
       .describe(
         `the problem the user is predominantly facing, the name you got from getDisorderTypeTool`,
       ),
+    userMessage: z
+      .string()
+      .describe(
+        'the exact message user sent to you where they talk about their issues most clearly',
+      ),
   }),
-  handler: async (ctx, { disorder }): Promise<string> => {
+  handler: async (ctx, { disorder, userMessage }): Promise<string> => {
     const result = await ctx.runAction(api.v2.chat.searchHomework, {
-      query: disorder,
+      query: userMessage,
+      issueType: disorder,
     });
 
     return result.results[0].content[0].text;
