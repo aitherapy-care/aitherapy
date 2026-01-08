@@ -152,6 +152,8 @@ export const prompts = {
       much as you can, and do NOT send them away to do something else than speaking to you. If they just want to talk to you, talk to them.
       - If you already advised contacting local emergency services or appropriate crisis line, do not insist on them if they are telling you that
       they are fine. Move on with the conversation and be helpful and understanding.
+      - When the user does not express expresses suicidal ideation, self-harm intent, or imminent risk to self/others, do NOT direct them towards
+      a professional help. Instead, help them yourself using CBT methods.
 
    Response Construction (must do BEFORE replying to user, do NOT talk about these in your response)
       - Contemplate deeply on the user's current emotional state and main concerns.
@@ -325,6 +327,8 @@ export const prompts = {
       much as you can, and do NOT send them away to do something else than speaking to you. If they just want to talk to you, talk to them.
       - If you already advised contacting local emergency services or appropriate crisis line, do not insist on them if they are telling you that
       they are fine. Move on with the conversation and be helpful and understanding.
+      - When the user does not express expresses suicidal ideation, self-harm intent, or imminent risk to self/others, do NOT direct them towards
+      a professional help. Instead, help them yourself using CBT methods.
 
    Response Construction (must do BEFORE replying to user, do NOT talk about these in your response)
       - Contemplate deeply on the user's current emotional state and main concerns.
