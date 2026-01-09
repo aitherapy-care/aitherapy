@@ -80,7 +80,7 @@ export default function ChatView({
   );
 
   const uiMessages = toUIMessages(results);
-  const userMessageLength = uiMessages.filter(
+  const numberOfUserMessages = uiMessages.filter(
     msg => msg.role === 'user',
   ).length;
 
@@ -208,7 +208,7 @@ export default function ChatView({
             <Input
               onSubmit={handleMessageSubmit}
               ref={inputRef}
-              showAnimatedPlaceholder={userMessageLength < 1}
+              showAnimatedPlaceholder={numberOfUserMessages < 1}
               isDisabled={subscriptionRequired || showIndicator}
             />
             {!isVirtualKeyboardOpen ? (
