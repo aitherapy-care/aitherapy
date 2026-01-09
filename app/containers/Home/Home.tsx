@@ -8,7 +8,6 @@ import { Authenticated, useMutation, useQuery } from 'convex/react';
 import { onSnapshot } from 'firebase/firestore';
 import type { UserRecord } from 'firebase-admin/auth';
 
-import { auth } from '@lib/firebase/firebase';
 import { getUserDocumentReferenceByUserId } from '@lib/firebase/firestore';
 
 import { useUIStore } from '@providers/uiStoreProvider';
@@ -122,7 +121,7 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
 
     if (
       (usageStats.totalMessages < 2 ||
-        (usageStats.totalMessages < 6 && usageStats.playgroundMessages)) &&
+        (usageStats.totalMessages < 8 && usageStats.playgroundMessages)) &&
       isInitialLoad.current
     ) {
       startTransition(() => {
