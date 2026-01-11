@@ -163,11 +163,11 @@ export default function ChatView({
   }, [status, lastMessage]);
 
   useEffect(() => {
+    console.log('lastMessage?.status :>> ', lastMessage?.status);
     if (lastMessage?.status !== 'pending' && inputRef.current) {
       setIsAgentReplying(false);
       inputRef.current.focus();
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lastMessage?.status]);
 
   const showUnlockHistory =
