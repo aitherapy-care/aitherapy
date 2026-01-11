@@ -31,10 +31,12 @@ type HomeProps = {
 
 const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
   const [isUserPremium, setIsUserPremium] = useState(isUserSubscriber);
+  const [isGettingMainChatThreadId, setIsGettingMainChatThreadId] =
+    useState(true);
   const [subscriptionRequired, setSubscriptionRequired] = useState(false);
   const [isFirstSession, setIsFirstSession] = useState(false);
 
-  const [isPending, startTransition] = useTransition();
+  const [isSessionPending, startSessionTransition] = useTransition();
 
   const welcomeAnimationShown = useRef(false);
   const isInitialLoad = useRef(true);
@@ -70,6 +72,7 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
     });
     setMainChatThreadId(threadId);
     setPlaygroundThreadId('');
+    setIsGettingMainChatThreadId(false);
   }, [
     createOrGetThread,
     playgroundThreadId,
@@ -124,7 +127,7 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
         (usageStats.totalMessages < 8 && usageStats.playgroundMessages)) &&
       isInitialLoad.current
     ) {
-      startTransition(() => {
+      startSessionTransition(() => {
         setIsFirstSession(true);
       });
     }
@@ -154,7 +157,9 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
 
   return (
     <>
-      {showSpinner && <Spinner fullScreen isOverlay />}
+      {(showSpinner || isGettingMainChatThreadId) && (
+        <Spinner fullScreen isOverlay />
+      )}
       <main className="bg-light-base bg-chat-bg relative flex h-svh w-screen flex-col items-center justify-between overflow-hidden bg-cover bg-top bg-no-repeat px-2 sm:px-6 md:bg-center">
         <UserTopbar
           user={user}
@@ -162,7 +167,7 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
           recordedUserName={recordedUserName}
         />
         {!welcomeAnimationShown.current && <WelcomeAnimation />}
-        {mainChatThreadId && !isPending ? (
+        {mainChatThreadId && !isSessionPending && !isGettingMainChatThreadId ? (
           <Authenticated>
             <ChatView
               subscriptionRequired={subscriptionRequired}
