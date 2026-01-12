@@ -16,7 +16,7 @@ export default function CTAVideo() {
   if (isSmallScreen) return null;
 
   return (
-    <div className="w-48 overflow-hidden outline-hidden focus:outline-hidden lg:w-64 xl:w-80 2xl:w-96">
+    <div className="w-48 overflow-hidden outline-hidden focus:outline-hidden lg:w-64 xl:mt-4 xl:w-80 2xl:w-96">
       <video
         className="relative bottom-px h-full w-full object-cover"
         autoPlay
