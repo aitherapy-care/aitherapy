@@ -1,14 +1,11 @@
 import Image from 'next/image';
-import Link from 'next/link';
 
 import * as Accordion from '@radix-ui/react-accordion';
-
-import { MAX_ALLOWED_FREE_MESSAGE_COUNT } from '@config/freemium';
 
 import faqMinus from '@public/faq-minus.svg';
 import faqPlus from '@public/faq-plus.svg';
 
-const FAQ = () => {
+export default function FAQ() {
   return (
     <article className="py-global-y sm:px-global-x-sm lg:px-global-x-lg 2xl:px-global-x-xl px-4">
       <h2 className="text-primary text-[2.25rem] leading-16 font-bold md:text-[3rem] lg:text-[3.5rem]">
@@ -18,8 +15,6 @@ const FAQ = () => {
         type="multiple"
         className="relative mt-8 w-full lg:mt-24"
         defaultValue={[
-          'aitherapy-definition',
-          'aitherapy-help',
           'aitherapy-definition',
           'aitherapy-help',
           'aitherapy-reasons',
@@ -34,8 +29,7 @@ const FAQ = () => {
           'topics-to-talk',
           'good-for-anxiety',
           'compare-to-others',
-          'trustworthy',
-          'helpful-for-men',
+          'helpful-for-anyone',
           'alongside-human-therapy',
         ]}
       >
@@ -71,12 +65,41 @@ const FAQ = () => {
             id="aitherapy-definition-content"
             className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8 [&>a]:text-blue-500"
           >
-            Aitherapy is an AI therapist that offers mental health support
-            powered by artificial intelligence. It uses CBT-inspired techniques
-            to create meaningful, supportive conversations. Aitherapy doesn’t
-            replace licensed therapists, instead, it provides on-demand,
-            judgment-free coaching that helps you practice CBT skills like
-            reframing thoughts, managing stress, or reflecting on emotions.
+            <p>
+              Aitherapy is a private mental health companion designed to help
+              you talk things through, make sense of what you&apos;re feeling,
+              and move forward with more clarity.
+            </p>
+            <br />
+            <p>
+              It&apos;s built for moments when your mind feels crowded with
+              stress, anxiety, overthinking, or low mood and you just need a
+              safe, judgment-free space to process what&apos;s going on. No
+              appointments. No pressure. Just support when you need it.
+            </p>
+            <br />
+            <p>
+              Aitherapy follows a simple, supportive flow:
+              <br />
+              <strong>
+                Start talking &rarr; Understand your situation &rarr; Take
+                small, meaningful actions
+              </strong>
+            </p>
+            <br />
+            <p>
+              Instead of giving generic advice, Aitherapy helps you slow down
+              your thoughts, understand patterns in your feelings, and explore
+              practical steps that can improve your day-to-day life. All
+              conversations are private and designed to feel calm, respectful,
+              and human.
+            </p>
+            <br />
+            <p>
+              Aitherapy isn&apos;t a replacement for therapy. It&apos;s a
+              companion for reflection, clarity, and personal growth, available
+              whenever life feels overwhelming.
+            </p>
           </Accordion.Content>
           <hr className="group-data-[state=open]:mt-8" />
         </Accordion.Item>
@@ -90,7 +113,7 @@ const FAQ = () => {
                 className="scroll-mt-[120px] text-lg font-semibold lg:text-xl"
                 id="how-can-aitherapy-help-me"
               >
-                How Can Aitherapy Help Me?
+                How can Aitherapy help me?
               </h3>
               <Image
                 src={faqPlus}
@@ -109,12 +132,61 @@ const FAQ = () => {
             id="aitherapy-help-content"
             className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8 [&>a]:text-blue-500"
           >
-            Aitherapy can help you reflect on your thoughts, manage difficult
-            emotions, and feel less alone, especially when speaking to a human
-            isn’t possible. It offers a private, safe space to express yourself
-            freely, without pressure or judgment. While it’s not a replacement
-            for therapy, it can support emotional awareness, help you practice
-            coping strategies, and strengthen your CBT skills.
+            <p>
+              Aitherapy helps you{' '}
+              <strong>
+                slow down your thoughts, understand what you&apos;re feeling,
+                and take small steps forward
+              </strong>{' '}
+              when life feels overwhelming.
+            </p>
+            <br />
+            <p>
+              If you&apos;re dealing with stress, anxiety, overthinking, or low
+              mood, Aitherapy gives you a private space to talk things through
+              without judgment. By talking things out, patterns become clearer
+              and emotions feel more manageable.
+            </p>
+            <br />
+            Aitherapy supports you by:
+            <br />
+            <ul className="list-disc [&>li]:my-2 [&>li]:ml-8">
+              <li>
+                Helping you organize scattered or overwhelming thoughts Gently
+              </li>
+              <li>
+                exploring what&apos;s behind your feelings Offering structured,
+                Cognitive
+              </li>
+              <li>
+                Behavioral Therapy informed reflection instead of generic advice
+              </li>
+              <li>
+                Guiding you toward realistic actions you can take at your own
+                pace
+              </li>
+            </ul>
+            <br />
+            <p>
+              The process is simple:
+              <br />
+              <strong>
+                Start talking &rarr; Understand your situation &rarr; Take
+                action to improve
+              </strong>
+            </p>
+            <br />
+            <p>
+              Aitherapy doesn&apos;t rush you or tell you what to do. It helps
+              you build clarity, self-awareness, and momentum so you can feel
+              more grounded and in control of your day-to-day life.
+            </p>
+            <br />
+            <p>
+              Aitherapy is there whenever you need to think things through,
+              whether it&apos;s late at night, between therapy sessions, or
+              during moments when support feels out of reach.
+            </p>
           </Accordion.Content>
           <hr className="group-data-[state=open]:mt-8" />
         </Accordion.Item>
@@ -150,27 +222,35 @@ const FAQ = () => {
             id="aitherapy-reasons-content"
             className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8 [&_a]:text-blue-500"
           >
-            People choose Aitherapy for many reasons:
+            <p>
+              Aitherapy exists for the moments when stress, anxiety,
+              overthinking, or low mood start piling up and you don&apos;t know
+              where to begin. It gives you a calm, private space to slow things
+              down, explore your thoughts, and gain clarity without judgment.
+            </p>
+            <br />
+            <p>
+              What makes Aitherapy different is its focus on understanding
+              before action. You&apos;re not rushed into solutions. You&apos;re
+              guided to first make sense of your situation, recognize patterns
+              in how you think and feel, and then take small, realistic steps
+              forward.
+            </p>
+            <br />
+            People choose Aitherapy because it&apos;s:
+            <br />
             <ul className="list-disc [&>li]:my-2 [&>li]:ml-8">
+              <li>Always available</li>
+              <li>Private and judgment-free</li>
               <li>
-                Day-to-day support for common challenges like overthinking,
-                burnout, or relationship stress.
-              </li>
-              <li>
-                <strong>24/7 Availability:</strong> Start a session anytime —
-                early morning, late at night, or during a break.
-              </li>
-              <li>
-                <strong>Affordable and accessible:</strong> Aitherapy makes
-                CBT-based guidance available to more people, regardless of
-                income or location.
-              </li>
-              <li>
-                <strong>Zero judgment, zero pressure:</strong> Aitherapy creates
-                space for vulnerability, especially for those who find it hard
-                to open up to others.
+                Grounded in Cognitive Behavioral Therapy, not generic advice
               </li>
             </ul>
+            <br />
+            <p>
+              Aitherapy is here to support you in moments, during hard days, and
+              whenever you need clarity, grounding, and a way forward.
+            </p>
           </Accordion.Content>
           <hr className="group-data-[state=open]:mt-8" />
         </Accordion.Item>
@@ -187,7 +267,7 @@ const FAQ = () => {
                 className="text-lg font-semibold lg:text-xl"
                 id="aitherapy-effective-header"
               >
-                Is Aitherapy Effective?
+                Is Aitherapy effective?
               </h3>
               <Image
                 src={faqPlus}
@@ -206,11 +286,53 @@ const FAQ = () => {
             id="aitherapy-effective-content"
             className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8 [&>a]:text-blue-500"
           >
-            Many users find Aitherapy helpful for managing stress, practicing
-            CBT skills, and building self-reflection. While it isn’t a
-            replacement for therapy, it’s designed as a supportive tool you can
-            use regularly to feel more grounded, reflect on your emotions, and
-            practice healthier thought patterns.
+            <p>
+              Aitherapy is designed to help you{' '}
+              <strong>
+                think more clearly, process your feelings, and take meaningful
+                steps forward
+              </strong>{' '}
+              when stress, anxiety, overthinking, or low mood feel heavy.
+            </p>
+            <br />
+            Effectiveness looks different for everyone, but many people find
+            value in Aitherapy because it:
+            <br />
+            <ul className="list-disc [&>li]:my-2 [&>li]:ml-8">
+              <li>
+                Gives you a{' '}
+                <strong>
+                  private space to express what&apos;s on your mind
+                </strong>
+              </li>
+              <li>Helps you notice patterns in your thoughts and feelings</li>
+              <li>
+                Encourages reflection based on proven Cognitive Behavioral
+                Therapy style thinking
+              </li>
+              <li>
+                Supports you in moving from confusion to clarity and from
+                insight to action
+              </li>
+            </ul>
+            <br />
+            <p>
+              Rather than offering quick fixes or generic advice, Aitherapy
+              focuses on helping you <strong>understand yourself better</strong>
+              , which can be a powerful first step toward feeling more grounded
+              and in control of your life.
+            </p>
+            <br />
+            <p>
+              Aitherapy works best when you use it regularly and honestly, as
+              part of your personal self-care or emotional maintenance routine.
+            </p>
+            <br />
+            <p>
+              It&apos;s not a clinical therapy or medical treatment, but many
+              people feel genuinely helped by the clarity, structure, and
+              support it provides in everyday moments.
+            </p>
           </Accordion.Content>
           <hr className="group-data-[state=open]:mt-8" />
         </Accordion.Item>
@@ -227,7 +349,7 @@ const FAQ = () => {
                 className="text-left text-lg font-semibold lg:text-xl"
                 id="aitherapy-customization-header"
               >
-                Can I Customize My Aitherapy Experience?
+                Can I customize my Aitherapy experience?
               </h3>
               <Image
                 src={faqPlus}
@@ -246,14 +368,21 @@ const FAQ = () => {
             id="aitherapy-customization-content"
             className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8 [&>a]:text-blue-500"
           >
-            Absolutely. Aitherapy adapts to your preferences over time. You can
-            choose how you want to communicate whether you prefer short and
-            to-the-point messages, deeper explanations, or a more conversational
-            tone. You can even change the pace of responses depending on how
-            you&apos;re feeling that day. Just let the chatbot know during your
-            session, and it will adjust accordingly. These personalizations are
-            saved securely and apply only to your individual experience, making
-            every session feel more natural and aligned with your needs.
+            <p>Yes. Aitherapy adapts to you over time.</p>
+            <br />
+            <p>
+              You can guide how conversations feel, whether you prefer short and
+              direct responses, deeper explanations, or a more conversational
+              tone. You can also adjust the pace depending on how you&apos;re
+              feeling at the moment.
+            </p>
+            <br />
+            <p>
+              Simply let Aitherapy know during a session, and it will respond
+              accordingly. These preferences are applied only to your
+              experience, helping each conversation feel more natural,
+              comfortable, and aligned with your needs.
+            </p>
           </Accordion.Content>
           <hr className="group-data-[state=open]:mt-8" />
         </Accordion.Item>
@@ -267,7 +396,7 @@ const FAQ = () => {
                 className="scroll-mt-[120px] text-lg font-semibold lg:text-xl"
                 id="data-safe-with-aitherapy"
               >
-                Is My Data Safe with Aitherapy?
+                Is my data safe with Aitherapy?
               </h3>
               <Image
                 src={faqPlus}
@@ -286,16 +415,26 @@ const FAQ = () => {
             id="data-secure-content"
             className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8 [&>a]:text-blue-500"
           >
-            Yes. At Aitherapy, protecting your privacy is a top priority. All
-            conversations are encrypted using industry-standard protocols, and
-            we comply with strict data protection regulations like{' '}
-            <Link href="/privacy-policy">GDPR</Link> and also align with{' '}
-            <Link href="/privacy-policy">HIPAA</Link>. Your data is never sold,
-            and you have full control over your account and conversation
-            history. We regularly audit our systems, work with security experts,
-            and have a robust incident response plan in place. Whether
-            you&apos;re a casual user or a paying member, your emotional safety
-            and data privacy are always respected.
+            <p>Yes. Protecting your privacy is a top priority at Aitherapy.</p>
+            <br />
+            <p>
+              Your conversations are encrypted using industry-standard security
+              practices, and we follow strict data protection principles,
+              including GDPR. Our systems are designed to align with HIPAA-level
+              privacy and security standards to responsibly handle sensitive
+              mental health information.
+            </p>
+            <br />
+            <p>
+              You stay in control of your data and conversation history, and
+              your information is used only to support your experience.
+            </p>
+            <br />
+            <p>
+              We regularly review our security practices and work to ensure that
+              your conversations remain private, secure, and treated with care,
+              because emotional safety starts with trust.
+            </p>
           </Accordion.Content>
           <hr className="group-data-[state=open]:mt-8" />
         </Accordion.Item>
@@ -309,7 +448,7 @@ const FAQ = () => {
                 className="text-left text-lg font-semibold lg:text-xl"
                 id="multilingual-header"
               >
-                Can Aitherapy Talk in My Language?
+                Can Aitherapy talk in my language?
               </h3>
               <Image
                 src={faqPlus}
@@ -328,15 +467,25 @@ const FAQ = () => {
             id="multilingual-content"
             className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8 [&>a]:text-blue-500"
           >
-            Yes, Aitherapy supports many different languages to make mental
-            health support inclusive and accessible. You can chat in English,
-            Spanish, French, German, Italian, Portuguese, Dutch, Turkish,
-            Arabic, Hindi, Russian, Chinese (Simplified & Traditional),
-            Japanese, Korean, and more. To switch, simply type something like
-            &quot;Can we talk in [your language]?&quot; or &quot;Switch to
-            [language].&quot; The chatbot will immediately continue in your
-            preferred language, offering the same level of compassion and
-            guidance no matter where you’re from.
+            <p>
+              Yes. Aitherapy automatically uses your browser&apos;s language to
+              start conversations in the language you&apos;re most comfortable
+              with.
+            </p>
+            <br />
+            <p>
+              If you ever want to switch, you can simply ask during the
+              conversation, for example,{' '}
+              <em>&quot;Can we talk in Spanish?&quot;</em> and Aitherapy will
+              continue in that language. Aitherapy supports 50+ languages to
+              help make mental health support more accessible and inclusive.
+            </p>
+            <br />
+            <p>
+              The goal is to make starting as effortless as possible, so you
+              don&apos;t have to think about settings, just start talking in the
+              language that feels right to you.
+            </p>
           </Accordion.Content>
           <hr className="group-data-[state=open]:mt-8" />
         </Accordion.Item>
@@ -350,7 +499,7 @@ const FAQ = () => {
                 className="text-left text-lg font-semibold lg:text-xl"
                 id="pricing-header"
               >
-                Is Aitherapy Free to Use?
+                Is Aitherapy free to use?
               </h3>
               <Image
                 src={faqPlus}
@@ -369,13 +518,22 @@ const FAQ = () => {
             id="pricing-content"
             className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8 [&>a]:text-blue-500"
           >
-            Yes, Aitherapy offers a <Link href="/pricing">free plan</Link> where
-            you can send up to 20 messages per day without paying, and
-            there&apos;s no credit card needed to sign up. This allows you to
-            try the experience and see how helpful it is before deciding whether
-            to upgrade. Our <Link href="/pricing">premium plan</Link> unlocks
-            unlimited message, giving you more freedom to explore your thoughts
-            and emotions without limits.
+            <p>
+              Yes. Aitherapy offers a free plan that lets you send up to{' '}
+              <strong>15 messages per day</strong>, with no credit card required
+              to sign up.
+            </p>
+            <br />
+            <p>
+              This gives you a chance to experience how Aitherapy works and see
+              if it feels helpful before deciding to upgrade.
+            </p>
+            <br />
+            <p>
+              If you choose the premium plan, you&apos;ll unlock{' '}
+              <strong>unlimited messages and chat history</strong>, so you can
+              explore your thoughts and feelings without daily limits.
+            </p>
           </Accordion.Content>
           <hr className="group-data-[state=open]:mt-8" />
         </Accordion.Item>
@@ -392,7 +550,7 @@ const FAQ = () => {
                 className="text-left text-lg font-semibold lg:text-xl"
                 id="different-than-human-header"
               >
-                How Is Aitherapy Different from a Human Therapist?
+                How Is Aitherapy different from a human therapist?
               </h3>
               <Image
                 src={faqPlus}
@@ -411,17 +569,64 @@ const FAQ = () => {
             id="different-than-human-content"
             className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8 [&>a]:text-blue-500"
           >
-            Aitherapy is not a replacement for licensed therapists, but it
-            offers a helpful{' '}
-            <a href="https://blog.aitherapy.care/ai-therapy-vs-traditional-therapy/">
-              alternative
-            </a>{' '}
-            or companion tool. Human therapists provide diagnosis, treatment
-            planning, and deep emotional insight. Aitherapy, powered by AI and
-            trained with therapist input, offers immediate support,
-            evidence-based strategies like CBT, and emotional regulation tools.
-            It’s especially useful for day-to-day mental health maintenance,
-            venting, and reflection between human therapy sessions.
+            <p>
+              Aitherapy is not a replacement for a human therapist, and
+              it&apos;s not meant to be.
+            </p>
+            <br />
+            <p>
+              A human therapist offers licensed, clinical care through scheduled
+              sessions. Aitherapy, on the other hand, is a{' '}
+              <strong>private mental health companion</strong> designed for
+              everyday moments when you need space to think, reflect, and gain
+              clarity.
+            </p>
+            <br />
+            The key differences:
+            <br />
+            <ul className="list-disc [&>li]:my-2 [&>li]:ml-8">
+              <li>
+                <strong>Availability</strong>
+                <br />
+                <p>
+                  Aitherapy is available anytime, without appointments or
+                  waiting lists.
+                </p>
+              </li>
+              <li>
+                <strong>Purpose</strong>
+                <br />
+                <p>
+                  Aitherapy helps you talk things out, understand your thoughts
+                  and feelings, and explore small, practical steps forward. It
+                  does not diagnose, treat, or provide medical care.
+                </p>
+              </li>
+              <li>
+                <strong>Approach</strong>
+                <br />
+                <p>
+                  Conversations are grounded in Cognitive Behavioral
+                  Therapy-informed thinking, focusing on reflection and
+                  understanding rather than clinical intervention.
+                </p>
+              </li>
+              <li>
+                <strong>Use case</strong>
+                <br />
+                <p>
+                  Many people use Aitherapy between therapy sessions, while
+                  waiting for therapy, or when therapy isn&apos;t accessible or
+                  affordable.
+                </p>
+              </li>
+            </ul>
+            <br />
+            <p>
+              Aitherapy is best seen as a supportive companion for clarity and
+              self-reflection, while human therapists provide personalized,
+              professional treatment when deeper or clinical support is needed.
+            </p>
           </Accordion.Content>
           <hr className="group-data-[state=open]:mt-8" />
         </Accordion.Item>
@@ -438,7 +643,7 @@ const FAQ = () => {
                 className="text-left text-lg font-semibold lg:text-xl"
                 id="understand-emotions-header"
               >
-                Can AI Really Understand My Emotions?
+                Can AI really understand my emotions?
               </h3>
               <Image
                 src={faqPlus}
@@ -457,15 +662,24 @@ const FAQ = () => {
             id="understand-emotions-content"
             className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8 [&>a]:text-blue-500"
           >
-            While AI doesn&apos;t &quot;feel&quot; emotions, Aitherapy is
-            designed to recognize emotional patterns in your language and
-            respond with empathy, support, and relevant techniques. It’s been
-            trained to understand how people express sadness,{' '}
-            <Link href="/anxiety">anxiety</Link>,{' '}
-            <Link href="/stress">stress</Link>, anger, and more. Users often{' '}
-            <a href="https://www.trustpilot.com/review/aitherapy.care">say</a>{' '}
-            that Aitherapy feels surprisingly intuitive, offering responses that
-            feel validating and calming.
+            <p>
+              AI doesn&apos;t feel emotions the way humans do, and Aitherapy
+              doesn&apos;t pretend to.
+            </p>
+            <br />
+            <p>
+              What it <em>can</em> do is recognize emotional patterns in how you
+              express yourself through language. Aitherapy is designed to notice
+              signs of stress, anxiety, low mood, or emotional overwhelm and
+              respond in a calm, supportive, and relevant way.
+            </p>
+            <br />
+            <p>
+              Instead of reacting randomly or giving generic advice, Aitherapy
+              uses structured, Cognitive Behavioral Therapy-informed thinking to
+              help you reflect, feel understood, and explore what might help
+              next.
+            </p>
           </Accordion.Content>
           <hr className="group-data-[state=open]:mt-8" />
         </Accordion.Item>
@@ -482,7 +696,7 @@ const FAQ = () => {
                 className="text-left text-lg font-semibold lg:text-xl"
                 id="safe-for-mental-health-header"
               >
-                Is Aitherapy Safe for My Mental Health?
+                Is Aitherapy safe for my mental health?
               </h3>
               <Image
                 src={faqPlus}
@@ -501,13 +715,25 @@ const FAQ = () => {
             id="safe-for-mental-health-content"
             className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8 [&>a]:text-blue-500"
           >
-            Yes. Aitherapy is built to follow ethical guidelines and avoid
-            harmful advice. It never gives medical diagnoses or pushes specific
-            decisions. Instead, it helps you reflect, understand your emotions,
-            and use therapeutic tools safely. We&apos;ve{' '}
-            <Link href="/how-aitherapy-works">worked with</Link> licensed
-            professionals to ensure Aitherapy responds in a way that supports
-            mental health rather than risks it.
+            <p>
+              Yes. Aitherapy is designed to be a supportive and responsible tool
+              for self-reflection.
+            </p>
+            <br />
+            <p>
+              It does not provide medical diagnoses, replace therapy, or push
+              specific decisions. Instead, it helps you explore your thoughts,
+              understand your emotions, and reflect using structured,
+              CBT-informed techniques in a safe and respectful way.
+            </p>
+            <br />
+            <p>
+              Aitherapy has been developed with input from mental health
+              professionals and follows ethical guidelines to reduce the risk of
+              harmful or inappropriate responses. If conversations surface
+              serious distress or safety concerns, users are encouraged to seek
+              support from qualified professionals or local emergency services.
+            </p>
           </Accordion.Content>
           <hr className="group-data-[state=open]:mt-8" />
         </Accordion.Item>
@@ -521,7 +747,7 @@ const FAQ = () => {
                 className="text-left text-lg font-semibold lg:text-xl"
                 id="topics-to-talk-header"
               >
-                What Topics Can I Talk About with Aitherapy?
+                What topics can I talk about with Aitherapy?
               </h3>
               <Image
                 src={faqPlus}
@@ -540,17 +766,28 @@ const FAQ = () => {
             id="topics-to-talk-content"
             className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8 [&>a]:text-blue-500"
           >
-            You can talk about anything on your mind:{' '}
-            <Link href="/anxiety">anxiety</Link>,{' '}
-            <Link href="/burnout">burnout</Link>, loneliness,{' '}
-            <a href="https://blog.aitherapy.care/relationship-anxiety/">
-              relationship problems
-            </a>
-            , <Link href="/stress">work stress</Link>, low self-esteem,{' '}
-            <Link href="/overthinking">overthinking</Link>, addiction, grief, or
-            even just feeling stuck. Aitherapy is here to listen and help you
-            explore what you&apos;re feeling. There are no &quot;wrong&quot;
-            topics, just a space for you to be honest and supported.
+            <p>You can talk about anything that&apos;s on your mind.</p>
+            <br />
+            <p>
+              Many people use Aitherapy to explore topics like stress, anxiety,
+              overthinking, low mood, relationships, work pressure, self-doubt,
+              life changes, and everyday emotional challenges.
+            </p>
+            <br />
+            <p>
+              Aitherapy is designed to help you reflect, understand what
+              you&apos;re feeling, and think more clearly about your situation,
+              whatever the topic may be. There&apos;s no need to know the
+              &quot;right&quot; words or fit into a category, you can simply
+              start where you are.
+            </p>
+            <br />
+            <p>
+              If something you share suggests that you may need professional or
+              emergency support, Aitherapy will gently encourage you to seek
+              help from a qualified mental health professional or local support
+              services.
+            </p>
           </Accordion.Content>
           <hr className="group-data-[state=open]:mt-8" />
         </Accordion.Item>
@@ -567,7 +804,7 @@ const FAQ = () => {
                 className="text-left text-lg font-semibold lg:text-xl"
                 id="good-for-anxiety-header"
               >
-                Is Aitherapy Good for Anxiety or Panic Attacks?
+                Is Aitherapy good for anxiety or panic attacks?
               </h3>
               <Image
                 src={faqPlus}
@@ -586,12 +823,88 @@ const FAQ = () => {
             id="good-for-anxiety-content"
             className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8 [&>a]:text-blue-500"
           >
-            Yes, many users turn to Aitherapy for help managing{' '}
-            <Link href="/anxiety">anxiety</Link> or panic attacks. It can walk
-            you through grounding exercises, breathing techniques, and calming
-            cognitive reframes. It&apos;s not a substitute for emergency help or
-            therapy for severe cases, but it’s a trusted source of immediate
-            relief for many users experiencing stress or panic symptoms.
+            <p>
+              Many people use Aitherapy to help navigate moments of anxiety or
+              intense stress.
+            </p>
+            <br />
+            <p>
+              Aitherapy can guide you through grounding exercises, breathing
+              techniques, and CBT-informed reflections that may help you slow
+              things down and feel more anchored in the moment. It&apos;s
+              designed to support understanding and regulation, not to diagnose
+              or treat panic disorders.
+            </p>
+            <br />
+            <p>
+              Aitherapy is not a substitute for emergency care or professional
+              therapy, especially for severe or ongoing panic attacks. If you
+              feel unsafe or overwhelmed, it&apos;s important to seek immediate
+              support from a qualified professional or local emergency services.
+            </p>
+            <br />
+            <p>
+              Used as intended, Aitherapy can be a calming companion for
+              managing anxious moments and building clarity over time.
+            </p>
+          </Accordion.Content>
+          <hr className="group-data-[state=open]:mt-8" />
+        </Accordion.Item>
+        <Accordion.Item
+          value="helpful-for-anyone"
+          className="group mb-8 bg-white"
+        >
+          <Accordion.Header className="mb-8">
+            <Accordion.Trigger
+              className="group flex w-full justify-between"
+              aria-controls={undefined}
+            >
+              <h3
+                className="text-left text-lg font-semibold lg:text-xl"
+                id="helpful-for-anyone-header"
+              >
+                Is Aitherapy helpful for anyone?
+              </h3>
+              <Image
+                src={faqPlus}
+                alt="Open FAQ answer icon"
+                className="inline-block h-6 w-6 group-data-[state=closed]:visible group-data-[state=open]:hidden"
+                aria-hidden
+              />
+              <Image
+                src={faqMinus}
+                alt="Close FAQ answer icon"
+                className="inline-block h-6 w-6 group-data-[state=closed]:hidden group-data-[state=open]:visible"
+              />
+            </Accordion.Trigger>
+          </Accordion.Header>
+          <Accordion.Content
+            id="helpful-for-anyone-content"
+            className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8 [&>a]:text-blue-500"
+          >
+            <p>
+              Aitherapy is designed for people who want a private, reflective
+              space to think through stress, anxiety, overthinking, or low mood.
+            </p>
+            <br />
+            <p>
+              It&apos;s especially helpful if you&apos;re open to exploring your
+              thoughts, and working toward clarity and small changes. Many
+              people use Aitherapy as part of their self-care routine or
+              alongside other forms of support.
+            </p>
+            <br />
+            <p>
+              That said, Aitherapy may not be the right fit for everyone. If
+              you&apos;re experiencing severe distress, feel unsafe, or need
+              immediate or clinical support, a human mental health professional
+              or emergency services are the right place to turn.
+            </p>
+            <br />
+            <p>
+              Aitherapy works best for everyday emotional support, reflection,
+              and personal growth, not as a replacement for professional care.
+            </p>
           </Accordion.Content>
           <hr className="group-data-[state=open]:mt-8" />
         </Accordion.Item>
@@ -608,7 +921,7 @@ const FAQ = () => {
                 className="text-left text-lg font-semibold lg:text-xl"
                 id="compare-to-others-header"
               >
-                How Does Aitherapy Compare to Other AI Therapy Apps?
+                How does Aitherapy compare to other AI therapy apps?
               </h3>
               <Image
                 src={faqPlus}
@@ -627,96 +940,54 @@ const FAQ = () => {
             id="compare-to-others-content"
             className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8 [&>a]:text-blue-500"
           >
-            Unlike many AI apps that offer generic replies, Aitherapy is{' '}
-            <Link href="/how-aitherapy-works">designed</Link> with input from{' '}
-            <Link href="/cbt">Cognitive Behavioral Therapy (CBT)</Link>{' '}
-            practices and mental health professionals. It&apos;s one of the only
-            platforms with both mobile app and website, 24/7 access, and strong
-            data privacy protections aligned with{' '}
-            <Link href="/privacy-policy">GDPR and HIPAA</Link>. While other apps
-            charge after a few messages, Aitherapy offers{' '}
-            {MAX_ALLOWED_FREE_MESSAGE_COUNT * 2} free daily messages messages
-            plus a clear, affordable <Link href="/pricing">pricing plan</Link>.
-          </Accordion.Content>
-          <hr className="group-data-[state=open]:mt-8" />
-        </Accordion.Item>
-        <Accordion.Item value="trustworthy" className="group mb-8 bg-white">
-          <Accordion.Header className="mb-8">
-            <Accordion.Trigger
-              className="group flex w-full justify-between"
-              aria-controls={undefined}
-            >
-              <h3
-                className="text-left text-lg font-semibold lg:text-xl"
-                id="trustworthy-header"
-              >
-                What Makes Aitherapy Trustworthy?
-              </h3>
-              <Image
-                src={faqPlus}
-                alt="Open FAQ answer icon"
-                className="inline-block h-6 w-6 group-data-[state=closed]:visible group-data-[state=open]:hidden"
-                aria-hidden
-              />
-              <Image
-                src={faqMinus}
-                alt="Close FAQ answer icon"
-                className="inline-block h-6 w-6 group-data-[state=closed]:hidden group-data-[state=open]:visible"
-              />
-            </Accordion.Trigger>
-          </Accordion.Header>
-          <Accordion.Content
-            id="trustworthy-content"
-            className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8 [&>a]:text-blue-500"
-          >
-            We prioritize trust through transparency and care. Aitherapy was
-            built by people who believe everyone deserves better mental health
-            support. We don&apos;t use dark patterns, misleading pricing, or
-            sell your data. Everything is encrypted, customizable, and backed by
-            therapist-reviewed training data. Our users{' '}
-            <a href="https://www.trustpilot.com/review/aitherapy.care">
-              describe
-            </a>{' '}
-            it as &quot;gentle&quot;, &quot;honest&quot;, and &quot;shockingly
-            helpful&quot;.
-          </Accordion.Content>
-          <hr className="group-data-[state=open]:mt-8" />
-        </Accordion.Item>
-        <Accordion.Item value="helpful-for-men" className="group mb-8 bg-white">
-          <Accordion.Header className="mb-8">
-            <Accordion.Trigger
-              className="group flex w-full justify-between"
-              aria-controls={undefined}
-            >
-              <h3
-                className="text-left text-lg font-semibold lg:text-xl"
-                id="helpful-for-men-header"
-              >
-                Is Aitherapy Helpful for Anyone?
-              </h3>
-              <Image
-                src={faqPlus}
-                alt="Open FAQ answer icon"
-                className="inline-block h-6 w-6 group-data-[state=closed]:visible group-data-[state=open]:hidden"
-                aria-hidden
-              />
-              <Image
-                src={faqMinus}
-                alt="Close FAQ answer icon"
-                className="inline-block h-6 w-6 group-data-[state=closed]:hidden group-data-[state=open]:visible"
-              />
-            </Accordion.Trigger>
-          </Accordion.Header>
-          <Accordion.Content
-            id="helpful-for-men-content"
-            className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8 [&>a]:text-blue-500"
-          >
-            Yes, Aitherapy is supportive for anyone, especially for those who
-            may feel stigmatized. Whether you&apos;re part of the LGBTQ+
-            community and can&apos;t find a specialized expert, someone facing
-            discrimination, or need support around men&apos;s mental health and
-            the difficulty of opening up in traditional therapy, Aitherapy
-            offers a safe and non-judgmental space to express yourself.
+            <p>
+              Aitherapy is designed to be a private mental health companion that
+              helps you talk things through, reflect on what you&apos;re
+              feeling, and build clarity at your own pace.
+            </p>
+            <br />
+            <p>
+              Unlike other apps that deliver generic suggestions, Aitherapy
+              focuses on structured, Cognitive Behavioral Therapy-informed
+              reflection. This means conversations are designed to help you slow
+              down your thoughts, explore emotional patterns, and think in ways
+              that feel more grounded and meaningful.
+            </p>
+            <br />
+            Aitherapy also prioritizes:
+            <br />
+            <ul className="list-disc [&>li]:my-2 [&>li]:ml-8">
+              <li>
+                <strong>Privacy and safety</strong> with responsible, ethical
+                responses
+              </li>
+              <li>
+                <strong>Accessibility</strong> through both web and mobile apps,
+                with inclusive, language-aware support
+              </li>
+              <li>
+                <strong>Ease of use</strong> with no appointments, waiting
+                lists, or schedules
+              </li>
+              <li>
+                <strong>A human-centered tone</strong> that feels calm,
+                supportive, and non-judgmental
+              </li>
+            </ul>
+            <p>
+              While every AI support tool has its own strengths, many users find
+              Aitherapy especially helpful as an everyday companion for stress,
+              anxiety, overthinking, and low mood. It&apos;s designed to
+              complement your personal wellness journey, whether you&apos;re in
+              therapy, taking a break from it, or simply looking for reflection
+              and support.
+            </p>
+            <p>
+              It&apos;s not a substitute for professional mental health care,
+              but a thoughtful companion that many people feel comfortable
+              turning to when they need clarity and calm.
+            </p>
+            <br />
           </Accordion.Content>
           <hr className="group-data-[state=open]:mt-8" />
         </Accordion.Item>
@@ -733,7 +1004,7 @@ const FAQ = () => {
                 className="text-left text-lg font-semibold lg:text-xl"
                 id="alongside-human-therapy-header"
               >
-                Can I Use Aitherapy Alongside Human Therapy?
+                Can I use Aitherapy alongside human therapy?
               </h3>
               <Image
                 src={faqPlus}
@@ -752,23 +1023,25 @@ const FAQ = () => {
             id="alongside-human-therapy-content"
             className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8 [&>a]:text-blue-500"
           >
-            Absolutely. Many users{' '}
-            <a href="https://www.trustpilot.com/review/aitherapy.care">use</a>{' '}
-            Aitherapy between sessions with their human therapist. It&apos;s a
-            great tool for reflection, processing emotions in real time, or
-            practicing techniques like journaling or{' '}
-            <Link href="/cbt">CBT exercises</Link>. Some therapists even{' '}
-            <a href="https://www.nystromcounseling.com/ai/ai-therapy-vs-human-care-what-you-need-to-know">
-              recommend
-            </a>{' '}
-            AI companions like Aitherapy to support continuity of care between
-            appointments.
+            <p>Yes. Many people use Aitherapy alongside human therapy.</p>
+            <br />
+            <p>
+              Aitherapy can be helpful between sessions, when you want to
+              reflect on what came up in therapy, organize your thoughts, or
+              prepare topics you’d like to discuss with your therapist. It
+              offers a private space to think things through at your own pace,
+              anytime.
+            </p>
+            <br />
+            <p>
+              Aitherapy is not a replacement for professional care, but a
+              supportive companion that can complement therapy by helping you
+              build awareness, clarity, and consistency between sessions.
+            </p>
           </Accordion.Content>
           <hr className="group-data-[state=open]:mt-8" />
         </Accordion.Item>
       </Accordion.Root>
     </article>
   );
-};
-
-export default FAQ;
+}

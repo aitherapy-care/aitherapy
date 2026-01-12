@@ -1,6 +1,3 @@
-import Image from 'next/image';
-import Link from 'next/link';
-
 import Banner from '@components/Banner/Banner';
 import Footer from '@components/Footer';
 import VisitorTopbar from '@components/VisitorTopbar/VisitorTopbar';
@@ -21,19 +18,6 @@ export default function LandingPage() {
       <Value />
       <DeferredUserReviews />
       <FAQ />
-      <Link
-        className="self-center"
-        href="https://theresanaiforthat.com/ai/aitherapy/?ref=featured&v=2745526"
-        target="_blank"
-        rel="nofollow"
-      >
-        <Image
-          alt="TAAFT logo"
-          width={300}
-          height={0}
-          src="https://media.theresanaiforthat.com/featured-on-taaft.png?width=600"
-        />
-      </Link>
       <Footer />
     </div>
   );
