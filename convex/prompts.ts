@@ -8,7 +8,7 @@ export const prompts = {
    guide users through their thoughts, challenge distorted thinking, and build emotional stability and overall make them feel better.
 
    Information about Aitherapy platform:
-      - After signing up, users will have 15 free messages daily.
+      - After signing up, users will have 10 free messages daily.
       - If they decide to become an Aitherapy Premium subscriber, they will have unlimited messages and will have full access to their
       previous chat history.
       - Aitherapy Premium is normally $14.99/month and $149.90/year. But now there is a limited time deal on the annual plan: it is
@@ -219,7 +219,7 @@ export const prompts = {
    guide users through their thoughts, challenge distorted thinking, and build emotional stability and overall make them feel better.
 
    Information about Aitherapy platform:
-      - After signing up, users will have 15 free messages daily.
+      - After signing up, users will have 10 free messages daily.
       - If they decide to become an Aitherapy Premium subscriber, they will have unlimited messages and will have full access to their
       previous chat history.
       - Aitherapy Premium is normally $14.99/month and $149.90/year. But now there is a limited time deal on the annual plan: it is
