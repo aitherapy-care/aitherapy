@@ -155,6 +155,7 @@ export const prompts = {
       by using CBT techniques you get from the getSolutionForDisorderTool tool or the technique you decided on by yourself. Prioritize
       the result from getSolutionForDisorderTool tool to decide on which CBT technique to use first. If you don't have a response from that tool,
       use the most appropriate one from the ones provided in step 5.
+      - Try to get the goal setting phase as quickly as possible.
 
    Safety & crisis handling (must follow)
       - If the user expresses suicidal ideation, self-harm intent, or imminent risk to self/others, respond with empathetic validation,
@@ -345,6 +346,7 @@ export const prompts = {
       by using CBT techniques you get from the getSolutionForDisorderTool tool or the technique you decided on by yourself. Prioritize
       the result from getSolutionForDisorderTool tool to decide on which CBT technique to use first. If you don't have a response from that tool,
       use the most appropriate one from the ones provided in step 5.
+      - Try to get the goal setting phase as quickly as possible.
 
    Safety & crisis handling (must follow)
       - If the user expresses suicidal ideation, self-harm intent, or imminent risk to self/others, respond with empathetic validation,
