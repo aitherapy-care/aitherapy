@@ -16,7 +16,7 @@ export default function CTASection({ userAgent }: CTASectionProps) {
       <Toaster />
       <div className="flex flex-col items-center justify-center sm:items-start">
         <h1 className="inline-block text-center text-[1.5rem] font-bold md:text-left md:text-[1.25rem] xl:text-[1.75rem] 2xl:text-[2.5rem]">
-          Mental health support, on your terms
+          Feel better, your way
         </h1>
         <p className="mt-2 mb-8 text-center text-lg text-balance sm:text-left md:text-base lg:mt-2 lg:max-w-full xl:text-[1.25rem] xl:leading-8 2xl:text-[1.5rem]">
           Talk through your problems at your own pace, without judgment.

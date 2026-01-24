@@ -167,12 +167,7 @@ export default function FreeChatView({
         />
         {!isVirtualKeyboardOpen ? (
           <p className="text-center text-[10px] text-slate-500">
-            Aitherapy uses{' '}
-            <Link className="underline" href="/how-aitherapy-works">
-              CBT techniques
-            </Link>{' '}
-            to help you manage thoughts and emotions. Your chats are private and
-            protected with{' '}
+            Your chats with Aitherapy are private and protected with{' '}
             <Link className="underline" href="/data-privacy">
               HIPAA safeguards
             </Link>

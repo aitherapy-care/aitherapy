@@ -214,11 +214,7 @@ export default function ChatView({
               <p
                 className={`text-[10px] ${isFirstSession ? 'text-slate-500' : 'text-slate-400'} text-center`}
               >
-                Aitherapy uses{' '}
-                <Link className="underline" href="/how-aitherapy-works">
-                  CBT techniques
-                </Link>{' '}
-                to help you manage thoughts and emotions. Your chats are private
+                Your chats with Aitherapy are private
                 and protected with{' '}
                 <Link className="underline" href="/data-privacy">
                   HIPAA safeguards
