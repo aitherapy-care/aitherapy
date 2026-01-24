@@ -77,9 +77,9 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: 'AI Therapy & Mental Health Support | Aitherapy',
+  title: 'AI Self-Care Companion | Aitherapy',
   description:
-    'Get free daily support from Aitherapy, your CBT based and HIPAA aligned AI therapist. Manage anxiety, talk anytime, and feel better with private and compassionate support.',
+    'Get free daily support from Aitherapy, your AI self-care companion. Manage stress, practice wellness, and feel better with private 24/7 available support.',
   formatDetection: {
     email: true,
     telephone: false,
@@ -111,19 +111,19 @@ export const metadata: Metadata = {
     'msapplication-TileColor': '#da532c',
   },
   openGraph: {
-    title: 'AI Therapy & Mental Health Support | Aitherapy',
+    title: 'AI Self-Care Companion | Aitherapy',
     description:
-      'Get free daily support from Aitherapy, your CBT based and HIPAA aligned AI therapist. Manage anxiety, talk anytime, and feel better with private and compassionate support.',
+      'Get free daily support from Aitherapy, your AI self-care companion. Manage stress, practice wellness, and feel better with private 24/7 available support.',
     url: siteUrl,
     siteName: 'aitherapy',
     locale: 'en-US',
     type: 'website',
   },
   twitter: {
-    title: 'AI Therapy & Mental Health Support | Aitherapy',
+    title: 'AI Self-Care Companion | Aitherapy',
     card: 'summary_large_image',
     description:
-      'Get free daily support from Aitherapy, your CBT based and HIPAA aligned AI therapist. Manage anxiety, talk anytime, and feel better with private and compassionate support.',
+      'Get free daily support from Aitherapy, your AI self-care companion. Manage stress, practice wellness, and feel better with private 24/7 available support.',
     creator: '@aitherapy',
   },
 };
