@@ -1,7 +1,12 @@
 import { Toaster } from 'react-hot-toast';
 
+import Image from 'next/image';
+import Link from 'next/link';
+
 import { ReferralStoreProvider } from '@providers/referralStoreProvider';
 import { UserStoreProvider } from '@providers/userStoreProvider';
+
+import availableOnGooglePlayBadge from '@public/available-on-google-play.png';
 
 import EmailInput from './EmailInput';
 import HeroSSO from './HeroSSO';
@@ -14,7 +19,7 @@ export default function CTASection({ userAgent }: CTASectionProps) {
   return (
     <>
       <Toaster />
-      <div className="flex flex-col items-center justify-center sm:items-start">
+      <div className="flex flex-col items-center justify-center gap-2 sm:items-start">
         <h1 className="inline-block text-center text-[1.5rem] font-bold md:text-left md:text-[1.25rem] xl:text-[1.75rem] 2xl:text-[2.5rem]">
           Feel better, your way
         </h1>
@@ -28,6 +33,15 @@ export default function CTASection({ userAgent }: CTASectionProps) {
               <HeroSSO userAgent={userAgent} />
             </UserStoreProvider>
           </ReferralStoreProvider>
+        </div>
+        <div className="flex flex-row justify-start items-center gap-4">
+          <Link className='flex justify-start' href="https://play.google.com/store/apps/details?id=com.aitherapy.aitherapy">
+            <Image
+              src={availableOnGooglePlayBadge}
+              className='inline-block w-2/5'
+              alt="App available on Google Play"
+            />
+          </Link>
         </div>
       </div>
     </>
