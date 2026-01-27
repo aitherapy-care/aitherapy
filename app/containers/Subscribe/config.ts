@@ -13,7 +13,7 @@ export const subscribeConfig = {
     conversationHistory:
       'Full history of your past conversations to track your progress',
     deeperInsights: 'Personalized insights that evolve as you chat',
-    discount: '50% Off on Annual Plan for a limited time!',
+    discount: '50% Off on Annual Plan. Ends January 31st.',
     moneyBackGuarantee: '30-day money-back guarantee',
   },
 };
