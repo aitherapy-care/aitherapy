@@ -316,7 +316,7 @@ export const createOrGetUserThread = mutation({
           language: userLanguage || '',
           offsetMiliseconds: `${offsetMiliseconds}`,
           summary: summary?.summary || '',
-          userName: userName || '',
+          name: userName || '',
         }),
         providerOptions: { hidden: { value: true } },
       },
