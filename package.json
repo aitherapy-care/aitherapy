@@ -20,6 +20,8 @@
     "@convex-dev/rag": "^0.6.1",
     "@convex-dev/workflow": "^0.3.2",
     "@convex-dev/workpool": "^0.3.0",
+    "@elevenlabs/elevenlabs-js": "^2.33.0",
+    "@elevenlabs/react": "^0.13.1",
     "@fingerprintjs/fingerprintjs": "^5.0.1",
     "@radix-ui/react-accordion": "^1.2.12",
     "ai": "^5.0.87",
