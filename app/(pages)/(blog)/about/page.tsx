@@ -1,36 +1,36 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'About Aitherapy | Everyday Mental Health Support',
+  title: 'About Faye | Everyday Mental Health Support',
   description:
-    'Learn how Aitherapy provides private, AI-powered mental health support for everyday stress, anxiety, and emotional clarity - without judgment or pressure.',
+    'Learn how Faye provides private, AI-powered mental health support for everyday stress, anxiety, and emotional clarity - without judgment or pressure.',
   openGraph: {
-    title: 'About Aitherapy | Everyday Mental Health Support',
+    title: 'About Faye | Everyday Mental Health Support',
     description:
-      'Learn how Aitherapy provides private, AI-powered mental health support for everyday stress, anxiety, and emotional clarity - without judgment or pressure.',
+      'Learn how Faye provides private, AI-powered mental health support for everyday stress, anxiety, and emotional clarity - without judgment or pressure.',
   },
 };
 
 export default function AboutAITPage() {
   return (
     <>
-      <h1>Aitherapy: Everyday Mental Health Support</h1>
+      <h1>Faye: Everyday Mental Health Support</h1>
 
       <p>
-        Aitherapy was started by two founders who experienced firsthand how
+        Faye was started by two founders who experienced firsthand how
         difficult it can be to get support when you&apos;re struggling mentally.
         Therapy can be expensive, intimidating, or simply out of reach, and
         doing nothing often feels easier than knowing where to start.
       </p>
 
       <p>
-        We built Aitherapy to sit in the space between coping alone and going to
+        We built Faye to sit in the space between coping alone and going to
         therapy. A place where people can slow down, reflect, and make sense of
         their thoughts without pressure, judgment, or appointments.
       </p>
 
       <p>
-        Aitherapy was created to make mental health support more accessible,
+        Faye was created to make mental health support more accessible,
         private, and available in the moments people actually need it. Since
         launching, we&apos;ve been grateful to support thousands of people as
         they navigate stress, anxiety, low mood, relationships, and everyday
@@ -43,10 +43,10 @@ export default function AboutAITPage() {
         building technology that supports people, not replaces human connection.
       </p>
 
-      <h2>What Aitherapy Is</h2>
+      <h2>What Faye Is</h2>
 
       <p>
-        Aitherapy is a mental health companion designed to help people reflect,
+        Faye is a mental health companion designed to help people reflect,
         understand their thoughts, and build emotional awareness using
         evidence-based approaches including principles from Cognitive Behavioral
         Therapy.
@@ -59,7 +59,7 @@ export default function AboutAITPage() {
       </p>
 
       <p>
-        Aitherapy does not diagnose, prescribe, or make medical decisions. It
+        Faye does not diagnose, prescribe, or make medical decisions. It
         offers structured reflection and supportive conversation to help people
         better understand what they&apos;re experiencing.
       </p>
@@ -82,36 +82,36 @@ export default function AboutAITPage() {
 
       <p>
         We take the role of AI in mental health seriously. That means clear
-        boundaries on what Aitherapy can and cannot do, a strong focus on safety
+        boundaries on what Faye can and cannot do, a strong focus on safety
         and privacy, and a commitment to ethical design.
       </p>
 
       <p>
-        Aitherapy is not meant to replace human connection or professional care.
+        Faye is not meant to replace human connection or professional care.
         We believe technology should support people, not override their judgment
         or isolate them from the real world.
       </p>
 
-      <h2>Who Aitherapy Is For</h2>
+      <h2>Who Faye Is For</h2>
 
       <p>
-        Aitherapy is for people who want a private space to reflect, support
+        Faye is for people who want a private space to reflect, support
         without pressure or judgment, and tools to better understand their
         thoughts and emotions without an expensive price tag. It&apos;s built to
         fit into real life, not demand more from it. Some users are in therapy.
         Some are not. Some check in every day, others only when they need to.
-        There&apos;s no right way to use Aitherapy.
+        There&apos;s no right way to use Faye.
       </p>
 
       <h2>A Note on Care</h2>
       <p>
         If you&apos;re in immediate danger or experiencing a mental health
-        crisis, Aitherapy is not the right tool. Please contact local emergency
+        crisis, Faye is not the right tool. Please contact local emergency
         services or a qualified mental health professional.
       </p>
 
       <p>
-        Aitherapy is designed for everyday mental health support, not emergency
+        Faye is designed for everyday mental health support, not emergency
         care.
       </p>
     </>

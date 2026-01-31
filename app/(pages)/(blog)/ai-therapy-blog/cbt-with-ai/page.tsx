@@ -106,7 +106,7 @@ export default function CBTWithAITPage() {
         , making mental health support more <strong>widely accessible</strong>.
       </p>
       <p>
-        Platforms like <a href="https://www.aitherapy.care">Aitherapy</a> use AI
+        Platforms like <a href="https://www.talktofayeai.com">Faye</a> use AI
         to deliver <strong>CBT-based strategies</strong> in real-time, offering
         immediate support for users.
       </p>
@@ -148,7 +148,7 @@ export default function CBTWithAITPage() {
         <strong>step-by-step support</strong> for anxiety and stress management.
       </p>
       <p>
-        For example, <a href="https://www.aitherapy.care">Aitherapy</a>{' '}
+        For example, <a href="https://www.talktofayeai.com">Faye</a>{' '}
         offers&nbsp;
         <strong>AI-powered CBT strategies</strong>, allowing users to
         practice&nbsp;
@@ -163,7 +163,7 @@ export default function CBTWithAITPage() {
       </p>
       <ul className="list-check">
         <li>
-          <a href="https://www.aitherapy.care">Aitherapy</a> - AI-driven CBT
+          <a href="https://www.talktofayeai.com">Faye</a> - AI-driven CBT
           therapy and mental health support.
         </li>
         <li>
@@ -223,7 +223,7 @@ export default function CBTWithAITPage() {
       </p>
       <p>
         AI-powered CBT tools, such as&nbsp;
-        <a href="https://www.aitherapy.care">Aitherapy</a>, are best used
+        <a href="https://www.talktofayeai.com">Faye</a>, are best used
         as&nbsp;
         <strong>a supplement to traditional therapy</strong> or as a&nbsp;
         <strong>self-help option for daily emotional well-being</strong>.
@@ -317,7 +317,7 @@ export default function CBTWithAITPage() {
       </p>
       <p>
         If you’re looking for an AI-assisted CBT platform,&nbsp;
-        <a href="https://www.aitherapy.care">Aitherapy</a> offers&nbsp;
+        <a href="https://www.talktofayeai.com">Faye</a> offers&nbsp;
         <strong>structured CBT therapy sessions</strong> powered by AI.
       </p>
       <hr />
@@ -372,7 +372,7 @@ export default function CBTWithAITPage() {
       </p>
       <p>
         If you’re looking for <strong>AI-assisted CBT therapy</strong>,&nbsp;
-        <a href="https://www.aitherapy.care">Aitherapy</a> offers
+        <a href="https://www.talktofayeai.com">Faye</a> offers
         structured&nbsp;
         <strong>
           CBT exercises, emotional support, and self-help strategies
@@ -382,7 +382,7 @@ export default function CBTWithAITPage() {
       <div className="mt-12 flex w-full flex-col items-center justify-center text-center text-base">
         <span className="font-semibold">Ali Yilmaz</span>
         <p className="max-w-[80%] text-center leading-8 text-balance md:max-w-[66%]">
-          Ali is the co-founder of Aitherapy, a 24/7 Free AI Therapist. Inspired
+          Ali is the co-founder of Faye, a 24/7 Free AI Therapist. Inspired
           by personal experiences and a mission to make therapy more affordable
           and accessible, Ali writes about mental health, self-care, and the
           future of AI in therapy.

@@ -207,7 +207,7 @@ export default function Input({
           <Image
             src={isButtonDisabled ? sendIconDisabled : sendIcon}
             className="h-[24px] w-[21px] md:h-[30px] md:w-[27px]"
-            alt="Send your message to Aitherapy"
+            alt="Send your message to Faye"
           />
         </button>
       </div>

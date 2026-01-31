@@ -4,22 +4,22 @@ import Link from 'next/link';
 import VisitorTopbar from '@components/VisitorTopbar/VisitorTopbar';
 
 export const metadata: Metadata = {
-  title: 'Aitherapy HIPAA Safeguards & Data Privacy',
+  title: 'Faye HIPAA Safeguards & Data Privacy',
   description:
-    'Learn how Aitherapy keeps your data private with HIPAA-aligned safeguards, encryption, and strict confidentiality for your mental health chats.',
+    'Learn how Faye keeps your data private with HIPAA-aligned safeguards, encryption, and strict confidentiality for your mental health chats.',
   openGraph: {
-    title: 'Aitherapy HIPAA Safeguards & Data Privacy',
+    title: 'Faye HIPAA Safeguards & Data Privacy',
     description:
-      'Learn how Aitherapy keeps your data private with HIPAA-aligned safeguards, encryption, and strict confidentiality for your mental health chats.',
-    url: 'https://aitherapy.care/data-privacy',
-    siteName: 'Aitherapy',
+      'Learn how Faye keeps your data private with HIPAA-aligned safeguards, encryption, and strict confidentiality for your mental health chats.',
+    url: 'https://talktofayeai.com/data-privacy',
+    siteName: 'Faye',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Aitherapy HIPAA Safeguards & Data Privacy',
+    title: 'Faye HIPAA Safeguards & Data Privacy',
     description:
-      'Learn how Aitherapy keeps your data private with HIPAA-aligned safeguards, encryption, and strict confidentiality for your mental health chats.',
+      'Learn how Faye keeps your data private with HIPAA-aligned safeguards, encryption, and strict confidentiality for your mental health chats.',
   },
 };
 
@@ -30,7 +30,7 @@ export default function DataPrivacy() {
       <main className="prose xl:prose-lg prose-headings:leading-9 prose-h1:mb-2 prose-h1:text-2xl prose-h1:font-bold prose-h2:text-[20px] prose-h2:font-semibold prose-h3:text-[16px] prose-h3:font-semibold prose-a:text-primary prose-img:mb-0 prose-img:mt-0 px-global-x-sm lg:px-global-x-lg mb-12 py-8 pt-32 md:max-w-none">
         <header>
           <h1>
-            HIPAA Safeguards at Aitherapy: How We Protect Your Privacy and
+            HIPAA Safeguards at Faye: How We Protect Your Privacy and
             Mental Health Data
           </h1>
         </header>
@@ -38,7 +38,7 @@ export default function DataPrivacy() {
           <h2>Why Privacy Matters in Mental Health</h2>
           <p>
             Your emotional safety is as important as your mental wellness. When
-            you open up to Aitherapy, you share thoughts and experiences that
+            you open up to Faye, you share thoughts and experiences that
             deserve the highest level of protection. That&apos;s why we follow
             HIPAA-aligned safeguards to ensure your data remains secure,
             confidential, and entirely under your control.
@@ -64,17 +64,17 @@ export default function DataPrivacy() {
           </ul>
         </section>
         <section>
-          <h2>How Aitherapy Aligns With HIPAA Standards</h2>
+          <h2>How Faye Aligns With HIPAA Standards</h2>
           <h3>a. Encryption</h3>
           <p>
-            All conversations between you and Aitherapy are encrypted. This
+            All conversations between you and Faye are encrypted. This
             ensures that no one, not even our team, can read your private
             messages.
           </p>
           <h3>b. Limited Data Access</h3>
           <p>
             Your chat history is stored securely and accessible only to you
-            through your personal account. Aitherapy&apos;s AI never sells or
+            through your personal account. Faye&apos;s AI never sells or
             shares your data with advertisers or external partners.
           </p>
           <h3>c. Secure Data Storage</h3>
@@ -85,7 +85,7 @@ export default function DataPrivacy() {
           </p>
           <h3>d. Minimal Data Collection</h3>
           <p>
-            Aitherapy collects only what&apos;s required to deliver effective
+            Faye collects only what&apos;s required to deliver effective
             CBT support. You can delete your data by deleting your account
             through your profile settings or by contacting our support team at
             any time.
@@ -105,7 +105,7 @@ export default function DataPrivacy() {
           <p>
             Trust is the foundation of healing. Whether you&apos;re managing
             anxiety, reframing negative thoughts, or building healthier habits,
-            you deserve a space that honors your privacy. Aitherapy&apos;s
+            you deserve a space that honors your privacy. Faye&apos;s
             HIPAA-aligned safeguards are our promise that your journey stays
             yours, secure, confidential, and protected. We care about you.
           </p>
@@ -115,10 +115,10 @@ export default function DataPrivacy() {
           <h3>1. Can anyone see my conversations?</h3>
           <p>
             No. Your chats are encrypted and stored privately under your
-            account. Even Aitherapy&apos;s team cannot view your personal
+            account. Even Faye&apos;s team cannot view your personal
             conversations.
           </p>
-          <h3>2. What kind of data does Aitherapy collect?</h3>
+          <h3>2. What kind of data does Faye collect?</h3>
           <p>
             We collect only what&apos;s necessary to provide and improve your
             CBT experience such as your messages, basic usage statistics, and
@@ -138,17 +138,17 @@ export default function DataPrivacy() {
             team. Once deleted, your information is removed from our active
             systems and backups.
           </p>
-          <h3>5. Does Aitherapy share information with third parties?</h3>
+          <h3>5. Does Faye share information with third parties?</h3>
           <p>
             No. We do not share, sell, or trade your data with advertisers or
             outside partners. Any integrations (such as payment processors)
             follow their own security standards and are used solely to deliver
-            the Aitherapy service.
+            the Faye service.
           </p>
-          <h3>6. Why does HIPAA matter for Aitherapy?</h3>
+          <h3>6. Why does HIPAA matter for Faye?</h3>
           <p>
             HIPAA sets a gold standard for privacy in healthcare. By aligning
-            with it, Aitherapy ensures that mental health support powered by AI
+            with it, Faye ensures that mental health support powered by AI
             remains as private, ethical, and secure as traditional therapy
             sessions.
           </p>
@@ -163,7 +163,7 @@ export default function DataPrivacy() {
               <Link href="/terms-and-conditions">Terms and Conditions</Link>
             </li>
             <li>
-              <Link href="/how-aitherapy-works">How Aitherapy Works</Link>
+              <Link href="/how-aitherapy-works">How Faye Works</Link>
             </li>
           </ul>
         </section>

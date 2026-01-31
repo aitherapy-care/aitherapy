@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   description:
     'Join now and start talking to your free AI therapist. Experience AI-powered mental wellness anytime, anywhere. Sign up in seconds!',
   alternates: {
-    canonical: 'https://www.aitherapy.care/signup',
+    canonical: 'https://www.talktofayeai.com/signup',
   },
 };
 

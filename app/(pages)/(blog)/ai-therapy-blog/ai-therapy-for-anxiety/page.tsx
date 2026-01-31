@@ -73,7 +73,7 @@ export default function AITForAnxietyPage() {
         are available 24/7, making it easy to get help whenever anxiety strikes.
       </p>
       <p>
-        One such tool is <a href="https://www.aitherapy.care">Aitherapy</a>, an
+        One such tool is <a href="https://www.talktofayeai.com">Faye</a>, an
         AI-driven mental wellness platform that offers real-time support for
         stress and anxiety.
       </p>
@@ -88,8 +88,8 @@ export default function AITForAnxietyPage() {
       <p>Some of the most popular AI therapy chatbots include:</p>
       <ul className="list-check">
         <li>
-          Aitherapy -&nbsp;
-          <a href="https://www.aitherapy.care">AI-powered chatbot</a> that helps
+          Faye -&nbsp;
+          <a href="https://www.talktofayeai.com">AI-powered chatbot</a> that helps
           users manage anxiety and stress with guided support.
         </li>
         <li>
@@ -118,8 +118,8 @@ export default function AITForAnxietyPage() {
       <p>Some of the most effective AI-driven mindfulness apps include:</p>
       <ul className="list-check">
         <li>
-          Aitherapy -&nbsp;
-          <a href="https://www.aitherapy.care">
+          Faye -&nbsp;
+          <a href="https://www.talktofayeai.com">
             AI-guided relaxation techniques
           </a>
           &nbsp; for reducing stress.
@@ -149,7 +149,7 @@ export default function AITForAnxietyPage() {
       </ul>
       <p>
         AI-assisted CBT platforms, such as&nbsp;
-        <a href="https://www.aitherapy.care">Aitherapy</a>, use AI-driven
+        <a href="https://www.talktofayeai.com">Faye</a>, use AI-driven
         learning techniques to provide tailored CBT exercises based on user
         interactions.
       </p>
@@ -180,7 +180,7 @@ export default function AITForAnxietyPage() {
       </p>
       <p>
         If you&apos;re looking for an AI tool to help manage anxiety,&nbsp;
-        <a href="https://www.aitherapy.care">Aitherapy</a> offers instant access
+        <a href="https://www.talktofayeai.com">Faye</a> offers instant access
         to AI-driven support.
       </p>
       <hr />
@@ -209,7 +209,7 @@ export default function AITForAnxietyPage() {
       </p>
       <ul className="list-check">
         <li>
-          <a href="https://www.aitherapy.care">Aitherapy</a> - AI-driven mental
+          <a href="https://www.talktofayeai.com">Faye</a> - AI-driven mental
           health supportfor stress, anxiety, and emotional wellness.
         </li>
         <li>MindDoc - AI-based journaling and mental health tracking.</li>
@@ -251,7 +251,7 @@ export default function AITForAnxietyPage() {
       </p>
       <p>
         For individuals dealing with mild to moderate anxiety, AI therapy
-        platforms like <a href="https://www.aitherapy.care">Aitherapy</a> offer
+        platforms like <a href="https://www.talktofayeai.com">Faye</a> offer
         a convenient and effective way to build resilience and improve emotional
         well-being.
       </p>
@@ -262,12 +262,12 @@ export default function AITForAnxietyPage() {
       </p>
       <p>
         Ready to explore AI therapy? Try&nbsp;
-        <a href="https://www.aitherapy.care">Aitherapy</a> today.
+        <a href="https://www.talktofayeai.com">Faye</a> today.
       </p>
       <div className="mt-12 flex w-full flex-col items-center justify-center text-center text-base">
         <span className="font-semibold">Ali Yilmaz</span>
         <p className="max-w-[80%] text-center leading-8 text-balance md:max-w-[66%]">
-          Ali is the co-founder of Aitherapy, a 24/7 Free AI Therapist. Inspired
+          Ali is the co-founder of Faye, a 24/7 Free AI Therapist. Inspired
           by personal experiences and a mission to make therapy more affordable
           and accessible, Ali writes about mental health, self-care, and the
           future of AI in therapy.

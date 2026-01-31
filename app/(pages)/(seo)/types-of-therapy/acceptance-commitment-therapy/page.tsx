@@ -1,19 +1,19 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Acceptance and Commitment Therapy (ACT) | Aitherapy',
+  title: 'Acceptance and Commitment Therapy (ACT) | Faye',
   description:
     'Learn about Acceptance and Commitment Therapy (ACT), a therapy that helps individuals accept their thoughts and emotions while living in alignment with their values. Discover its benefits and techniques.',
   openGraph: {
-    title: 'Acceptance and Commitment Therapy (ACT) | Aitherapy',
+    title: 'Acceptance and Commitment Therapy (ACT) | Faye',
     description:
       'Explore Acceptance and Commitment Therapy (ACT), a practical approach to improving mental health by accepting emotions and committing to meaningful actions.',
-    url: 'https://aitherapy.care/therapy-types/acceptance-commitment-therapy',
+    url: 'https://talktofayeai.com/therapy-types/acceptance-commitment-therapy',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Acceptance and Commitment Therapy (ACT) | Aitherapy',
+    title: 'Acceptance and Commitment Therapy (ACT) | Faye',
     description:
       'Discover ACT, a therapy that teaches acceptance of thoughts and emotions while guiding you to live according to your values.',
   },

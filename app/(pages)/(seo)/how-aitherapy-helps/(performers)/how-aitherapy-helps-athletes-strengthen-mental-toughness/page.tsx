@@ -1,22 +1,22 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Strengthening Mental Toughness for Athletes | Aitherapy',
+  title: 'Strengthening Mental Toughness for Athletes | Faye',
   description:
-    'Learn how Aitherapy helps athletes build mental toughness, maintain focus, and enhance performance through AI-driven mental wellness support.',
+    'Learn how Faye helps athletes build mental toughness, maintain focus, and enhance performance through AI-driven mental wellness support.',
   openGraph: {
-    title: 'Strengthening Mental Toughness for Athletes | Aitherapy',
+    title: 'Strengthening Mental Toughness for Athletes | Faye',
     description:
-      'Learn how Aitherapy helps athletes build mental toughness, maintain focus, and enhance performance through AI-driven mental wellness support.',
-    url: 'https://aitherapy.care/how-aitherapy-helps/how-aitherapy-helps-athletes-strengthen-mental-toughness',
-    siteName: 'Aitherapy',
+      'Learn how Faye helps athletes build mental toughness, maintain focus, and enhance performance through AI-driven mental wellness support.',
+    url: 'https://talktofayeai.com/how-aitherapy-helps/how-aitherapy-helps-athletes-strengthen-mental-toughness',
+    siteName: 'Faye',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Strengthening Mental Toughness for Athletes | Aitherapy',
+    title: 'Strengthening Mental Toughness for Athletes | Faye',
     description:
-      'Learn how Aitherapy helps athletes build mental toughness, maintain focus, and enhance performance through AI-driven mental wellness support.',
+      'Learn how Faye helps athletes build mental toughness, maintain focus, and enhance performance through AI-driven mental wellness support.',
   },
 };
 
@@ -24,14 +24,14 @@ export default function HowAitherapyHelpsAthletes() {
   return (
     <article className="px-global-x-sm lg:px-global-x-lg">
       <header>
-        <h1>How Aitherapy Helps Athletes Strengthen Mental Toughness</h1>
+        <h1>How Faye Helps Athletes Strengthen Mental Toughness</h1>
       </header>
       <section>
         <p>
           Mental toughness is a critical factor in athletic success. It allows
           athletes to stay focused under pressure, recover quickly from
           setbacks, and maintain motivation during training and competition.
-          Aitherapy provides AI-driven tools to help athletes strengthen mental
+          Faye provides AI-driven tools to help athletes strengthen mental
           resilience, improve focus, and perform at their best.
         </p>
       </section>
@@ -47,9 +47,9 @@ export default function HowAitherapyHelpsAthletes() {
         </p>
       </section>
       <section>
-        <h2>How Aitherapy Supports Mental Toughness</h2>
+        <h2>How Faye Supports Mental Toughness</h2>
         <p>
-          Aitherapy provides athletes with AI-guided exercises and strategies to
+          Faye provides athletes with AI-guided exercises and strategies to
           build resilience and focus:
         </p>
         <ul>
@@ -73,7 +73,7 @@ export default function HowAitherapyHelpsAthletes() {
       </section>
       <section>
         <h2>Benefits of Mental Toughness for Athletes</h2>
-        <p>Using Aitherapy to build mental toughness can help athletes:</p>
+        <p>Using Faye to build mental toughness can help athletes:</p>
         <ul>
           <li>
             <strong>Maintain Focus:</strong> Stay concentrated on goals despite
@@ -94,9 +94,9 @@ export default function HowAitherapyHelpsAthletes() {
         </ul>
       </section>
       <section>
-        <h2>Getting Started with Aitherapy</h2>
+        <h2>Getting Started with Faye</h2>
         <p>
-          Athletes can begin using Aitherapy by engaging with the
+          Athletes can begin using Faye by engaging with the
           platform&apos;s AI-guided exercises, visualization techniques, and
           mindfulness practices. Consistent use strengthens mental toughness
           over time, supporting better focus, confidence, and overall athletic

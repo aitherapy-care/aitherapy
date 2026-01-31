@@ -13,7 +13,7 @@ export default function BlogHomepage() {
       </h2>
       <nav className="grid auto-rows-fr grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
         <BlogCard
-          title="Top 5 AI Therapy Tools Revolutionizing Mental Health in 2025 | Aitherapy"
+          title="Top 5 AI Therapy Tools Revolutionizing Mental Health in 2025 | Faye"
           author="Ali Yilmaz"
           date="05/01/2025"
           slug="ai-therapy-tools-2025"

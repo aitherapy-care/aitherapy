@@ -1,20 +1,20 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Solution-Focused Brief Therapy (SFBT) | Aitherapy',
+  title: 'Solution-Focused Brief Therapy (SFBT) | Faye',
   description:
     'Solution-Focused Brief Therapy (SFBT) helps individuals set goals, identify solutions, and leverage strengths to overcome challenges and improve well-being.',
   openGraph: {
-    title: 'Solution-Focused Brief Therapy (SFBT) | Aitherapy',
+    title: 'Solution-Focused Brief Therapy (SFBT) | Faye',
     description:
       'Discover how Solution-Focused Brief Therapy empowers clients to focus on solutions, achieve goals, and build resilience through practical, goal-oriented techniques.',
-    url: 'https://aitherapy.care/therapy-types/solution-focused-brief-therapy',
-    siteName: 'Aitherapy',
+    url: 'https://talktofayeai.com/therapy-types/solution-focused-brief-therapy',
+    siteName: 'Faye',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Solution-Focused Brief Therapy (SFBT) | Aitherapy',
+    title: 'Solution-Focused Brief Therapy (SFBT) | Faye',
     description:
       'Learn about Solution-Focused Brief Therapy, a goal-oriented approach that emphasizes solutions and client strengths to create meaningful change.',
   },

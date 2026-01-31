@@ -1,16 +1,16 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Aitherapy Pricing | Affordable AI Therapy Plans',
+  title: 'Faye Pricing | Affordable AI Therapy Plans',
   description:
-    `When 10 free messages a day aren't enough, upgrade to Aitherapy Premium. Get unlimited 24/7 AI therapy powered by CBT.`,
+    `When 10 free messages a day aren't enough, upgrade to Faye Premium. Get unlimited 24/7 AI therapy powered by CBT.`,
   alternates: {
-    canonical: 'https://www.aitherapy.care/pricing',
+    canonical: 'https://www.talktofayeai.com/pricing',
   },
   openGraph: {
-    title: 'Aitherapy Pricing | Affordable AI Therapy Plans',
+    title: 'Faye Pricing | Affordable AI Therapy Plans',
     description:
-      `When 10 free messages a day aren't enough, upgrade to Aitherapy Premium. Get unlimited 24/7 AI therapy powered by CBT.`,
+      `When 10 free messages a day aren't enough, upgrade to Faye Premium. Get unlimited 24/7 AI therapy powered by CBT.`,
   },
 };
 
@@ -21,14 +21,14 @@ export default function PricingAITPage() {
 
       <p>
         Whether you&apos;re here to reflect occasionally or build a consistent
-        emotional growth practice, Aitherapy offers plans that remain{' '}
+        emotional growth practice, Faye offers plans that remain{' '}
         <strong>affordable, flexible, and judgment-free</strong>.
       </p>
 
       <h2>Free Plan — Start With Awareness</h2>
 
       <p>
-        Perfect if you&apos;re beginning your journey or exploring how Aitherapy
+        Perfect if you&apos;re beginning your journey or exploring how Faye
         supports your thought process.
       </p>
 
@@ -83,7 +83,7 @@ export default function PricingAITPage() {
 
       <p>We believe support should be accessible, not exclusive.</p>
       <p>
-        Aitherapy&apos;s pricing remains a fraction of traditional options so{' '}
+        Faye&apos;s pricing remains a fraction of traditional options so{' '}
         <strong>
           more people have a safe place to talk, learn, regulate, and grow
         </strong>{' '}

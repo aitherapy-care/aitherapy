@@ -78,7 +78,7 @@ export default function AITVSTraditionalPage() {
         </li>
       </ul>
       <p>
-        One such platform is <a href="https://www.aitherapy.care">Aitherapy</a>,
+        One such platform is <a href="https://www.talktofayeai.com">Faye</a>,
         which offers AI-driven support for managing anxiety, stress, and
         emotional health.
       </p>
@@ -96,7 +96,7 @@ export default function AITVSTraditionalPage() {
         </li>
         <li>
           Affordable and Free Options - Many AI-based therapy tools, like&nbsp;
-          <a href="https://www.aitherapy.care">Aitherapy</a>, provide free or
+          <a href="https://www.talktofayeai.com">Faye</a>, provide free or
           low-cost support, making mental health care more accessible.
         </li>
         <li>
@@ -186,7 +186,7 @@ export default function AITVSTraditionalPage() {
       <p>
         AI and traditional therapy can also complement each other. Some people
         use AI therapy for daily mental wellness support, such as with&nbsp;
-        <a href="https://www.aitherapy.care">Aitherapy</a>, while attending
+        <a href="https://www.talktofayeai.com">Faye</a>, while attending
         human therapy sessions for in-depth guidance.
       </p>
       <hr />
@@ -212,7 +212,7 @@ export default function AITVSTraditionalPage() {
       </ul>
       <p>
         If you’re unsure, you can try AI therapy as a starting point with&nbsp;
-        <a href="https://www.aitherapy.care">Aitherapy</a> and transition to
+        <a href="https://www.talktofayeai.com">Faye</a> and transition to
         traditional therapy if needed.
       </p>
       <hr />
@@ -225,7 +225,7 @@ export default function AITVSTraditionalPage() {
       </ul>
       <p>
         AI-powered tools, like&nbsp;
-        <a href="https://www.aitherapy.care">Aitherapy</a>, use machine learning
+        <a href="https://www.talktofayeai.com">Faye</a>, use machine learning
         to refine recommendations, making mental health guidance more relevant
         to individual needs.
       </p>
@@ -287,13 +287,13 @@ export default function AITVSTraditionalPage() {
       </p>
       <p>
         If you’re looking to explore AI therapy, try&nbsp;
-        <a href="https://www.aitherapy.care">Aitherapy</a> — an AI-driven mental
+        <a href="https://www.talktofayeai.com">Faye</a> — an AI-driven mental
         wellness tool designed to provide support anytime, anywhere.
       </p>
       <div className="mt-12 flex w-full flex-col items-center justify-center text-center text-base">
         <span className="font-semibold">Ali Yilmaz</span>
         <p className="max-w-[80%] text-center leading-8 text-balance md:max-w-[66%]">
-          Ali is the co-founder of Aitherapy, a 24/7 Free AI Therapist. Inspired
+          Ali is the co-founder of Faye, a 24/7 Free AI Therapist. Inspired
           by personal experiences and a mission to make therapy more affordable
           and accessible, Ali writes about mental health, self-care, and the
           future of AI in therapy.

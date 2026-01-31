@@ -18,10 +18,10 @@ const faqStructuredData: FAQStructuredData = {
         '@type': 'Answer',
         text: `AI therapy is a form of mental health support that utilizes
             artificial intelligence to provide personalized therapy sessions.
-            Aitherapy is trained to use Cognitive Behavioral Therapy techniques
-            under the guidance of professional therapists. At Aitherapy, we are
+            Faye is trained to use Cognitive Behavioral Therapy techniques
+            under the guidance of professional therapists. At Faye, we are
             using proven Cognitive Behavioral Therapy techniques that are backed
-            by science. Aitherapy is designed to provide accessible,
+            by science. Faye is designed to provide accessible,
             affordable, and effective mental wellness support at any given time.`,
       },
     },
@@ -40,10 +40,10 @@ const faqStructuredData: FAQStructuredData = {
     },
     {
       '@type': 'Question',
-      name: 'Is My Data Safe with Aitherapy?',
+      name: 'Is My Data Safe with Faye?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: `At Aitherapy, we prioritize your data's security. Utilizing
+        text: `At Faye, we prioritize your data's security. Utilizing
             advanced encryption, adhering to strict data protection laws like
             GDPR, and maintaining a ready incident response plan, we ensure your
             information is handled with the utmost care. You have complete
@@ -65,7 +65,7 @@ const poppins = Poppins({
 const environment = process.env.ENVIRONMENT as Environment;
 const siteUrl =
   environment === 'production'
-    ? 'https://aitherapy.care'
+    ? 'https://talktofayeai.com'
     : 'https://staging.aitherapy.care';
 
 export const viewport: Viewport = {
@@ -77,9 +77,9 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: 'AI Self-Care Companion | Aitherapy',
+  title: 'AI Self-Care Companion | Faye',
   description:
-    'Get free daily support from Aitherapy, your AI self-care companion. Manage stress, practice wellness, and feel better with private 24/7 available support.',
+    'Get free daily support from Faye, your AI self-care companion. Manage stress, practice wellness, and feel better with private 24/7 available support.',
   formatDetection: {
     email: true,
     telephone: false,
@@ -89,10 +89,10 @@ export const metadata: Metadata = {
   },
   appleWebApp: {
     capable: true,
-    title: 'Aitherapy',
+    title: 'Faye',
   },
   alternates: {
-    canonical: 'https://www.aitherapy.care/',
+    canonical: 'https://www.talktofayeai.com/',
   },
   icons: {
     icon: [
@@ -111,20 +111,20 @@ export const metadata: Metadata = {
     'msapplication-TileColor': '#da532c',
   },
   openGraph: {
-    title: 'AI Self-Care Companion | Aitherapy',
+    title: 'AI Self-Care Companion | Faye',
     description:
-      'Get free daily support from Aitherapy, your AI self-care companion. Manage stress, practice wellness, and feel better with private 24/7 available support.',
+      'Get free daily support from Faye, your AI self-care companion. Manage stress, practice wellness, and feel better with private 24/7 available support.',
     url: siteUrl,
-    siteName: 'aitherapy',
+    siteName: 'faye',
     locale: 'en-US',
     type: 'website',
   },
   twitter: {
-    title: 'AI Self-Care Companion | Aitherapy',
+    title: 'AI Self-Care Companion | Faye',
     card: 'summary_large_image',
     description:
-      'Get free daily support from Aitherapy, your AI self-care companion. Manage stress, practice wellness, and feel better with private 24/7 available support.',
-    creator: '@aitherapy',
+      'Get free daily support from Faye, your AI self-care companion. Manage stress, practice wellness, and feel better with private 24/7 available support.',
+    creator: '@faye',
   },
 };
 
@@ -136,7 +136,7 @@ export default async function RootLayout({
   const nonce = (await headers()).get('x-nonce')?.toString() || '';
 
   return (
-    <html lang="en" data-theme="aitherapy">
+    <html lang="en" data-theme="faye">
       <body className={`${poppins.variable} scroll-smooth font-sans`}>
         {children}
         <Script

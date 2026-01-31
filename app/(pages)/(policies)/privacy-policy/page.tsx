@@ -1,13 +1,13 @@
 export default function PrivacyPolicy() {
   return (
     <main className="prose xl:prose-lg prose-headings:leading-9 prose-h1:mb-2 prose-h1:text-2xl prose-h1:font-bold prose-h2:text-[20px] prose-h2:font-semibold prose-h3:text-[16px] prose-h3:font-semibold prose-a:text-primary prose-img:mb-0 prose-img:mt-0 px-global-x-sm lg:px-global-x-lg mb-12 py-8 pt-32 md:max-w-none">
-      <h1>Aitherapy Privacy Policy</h1>
+      <h1>Faye Privacy Policy</h1>
       <p>
         <strong>Effective Date:</strong> December 2, 2025
       </p>
       <h2>Our Promise to You</h2>
       <p>
-        At Aitherapy, your privacy is our top priority. We understand that when
+        At Faye, your privacy is our top priority. We understand that when
         you open up about your thoughts and emotions, you&apos;re sharing
         something deeply personal. We protect that trust through
         industry-leading safeguards, strong encryption, and a simple promise:{' '}
@@ -22,7 +22,7 @@ export default function PrivacyPolicy() {
         your personal data remains protected at every stage.
       </p>
       <p>
-        At Aitherapy, <strong>we care about people</strong>, and that includes
+        At Faye, <strong>we care about people</strong>, and that includes
         protecting your privacy.
       </p>
       <p>
@@ -31,12 +31,12 @@ export default function PrivacyPolicy() {
       </p>
       <h3>1. Introduction and Overview</h3>
       <p>
-        Aitherapy LLC (&quot;Aitherapy,&quot; &quot;we,&quot; &quot;our,&quot;
+        Faye LLC (&quot;Faye,&quot; &quot;we,&quot; &quot;our,&quot;
         or &quot;us&quot;) provides an AI-powered CBT self-help platform and
         related digital services (“Services”).
       </p>
       <p>
-        By using Aitherapy, you agree to the practices described in this Privacy
+        By using Faye, you agree to the practices described in this Privacy
         Policy.
       </p>
       <p>
@@ -44,9 +44,9 @@ export default function PrivacyPolicy() {
         global privacy standards, and follow <strong>HIPAA-aligned</strong>{' '}
         safeguards to protect sensitive data.
       </p>
-      <h3>2. What Aitherapy Is (and Isn&apos;t)</h3>
+      <h3>2. What Faye Is (and Isn&apos;t)</h3>
       <p>
-        Aitherapy is a <strong>self-help and wellness tool</strong>, not a
+        Faye is a <strong>self-help and wellness tool</strong>, not a
         medical or clinical provider.
       </p>
       <p>
@@ -77,7 +77,7 @@ export default function PrivacyPolicy() {
             </li>
             <li>
               Billing information processed by Stripe, our secure third-party
-              payment provider. Aitherapy does not store or see your full credit
+              payment provider. Faye does not store or see your full credit
               card data.
             </li>
           </ul>
@@ -86,12 +86,12 @@ export default function PrivacyPolicy() {
           <strong>Conversation Data</strong>
           <ul>
             <li>
-              Messages you send to Aitherapy (“Inputs”) and the AI responses you
+              Messages you send to Faye (“Inputs”) and the AI responses you
               receive (“Outputs”).
             </li>
             <li>
               This data is <strong>encrypted end-to-end</strong> and{' '}
-              <strong>unreadable to anyone</strong>, including Aitherapy staff
+              <strong>unreadable to anyone</strong>, including Faye staff
               and system administrators.
             </li>
             <li>
@@ -157,7 +157,7 @@ export default function PrivacyPolicy() {
       advertising.
       <h3>5. Our Privacy and Security Standards</h3>
       <p>
-        Aitherapy follows the same principles that govern healthcare-level data
+        Faye follows the same principles that govern healthcare-level data
         protection. We maintain{' '}
         <strong>
           HIPAA-aligned technical, physical, and administrative safeguards
@@ -222,7 +222,7 @@ export default function PrivacyPolicy() {
           indefinitely for performance monitoring and safety analysis.
         </li>
         <li>
-          You can delete your account at any time from within the Aitherapy app
+          You can delete your account at any time from within the Faye app
           and website or by contacting{' '}
           <a href="mailto:support@aitherapy.care">support@aitherapy.care</a>.
         </li>
@@ -230,7 +230,7 @@ export default function PrivacyPolicy() {
       <h3>7. Legal Basis for Processing (GDPR)</h3>
       <p>
         For users in the European Union, United Kingdom, and Switzerland,
-        Aitherapy processes personal data under one or more of the following
+        Faye processes personal data under one or more of the following
         legal bases:
       </p>
       <ul>
@@ -240,7 +240,7 @@ export default function PrivacyPolicy() {
         </li>
         <li>
           <strong>Contractual necessity:</strong> To provide and maintain access
-          to Aitherapy.
+          to Faye.
         </li>
         <li>
           <strong>Legitimate interests:</strong> To improve product performance
@@ -278,7 +278,7 @@ export default function PrivacyPolicy() {
         </li>
         <li>Right to request deletion of data.</li>
         <li>
-          Right to opt out of any data sales (Aitherapy does not sell data).
+          Right to opt out of any data sales (Faye does not sell data).
         </li>
         <li>
           Right to equal service and pricing regardless of privacy choices.
@@ -286,12 +286,12 @@ export default function PrivacyPolicy() {
       </ul>
       <p>
         To exercise any of these rights, you can update or delete your data and
-        account in Aitherapy&apos;s website and app or contact us at{' '}
+        account in Faye&apos;s website and app or contact us at{' '}
         <a href="mailto:support@aitherapy.care">support@aitherapy.care</a>.
       </p>
       <h3>9. International Data Transfers</h3>
       <p>
-        Aitherapy operates globally and may process information in secure data
+        Faye operates globally and may process information in secure data
         centers located in the United States or other regions where our trusted
         providers operate.
       </p>
@@ -302,7 +302,7 @@ export default function PrivacyPolicy() {
       </p>
       <h3>10. Marketing and Communications</h3>
       <p>
-        If you opt in, Aitherapy may send you emails about wellness tips,
+        If you opt in, Faye may send you emails about wellness tips,
         product updates, or relevant offers.
       </p>
       <p>
@@ -316,7 +316,7 @@ export default function PrivacyPolicy() {
       </p>
       <h3>11. Children&apos;s Privacy</h3>
       <p>
-        Aitherapy is intended for users <strong>16 years or older.</strong>
+        Faye is intended for users <strong>16 years or older.</strong>
       </p>
       <p>We do not knowingly collect or process information from children.</p>
       <p>
@@ -334,13 +334,13 @@ export default function PrivacyPolicy() {
       </p>
       <p>
         The latest version will always be available at{' '}
-        <a href="https://www.aitherapy.care/privacy-policy">
+        <a href="https://www.talktofayeai.com/privacy-policy">
           www.aitherapy.care/privacy-policy
         </a>
         .
       </p>
       <p>
-        Continued use of Aitherapy after updates constitutes acceptance of the
+        Continued use of Faye after updates constitutes acceptance of the
         revised policy.
       </p>
       <h3>13. Contact Us</h3>
@@ -349,7 +349,7 @@ export default function PrivacyPolicy() {
         Policy or how we handle your data, you can reach us at:
       </p>
       <p>
-        <strong>Entity:</strong> Aitherapy LLC
+        <strong>Entity:</strong> Faye LLC
       </p>
       <p>
         <strong>Registered in:</strong> United States, Nevada
@@ -364,7 +364,7 @@ export default function PrivacyPolicy() {
       <p>We take every inquiry seriously and aim to respond within 30 days.</p>
       <h3>Summary</h3>
       <p>
-        Aitherapy is built on empathy and trust. Your messages are private,
+        Faye is built on empathy and trust. Your messages are private,
         encrypted, and never read by anyone, including us.
       </p>
       <p>
@@ -373,7 +373,7 @@ export default function PrivacyPolicy() {
         all related information at any time.
       </p>
       <p>
-        At Aitherapy, <strong>we care about people</strong>, and that includes
+        At Faye, <strong>we care about people</strong>, and that includes
         protecting your privacy.
       </p>
     </main>

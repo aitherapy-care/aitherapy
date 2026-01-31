@@ -15,19 +15,19 @@ type TherapyCategory = {
 };
 
 export const metadata: Metadata = {
-  title: 'Types of Therapy | Aitherapy',
+  title: 'Types of Therapy | Faye',
   description:
     'Discover different types of therapy, from Cognitive Behavioral Therapy (CBT) and Dialectical Behavior Therapy (DBT) to EMDR, couples therapy, and more. Learn which approach might be right for you.',
   openGraph: {
-    title: 'Types of Therapy | Aitherapy',
+    title: 'Types of Therapy | Faye',
     description:
       'Discover different types of therapy, from Cognitive Behavioral Therapy (CBT) and Dialectical Behavior Therapy (DBT) to EMDR, couples therapy, and more. Learn which approach might be right for you.',
-    url: 'https://aitherapy.care/therapy-types',
+    url: 'https://talktofayeai.com/therapy-types',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Types of Therapy | Aitherapy',
+    title: 'Types of Therapy | Faye',
     description:
       'Discover different types of therapy, from Cognitive Behavioral Therapy (CBT) and Dialectical Behavior Therapy (DBT) to EMDR, couples therapy, and more. Learn which approach might be right for you.',
   },

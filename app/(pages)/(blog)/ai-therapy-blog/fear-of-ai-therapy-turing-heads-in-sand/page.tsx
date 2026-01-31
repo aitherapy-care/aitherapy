@@ -77,7 +77,7 @@ export default function FearOfAITPage() {
       <h2>The Modern Version—AI in Therapy</h2>
       <p>
         Today, that same fear plays out in mental health. AI therapists like
-        <a href="https://www.aitherapy.care">Aitherapy</a> are often met with
+        <a href="https://www.talktofayeai.com">Faye</a> are often met with
         skepticism. Not always because they don’t work—in fact, studies have
         shown that conversational agents can provide measurable support for
         mental well-being (Fitzpatrick et al., 2017)—but because they feel wrong
@@ -136,7 +136,7 @@ export default function FearOfAITPage() {
       <div className="mt-12 flex w-full flex-col items-center justify-center text-center text-base">
         <span className="font-semibold">Ali Yilmaz</span>
         <p className="max-w-[80%] text-center leading-8 text-balance md:max-w-[66%]">
-          Ali is the co-founder of Aitherapy, a 24/7 Free AI Therapist. Inspired
+          Ali is the co-founder of Faye, a 24/7 Free AI Therapist. Inspired
           by personal experiences and a mission to make therapy more affordable
           and accessible, Ali writes about mental health, self-care, and the
           future of AI in therapy.

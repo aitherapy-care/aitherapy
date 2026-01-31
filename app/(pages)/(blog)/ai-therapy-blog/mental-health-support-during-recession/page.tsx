@@ -17,13 +17,13 @@ const articleStructuredData: ArticleStructuredData = {
 };
 
 export const metadata: Metadata = {
-  title: 'Affordable Mental Health Support During a Recession | Aitherapy',
+  title: 'Affordable Mental Health Support During a Recession | Faye',
   description:
-    'Struggling with anxiety or stress during tough financial times? Get free, 24/7 mental health support with Aitherapy. No insurance. No waiting.',
+    'Struggling with anxiety or stress during tough financial times? Get free, 24/7 mental health support with Faye. No insurance. No waiting.',
   openGraph: {
-    title: 'Affordable Mental Health Support During a Recession | Aitherapy',
+    title: 'Affordable Mental Health Support During a Recession | Faye',
     description:
-      'Struggling with anxiety or stress during tough financial times? Get free, 24/7 mental health support with Aitherapy. No insurance. No waiting.',
+      'Struggling with anxiety or stress during tough financial times? Get free, 24/7 mental health support with Faye. No insurance. No waiting.',
     type: 'article',
   },
 };
@@ -150,7 +150,7 @@ export default function MentalHealthSupportDuringRecessionPage() {
         .
       </p>
       <p>
-        That&apos;s why we built&nbsp;<strong>Aitherapy</strong>&nbsp;— an
+        That&apos;s why we built&nbsp;<strong>Faye</strong>&nbsp;— an
         AI-powered mental health support system that&apos;s:
       </p>
       <ul className="list-check">
@@ -166,7 +166,7 @@ export default function MentalHealthSupportDuringRecessionPage() {
       </ul>
       <p>
         Whether you need emotional check-ins, help with anxiety, or tools to
-        manage stress, <a href="https://www.aitherapy.care">Aitherapy</a>
+        manage stress, <a href="https://www.talktofayeai.com">Faye</a>
         &nbsp;is here — anytime, anywhere. No insurance, no appointments, no
         pressure.
       </p>
@@ -184,7 +184,7 @@ export default function MentalHealthSupportDuringRecessionPage() {
       <ul className="list-disc">
         <li>
           <strong>
-            Use <a href="https://www.aitherapy.care">Aitherapy</a>
+            Use <a href="https://www.talktofayeai.com">Faye</a>
           </strong>
           &nbsp;to check in with how you feel
         </li>
@@ -207,7 +207,7 @@ export default function MentalHealthSupportDuringRecessionPage() {
       <hr />
       <h2>Additional Free or Low-Cost Mental Health Resources</h2>
       <p>
-        If you&apos;re looking for more support beyond Aitherapy, here are a few
+        If you&apos;re looking for more support beyond Faye, here are a few
         trusted places to turn:
       </p>
       <ul className="list-disc">
@@ -245,7 +245,7 @@ export default function MentalHealthSupportDuringRecessionPage() {
           sentences. Walk 1 block.
         </li>
         <li>
-          <strong>Try Aitherapy:</strong>&nbsp;It&apos;s free, easy to use, and
+          <strong>Try Faye:</strong>&nbsp;It&apos;s free, easy to use, and
           always open — even at 3 AM.
         </li>
         <li>
@@ -273,15 +273,15 @@ export default function MentalHealthSupportDuringRecessionPage() {
       </strong>
       <p>
         <strong>
-          Have you talked to Aitherapy yet? It&apos;s free —{' '}
-          <a href="https://www.aitherapy.care/signup">start now</a>.
+          Have you talked to Faye yet? It&apos;s free —{' '}
+          <a href="https://www.talktofayeai.com/signup">start now</a>.
         </strong>
       </p>
 
       <div className="mt-12 flex w-full flex-col items-center justify-center text-center text-base">
         <span className="font-semibold">Ali Yilmaz</span>
         <p className="max-w-[80%] text-center leading-8 text-balance md:max-w-[66%]">
-          Ali is the co-founder of Aitherapy, a 24/7 Free AI Therapist. Inspired
+          Ali is the co-founder of Faye, a 24/7 Free AI Therapist. Inspired
           by personal experiences and a mission to make therapy more affordable
           and accessible, Ali writes about mental health, self-care, and the
           future of AI in therapy.

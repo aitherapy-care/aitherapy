@@ -1,16 +1,16 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'How Aitherapy Works | AI-Powered CBT Support',
+  title: 'How Faye Works | AI-Powered CBT Support',
   description:
-    'See how Aitherapy combines AI and Cognitive Behavioral Therapy to deliver personalized mental health support. Safe, private, and available 24/7.',
+    'See how Faye combines AI and Cognitive Behavioral Therapy to deliver personalized mental health support. Safe, private, and available 24/7.',
   alternates: {
-    canonical: 'https://www.aitherapy.care/how-aitherapy-works',
+    canonical: 'https://www.talktofayeai.com/how-aitherapy-works',
   },
   openGraph: {
-    title: 'How Aitherapy Works | AI-Powered CBT Support',
+    title: 'How Faye Works | AI-Powered CBT Support',
     description:
-      'See how Aitherapy combines AI and Cognitive Behavioral Therapy to deliver personalized mental health support. Safe, private, and available 24/7.',
+      'See how Faye combines AI and Cognitive Behavioral Therapy to deliver personalized mental health support. Safe, private, and available 24/7.',
   },
 };
 
@@ -18,10 +18,10 @@ export default function HowAITWorksPage() {
   return (
     <>
       <h1 className="text-center">
-        How Aitherapy Works: Built on Research, Backed by Experts
+        How Faye Works: Built on Research, Backed by Experts
       </h1>
       <p>
-        Aitherapy isn&apos;t just another AI chatbot. It&apos;s a carefully
+        Faye isn&apos;t just another AI chatbot. It&apos;s a carefully
         designed mental wellness platform powered by{' '}
         <strong>Cognitive Behavioral Therapy (CBT)</strong>, one of the most
         researched and effective methods for improving emotional wellbeing.
@@ -68,13 +68,13 @@ export default function HowAITWorksPage() {
             </a>
           </li>
           <li>
-            <strong>It encourages active participation.</strong> Aitherapy helps
+            <strong>It encourages active participation.</strong> Faye helps
             you become your own coach, using proven CBT frameworks to build
             healthier thought patterns over time.
           </li>
         </ul>
         <p>
-          That&apos;s why Aitherapy is not just <em>using AI to chat</em>,
+          That&apos;s why Faye is not just <em>using AI to chat</em>,
           it&apos;s using AI to help you{' '}
           <strong>practice CBT techniques</strong> anytime, anywhere.
         </p>
@@ -84,7 +84,7 @@ export default function HowAITWorksPage() {
       <section>
         <h2>Grounded in Proven Methods</h2>
         <p>
-          Aitherapy blends <strong>Cognitive Behavioral Therapy (CBT)</strong>,
+          Faye blends <strong>Cognitive Behavioral Therapy (CBT)</strong>,
           mindfulness, and emotional regulation strategies. Our design is
           informed by respected research from:
         </p>
@@ -97,7 +97,7 @@ export default function HowAITWorksPage() {
           </li>
         </ul>
         <p>
-          These methods help Aitherapy guide you through reflection, challenge
+          These methods help Faye guide you through reflection, challenge
           unhelpful thoughts, and encourage action, the same core steps used in
           traditional CBT sessions.
         </p>
@@ -107,7 +107,7 @@ export default function HowAITWorksPage() {
       <section>
         <h2>Co-Created with Experts</h2>
         <p>
-          From the beginning, Aitherapy was developed in collaboration with{' '}
+          From the beginning, Faye was developed in collaboration with{' '}
           <strong>
             licensed therapists, clinical advisors, and CBT practitioners
           </strong>
@@ -127,7 +127,7 @@ export default function HowAITWorksPage() {
           </li>
         </ul>
         <p>
-          We continue to review Aitherapy with clinical partners to ensure it
+          We continue to review Faye with clinical partners to ensure it
           aligns with evolving digital wellness and ethical standards.
         </p>
       </section>
@@ -135,7 +135,7 @@ export default function HowAITWorksPage() {
       {/* How It Works in Practice */}
       <section>
         <h2>How It Works in Practice</h2>
-        <p>Every Aitherapy session follows CBT&apos;s proven structure:</p>
+        <p>Every Faye session follows CBT&apos;s proven structure:</p>
         <ol>
           <li>
             <strong>Check-in:</strong> Identify how you&apos;re feeling and
@@ -159,9 +159,9 @@ export default function HowAITWorksPage() {
         </ol>
       </section>
 
-      {/* What Makes Aitherapy Different */}
+      {/* What Makes Faye Different */}
       <section>
-        <h2>What Makes Aitherapy Different?</h2>
+        <h2>What Makes Faye Different?</h2>
         <ul className="list-disc">
           <li>
             <h3>24/7 Emotional Support:</h3> Always available when you need to
@@ -185,7 +185,7 @@ export default function HowAITWorksPage() {
       {/* Real-World Results */}
       <section>
         <h2>Real-World Results</h2>
-        <p>Aitherapy users report:</p>
+        <p>Faye users report:</p>
         <ul className="list-disc">
           <li>Feeling calmer and more self-aware after just a few sessions</li>
           <li>Catching negative thought patterns earlier</li>
@@ -197,7 +197,7 @@ export default function HowAITWorksPage() {
       {/* A Tool for Everyday Growth */}
       <section>
         <h2>A Tool for Everyday Growth</h2>
-        <p>Aitherapy is ideal for people who:</p>
+        <p>Faye is ideal for people who:</p>
         <ul className="list-disc">
           <li>
             Want structured mental wellness support outside therapy sessions
@@ -207,7 +207,7 @@ export default function HowAITWorksPage() {
         </ul>
         <p>
           While it&apos;s not a replacement for therapy in crisis situations,
-          Aitherapy can be your <strong>first step</strong> toward building
+          Faye can be your <strong>first step</strong> toward building
           emotional awareness and resilience.
         </p>
       </section>

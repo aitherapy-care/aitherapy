@@ -1,20 +1,20 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Couples Therapy | Aitherapy',
+  title: 'Couples Therapy | Faye',
   description:
     'Couples Therapy helps partners improve communication, resolve conflicts, and strengthen emotional intimacy to foster a healthier, more resilient relationship.',
   openGraph: {
-    title: 'Couples Therapy | Aitherapy',
+    title: 'Couples Therapy | Faye',
     description:
       'Explore how Couples Therapy can help partners navigate challenges, enhance connection, and build a stronger relationship.',
-    url: 'https://aitherapy.care/therapy-types/couples-therapy',
-    siteName: 'Aitherapy',
+    url: 'https://talktofayeai.com/therapy-types/couples-therapy',
+    siteName: 'Faye',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Couples Therapy | Aitherapy',
+    title: 'Couples Therapy | Faye',
     description:
       'Discover the benefits of Couples Therapy for improving communication, resolving conflicts, and fostering intimacy.',
   },

@@ -16,7 +16,7 @@ const Footer = () => {
             <div className="flex items-center gap-4">
               <Image
                 src={logoLight}
-                alt="Aitherapy logo"
+                alt="Faye logo"
                 className="h-[27px] w-[33px] md:h-[35px] md:w-[43px]"
               />
               <h2 className="inline-block text-[2rem] font-bold text-white">
@@ -33,11 +33,11 @@ const Footer = () => {
               Resources
             </Link>
             <Link
-              aria-label="How Aitherapy Helps"
+              aria-label="How Faye Helps"
               className="my-auto text-center text-base text-white no-underline transition-all md:leading-6 lg:hover:underline"
               href="/how-aitherapy-helps"
             >
-              How Aitherapy Helps
+              How Faye Helps
             </Link>
             <Link
               href="/data-privacy"

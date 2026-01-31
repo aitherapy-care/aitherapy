@@ -55,8 +55,8 @@ export default function EarnWithAitherapy() {
           </span>
         </h1>
         <p>
-          Share Aitherapy with your link and earn $10 for every person who
-          becomes Premium after signing up to Aitherapy through your link.
+          Share Faye with your link and earn $10 for every person who
+          becomes Premium after signing up to Faye through your link.
         </p>
         <p>
           Your link:{' '}
@@ -80,7 +80,7 @@ export default function EarnWithAitherapy() {
                 </span>
                 <span className="tooltip tooltip-primary tooltip-bottom inline-block text-xs md:text-sm">
                   <div className="tooltip-content max-w-32 px-1 text-sm text-white! md:max-w-40">
-                    Number of people signed up to Aitherapy using your link
+                    Number of people signed up to Faye using your link
                   </div>
                   <Info className="text-slate-700" size={16} />
                 </span>

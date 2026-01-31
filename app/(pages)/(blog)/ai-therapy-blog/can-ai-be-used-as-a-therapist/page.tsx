@@ -19,12 +19,12 @@ const articleStructuredData: ArticleStructuredData = {
 export const metadata: Metadata = {
   title: 'Can AI Be Used as a Therapist? Benefits, Risks & Real-World Insights',
   description:
-    'Can AI really replace a human therapist? Discover how AI therapy works, its benefits, limitations, and the future of mental health care with tools like Aitherapy.',
+    'Can AI really replace a human therapist? Discover how AI therapy works, its benefits, limitations, and the future of mental health care with tools like Faye.',
   openGraph: {
     title:
       'Can AI Be Used as a Therapist? Benefits, Risks & Real-World Insights',
     description:
-      'Can AI really replace a human therapist? Discover how AI therapy works, its benefits, limitations, and the future of mental health care with tools like Aitherapy.',
+      'Can AI really replace a human therapist? Discover how AI therapy works, its benefits, limitations, and the future of mental health care with tools like Faye.',
     type: 'article',
   },
 };
@@ -58,7 +58,7 @@ export default function CanAIBeTherapistPage() {
       <p>
         AI-driven therapy generally involves algorithms that simulate cognitive
         behavioral therapy (CBT), mindfulness techniques, and emotional support
-        through chatbots or virtual assistants. Platforms like Aitherapy have
+        through chatbots or virtual assistants. Platforms like Faye have
         begun leveraging AI to deliver timely mental health assistance, bridging
         accessibility gaps and providing affordable therapeutic solutions.
       </p>
@@ -157,7 +157,7 @@ export default function CanAIBeTherapistPage() {
       </ul>
       <h2>Real-World Examples: AI Therapy in Action</h2>
       <p>
-        Platforms like <a href="https://www.aitherapy.care">Aitherapy</a>{' '}
+        Platforms like <a href="https://www.talktofayeai.com">Faye</a>{' '}
         showcase AI therapy&apos;s potential by combining therapeutic methods
         with sophisticated AI algorithms. Users interact with AI therapists that
         provide tailored emotional support, practical coping strategies, and
@@ -174,7 +174,7 @@ export default function CanAIBeTherapistPage() {
       <h2>Conclusion</h2>
       <p>
         AI, when used thoughtfully and ethically, holds significant potential as
-        a supportive tool in mental health treatment. Platforms like Aitherapy
+        a supportive tool in mental health treatment. Platforms like Faye
         demonstrate how AI can effectively supplement traditional therapeutic
         services, making mental health care more accessible, affordable, and
         convenient. While it won&apos;t replace human therapists anytime soon,
@@ -188,7 +188,7 @@ export default function CanAIBeTherapistPage() {
       <div className="mt-12 flex w-full flex-col items-center justify-center text-center text-base">
         <span className="font-semibold">Ali Yilmaz</span>
         <p className="max-w-[80%] text-center leading-8 text-balance md:max-w-[66%]">
-          Ali is the co-founder of Aitherapy, a 24/7 Free AI Therapist. Inspired
+          Ali is the co-founder of Faye, a 24/7 Free AI Therapist. Inspired
           by personal experiences and a mission to make therapy more affordable
           and accessible, Ali writes about mental health, self-care, and the
           future of AI in therapy.

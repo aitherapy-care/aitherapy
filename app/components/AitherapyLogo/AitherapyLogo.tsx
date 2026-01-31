@@ -21,10 +21,9 @@ export default function AitherapyLogo({ size = 'lg' }: AitherapyLogoProps) {
         alt="aitherapy logo"
       />
       <span
-        className={`${size === 'sm' ? 'text-sm' : 'text-base'} font-bold ${size === 'lg' ? 'md:text-xl' : ''}`}
+        className={`${size === 'sm' ? 'text-sm' : 'text-base'} text-primary font-bold ${size === 'lg' ? 'md:text-xl' : ''}`}
       >
-        <span className="text-primary">ai</span>
-        <span className="text-black">therapy</span>
+        Faye
       </span>
     </Link>
   );

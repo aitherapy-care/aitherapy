@@ -30,7 +30,7 @@ export default function BlogLayout({ children }: { children: ReactNode }) {
         </article>
         <section className="mb-8 flex w-screen flex-col items-center justify-center gap-4">
           <p className="text-primary text-center text-[20px] leading-8 font-bold md:text-[40px] md:leading-[64px]">
-            Have you talked to Aitherapy yet?
+            Have you talked to Faye yet?
           </p>
           <Link
             href="/free"

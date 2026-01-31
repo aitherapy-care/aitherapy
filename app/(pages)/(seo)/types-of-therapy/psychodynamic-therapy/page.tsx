@@ -2,21 +2,21 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title:
-    'Psychodynamic Therapy: Understanding the Unconscious Mind | Aitherapy',
+    'Psychodynamic Therapy: Understanding the Unconscious Mind | Faye',
   description:
     'Explore Psychodynamic Therapy, a long-established approach to understanding unconscious processes, childhood experiences, and emotional conflicts. Learn about its techniques, benefits, and effectiveness.',
   openGraph: {
     title:
-      'Psychodynamic Therapy: Understanding the Unconscious Mind | Aitherapy',
+      'Psychodynamic Therapy: Understanding the Unconscious Mind | Faye',
     description:
       'Discover how Psychodynamic Therapy explores the unconscious mind, past experiences, and emotional conflicts to promote healing and self-awareness.',
-    url: 'https://aitherapy.care/therapy-types/psychodynamic-therapy',
+    url: 'https://talktofayeai.com/therapy-types/psychodynamic-therapy',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
     title:
-      'Psychodynamic Therapy: Understanding the Unconscious Mind | Aitherapy',
+      'Psychodynamic Therapy: Understanding the Unconscious Mind | Faye',
     description:
       'Learn how Psychodynamic Therapy explores unconscious processes, past experiences, and emotions to support mental health and self-growth.',
   },

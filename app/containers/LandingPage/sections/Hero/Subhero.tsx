@@ -36,11 +36,11 @@ export default function Subhero() {
             </h2>
           </header>
           <p className="text-xs leading-5 text-balance text-slate-700 md:text-[0.875rem] xl:leading-6">
-            Aitherapy brings the core tools of CBT into simple, supportive
+            Faye brings the core tools of CBT into simple, supportive
             conversations that make it easy to feel better and think more
             clearly.&nbsp;
             <Link className="text-blue-800" href={AIT_HELP_HEADER_ID}>
-              Learn more about how Aitherapy can help you.
+              Learn more about how Faye can help you.
             </Link>
           </p>
         </article>

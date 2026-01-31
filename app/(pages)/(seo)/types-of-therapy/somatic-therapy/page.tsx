@@ -1,20 +1,20 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Somatic Therapy | Aitherapy',
+  title: 'Somatic Therapy | Faye',
   description:
     'Somatic Therapy integrates mind-body techniques to release trauma stored in the body, improving emotional regulation, reducing stress, and promoting overall well-being.',
   openGraph: {
-    title: 'Somatic Therapy | Aitherapy',
+    title: 'Somatic Therapy | Faye',
     description:
       'Discover how Somatic Therapy helps release stored trauma and tension, enhancing emotional and physical well-being.',
-    url: 'https://aitherapy.care/therapy-types/somatic-therapy',
-    siteName: 'Aitherapy',
+    url: 'https://talktofayeai.com/therapy-types/somatic-therapy',
+    siteName: 'Faye',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Somatic Therapy | Aitherapy',
+    title: 'Somatic Therapy | Faye',
     description:
       'Learn how Somatic Therapy integrates mind-body approaches to improve emotional and physical health.',
   },

@@ -6,7 +6,7 @@ const articleStructuredData: ArticleStructuredData = {
   '@context': 'https://schema.org',
   '@type': 'TechArticle',
   headline:
-    'Top 5 AI Therapy Tools Revolutionizing Mental Health in 2025 | Aitherapy',
+    'Top 5 AI Therapy Tools Revolutionizing Mental Health in 2025 | Faye',
   datePublished: '2025-05-01T08:00:00+08:00',
   author: [
     {
@@ -18,14 +18,14 @@ const articleStructuredData: ArticleStructuredData = {
 
 export const metadata: Metadata = {
   title:
-    'Top 5 AI Therapy Tools Revolutionizing Mental Health in 2025 | Aitherapy',
+    'Top 5 AI Therapy Tools Revolutionizing Mental Health in 2025 | Faye',
   description:
-    'Discover the top 5 AI tools transforming therapy in 2025. Learn how platforms like Aitherapy, Woebot, Wysa, and more are making mental health care more accessible, personalized, and effective.',
+    'Discover the top 5 AI tools transforming therapy in 2025. Learn how platforms like Faye, Woebot, Wysa, and more are making mental health care more accessible, personalized, and effective.',
   openGraph: {
     title:
-      'Top 5 AI Therapy Tools Revolutionizing Mental Health in 2025 | Aitherapy',
+      'Top 5 AI Therapy Tools Revolutionizing Mental Health in 2025 | Faye',
     description:
-      'Discover the top 5 AI tools transforming therapy in 2025. Learn how platforms like Aitherapy, Woebot, Wysa, and more are making mental health care more accessible, personalized, and effective.',
+      'Discover the top 5 AI tools transforming therapy in 2025. Learn how platforms like Faye, Woebot, Wysa, and more are making mental health care more accessible, personalized, and effective.',
     type: 'article',
   },
 };
@@ -110,16 +110,16 @@ export default function AITToolsPage() {
       </p>
       <ol>
         <li>
-          <strong>Aitherapy</strong>
+          <strong>Faye</strong>
           <p>
-            Aitherapy is an AI mental health platform designed to offer a highly
-            personalized and HIPAA-compliant therapeutic experience. Aitherapy
+            Faye is an AI mental health platform designed to offer a highly
+            personalized and HIPAA-compliant therapeutic experience. Faye
             blends advanced AI with insights from real therapists to create
             dynamic, evidence-based support tailored to each user. Its strength
             lies in combining therapeutic warmth with tech efficiency, making it
             ideal for users seeking deeper emotional insight, structured growth,
             and data privacy. With a calm, trustworthy interface and a growing
-            library of guided exercises, Aitherapy is emerging as a leader in
+            library of guided exercises, Faye is emerging as a leader in
             ethical and effective AI-powered mental health care.
           </p>
         </li>
@@ -411,7 +411,7 @@ export default function AITToolsPage() {
       <div className="mt-12 flex w-full flex-col items-center justify-center text-center text-base">
         <span className="font-semibold">Ali Yilmaz</span>
         <p className="max-w-[80%] text-center leading-8 text-balance md:max-w-[66%]">
-          Ali is the co-founder of Aitherapy, a 24/7 Free AI Therapist. Inspired
+          Ali is the co-founder of Faye, a 24/7 Free AI Therapist. Inspired
           by personal experiences and a mission to make therapy more affordable
           and accessible, Ali writes about mental health, self-care, and the
           future of AI in therapy.

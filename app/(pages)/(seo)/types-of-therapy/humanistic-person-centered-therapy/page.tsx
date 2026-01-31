@@ -2,21 +2,21 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title:
-    'Humanistic & Person-Centered Therapy: Focusing on Growth & Self-Actualization | Aitherapy',
+    'Humanistic & Person-Centered Therapy: Focusing on Growth & Self-Actualization | Faye',
   description:
     'Explore Humanistic and Person-Centered Therapy, approaches that emphasize empathy, authenticity, and personal growth. Learn how they foster self-acceptance and emotional healing.',
   openGraph: {
     title:
-      'Humanistic & Person-Centered Therapy: Focusing on Growth & Self-Actualization | Aitherapy',
+      'Humanistic & Person-Centered Therapy: Focusing on Growth & Self-Actualization | Faye',
     description:
       'Discover Humanistic and Person-Centered Therapy, approaches that emphasize empathy, authenticity, and the human potential for growth and healing.',
-    url: 'https://aitherapy.care/therapy-types/humanistic-person-centered-therapy',
+    url: 'https://talktofayeai.com/therapy-types/humanistic-person-centered-therapy',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
     title:
-      'Humanistic & Person-Centered Therapy: Focusing on Growth & Self-Actualization | Aitherapy',
+      'Humanistic & Person-Centered Therapy: Focusing on Growth & Self-Actualization | Faye',
     description:
       'Learn about Humanistic and Person-Centered Therapy, approaches that highlight empathy, authenticity, and personal growth in mental health treatment.',
   },

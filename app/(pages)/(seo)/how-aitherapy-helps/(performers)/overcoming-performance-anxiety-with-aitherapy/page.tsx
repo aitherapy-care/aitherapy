@@ -1,22 +1,22 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Overcoming Performance Anxiety with Aitherapy | Aitherapy',
+  title: 'Overcoming Performance Anxiety with Faye | Faye',
   description:
-    'Discover how Aitherapy helps athletes and performers manage performance anxiety, build confidence, and stay focused through AI-driven mental wellness support.',
+    'Discover how Faye helps athletes and performers manage performance anxiety, build confidence, and stay focused through AI-driven mental wellness support.',
   openGraph: {
-    title: 'Overcoming Performance Anxiety with Aitherapy | Aitherapy',
+    title: 'Overcoming Performance Anxiety with Faye | Faye',
     description:
-      'Discover how Aitherapy helps athletes and performers manage performance anxiety, build confidence, and stay focused through AI-driven mental wellness support.',
-    url: 'https://aitherapy.care/how-aitherapy-helps/overcoming-performance-anxiety-with-aitherapy',
-    siteName: 'Aitherapy',
+      'Discover how Faye helps athletes and performers manage performance anxiety, build confidence, and stay focused through AI-driven mental wellness support.',
+    url: 'https://talktofayeai.com/how-aitherapy-helps/overcoming-performance-anxiety-with-aitherapy',
+    siteName: 'Faye',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Overcoming Performance Anxiety with Aitherapy | Aitherapy',
+    title: 'Overcoming Performance Anxiety with Faye | Faye',
     description:
-      'Discover how Aitherapy helps athletes and performers manage performance anxiety, build confidence, and stay focused through AI-driven mental wellness support.',
+      'Discover how Faye helps athletes and performers manage performance anxiety, build confidence, and stay focused through AI-driven mental wellness support.',
   },
 };
 
@@ -24,13 +24,13 @@ export default function OvercomingPerformanceAnxiety() {
   return (
     <article className="px-global-x-sm lg:px-global-x-lg">
       <header>
-        <h1>Overcoming Performance Anxiety with Aitherapy</h1>
+        <h1>Overcoming Performance Anxiety with Faye</h1>
       </header>
       <section>
         <p>
           Performance anxiety can affect athletes, musicians, actors, and other
           performers, creating intense pressure that interferes with focus and
-          confidence. Aitherapy provides AI-driven guidance to help individuals
+          confidence. Faye provides AI-driven guidance to help individuals
           manage anxiety, stay calm, and perform at their best, even under
           high-stakes conditions.
         </p>
@@ -46,9 +46,9 @@ export default function OvercomingPerformanceAnxiety() {
         </p>
       </section>
       <section>
-        <h2>How Aitherapy Helps Manage Anxiety</h2>
+        <h2>How Faye Helps Manage Anxiety</h2>
         <p>
-          Aitherapy offers a range of AI-guided techniques to help performers
+          Faye offers a range of AI-guided techniques to help performers
           cope with anxiety and build confidence:
         </p>
         <ul>
@@ -72,8 +72,8 @@ export default function OvercomingPerformanceAnxiety() {
         </ul>
       </section>
       <section>
-        <h2>Benefits of Using Aitherapy</h2>
-        <p>Performers who engage with Aitherapy can experience:</p>
+        <h2>Benefits of Using Faye</h2>
+        <p>Performers who engage with Faye can experience:</p>
         <ul>
           <li>
             <strong>Reduced Anxiety:</strong> Calmer mind and body before and
@@ -94,9 +94,9 @@ export default function OvercomingPerformanceAnxiety() {
         </ul>
       </section>
       <section>
-        <h2>Getting Started with Aitherapy</h2>
+        <h2>Getting Started with Faye</h2>
         <p>
-          Individuals can begin using Aitherapy at any time to access guided
+          Individuals can begin using Faye at any time to access guided
           exercises and cognitive tools designed for managing performance
           anxiety. Regular engagement helps performers build resilience,
           maintain focus, and approach high-pressure situations with calm and

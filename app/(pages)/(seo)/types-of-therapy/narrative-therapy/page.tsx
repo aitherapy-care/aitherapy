@@ -1,20 +1,20 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Narrative Therapy | Aitherapy',
+  title: 'Narrative Therapy | Faye',
   description:
     'Narrative Therapy empowers individuals to reframe their life stories, fostering personal growth and resilience.',
   openGraph: {
-    title: 'Narrative Therapy | Aitherapy',
+    title: 'Narrative Therapy | Faye',
     description:
       'Explore how Narrative Therapy helps individuals reshape their personal narratives to overcome challenges.',
-    url: 'https://aitherapy.care/therapy-types/narrative-therapy',
-    siteName: 'Aitherapy',
+    url: 'https://talktofayeai.com/therapy-types/narrative-therapy',
+    siteName: 'Faye',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Narrative Therapy | Aitherapy',
+    title: 'Narrative Therapy | Faye',
     description:
       'Discover the benefits of Narrative Therapy in transforming personal stories and enhancing well-being.',
   },
