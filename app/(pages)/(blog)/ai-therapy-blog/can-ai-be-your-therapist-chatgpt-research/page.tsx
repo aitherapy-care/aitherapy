@@ -199,7 +199,7 @@ export default function ChatGPTResearchPage() {
       </strong>
       <p>
         Learn more or try it yourself at{' '}
-        <a href="https://www.talktofayeai.com">aitherapy.care</a>
+        <a href="https://www.talktofayeai.com">talktofayeai.com</a>
       </p>
       <div className="mt-12 flex w-full flex-col items-center justify-center text-center text-base">
         <span className="font-semibold">Ali Yilmaz</span>

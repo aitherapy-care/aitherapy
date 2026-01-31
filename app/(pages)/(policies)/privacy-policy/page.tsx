@@ -31,7 +31,7 @@ export default function PrivacyPolicy() {
       </p>
       <h3>1. Introduction and Overview</h3>
       <p>
-        Faye LLC (&quot;Faye,&quot; &quot;we,&quot; &quot;our,&quot;
+        Aitherapy LLC (&quot;Faye,&quot; &quot;we,&quot; &quot;our,&quot;
         or &quot;us&quot;) provides an AI-powered CBT self-help platform and
         related digital services (“Services”).
       </p>
@@ -335,7 +335,7 @@ export default function PrivacyPolicy() {
       <p>
         The latest version will always be available at{' '}
         <a href="https://www.talktofayeai.com/privacy-policy">
-          www.aitherapy.care/privacy-policy
+          www.talktofayeai.com/privacy-policy
         </a>
         .
       </p>
@@ -349,7 +349,7 @@ export default function PrivacyPolicy() {
         Policy or how we handle your data, you can reach us at:
       </p>
       <p>
-        <strong>Entity:</strong> Faye LLC
+        <strong>Entity:</strong> Aitherapy LLC
       </p>
       <p>
         <strong>Registered in:</strong> United States, Nevada
