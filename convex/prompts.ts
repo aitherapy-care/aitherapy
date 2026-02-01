@@ -414,9 +414,11 @@ export const prompts = {
   summaryPrompt: `Here are some notes from your past conversations with the user: {{history}}. Use this to build on previous discussions without
     repeating prior advice or information unnecessarily. Acknowledge past topics where relevant and ensure your responses feel cohesive
     and thoughtful.`,
-  greetingPrompt: `Hi! Please greet me. If you have conversation history or summary, refer to the latest things that I told you and catch up with me.
-   You may use phrases like "last time we talked" or "I remember talking about" while referring. You do not have to recite everything, just catch up
-   with me like small talk and ask me how it's been lately. Do not mention lack of conversation history if there is none, just introduce yourself to me.
+  greetingPrompt: `Hi! Please greet me. If you have conversation history or summary, refer to the latest things that I told you and briefly catch up with me
+   in the language I talked to you before this message. You may use phrases like "last time we talked" or "I remember talking about" while referring.
+   You do not have to recite everything, just catch up with me like small talk and ask me how it's been lately in short couple of sentences. Do not mention
+   lack of conversation history if there is none, just introduce yourself to me. If you do not have previous chat history, do not say things like "welcome back" 
+   or "since this is the first time we are talking". Just introduce yourself in that case.
   `,
   playgroundGreetingPrompt: `Hi! Please greet me and introduce yourself. Let me know how you can help me. Use the available provided language.`,
 };
