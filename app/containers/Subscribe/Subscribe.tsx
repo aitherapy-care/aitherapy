@@ -63,10 +63,6 @@ function Header() {
             <History className="text-primary mr-2 inline-block" size={20} />
             {features.conversationHistory}
           </span>
-          <span className="text-sm font-medium text-pretty text-black md:text-base 2xl:text-lg">
-            <Tag className="text-primary mr-2 inline-block" size={20} />
-            {features.discount}
-          </span>
         </article>
       </article>
     </>
@@ -77,7 +73,7 @@ function Plans({ selectedPlan, setSelectedPlan }: PlansProps) {
   return (
     <article className="mt-4 flex w-full flex-col items-center justify-center gap-2 px-4 sm:max-w-(--breakpoint-3xl) sm:flex-row sm:gap-4 sm:px-0 lg:w-4/5 lg:max-w-(--breakpoint-lg) lg:px-2">
       <button
-        className="relative flex w-full items-center justify-between rounded-xl border-3 border-black bg-white px-2 lg:px-4 pt-10 pb-6 transition-opacity duration-300 active:opacity-80 sm:h-full"
+        className="relative flex w-full items-center justify-between rounded-xl border-3 border-black bg-white px-2 pt-10 pb-6 transition-opacity duration-300 active:opacity-80 sm:h-full lg:px-4"
         onClick={() => setSelectedPlan('monthly')}
       >
         <div className="absolute -top-[1px] -right-[2px] rounded-tr-xl rounded-bl-xl bg-black p-1 px-2 text-center text-sm font-semibold text-white">
@@ -101,12 +97,12 @@ function Plans({ selectedPlan, setSelectedPlan }: PlansProps) {
         </span>
       </button>
       <button
-        className="border-primary relative flex w-full items-center justify-between rounded-xl border-3 bg-white px-2 lg:px-4 pt-10 pb-6 transition-opacity duration-300 active:opacity-80"
+        className="border-primary relative flex w-full items-center justify-between rounded-xl border-3 bg-white px-2 pt-10 pb-6 transition-opacity duration-300 active:opacity-80 lg:px-4"
         onClick={() => setSelectedPlan('annual')}
       >
         <div className="bg-primary absolute -top-[1px] -right-[2px] rounded-tr-xl rounded-bl-xl p-1 px-2 text-center text-sm font-semibold text-white">
           <Tag className="mr-1.5 inline-block text-white" size={16} />
-          50% OFF - LIMITED TIME ONLY
+          BEST DEAL
         </div>
         <div className="flex items-center justify-start gap-2">
           <input
@@ -119,12 +115,14 @@ function Plans({ selectedPlan, setSelectedPlan }: PlansProps) {
           <span className="text-base font-semibold 2xl:text-lg">Annual</span>
         </div>
         <div className="flex flex-col items-end gap-1">
-          <span className="text-sm line-through">${Number(yearlyPrice / 12).toFixed(2)}/month</span>
+          <span className="text-sm line-through">
+            ${Number(monthlyPrice).toFixed(2)}/month
+          </span>
           <span className="text-base font-semibold 2xl:text-lg">
-            ${Number(yearlyPrice / 24).toFixed(2)}/month
+            ${Number(yearlyPrice / 12).toFixed(2)}/month
           </span>
           <span className="text-xs font-normal text-slate-600">
-            ($74.95 billed annually)
+            ($149.90 billed annually)
           </span>
         </div>
       </button>
