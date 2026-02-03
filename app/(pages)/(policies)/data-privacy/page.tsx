@@ -97,7 +97,7 @@ export default function DataPrivacy() {
             You are always in control of your data. At any time, you can delete
             your account and all related data. These settings are available
             within your account, or you can contact our team directly at{' '}
-            <a href="mailto:support@aitherapy.care">support@aitherapy.care</a>
+            <a href="mailto:support@talktofayeai.com">support@talktofayeai.com</a>
           </p>
         </section>
         <section>

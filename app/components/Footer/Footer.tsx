@@ -57,7 +57,7 @@ const Footer = () => {
         </div>
         <div className="mb-8 flex w-full flex-col justify-between gap-4 md:mb-0 md:flex-row">
           <span className="text-base text-white no-underline md:text-[18px] md:leading-6">
-            support@aitherapy.care
+            support@talktofayeai.com
           </span>
           <div className="flex items-center gap-6 md:gap-12">
             {/* Facebook logo svg has some gaps around, so to make it look better we have it 1px larger */}

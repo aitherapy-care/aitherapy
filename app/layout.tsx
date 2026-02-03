@@ -66,7 +66,7 @@ const environment = process.env.ENVIRONMENT as Environment;
 const siteUrl =
   environment === 'production'
     ? 'https://talktofayeai.com'
-    : 'https://staging.aitherapy.care';
+    : 'https://staging.talktofayeai.com';
 
 export const viewport: Viewport = {
   initialScale: 1,

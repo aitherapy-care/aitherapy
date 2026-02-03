@@ -23,7 +23,7 @@ export default function EarnWithAitherapy() {
     userId: user?.uid,
   });
 
-  const inviteLink = `https://invite.aitherapy.care/pQsR/refer?ref=${referralCodeData?.code}`;
+  const inviteLink = `https://invite.talktofayeai.com/pQsR/refer?ref=${referralCodeData?.code}`;
 
   const handleCopyInviteLinkClick = async () => {
     if (!navigator.clipboard) {
@@ -156,7 +156,7 @@ export default function EarnWithAitherapy() {
         </p>
         <p className="text-sm lg:text-base">
           <Info className="mr-2 inline-block" size={16} />
-          Please contact us at <strong>earn@aitherapy.care</strong> to provide
+          Please contact us at <strong>earn@talktofayeai.com</strong> to provide
           your PayPal account information to receive payments for your earnings.
         </p>
       </div>

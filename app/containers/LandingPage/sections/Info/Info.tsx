@@ -119,7 +119,7 @@ const Info = () => {
           onClick={() => router.push('/free')}
           src={
             startLoadingVideo
-              ? 'https://assets.aitherapy.care/ait-demo-phone.mp4'
+              ? 'https://assets.talktofayeai.com/faye-demo-phone.mp4'
               : undefined
           }
         >

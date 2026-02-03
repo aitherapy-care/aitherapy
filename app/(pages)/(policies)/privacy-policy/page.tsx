@@ -129,7 +129,7 @@ export default function PrivacyPolicy() {
               <strong>marketing or wellness emails</strong> (e.g., new features,
               blog articles, or mental health resources). You can opt out at any
               time via the unsubscribe link or by contacting{' '}
-              <a href="mailto:support@aitherapy.care">support@aitherapy.care</a>
+              <a href="mailto:support@talktofayeai.com">support@talktofayeai.com</a>
               .
             </li>
           </ul>
@@ -224,7 +224,7 @@ export default function PrivacyPolicy() {
         <li>
           You can delete your account at any time from within the Faye app
           and website or by contacting{' '}
-          <a href="mailto:support@aitherapy.care">support@aitherapy.care</a>.
+          <a href="mailto:support@talktofayeai.com">support@talktofayeai.com</a>.
         </li>
       </ul>
       <h3>7. Legal Basis for Processing (GDPR)</h3>
@@ -287,7 +287,7 @@ export default function PrivacyPolicy() {
       <p>
         To exercise any of these rights, you can update or delete your data and
         account in Faye&apos;s website and app or contact us at{' '}
-        <a href="mailto:support@aitherapy.care">support@aitherapy.care</a>.
+        <a href="mailto:support@talktofayeai.com">support@talktofayeai.com</a>.
       </p>
       <h3>9. International Data Transfers</h3>
       <p>
@@ -308,7 +308,7 @@ export default function PrivacyPolicy() {
       <p>
         You can unsubscribe at any time by clicking the link in our emails or
         contacting{' '}
-        <a href="mailto:support@aitherapy.care">support@aitherapy.care</a>.
+        <a href="mailto:support@talktofayeai.com">support@talktofayeai.com</a>.
       </p>
       <p>
         Unsubscribing will not affect transactional communications, such as
@@ -355,11 +355,11 @@ export default function PrivacyPolicy() {
         <strong>Registered in:</strong> United States, Nevada
       </p>
       <p>
-        <strong>Support:</strong> support@aitherapy.care
+        <strong>Support:</strong> support@talktofayeai.com
       </p>
       <p>
         <strong>Data Protection Officer (DPO):</strong>{' '}
-        <a href="mailto:berkay@aitherapy.care">berkay@aitherapy.care</a>
+        <a href="mailto:berkay@talktofayeai.com">berkay@talktofayeai.com</a>
       </p>
       <p>We take every inquiry seriously and aim to respond within 30 days.</p>
       <h3>Summary</h3>

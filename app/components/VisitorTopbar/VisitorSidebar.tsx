@@ -62,7 +62,7 @@ export default function VisitorSidebar() {
         <li>
           <Link
             className="w-max font-semibold hover:bg-slate-200"
-            href="https://blog.aitherapy.care"
+            href="https://blog.talktofayeai.com"
             onClick={toggleDrawer}
           >
             Blog

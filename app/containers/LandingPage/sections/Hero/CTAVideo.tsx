@@ -18,7 +18,7 @@ export default function CTAVideo() {
           muted
         >
           <source
-            src="https://assets.aitherapy.care/ait-demo-desktop.mp4"
+            src="https://assets.talktofayeai.com/faye-demo-desktop.mp4"
             type="video/mp4"
           />
         </video>
