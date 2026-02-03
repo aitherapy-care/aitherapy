@@ -7,10 +7,10 @@ export default function PrivacyPolicy() {
       </p>
       <h2>Our Promise to You</h2>
       <p>
-        At Faye, your privacy is our top priority. We understand that when
-        you open up about your thoughts and emotions, you&apos;re sharing
-        something deeply personal. We protect that trust through
-        industry-leading safeguards, strong encryption, and a simple promise:{' '}
+        At Faye, your privacy is our top priority. We understand that when you
+        open up about your thoughts and emotions, you&apos;re sharing something
+        deeply personal. We protect that trust through industry-leading
+        safeguards, strong encryption, and a simple promise:{' '}
         <strong>
           no one, not even our team, can read your private messages.
         </strong>
@@ -31,8 +31,8 @@ export default function PrivacyPolicy() {
       </p>
       <h3>1. Introduction and Overview</h3>
       <p>
-        Aitherapy LLC (&quot;Faye,&quot; &quot;we,&quot; &quot;our,&quot;
-        or &quot;us&quot;) provides an AI-powered CBT self-help platform and
+        Aitherapy LLC (&quot;Faye,&quot; &quot;we,&quot; &quot;our,&quot; or
+        &quot;us&quot;) provides an AI-powered CBT self-help platform and
         related digital services (“Services”).
       </p>
       <p>
@@ -46,8 +46,8 @@ export default function PrivacyPolicy() {
       </p>
       <h3>2. What Faye Is (and Isn&apos;t)</h3>
       <p>
-        Faye is a <strong>self-help and wellness tool</strong>, not a
-        medical or clinical provider.
+        Faye is a <strong>self-help and wellness tool</strong>, not a medical or
+        clinical provider.
       </p>
       <p>
         Our AI Therapist offers educational and supportive content based on
@@ -77,8 +77,8 @@ export default function PrivacyPolicy() {
             </li>
             <li>
               Billing information processed by Stripe, our secure third-party
-              payment provider. Faye does not store or see your full credit
-              card data.
+              payment provider. Faye does not store or see your full credit card
+              data.
             </li>
           </ul>
         </li>
@@ -91,8 +91,8 @@ export default function PrivacyPolicy() {
             </li>
             <li>
               This data is <strong>encrypted end-to-end</strong> and{' '}
-              <strong>unreadable to anyone</strong>, including Faye staff
-              and system administrators.
+              <strong>unreadable to anyone</strong>, including Faye staff and
+              system administrators.
             </li>
             <li>
               Conversation data is retained while your account is active and
@@ -129,7 +129,9 @@ export default function PrivacyPolicy() {
               <strong>marketing or wellness emails</strong> (e.g., new features,
               blog articles, or mental health resources). You can opt out at any
               time via the unsubscribe link or by contacting{' '}
-              <a href="mailto:support@talktofayeai.com">support@talktofayeai.com</a>
+              <a href="mailto:support@talktofayeai.com">
+                support@talktofayeai.com
+              </a>
               .
             </li>
           </ul>
@@ -222,16 +224,16 @@ export default function PrivacyPolicy() {
           indefinitely for performance monitoring and safety analysis.
         </li>
         <li>
-          You can delete your account at any time from within the Faye app
-          and website or by contacting{' '}
-          <a href="mailto:support@talktofayeai.com">support@talktofayeai.com</a>.
+          You can delete your account at any time from within the Faye app and
+          website or by contacting{' '}
+          <a href="mailto:support@talktofayeai.com">support@talktofayeai.com</a>
+          .
         </li>
       </ul>
       <h3>7. Legal Basis for Processing (GDPR)</h3>
       <p>
-        For users in the European Union, United Kingdom, and Switzerland,
-        Faye processes personal data under one or more of the following
-        legal bases:
+        For users in the European Union, United Kingdom, and Switzerland, Faye
+        processes personal data under one or more of the following legal bases:
       </p>
       <ul>
         <li>
@@ -277,9 +279,7 @@ export default function PrivacyPolicy() {
           Right to know what personal data is collected, used, and shared.
         </li>
         <li>Right to request deletion of data.</li>
-        <li>
-          Right to opt out of any data sales (Faye does not sell data).
-        </li>
+        <li>Right to opt out of any data sales (Faye does not sell data).</li>
         <li>
           Right to equal service and pricing regardless of privacy choices.
         </li>
@@ -302,8 +302,8 @@ export default function PrivacyPolicy() {
       </p>
       <h3>10. Marketing and Communications</h3>
       <p>
-        If you opt in, Faye may send you emails about wellness tips,
-        product updates, or relevant offers.
+        If you opt in, Faye may send you emails about wellness tips, product
+        updates, or relevant offers.
       </p>
       <p>
         You can unsubscribe at any time by clicking the link in our emails or

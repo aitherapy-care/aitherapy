@@ -125,9 +125,8 @@ export default function ResetPassword() {
           width={43}
           height={35}
         />
-        <span className="text-2xl leading-[88px] font-bold md:text-[2rem]">
-          <span className="text-primary">ai</span>
-          <span>therapy</span>
+        <span className="text-primary text-2xl leading-[88px] font-bold md:text-[2rem]">
+          Faye
         </span>
       </Link>
       <div className="flex flex-col items-start">

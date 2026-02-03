@@ -1,13 +1,11 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title:
-    'Faye for Injured Athletes: Staying Focused and Motivated | Faye',
+  title: 'Faye for Injured Athletes: Staying Focused and Motivated | Faye',
   description:
     'Discover how Faye helps injured athletes maintain focus, stay motivated, and support mental well-being during recovery through AI-driven guidance.',
   openGraph: {
-    title:
-      'Faye for Injured Athletes: Staying Focused and Motivated | Faye',
+    title: 'Faye for Injured Athletes: Staying Focused and Motivated | Faye',
     description:
       'Discover how Faye helps injured athletes maintain focus, stay motivated, and support mental well-being during recovery through AI-driven guidance.',
     url: 'https://talktofayeai.com/how-aitherapy-helps/staying-focused-and-motivated-during-recovery-aitherapy-for-injured-athletes',
@@ -16,8 +14,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title:
-      'Faye for Injured Athletes: Staying Focused and Motivated | Faye',
+    title: 'Faye for Injured Athletes: Staying Focused and Motivated | Faye',
     description:
       'Discover how Faye helps injured athletes maintain focus, stay motivated, and support mental well-being during recovery through AI-driven guidance.',
   },
@@ -36,9 +33,9 @@ export default function StayingFocusedDuringRecovery() {
         <p>
           Injuries are a challenging part of any athletic career. They not only
           impact physical performance but can also affect motivation, mental
-          focus, and emotional well-being. Faye provides AI-driven support
-          to help injured athletes stay mentally strong, maintain motivation,
-          and navigate the recovery process effectively.
+          focus, and emotional well-being. Faye provides AI-driven support to
+          help injured athletes stay mentally strong, maintain motivation, and
+          navigate the recovery process effectively.
         </p>
       </section>
       <section>
@@ -79,8 +76,7 @@ export default function StayingFocusedDuringRecovery() {
       <section>
         <h2>Benefits of Using Faye During Recovery</h2>
         <p>
-          By engaging with Faye during injury recovery, athletes can
-          experience:
+          By engaging with Faye during injury recovery, athletes can experience:
         </p>
         <ul>
           <li>

@@ -62,7 +62,8 @@ const nextConfig = {
       },
       {
         source: '/ai-therapy-blog/digital-mental-health-tools',
-        destination: 'https://blog.talktofayeai.com/digital-mental-health-tools',
+        destination:
+          'https://blog.talktofayeai.com/digital-mental-health-tools',
         permanent: true,
       },
       {

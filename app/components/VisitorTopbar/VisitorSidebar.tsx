@@ -32,9 +32,8 @@ export default function VisitorSidebar() {
               width={0}
               className="w-8 lg:h-10 lg:w-10"
             />
-            <span className="text-2xl font-bold xl:text-[2rem] xl:leading-22">
-              <span className="text-primary">ai</span>
-              <span>therapy</span>
+            <span className="text-primary text-2xl font-bold xl:text-[2rem] xl:leading-22">
+              Faye
             </span>
           </span>
           <label
@@ -106,8 +105,8 @@ export default function VisitorSidebar() {
                 width={18}
                 height={18}
               />
-              <span className="text-[1rem] leading-4 font-bold">
-                <span className="text-primary">ai</span>therapy
+              <span className="text-primary text-[1rem] leading-4 font-bold">
+                Faye
               </span>
             </div>
           </div>

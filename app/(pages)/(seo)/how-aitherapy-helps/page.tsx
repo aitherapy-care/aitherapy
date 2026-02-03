@@ -13,8 +13,7 @@ import {
 import categories from './howAitherapyHelps.json';
 
 export const metadata: Metadata = {
-  title:
-    'How Faye Helps — Discover the Benefits of AI Mental Wellness Support',
+  title: 'How Faye Helps — Discover the Benefits of AI Mental Wellness Support',
   description:
     'Learn how Faye helps students, professionals, parents, and athletes manage stress, build resilience, and stay mentally strong. Explore real ways Faye supports emotional wellbeing for every kind of mind.',
   openGraph: {
@@ -69,11 +68,11 @@ export default function HowAitherapyHelps() {
     <div className="bg-primary prose-headings:text-white prose-strong:text-white prose-a:text-white p-8 text-white">
       <h1 className="text-center">How Faye Helps</h1>
       <p className="my-4 text-center text-balance">
-        Faye helps people from all walks of life manage stress, improve
-        focus, and strengthen their mental wellbeing. Whether you&apos;re
-        studying for exams, handling workplace pressure, caring for loved ones,
-        or training to perform at your best, Faye gives you practical,
-        science-based tools to build confidence, calm, and clarity.{' '}
+        Faye helps people from all walks of life manage stress, improve focus,
+        and strengthen their mental wellbeing. Whether you&apos;re studying for
+        exams, handling workplace pressure, caring for loved ones, or training
+        to perform at your best, Faye gives you practical, science-based tools
+        to build confidence, calm, and clarity.{' '}
         <strong>Anytime and anywhere</strong> you need them.
       </p>
       <p className="text-center text-balance">

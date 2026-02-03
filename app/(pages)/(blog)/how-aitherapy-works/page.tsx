@@ -21,8 +21,8 @@ export default function HowAITWorksPage() {
         How Faye Works: Built on Research, Backed by Experts
       </h1>
       <p>
-        Faye isn&apos;t just another AI chatbot. It&apos;s a carefully
-        designed mental wellness platform powered by{' '}
+        Faye isn&apos;t just another AI chatbot. It&apos;s a carefully designed
+        mental wellness platform powered by{' '}
         <strong>Cognitive Behavioral Therapy (CBT)</strong>, one of the most
         researched and effective methods for improving emotional wellbeing.
       </p>
@@ -68,15 +68,15 @@ export default function HowAITWorksPage() {
             </a>
           </li>
           <li>
-            <strong>It encourages active participation.</strong> Faye helps
-            you become your own coach, using proven CBT frameworks to build
+            <strong>It encourages active participation.</strong> Faye helps you
+            become your own coach, using proven CBT frameworks to build
             healthier thought patterns over time.
           </li>
         </ul>
         <p>
-          That&apos;s why Faye is not just <em>using AI to chat</em>,
-          it&apos;s using AI to help you{' '}
-          <strong>practice CBT techniques</strong> anytime, anywhere.
+          That&apos;s why Faye is not just <em>using AI to chat</em>, it&apos;s
+          using AI to help you <strong>practice CBT techniques</strong> anytime,
+          anywhere.
         </p>
       </section>
 
@@ -127,8 +127,8 @@ export default function HowAITWorksPage() {
           </li>
         </ul>
         <p>
-          We continue to review Faye with clinical partners to ensure it
-          aligns with evolving digital wellness and ethical standards.
+          We continue to review Faye with clinical partners to ensure it aligns
+          with evolving digital wellness and ethical standards.
         </p>
       </section>
 
@@ -207,8 +207,8 @@ export default function HowAITWorksPage() {
         </ul>
         <p>
           While it&apos;s not a replacement for therapy in crisis situations,
-          Faye can be your <strong>first step</strong> toward building
-          emotional awareness and resilience.
+          Faye can be your <strong>first step</strong> toward building emotional
+          awareness and resilience.
         </p>
       </section>
 

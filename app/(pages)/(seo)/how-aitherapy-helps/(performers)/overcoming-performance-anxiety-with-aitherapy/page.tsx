@@ -48,8 +48,8 @@ export default function OvercomingPerformanceAnxiety() {
       <section>
         <h2>How Faye Helps Manage Anxiety</h2>
         <p>
-          Faye offers a range of AI-guided techniques to help performers
-          cope with anxiety and build confidence:
+          Faye offers a range of AI-guided techniques to help performers cope
+          with anxiety and build confidence:
         </p>
         <ul>
           <li>

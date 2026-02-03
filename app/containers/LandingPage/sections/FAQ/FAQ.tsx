@@ -66,9 +66,9 @@ export default function FAQ() {
             className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8 [&>a]:text-blue-500"
           >
             <p>
-              Faye is a private mental health companion designed to help
-              you talk things through, make sense of what you&apos;re feeling,
-              and move forward with more clarity.
+              Faye is a private mental health companion designed to help you
+              talk things through, make sense of what you&apos;re feeling, and
+              move forward with more clarity.
             </p>
             <br />
             <p>
@@ -88,17 +88,17 @@ export default function FAQ() {
             </p>
             <br />
             <p>
-              Instead of giving generic advice, Faye helps you slow down
-              your thoughts, understand patterns in your feelings, and explore
+              Instead of giving generic advice, Faye helps you slow down your
+              thoughts, understand patterns in your feelings, and explore
               practical steps that can improve your day-to-day life. All
               conversations are private and designed to feel calm, respectful,
               and human.
             </p>
             <br />
             <p>
-              Faye isn&apos;t a replacement for therapy. It&apos;s a
-              companion for reflection, clarity, and personal growth, available
-              whenever life feels overwhelming.
+              Faye isn&apos;t a replacement for therapy. It&apos;s a companion
+              for reflection, clarity, and personal growth, available whenever
+              life feels overwhelming.
             </p>
           </Accordion.Content>
           <hr className="group-data-[state=open]:mt-8" />
@@ -177,15 +177,15 @@ export default function FAQ() {
             </p>
             <br />
             <p>
-              Faye doesn&apos;t rush you or tell you what to do. It helps
-              you build clarity, self-awareness, and momentum so you can feel
-              more grounded and in control of your day-to-day life.
+              Faye doesn&apos;t rush you or tell you what to do. It helps you
+              build clarity, self-awareness, and momentum so you can feel more
+              grounded and in control of your day-to-day life.
             </p>
             <br />
             <p>
-              Faye is there whenever you need to think things through,
-              whether it&apos;s late at night, between therapy sessions, or
-              during moments when support feels out of reach.
+              Faye is there whenever you need to think things through, whether
+              it&apos;s late at night, between therapy sessions, or during
+              moments when support feels out of reach.
             </p>
           </Accordion.Content>
           <hr className="group-data-[state=open]:mt-8" />
@@ -223,18 +223,17 @@ export default function FAQ() {
             className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8 [&_a]:text-blue-500"
           >
             <p>
-              Faye exists for the moments when stress, anxiety,
-              overthinking, or low mood start piling up and you don&apos;t know
-              where to begin. It gives you a calm, private space to slow things
-              down, explore your thoughts, and gain clarity without judgment.
+              Faye exists for the moments when stress, anxiety, overthinking, or
+              low mood start piling up and you don&apos;t know where to begin.
+              It gives you a calm, private space to slow things down, explore
+              your thoughts, and gain clarity without judgment.
             </p>
             <br />
             <p>
-              What makes Faye different is its focus on understanding
-              before action. You&apos;re not rushed into solutions. You&apos;re
-              guided to first make sense of your situation, recognize patterns
-              in how you think and feel, and then take small, realistic steps
-              forward.
+              What makes Faye different is its focus on understanding before
+              action. You&apos;re not rushed into solutions. You&apos;re guided
+              to first make sense of your situation, recognize patterns in how
+              you think and feel, and then take small, realistic steps forward.
             </p>
             <br />
             People choose Faye because it&apos;s:
@@ -317,15 +316,15 @@ export default function FAQ() {
             </ul>
             <br />
             <p>
-              Rather than offering quick fixes or generic advice, Faye
-              focuses on helping you <strong>understand yourself better</strong>
-              , which can be a powerful first step toward feeling more grounded
-              and in control of your life.
+              Rather than offering quick fixes or generic advice, Faye focuses
+              on helping you <strong>understand yourself better</strong>, which
+              can be a powerful first step toward feeling more grounded and in
+              control of your life.
             </p>
             <br />
             <p>
-              Faye works best when you use it regularly and honestly, as
-              part of your personal self-care or emotional maintenance routine.
+              Faye works best when you use it regularly and honestly, as part of
+              your personal self-care or emotional maintenance routine.
             </p>
             <br />
             <p>
@@ -468,17 +467,16 @@ export default function FAQ() {
             className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8 [&>a]:text-blue-500"
           >
             <p>
-              Yes. Faye automatically uses your browser&apos;s language to
-              start conversations in the language you&apos;re most comfortable
-              with.
+              Yes. Faye automatically uses your browser&apos;s language to start
+              conversations in the language you&apos;re most comfortable with.
             </p>
             <br />
             <p>
               If you ever want to switch, you can simply ask during the
               conversation, for example,{' '}
               <em>&quot;Can we talk in Spanish?&quot;</em> and Faye will
-              continue in that language. Faye supports 50+ languages to
-              help make mental health support more accessible and inclusive.
+              continue in that language. Faye supports 50+ languages to help
+              make mental health support more accessible and inclusive.
             </p>
             <br />
             <p>
@@ -525,8 +523,8 @@ export default function FAQ() {
             </p>
             <br />
             <p>
-              This gives you a chance to experience how Faye works and see
-              if it feels helpful before deciding to upgrade.
+              This gives you a chance to experience how Faye works and see if it
+              feels helpful before deciding to upgrade.
             </p>
             <br />
             <p>
@@ -570,8 +568,8 @@ export default function FAQ() {
             className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8 [&>a]:text-blue-500"
           >
             <p>
-              Faye is not a replacement for a human therapist, and
-              it&apos;s not meant to be.
+              Faye is not a replacement for a human therapist, and it&apos;s not
+              meant to be.
             </p>
             <br />
             <p>
@@ -589,17 +587,17 @@ export default function FAQ() {
                 <strong>Availability</strong>
                 <br />
                 <p>
-                  Faye is available anytime, without appointments or
-                  waiting lists.
+                  Faye is available anytime, without appointments or waiting
+                  lists.
                 </p>
               </li>
               <li>
                 <strong>Purpose</strong>
                 <br />
                 <p>
-                  Faye helps you talk things out, understand your thoughts
-                  and feelings, and explore small, practical steps forward. It
-                  does not diagnose, treat, or provide medical care.
+                  Faye helps you talk things out, understand your thoughts and
+                  feelings, and explore small, practical steps forward. It does
+                  not diagnose, treat, or provide medical care.
                 </p>
               </li>
               <li>
@@ -615,8 +613,8 @@ export default function FAQ() {
                 <strong>Use case</strong>
                 <br />
                 <p>
-                  Many people use Faye between therapy sessions, while
-                  waiting for therapy, or when therapy isn&apos;t accessible or
+                  Many people use Faye between therapy sessions, while waiting
+                  for therapy, or when therapy isn&apos;t accessible or
                   affordable.
                 </p>
               </li>
@@ -675,10 +673,9 @@ export default function FAQ() {
             </p>
             <br />
             <p>
-              Instead of reacting randomly or giving generic advice, Faye
-              uses structured, Cognitive Behavioral Therapy-informed thinking to
-              help you reflect, feel understood, and explore what might help
-              next.
+              Instead of reacting randomly or giving generic advice, Faye uses
+              structured, Cognitive Behavioral Therapy-informed thinking to help
+              you reflect, feel understood, and explore what might help next.
             </p>
           </Accordion.Content>
           <hr className="group-data-[state=open]:mt-8" />
@@ -716,8 +713,8 @@ export default function FAQ() {
             className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8 [&>a]:text-blue-500"
           >
             <p>
-              Yes. Faye is designed to be a supportive and responsible tool
-              for self-reflection.
+              Yes. Faye is designed to be a supportive and responsible tool for
+              self-reflection.
             </p>
             <br />
             <p>
@@ -775,17 +772,16 @@ export default function FAQ() {
             </p>
             <br />
             <p>
-              Faye is designed to help you reflect, understand what
-              you&apos;re feeling, and think more clearly about your situation,
-              whatever the topic may be. There&apos;s no need to know the
-              &quot;right&quot; words or fit into a category, you can simply
-              start where you are.
+              Faye is designed to help you reflect, understand what you&apos;re
+              feeling, and think more clearly about your situation, whatever the
+              topic may be. There&apos;s no need to know the &quot;right&quot;
+              words or fit into a category, you can simply start where you are.
             </p>
             <br />
             <p>
               If something you share suggests that you may need professional or
-              emergency support, Faye will gently encourage you to seek
-              help from a qualified mental health professional or local support
+              emergency support, Faye will gently encourage you to seek help
+              from a qualified mental health professional or local support
               services.
             </p>
           </Accordion.Content>
@@ -844,8 +840,8 @@ export default function FAQ() {
             </p>
             <br />
             <p>
-              Used as intended, Faye can be a calming companion for
-              managing anxious moments and building clarity over time.
+              Used as intended, Faye can be a calming companion for managing
+              anxious moments and building clarity over time.
             </p>
           </Accordion.Content>
           <hr className="group-data-[state=open]:mt-8" />
@@ -883,15 +879,15 @@ export default function FAQ() {
             className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8 [&>a]:text-blue-500"
           >
             <p>
-              Faye is designed for people who want a private, reflective
-              space to think through stress, anxiety, overthinking, or low mood.
+              Faye is designed for people who want a private, reflective space
+              to think through stress, anxiety, overthinking, or low mood.
             </p>
             <br />
             <p>
               It&apos;s especially helpful if you&apos;re open to exploring your
               thoughts, and working toward clarity and small changes. Many
-              people use Faye as part of their self-care routine or
-              alongside other forms of support.
+              people use Faye as part of their self-care routine or alongside
+              other forms of support.
             </p>
             <br />
             <p>
@@ -902,8 +898,8 @@ export default function FAQ() {
             </p>
             <br />
             <p>
-              Faye works best for everyday emotional support, reflection,
-              and personal growth, not as a replacement for professional care.
+              Faye works best for everyday emotional support, reflection, and
+              personal growth, not as a replacement for professional care.
             </p>
           </Accordion.Content>
           <hr className="group-data-[state=open]:mt-8" />
@@ -947,11 +943,11 @@ export default function FAQ() {
             </p>
             <br />
             <p>
-              Unlike other apps that deliver generic suggestions, Faye
-              focuses on structured, Cognitive Behavioral Therapy-informed
-              reflection. This means conversations are designed to help you slow
-              down your thoughts, explore emotional patterns, and think in ways
-              that feel more grounded and meaningful.
+              Unlike other apps that deliver generic suggestions, Faye focuses
+              on structured, Cognitive Behavioral Therapy-informed reflection.
+              This means conversations are designed to help you slow down your
+              thoughts, explore emotional patterns, and think in ways that feel
+              more grounded and meaningful.
             </p>
             <br />
             Faye also prioritizes:
@@ -1026,17 +1022,16 @@ export default function FAQ() {
             <p>Yes. Many people use Faye alongside human therapy.</p>
             <br />
             <p>
-              Faye can be helpful between sessions, when you want to
-              reflect on what came up in therapy, organize your thoughts, or
-              prepare topics you’d like to discuss with your therapist. It
-              offers a private space to think things through at your own pace,
-              anytime.
+              Faye can be helpful between sessions, when you want to reflect on
+              what came up in therapy, organize your thoughts, or prepare topics
+              you’d like to discuss with your therapist. It offers a private
+              space to think things through at your own pace, anytime.
             </p>
             <br />
             <p>
-              Faye is not a replacement for professional care, but a
-              supportive companion that can complement therapy by helping you
-              build awareness, clarity, and consistency between sessions.
+              Faye is not a replacement for professional care, but a supportive
+              companion that can complement therapy by helping you build
+              awareness, clarity, and consistency between sessions.
             </p>
           </Accordion.Content>
           <hr className="group-data-[state=open]:mt-8" />

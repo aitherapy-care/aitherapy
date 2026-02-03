@@ -58,8 +58,8 @@ export default function CanAIBeTherapistPage() {
       <p>
         AI-driven therapy generally involves algorithms that simulate cognitive
         behavioral therapy (CBT), mindfulness techniques, and emotional support
-        through chatbots or virtual assistants. Platforms like Faye have
-        begun leveraging AI to deliver timely mental health assistance, bridging
+        through chatbots or virtual assistants. Platforms like Faye have begun
+        leveraging AI to deliver timely mental health assistance, bridging
         accessibility gaps and providing affordable therapeutic solutions.
       </p>
       <h3>How Does AI Therapy Work?</h3>
@@ -157,9 +157,9 @@ export default function CanAIBeTherapistPage() {
       </ul>
       <h2>Real-World Examples: AI Therapy in Action</h2>
       <p>
-        Platforms like <a href="https://www.talktofayeai.com">Faye</a>{' '}
-        showcase AI therapy&apos;s potential by combining therapeutic methods
-        with sophisticated AI algorithms. Users interact with AI therapists that
+        Platforms like <a href="https://www.talktofayeai.com">Faye</a> showcase
+        AI therapy&apos;s potential by combining therapeutic methods with
+        sophisticated AI algorithms. Users interact with AI therapists that
         provide tailored emotional support, practical coping strategies, and
         consistent follow-ups, enhancing traditional mental health care models.
       </p>
@@ -188,10 +188,10 @@ export default function CanAIBeTherapistPage() {
       <div className="mt-12 flex w-full flex-col items-center justify-center text-center text-base">
         <span className="font-semibold">Ali Yilmaz</span>
         <p className="max-w-[80%] text-center leading-8 text-balance md:max-w-[66%]">
-          Ali is the co-founder of Faye, a 24/7 Free AI Therapist. Inspired
-          by personal experiences and a mission to make therapy more affordable
-          and accessible, Ali writes about mental health, self-care, and the
-          future of AI in therapy.
+          Ali is the co-founder of Faye, a 24/7 Free AI Therapist. Inspired by
+          personal experiences and a mission to make therapy more affordable and
+          accessible, Ali writes about mental health, self-care, and the future
+          of AI in therapy.
         </p>
       </div>
     </>

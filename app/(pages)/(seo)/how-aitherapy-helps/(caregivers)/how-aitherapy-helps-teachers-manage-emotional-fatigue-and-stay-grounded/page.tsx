@@ -25,8 +25,7 @@ export default function HowAitherapyHelpsTeachers() {
     <article className="px-global-x-sm lg:px-global-x-lg">
       <header>
         <h1>
-          How Faye Helps Teachers Manage Emotional Fatigue and Stay
-          Grounded
+          How Faye Helps Teachers Manage Emotional Fatigue and Stay Grounded
         </h1>
       </header>
       <section>
@@ -101,11 +100,10 @@ export default function HowAitherapyHelpsTeachers() {
       <section>
         <h2>Getting Started with Faye</h2>
         <p>
-          Teachers can start using Faye at any time by exploring the
-          AI-driven exercises and engaging with Faye. Regular engagement
-          with mindfulness, reflection, and focus techniques helps build
-          sustainable emotional resilience, reducing fatigue and improving
-          overall well-being.
+          Teachers can start using Faye at any time by exploring the AI-driven
+          exercises and engaging with Faye. Regular engagement with mindfulness,
+          reflection, and focus techniques helps build sustainable emotional
+          resilience, reducing fatigue and improving overall well-being.
         </p>
       </section>
       <section>

@@ -11,9 +11,8 @@ export default function NotFound() {
         href="/"
       >
         <Image src={logo} alt="faye logo" />
-        <span className="text-2xl font-bold md:text-[2rem] md:leading-22">
-          <span className="text-primary">ai</span>
-          <span>therapy</span>
+        <span className="text-primary text-2xl font-bold md:text-[2rem] md:leading-22">
+          Faye
         </span>
       </Link>
       <h1 className="text-primary text-8xl font-bold md:text-9xl lg:text-[256px] lg:leading-none">

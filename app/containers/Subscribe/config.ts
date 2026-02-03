@@ -6,10 +6,11 @@ export const subscribeConfig = {
     limitHeader:
       'You’ve hit today’s limit, but your growth doesn’t have to wait.',
     subscribeHeader: 'Feel Better, Starting Today',
-    subheader: 'Take control of your emotions with science-backed support and make the most out of this year.',
+    subheader:
+      'Take control of your emotions with science-backed support and make the most out of this year.',
   },
   features: {
-    unlimitedMessaging: 'Unlimited access to your AI therapist',
+    unlimitedMessaging: 'Unlimited access to your self-care companion',
     conversationHistory:
       'Full history of your past conversations to track your progress',
     deeperInsights: 'Personalized insights that evolve as you chat',

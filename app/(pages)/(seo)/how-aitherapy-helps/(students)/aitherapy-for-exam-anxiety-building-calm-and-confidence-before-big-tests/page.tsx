@@ -5,8 +5,7 @@ export const metadata: Metadata = {
   description:
     'Learn how Faye helps students manage exam anxiety, build confidence, and stay calm using AI-driven mental wellness tools.',
   openGraph: {
-    title:
-      'Faye for Exam Anxiety: Building Calm and Confidence | Faye',
+    title: 'Faye for Exam Anxiety: Building Calm and Confidence | Faye',
     description:
       'Learn how Faye helps students manage exam anxiety, build confidence, and stay calm using AI-driven mental wellness tools.',
     url: 'https://talktofayeai.com/how-aitherapy-helps/aitherapy-for-exam-anxiety-building-calm-and-confidence-before-big-tests',
@@ -15,8 +14,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title:
-      'Faye for Exam Anxiety: Building Calm and Confidence | Faye',
+    title: 'Faye for Exam Anxiety: Building Calm and Confidence | Faye',
     description:
       'Learn how Faye helps students manage exam anxiety, build confidence, and stay calm using AI-driven mental wellness tools.',
   },
@@ -27,8 +25,7 @@ export default function AitherapyForExamAnxiety() {
     <article className="px-global-x-sm lg:px-global-x-lg">
       <header>
         <h1>
-          Faye for Exam Anxiety: Building Calm and Confidence Before Big
-          Tests
+          Faye for Exam Anxiety: Building Calm and Confidence Before Big Tests
         </h1>
       </header>
       <section>
@@ -36,8 +33,8 @@ export default function AitherapyForExamAnxiety() {
           Exam season can be a stressful time for students. Worries about
           performance, fear of failure, and intense pressure to succeed can lead
           to exam anxiety, affecting both mental well-being and academic
-          performance. Faye provides AI-driven support to help students
-          stay calm, manage anxiety, and approach exams with confidence.
+          performance. Faye provides AI-driven support to help students stay
+          calm, manage anxiety, and approach exams with confidence.
         </p>
       </section>
       <section>
@@ -83,8 +80,8 @@ export default function AitherapyForExamAnxiety() {
       <section>
         <h2>Building Confidence Through Practice</h2>
         <p>
-          Confidence is key to overcoming exam anxiety. Faye encourages
-          students to:
+          Confidence is key to overcoming exam anxiety. Faye encourages students
+          to:
         </p>
         <ul>
           <li>Reflect on past successes and achievements.</li>

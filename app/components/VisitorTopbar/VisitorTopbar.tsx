@@ -85,7 +85,7 @@ export default async function VisitorTopbar() {
           width={0}
           className="w-8 lg:h-10 lg:w-10"
         />
-        <span className="text-2xl text-primary leading-snug font-bold xl:text-[2rem] xl:leading-22">
+        <span className="text-primary text-2xl leading-snug font-bold xl:text-[2rem] xl:leading-22">
           Faye
         </span>
       </Link>

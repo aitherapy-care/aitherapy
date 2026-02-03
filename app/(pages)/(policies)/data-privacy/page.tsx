@@ -30,16 +30,16 @@ export default function DataPrivacy() {
       <main className="prose xl:prose-lg prose-headings:leading-9 prose-h1:mb-2 prose-h1:text-2xl prose-h1:font-bold prose-h2:text-[20px] prose-h2:font-semibold prose-h3:text-[16px] prose-h3:font-semibold prose-a:text-primary prose-img:mb-0 prose-img:mt-0 px-global-x-sm lg:px-global-x-lg mb-12 py-8 pt-32 md:max-w-none">
         <header>
           <h1>
-            HIPAA Safeguards at Faye: How We Protect Your Privacy and
-            Mental Health Data
+            HIPAA Safeguards at Faye: How We Protect Your Privacy and Mental
+            Health Data
           </h1>
         </header>
         <section>
           <h2>Why Privacy Matters in Mental Health</h2>
           <p>
             Your emotional safety is as important as your mental wellness. When
-            you open up to Faye, you share thoughts and experiences that
-            deserve the highest level of protection. That&apos;s why we follow
+            you open up to Faye, you share thoughts and experiences that deserve
+            the highest level of protection. That&apos;s why we follow
             HIPAA-aligned safeguards to ensure your data remains secure,
             confidential, and entirely under your control.
           </p>
@@ -67,15 +67,14 @@ export default function DataPrivacy() {
           <h2>How Faye Aligns With HIPAA Standards</h2>
           <h3>a. Encryption</h3>
           <p>
-            All conversations between you and Faye are encrypted. This
-            ensures that no one, not even our team, can read your private
-            messages.
+            All conversations between you and Faye are encrypted. This ensures
+            that no one, not even our team, can read your private messages.
           </p>
           <h3>b. Limited Data Access</h3>
           <p>
             Your chat history is stored securely and accessible only to you
-            through your personal account. Faye&apos;s AI never sells or
-            shares your data with advertisers or external partners.
+            through your personal account. Faye&apos;s AI never sells or shares
+            your data with advertisers or external partners.
           </p>
           <h3>c. Secure Data Storage</h3>
           <p>
@@ -85,10 +84,9 @@ export default function DataPrivacy() {
           </p>
           <h3>d. Minimal Data Collection</h3>
           <p>
-            Faye collects only what&apos;s required to deliver effective
-            CBT support. You can delete your data by deleting your account
-            through your profile settings or by contacting our support team at
-            any time.
+            Faye collects only what&apos;s required to deliver effective CBT
+            support. You can delete your data by deleting your account through
+            your profile settings or by contacting our support team at any time.
           </p>
         </section>
         <section>
@@ -97,7 +95,9 @@ export default function DataPrivacy() {
             You are always in control of your data. At any time, you can delete
             your account and all related data. These settings are available
             within your account, or you can contact our team directly at{' '}
-            <a href="mailto:support@talktofayeai.com">support@talktofayeai.com</a>
+            <a href="mailto:support@talktofayeai.com">
+              support@talktofayeai.com
+            </a>
           </p>
         </section>
         <section>

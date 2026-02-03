@@ -41,9 +41,8 @@ function Header() {
     <>
       <header className="flex items-center gap-2">
         <Image src={logo} width={36} height={36} alt="aitherapy logo" />
-        <span className="text-2xl font-bold md:text-3xl">
-          <span className="text-primary">ai</span>
-          <span>therapy</span>
+        <span className="text-primary text-2xl font-bold md:text-3xl">
+          Faye
         </span>
       </header>
       <article className="flex flex-col items-center gap-2">

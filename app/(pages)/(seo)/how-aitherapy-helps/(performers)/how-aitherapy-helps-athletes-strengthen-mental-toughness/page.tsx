@@ -96,11 +96,10 @@ export default function HowAitherapyHelpsAthletes() {
       <section>
         <h2>Getting Started with Faye</h2>
         <p>
-          Athletes can begin using Faye by engaging with the
-          platform&apos;s AI-guided exercises, visualization techniques, and
-          mindfulness practices. Consistent use strengthens mental toughness
-          over time, supporting better focus, confidence, and overall athletic
-          performance.
+          Athletes can begin using Faye by engaging with the platform&apos;s
+          AI-guided exercises, visualization techniques, and mindfulness
+          practices. Consistent use strengthens mental toughness over time,
+          supporting better focus, confidence, and overall athletic performance.
         </p>
       </section>
       <section>

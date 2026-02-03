@@ -150,8 +150,8 @@ export default function MentalHealthSupportDuringRecessionPage() {
         .
       </p>
       <p>
-        That&apos;s why we built&nbsp;<strong>Faye</strong>&nbsp;— an
-        AI-powered mental health support system that&apos;s:
+        That&apos;s why we built&nbsp;<strong>Faye</strong>&nbsp;— an AI-powered
+        mental health support system that&apos;s:
       </p>
       <ul className="list-check">
         <li>
@@ -281,10 +281,10 @@ export default function MentalHealthSupportDuringRecessionPage() {
       <div className="mt-12 flex w-full flex-col items-center justify-center text-center text-base">
         <span className="font-semibold">Ali Yilmaz</span>
         <p className="max-w-[80%] text-center leading-8 text-balance md:max-w-[66%]">
-          Ali is the co-founder of Faye, a 24/7 Free AI Therapist. Inspired
-          by personal experiences and a mission to make therapy more affordable
-          and accessible, Ali writes about mental health, self-care, and the
-          future of AI in therapy.
+          Ali is the co-founder of Faye, a 24/7 Free AI Therapist. Inspired by
+          personal experiences and a mission to make therapy more affordable and
+          accessible, Ali writes about mental health, self-care, and the future
+          of AI in therapy.
         </p>
       </div>
     </>

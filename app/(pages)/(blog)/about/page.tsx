@@ -17,10 +17,10 @@ export default function AboutAITPage() {
       <h1>Faye: Everyday Mental Health Support</h1>
 
       <p>
-        Faye was started by two founders who experienced firsthand how
-        difficult it can be to get support when you&apos;re struggling mentally.
-        Therapy can be expensive, intimidating, or simply out of reach, and
-        doing nothing often feels easier than knowing where to start.
+        Faye was started by two founders who experienced firsthand how difficult
+        it can be to get support when you&apos;re struggling mentally. Therapy
+        can be expensive, intimidating, or simply out of reach, and doing
+        nothing often feels easier than knowing where to start.
       </p>
 
       <p>
@@ -30,11 +30,11 @@ export default function AboutAITPage() {
       </p>
 
       <p>
-        Faye was created to make mental health support more accessible,
-        private, and available in the moments people actually need it. Since
-        launching, we&apos;ve been grateful to support thousands of people as
-        they navigate stress, anxiety, low mood, relationships, and everyday
-        emotional challenges.
+        Faye was created to make mental health support more accessible, private,
+        and available in the moments people actually need it. Since launching,
+        we&apos;ve been grateful to support thousands of people as they navigate
+        stress, anxiety, low mood, relationships, and everyday emotional
+        challenges.
       </p>
 
       <p>
@@ -59,9 +59,9 @@ export default function AboutAITPage() {
       </p>
 
       <p>
-        Faye does not diagnose, prescribe, or make medical decisions. It
-        offers structured reflection and supportive conversation to help people
-        better understand what they&apos;re experiencing.
+        Faye does not diagnose, prescribe, or make medical decisions. It offers
+        structured reflection and supportive conversation to help people better
+        understand what they&apos;re experiencing.
       </p>
 
       <h2>How We Think About Mental Health</h2>
@@ -82,24 +82,24 @@ export default function AboutAITPage() {
 
       <p>
         We take the role of AI in mental health seriously. That means clear
-        boundaries on what Faye can and cannot do, a strong focus on safety
-        and privacy, and a commitment to ethical design.
+        boundaries on what Faye can and cannot do, a strong focus on safety and
+        privacy, and a commitment to ethical design.
       </p>
 
       <p>
-        Faye is not meant to replace human connection or professional care.
-        We believe technology should support people, not override their judgment
-        or isolate them from the real world.
+        Faye is not meant to replace human connection or professional care. We
+        believe technology should support people, not override their judgment or
+        isolate them from the real world.
       </p>
 
       <h2>Who Faye Is For</h2>
 
       <p>
-        Faye is for people who want a private space to reflect, support
-        without pressure or judgment, and tools to better understand their
-        thoughts and emotions without an expensive price tag. It&apos;s built to
-        fit into real life, not demand more from it. Some users are in therapy.
-        Some are not. Some check in every day, others only when they need to.
+        Faye is for people who want a private space to reflect, support without
+        pressure or judgment, and tools to better understand their thoughts and
+        emotions without an expensive price tag. It&apos;s built to fit into
+        real life, not demand more from it. Some users are in therapy. Some are
+        not. Some check in every day, others only when they need to.
         There&apos;s no right way to use Faye.
       </p>
 
@@ -111,8 +111,7 @@ export default function AboutAITPage() {
       </p>
 
       <p>
-        Faye is designed for everyday mental health support, not emergency
-        care.
+        Faye is designed for everyday mental health support, not emergency care.
       </p>
     </>
   );

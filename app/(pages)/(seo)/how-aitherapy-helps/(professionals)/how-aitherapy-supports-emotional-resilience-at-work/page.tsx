@@ -31,9 +31,9 @@ export default function HowAitherapySupportsResilienceAtWork() {
           Workplace demands can challenge even the most experienced
           professionals. Emotional resilience—the ability to adapt to stress and
           recover from setbacks—is essential for sustaining well-being and
-          productivity. Faye provides AI-driven guidance to help
-          professionals strengthen emotional resilience, manage stress, and
-          maintain a healthy work-life balance.
+          productivity. Faye provides AI-driven guidance to help professionals
+          strengthen emotional resilience, manage stress, and maintain a healthy
+          work-life balance.
         </p>
       </section>
       <section>

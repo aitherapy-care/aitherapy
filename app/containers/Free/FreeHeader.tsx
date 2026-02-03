@@ -9,9 +9,8 @@ const FreeHeader = () => {
       <div className="flex items-center justify-between py-6">
         <Link href="/" className="flex items-center gap-2">
           <Image src={logo} width={24} height={24} alt="aitherapy logo" />
-          <span className="text-sm font-bold md:text-xl">
-            <span className="text-primary">ai</span>
-            <span>therapy</span>
+          <span className="text-primary text-sm font-bold md:text-xl">
+            Faye
           </span>
         </Link>
         <div className="flex items-center justify-center gap-2 md:grid md:grid-cols-2 md:gap-4">

@@ -37,8 +37,8 @@ export default function ResourcesPage() {
       <h1 className="text-center">Resources</h1>
       <p className="my-4 text-center text-balance">
         Discover practical guides, expert tips, and helpful insights to support
-        your mental and emotional well-being. The Faye Resources hub is
-        your space for easy-to-use tools and compassionate guidance.
+        your mental and emotional well-being. The Faye Resources hub is your
+        space for easy-to-use tools and compassionate guidance.
       </p>
       <section className="row-auto grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
         {resources.map(resource => (

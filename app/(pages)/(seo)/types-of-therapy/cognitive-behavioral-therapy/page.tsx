@@ -262,10 +262,10 @@ export default function CBT() {
           Cognitive Behavioral Therapy is a structured, evidence-based approach
           that empowers individuals to change unhelpful thought patterns and
           behaviors. It is highly effective for a variety of mental health
-          conditions, from anxiety and depression to insomnia and PTSD. At
-          Faye, CBT is the preferred approach because of its structured
-          methodology and adaptability to AI-based support systems, making it
-          both effective and accessible.
+          conditions, from anxiety and depression to insomnia and PTSD. At Faye,
+          CBT is the preferred approach because of its structured methodology
+          and adaptability to AI-based support systems, making it both effective
+          and accessible.
         </p>
       </footer>
 

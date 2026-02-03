@@ -51,9 +51,9 @@ export default function HowAitherapyHelpsWithWorkplaceStress() {
       <section>
         <h2>The Role of Faye in Managing Workplace Stress</h2>
         <p>
-          Faye utilizes advanced AI algorithms to provide professionals
-          with personalized coping strategies tailored to their unique
-          stressors. Key features include:
+          Faye utilizes advanced AI algorithms to provide professionals with
+          personalized coping strategies tailored to their unique stressors. Key
+          features include:
         </p>
         <ul>
           <li>
@@ -74,8 +74,7 @@ export default function HowAitherapyHelpsWithWorkplaceStress() {
       <section>
         <h2>Benefits of Using Faye</h2>
         <p>
-          By integrating Faye into their routine, professionals can
-          experience:
+          By integrating Faye into their routine, professionals can experience:
         </p>
         <ul>
           <li>
@@ -103,10 +102,10 @@ export default function HowAitherapyHelpsWithWorkplaceStress() {
       <section>
         <h2>Getting Started with Faye</h2>
         <p>
-          Professionals can begin using Faye by signing up on the platform
-          and engaging with Faye. Regular use and engagement with the
-          provided resources can lead to significant improvements in stress
-          management and overall well-being.
+          Professionals can begin using Faye by signing up on the platform and
+          engaging with Faye. Regular use and engagement with the provided
+          resources can lead to significant improvements in stress management
+          and overall well-being.
         </p>
       </section>
       <section>

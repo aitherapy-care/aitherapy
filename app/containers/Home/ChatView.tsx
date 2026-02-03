@@ -56,9 +56,9 @@ export default function ChatView({
 
   const isSmallScreen = screenSize.width < 768;
 
-  const sendMessage = useMutation(api.v2.chat.sendMessage).withOptimisticUpdate(
+  const sendMessage = useMutation(api.v3.chat.sendMessage).withOptimisticUpdate(
     (store, args) => {
-      optimisticallySendMessage(api.v2.chat.listChatMessages)(store, {
+      optimisticallySendMessage(api.v3.chat.listChatMessages)(store, {
         threadId: args.threadId,
         prompt: args.message,
       });
@@ -68,7 +68,7 @@ export default function ChatView({
   const hasPremiumAccess = isUserSubscriber;
 
   const { isLoading, loadMore, status, results } = useThreadMessages(
-    api.v2.chat.listChatMessages,
+    api.v3.chat.listChatMessages,
     { threadId },
     {
       initialNumItems:
@@ -214,8 +214,7 @@ export default function ChatView({
               <p
                 className={`text-[10px] ${isFirstSession ? 'text-slate-500' : 'text-slate-400'} text-center`}
               >
-                Your chats with Faye are private
-                and protected with{' '}
+                Your chats with Faye are private and protected with{' '}
                 <Link className="underline" href="/data-privacy">
                   HIPAA safeguards
                 </Link>

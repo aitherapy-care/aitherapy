@@ -34,11 +34,14 @@ export default function CTASection({ userAgent }: CTASectionProps) {
             </UserStoreProvider>
           </ReferralStoreProvider>
         </div>
-        <div className="flex flex-row justify-start items-center gap-4">
-          <Link className='flex justify-start' href="https://play.google.com/store/apps/details?id=com.aitherapy.aitherapy">
+        <div className="flex flex-row items-center justify-start gap-4">
+          <Link
+            className="flex justify-start"
+            href="https://play.google.com/store/apps/details?id=com.aitherapy.aitherapy"
+          >
             <Image
               src={availableOnGooglePlayBadge}
-              className='inline-block w-2/5'
+              className="inline-block w-2/5"
               alt="App available on Google Play"
             />
           </Link>

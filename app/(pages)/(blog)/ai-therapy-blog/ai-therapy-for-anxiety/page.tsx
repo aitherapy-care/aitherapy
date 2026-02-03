@@ -89,8 +89,8 @@ export default function AITForAnxietyPage() {
       <ul className="list-check">
         <li>
           Faye -&nbsp;
-          <a href="https://www.talktofayeai.com">AI-powered chatbot</a> that helps
-          users manage anxiety and stress with guided support.
+          <a href="https://www.talktofayeai.com">AI-powered chatbot</a> that
+          helps users manage anxiety and stress with guided support.
         </li>
         <li>
           Woebot - AI-based chatbot designed for Cognitive Behavioral Therapy
@@ -149,9 +149,8 @@ export default function AITForAnxietyPage() {
       </ul>
       <p>
         AI-assisted CBT platforms, such as&nbsp;
-        <a href="https://www.talktofayeai.com">Faye</a>, use AI-driven
-        learning techniques to provide tailored CBT exercises based on user
-        interactions.
+        <a href="https://www.talktofayeai.com">Faye</a>, use AI-driven learning
+        techniques to provide tailored CBT exercises based on user interactions.
       </p>
       <p>
         For individuals who don’t have access to a therapist, AI-assisted CBT
@@ -180,8 +179,8 @@ export default function AITForAnxietyPage() {
       </p>
       <p>
         If you&apos;re looking for an AI tool to help manage anxiety,&nbsp;
-        <a href="https://www.talktofayeai.com">Faye</a> offers instant access
-        to AI-driven support.
+        <a href="https://www.talktofayeai.com">Faye</a> offers instant access to
+        AI-driven support.
       </p>
       <hr />
       <h3>Real-Life Success Stories: AI Therapy for Anxiety Management</h3>
@@ -251,8 +250,8 @@ export default function AITForAnxietyPage() {
       </p>
       <p>
         For individuals dealing with mild to moderate anxiety, AI therapy
-        platforms like <a href="https://www.talktofayeai.com">Faye</a> offer
-        a convenient and effective way to build resilience and improve emotional
+        platforms like <a href="https://www.talktofayeai.com">Faye</a> offer a
+        convenient and effective way to build resilience and improve emotional
         well-being.
       </p>
       <p>
@@ -267,10 +266,10 @@ export default function AITForAnxietyPage() {
       <div className="mt-12 flex w-full flex-col items-center justify-center text-center text-base">
         <span className="font-semibold">Ali Yilmaz</span>
         <p className="max-w-[80%] text-center leading-8 text-balance md:max-w-[66%]">
-          Ali is the co-founder of Faye, a 24/7 Free AI Therapist. Inspired
-          by personal experiences and a mission to make therapy more affordable
-          and accessible, Ali writes about mental health, self-care, and the
-          future of AI in therapy.
+          Ali is the co-founder of Faye, a 24/7 Free AI Therapist. Inspired by
+          personal experiences and a mission to make therapy more affordable and
+          accessible, Ali writes about mental health, self-care, and the future
+          of AI in therapy.
         </p>
       </div>
     </>

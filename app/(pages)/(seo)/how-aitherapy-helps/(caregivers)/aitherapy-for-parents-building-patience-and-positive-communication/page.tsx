@@ -27,17 +27,15 @@ export default function AitherapyForParents() {
   return (
     <article className="px-global-x-sm lg:px-global-x-lg">
       <header>
-        <h1>
-          Faye for Parents: Building Patience and Positive Communication
-        </h1>
+        <h1>Faye for Parents: Building Patience and Positive Communication</h1>
       </header>
       <section>
         <p>
           Parenting can be both rewarding and challenging. Managing daily
           responsibilities, balancing work and family, and responding calmly to
-          children&apos;s needs often lead to stress and emotional fatigue.
-          Faye offers AI-driven support to help parents develop patience,
-          communicate positively, and maintain emotional balance.
+          children&apos;s needs often lead to stress and emotional fatigue. Faye
+          offers AI-driven support to help parents develop patience, communicate
+          positively, and maintain emotional balance.
         </p>
       </section>
       <section>

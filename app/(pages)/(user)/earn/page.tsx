@@ -55,8 +55,8 @@ export default function EarnWithAitherapy() {
           </span>
         </h1>
         <p>
-          Share Faye with your link and earn $10 for every person who
-          becomes Premium after signing up to Faye through your link.
+          Share Faye with your link and earn $10 for every person who becomes
+          Premium after signing up to Faye through your link.
         </p>
         <p>
           Your link:{' '}

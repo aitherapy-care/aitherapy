@@ -74,9 +74,7 @@ export default function HowAitherapyHelpsStudents() {
       </section>
       <section>
         <h2>Benefits of Using Faye</h2>
-        <p>
-          By integrating Faye into their routine, students can experience:
-        </p>
+        <p>By integrating Faye into their routine, students can experience:</p>
         <ul>
           <li>
             <strong>Reduced Anxiety:</strong> Through mindfulness and cognitive
@@ -103,9 +101,9 @@ export default function HowAitherapyHelpsStudents() {
       <section>
         <h2>Getting Started with Faye</h2>
         <p>
-          Students can begin using Faye by signing up on the platform.
-          Regular use and engagement with Faye can lead to significant
-          improvements in stress management and focus.
+          Students can begin using Faye by signing up on the platform. Regular
+          use and engagement with Faye can lead to significant improvements in
+          stress management and focus.
         </p>
       </section>
       <section>

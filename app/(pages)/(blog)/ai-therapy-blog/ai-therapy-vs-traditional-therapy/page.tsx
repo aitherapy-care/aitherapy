@@ -186,8 +186,8 @@ export default function AITVSTraditionalPage() {
       <p>
         AI and traditional therapy can also complement each other. Some people
         use AI therapy for daily mental wellness support, such as with&nbsp;
-        <a href="https://www.talktofayeai.com">Faye</a>, while attending
-        human therapy sessions for in-depth guidance.
+        <a href="https://www.talktofayeai.com">Faye</a>, while attending human
+        therapy sessions for in-depth guidance.
       </p>
       <hr />
       <h2>When to Choose AI Therapy vs. When to See a Human Therapist</h2>
@@ -225,9 +225,9 @@ export default function AITVSTraditionalPage() {
       </ul>
       <p>
         AI-powered tools, like&nbsp;
-        <a href="https://www.talktofayeai.com">Faye</a>, use machine learning
-        to refine recommendations, making mental health guidance more relevant
-        to individual needs.
+        <a href="https://www.talktofayeai.com">Faye</a>, use machine learning to
+        refine recommendations, making mental health guidance more relevant to
+        individual needs.
       </p>
       <hr />
       <h2>The Role of Human Empathy in Traditional Therapy</h2>
@@ -293,10 +293,10 @@ export default function AITVSTraditionalPage() {
       <div className="mt-12 flex w-full flex-col items-center justify-center text-center text-base">
         <span className="font-semibold">Ali Yilmaz</span>
         <p className="max-w-[80%] text-center leading-8 text-balance md:max-w-[66%]">
-          Ali is the co-founder of Faye, a 24/7 Free AI Therapist. Inspired
-          by personal experiences and a mission to make therapy more affordable
-          and accessible, Ali writes about mental health, self-care, and the
-          future of AI in therapy.
+          Ali is the co-founder of Faye, a 24/7 Free AI Therapist. Inspired by
+          personal experiences and a mission to make therapy more affordable and
+          accessible, Ali writes about mental health, self-care, and the future
+          of AI in therapy.
         </p>
       </div>
     </>

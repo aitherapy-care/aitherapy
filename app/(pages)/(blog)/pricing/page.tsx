@@ -2,15 +2,13 @@ import { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Faye Pricing | Affordable AI Therapy Plans',
-  description:
-    `When 10 free messages a day aren't enough, upgrade to Faye Premium. Get unlimited 24/7 AI therapy powered by CBT.`,
+  description: `When 10 free messages a day aren't enough, upgrade to Faye Premium. Get unlimited 24/7 AI therapy powered by CBT.`,
   alternates: {
     canonical: 'https://www.talktofayeai.com/pricing',
   },
   openGraph: {
     title: 'Faye Pricing | Affordable AI Therapy Plans',
-    description:
-      `When 10 free messages a day aren't enough, upgrade to Faye Premium. Get unlimited 24/7 AI therapy powered by CBT.`,
+    description: `When 10 free messages a day aren't enough, upgrade to Faye Premium. Get unlimited 24/7 AI therapy powered by CBT.`,
   },
 };
 

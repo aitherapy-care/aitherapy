@@ -50,8 +50,8 @@ export default function ChatGPTResearchPage() {
         question is no longer science fiction — it&apos;s science fact.
       </p>
       <p>
-        As the co-founder of Faye, I&apos;ve watched both skepticism and
-        hope rise around this topic. In this article, we&apos;ll explore the
+        As the co-founder of Faye, I&apos;ve watched both skepticism and hope
+        rise around this topic. In this article, we&apos;ll explore the
         research, the risks, and the realities of AI-assisted therapy — and what
         it might mean for your mental health journey.
       </p>
@@ -67,8 +67,8 @@ export default function ChatGPTResearchPage() {
       <p>
         Today&apos;s AI tools act as chat-based companions, journaling
         assistants, or therapeutic guides. They offer text- or voice-based
-        communication, and in some cases, integrate with apps like Faye
-        that emphasize emotional wellness and guided support.
+        communication, and in some cases, integrate with apps like Faye that
+        emphasize emotional wellness and guided support.
       </p>
       <p>
         This evolution of AI is not just about productivity. As Axios recently
@@ -151,8 +151,8 @@ export default function ChatGPTResearchPage() {
       </p>
       <h2>Why We Built Faye — AI That Feels Human</h2>
       <p>
-        At Faye, we saw the need for a middle path: a tool that respects
-        the healing process, while making support more accessible.
+        At Faye, we saw the need for a middle path: a tool that respects the
+        healing process, while making support more accessible.
       </p>
       <p>
         Our platform is designed with ethical AI principles, trauma-awareness,
@@ -204,10 +204,10 @@ export default function ChatGPTResearchPage() {
       <div className="mt-12 flex w-full flex-col items-center justify-center text-center text-base">
         <span className="font-semibold">Ali Yilmaz</span>
         <p className="max-w-[80%] text-center leading-8 text-balance md:max-w-[66%]">
-          Ali is the co-founder of Faye, a 24/7 Free AI Therapist. Inspired
-          by personal experiences and a mission to make therapy more affordable
-          and accessible, Ali writes about mental health, self-care, and the
-          future of AI in therapy.
+          Ali is the co-founder of Faye, a 24/7 Free AI Therapist. Inspired by
+          personal experiences and a mission to make therapy more affordable and
+          accessible, Ali writes about mental health, self-care, and the future
+          of AI in therapy.
         </p>
       </div>
     </>
