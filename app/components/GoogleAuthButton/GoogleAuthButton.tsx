@@ -1,12 +1,16 @@
 'use client';
 import { type Dispatch, type SetStateAction, useCallback } from 'react';
+
 import Image from 'next/image';
+
 import {
   browserPopupRedirectResolver,
   GoogleAuthProvider,
   signInWithRedirect,
 } from 'firebase/auth';
+
 import { auth } from '@lib/firebase/auth';
+
 import googleIcon from '@public/auth/google-icon.svg';
 
 type GoogleAuthButtonProps = {

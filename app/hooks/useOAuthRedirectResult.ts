@@ -1,10 +1,15 @@
 'use client';
 
 import { type Dispatch, type SetStateAction, useEffect, useRef } from 'react';
+
 import { usePathname, useRouter } from 'next/navigation';
+
 import { browserPopupRedirectResolver, getRedirectResult } from 'firebase/auth';
+
 import { auth, handleRedirectResult } from '@lib/firebase/auth';
+
 import { getUserFingerprint, loginUserWithIdToken } from '@utils';
+
 import { useReferralStore } from '@providers/referralStoreProvider';
 import { useUserStore } from '@providers/userStoreProvider';
 

@@ -1,11 +1,11 @@
-import { getApps, initializeApp, getApp } from 'firebase/app';
+import { getApp, getApps, initializeApp } from 'firebase/app';
 import {
   Auth,
   browserLocalPersistence,
+  browserPopupRedirectResolver,
+  getAuth,
   indexedDBLocalPersistence,
   initializeAuth,
-  getAuth,
-  browserPopupRedirectResolver,
 } from 'firebase/auth';
 
 const firebaseConfig = {
