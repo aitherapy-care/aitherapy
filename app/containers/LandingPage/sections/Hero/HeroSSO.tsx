@@ -17,7 +17,12 @@ type HeroSSOProps = {
 };
 
 export default function HeroSSO({ userAgent }: HeroSSOProps) {
-  const [isPending, setIsPending] = useState(false);
+  const [isPending, setIsPending] = useState(() => {
+    if (typeof window !== 'undefined') {
+      return sessionStorage.getItem('auth_redirect_pending') === 'true';
+    }
+    return false;
+  });
 
   useOAuthRedirectResult({ setIsPending });
 

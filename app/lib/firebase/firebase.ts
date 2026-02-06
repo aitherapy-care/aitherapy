@@ -1,6 +1,6 @@
 import { getApp, getApps, initializeApp } from 'firebase/app';
 import {
-  Auth,
+  type Auth,
   browserLocalPersistence,
   browserPopupRedirectResolver,
   getAuth,
@@ -23,7 +23,7 @@ const firebaseApp =
 
 const getPersistence = () => {
   if (typeof window === 'undefined') return browserLocalPersistence;
-  const isSafari = /^((?!chrome|android).)*safari/i.test(navigator?.userAgent);
+  const isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
   return isSafari ? indexedDBLocalPersistence : browserLocalPersistence;
 };
 
@@ -31,13 +31,12 @@ let auth: Auth;
 
 if (typeof window !== 'undefined') {
   try {
-    auth = getAuth(firebaseApp);
-  } catch (e) {
     auth = initializeAuth(firebaseApp, {
       persistence: getPersistence(),
-
       popupRedirectResolver: browserPopupRedirectResolver,
     });
+  } catch (e: any) {
+    auth = getAuth(firebaseApp);
   }
 } else {
   auth = getAuth(firebaseApp);

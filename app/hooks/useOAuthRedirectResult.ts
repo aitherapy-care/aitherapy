@@ -4,7 +4,7 @@ import { type Dispatch, type SetStateAction, useEffect, useRef } from 'react';
 
 import { usePathname, useRouter } from 'next/navigation';
 
-import { browserPopupRedirectResolver, getRedirectResult } from 'firebase/auth';
+import { getRedirectResult } from 'firebase/auth';
 
 import { auth, handleRedirectResult } from '@lib/firebase/auth';
 
@@ -35,22 +35,25 @@ export default function useOAuthRedirectResult({
       if (!isRedirectPending) return;
 
       processingRef.current = true;
-      setIsPending(true);
 
       try {
-        const result = await getRedirectResult(
-          auth,
-          browserPopupRedirectResolver,
-        );
+        await auth.authStateReady();
+
+        console.log('Auth ready, checking redirect result...');
+        const result = await getRedirectResult(auth);
+
+        console.log('Redirect Result:', result);
 
         if (!result) {
-          sessionStorage.removeItem('auth_redirect_pending');
           setIsPending(false);
           return;
         }
 
         if (result.user) {
+          setIsPending(true);
+
           const fingerprint = await getUserFingerprint();
+
           await handleRedirectResult({
             fingerprint,
             playgroundThreadId,
@@ -71,16 +74,13 @@ export default function useOAuthRedirectResult({
 
           if (pathname === '/login' || pathname === '/signup') {
             router.push('/');
+          } else {
             router.refresh();
-            return;
           }
-
-          router.refresh();
         }
       } catch (error) {
         console.error('Error handling redirect:', error);
       } finally {
-        sessionStorage.removeItem('auth_redirect_pending');
         setIsPending(false);
       }
     };
