@@ -20,7 +20,7 @@ const Footer = () => {
                 className="h-[27px] w-[33px] md:h-[35px] md:w-[43px]"
               />
               <h2 className="inline-block text-[2rem] font-bold text-white">
-                aitherapy
+                Faye
               </h2>
             </div>
           </div>
@@ -98,7 +98,7 @@ const Footer = () => {
       <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
         <span className="">
           <span className="self-start text-xs text-white sm:text-sm md:text-base md:leading-6">
-            Copyright © {new Date().getFullYear()} aitherapy.
+            Copyright © {new Date().getFullYear()} Faye.
           </span>
           <span className="self-start text-xs text-white sm:text-sm md:text-base md:leading-6">
             &nbsp; All rights reserved.

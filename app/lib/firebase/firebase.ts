@@ -1,9 +1,11 @@
-import { getApps, initializeApp } from 'firebase/app';
+import { getApps, initializeApp, getApp } from 'firebase/app';
 import {
   Auth,
   browserLocalPersistence,
   indexedDBLocalPersistence,
   initializeAuth,
+  getAuth,
+  browserPopupRedirectResolver,
 } from 'firebase/auth';
 
 const firebaseConfig = {
@@ -17,13 +19,10 @@ const firebaseConfig = {
 };
 
 const firebaseApp =
-  getApps().length === 0 ? initializeApp(firebaseConfig) : getApps()[0];
+  getApps().length === 0 ? initializeApp(firebaseConfig) : getApp();
 
 const getPersistence = () => {
-  if (typeof window === 'undefined') {
-    return browserLocalPersistence;
-  }
-
+  if (typeof window === 'undefined') return browserLocalPersistence;
   const isSafari = /^((?!chrome|android).)*safari/i.test(navigator?.userAgent);
   return isSafari ? indexedDBLocalPersistence : browserLocalPersistence;
 };
@@ -31,14 +30,17 @@ const getPersistence = () => {
 let auth: Auth;
 
 if (typeof window !== 'undefined') {
-  auth = initializeAuth(firebaseApp, {
-    persistence: getPersistence(),
-    popupRedirectResolver: undefined,
-  });
+  try {
+    auth = getAuth(firebaseApp);
+  } catch (e) {
+    auth = initializeAuth(firebaseApp, {
+      persistence: getPersistence(),
+
+      popupRedirectResolver: browserPopupRedirectResolver,
+    });
+  }
 } else {
-  auth = initializeAuth(firebaseApp, {
-    persistence: browserLocalPersistence,
-  });
+  auth = getAuth(firebaseApp);
 }
 
 export { auth, firebaseApp };

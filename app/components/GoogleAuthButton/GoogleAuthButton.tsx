@@ -1,16 +1,12 @@
 'use client';
 import { type Dispatch, type SetStateAction, useCallback } from 'react';
-
 import Image from 'next/image';
-
 import {
   browserPopupRedirectResolver,
   GoogleAuthProvider,
   signInWithRedirect,
 } from 'firebase/auth';
-
 import { auth } from '@lib/firebase/auth';
-
 import googleIcon from '@public/auth/google-icon.svg';
 
 type GoogleAuthButtonProps = {
@@ -28,7 +24,6 @@ export default function GoogleAuthButton({
 
     try {
       const provider = new GoogleAuthProvider();
-
       await signInWithRedirect(auth, provider, browserPopupRedirectResolver);
     } catch (error) {
       console.error(error);
@@ -45,7 +40,7 @@ export default function GoogleAuthButton({
     >
       <Image
         src={googleIcon}
-        alt="Google icon which indicates users can sign in with their Google accounts."
+        alt="Google icon"
         width={24}
         height={24}
         quality={100}
