@@ -3,64 +3,14 @@ import { signOut } from 'firebase/auth';
 
 import { auth } from './firebase/auth';
 
-const clearFirebaseClientState = async () => {
-  try {
-    await signoutUser();
-  } catch {}
-
-  localStorage.removeItem('firebase:previous_websocket_failure');
-  localStorage.removeItem('firebase:host:');
-
-  if ('indexedDB' in window) {
-    indexedDB
-      .databases()
-      .then(dbs => dbs.forEach(db => indexedDB.deleteDatabase(db.name || '')));
-  }
-};
-
-const getServerSessionExists = async (idToken: string) => {
-  try {
-    const res = await fetch('/api/refresh-token', {
-      headers: {
-        Authorization: `Bearer ${idToken}`,
-      },
-    });
-    return res.ok;
-  } catch {
-    return false;
-  }
-};
-
 export const loginUserWithIdToken = async (idToken: string) => {
   if (!idToken) return;
 
-  const attemptLogin = async () =>
-    fetch('/api/login', {
-      headers: {
-        Authorization: `Bearer ${idToken}`,
-      },
-    });
-
-  let res = await attemptLogin();
-
-  await new Promise(r => setTimeout(r, 300));
-
-  const hasSession = await getServerSessionExists(idToken);
-
-  if (res.ok && hasSession) return;
-
-  console.warn('Auth session corrupted, performing client reset…');
-
-  await clearFirebaseClientState();
-
-  await new Promise(r => setTimeout(r, 300));
-
-  res = await attemptLogin();
-
-  if (!res.ok) {
-    console.error('Login failed after recovery attempt');
-    throw new Error('Authentication failed');
-  }
+  fetch('/api/login', {
+    headers: {
+      Authorization: `Bearer ${idToken}`,
+    },
+  });
 };
 
 export const signoutUser = async () => {
