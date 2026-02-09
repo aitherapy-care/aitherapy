@@ -1,10 +1,10 @@
 'use client';
 
-import { type Dispatch, type SetStateAction, useEffect, useRef } from 'react';
+import { type Dispatch, type SetStateAction, useEffect } from 'react';
 
 import { usePathname, useRouter } from 'next/navigation';
 
-import { getRedirectResult } from 'firebase/auth';
+import { browserPopupRedirectResolver, getRedirectResult } from 'firebase/auth';
 
 import { auth, handleRedirectResult } from '@lib/firebase/auth';
 
@@ -21,42 +21,35 @@ export default function useOAuthRedirectResult({
   const playgroundThreadId = useUserStore(state => state.playgroundThreadId);
   const referralCode = useReferralStore(state => state.inviterReferralCode);
 
-  const processingRef = useRef(false);
-
   const router = useRouter();
   const pathname = usePathname();
 
   useEffect(() => {
     const handleRedirect = async () => {
-      if (processingRef.current) return;
-
       const isRedirectPending =
         sessionStorage.getItem('auth_redirect_pending') === 'true';
-      if (!isRedirectPending) return;
 
-      processingRef.current = true;
+      if (isRedirectPending) {
+        setIsPending(true);
+      }
 
       try {
-        await auth.authStateReady();
-
-        const result = await getRedirectResult(auth);
-
+        const result = await getRedirectResult(
+          auth,
+          browserPopupRedirectResolver,
+        );
         if (!result) {
-          setIsPending(false);
-          return;
+          sessionStorage.removeItem('auth_redirect_pending');
         }
 
-        if (result.user) {
-          setIsPending(true);
-
+        if (result?.user) {
           const fingerprint = await getUserFingerprint();
-
           await handleRedirectResult({
             fingerprint,
             playgroundThreadId,
             providerId: 'google.com',
             result,
-            ...(referralCode?.length
+            ...(referralCode && referralCode.length
               ? {
                   inviterReferralCode: referralCode,
                   referralClaimedAtUTCHour: new Date().getUTCHours(),
@@ -65,19 +58,21 @@ export default function useOAuthRedirectResult({
           });
 
           const idToken = (await result.user.getIdToken()) || '';
-          await loginUserWithIdToken(idToken);
 
-          sessionStorage.removeItem('auth_redirect_pending');
+          await loginUserWithIdToken(idToken);
 
           if (pathname === '/login' || pathname === '/signup') {
             router.push('/');
-          } else {
             router.refresh();
+            return;
           }
+
+          router.refresh();
         }
       } catch (error) {
         console.error('Error handling redirect:', error);
       } finally {
+        sessionStorage.removeItem('auth_redirect_pending');
         setIsPending(false);
       }
     };
