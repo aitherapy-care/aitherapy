@@ -17,7 +17,7 @@ const commonOptions = {
 };
 
 const setCSPHeadersToResponse = (response: NextResponse) => {
-  const nonce = btoa(crypto.randomUUID());
+  const nonce = Buffer.from(crypto.randomUUID()).toString('base64');
 
   const cspHeader = `
     frame-ancestors 'none';
