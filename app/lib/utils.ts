@@ -6,7 +6,7 @@ import { auth } from './firebase/auth';
 export const loginUserWithIdToken = async (idToken: string) => {
   if (!idToken) return;
 
-  fetch('/api/login', {
+  await fetch('/api/login', {
     headers: {
       Authorization: `Bearer ${idToken}`,
     },
