@@ -39,10 +39,7 @@ export default function useOAuthRedirectResult({
       try {
         await auth.authStateReady();
 
-        console.log('Auth ready, checking redirect result...');
         const result = await getRedirectResult(auth);
-
-        console.log('Redirect Result:', result);
 
         if (!result) {
           setIsPending(false);
