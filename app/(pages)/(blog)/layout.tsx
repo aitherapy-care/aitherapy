@@ -39,7 +39,6 @@ export default function BlogLayout({ children }: { children: ReactNode }) {
             Start Talking!
           </Link>
           <div className="flex flex-col items-center justify-center gap-2 text-[14px] font-semibold">
-            <p>It&apos;s Free, Forever!</p>
             <p>No Signup Required to Try!</p>
           </div>
         </section>
