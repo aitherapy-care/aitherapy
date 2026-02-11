@@ -1,22 +1,22 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Helping Students Manage Stress and Stay Focused | Aitherapy',
+  title: 'Helping Students Manage Stress and Stay Focused | Faye',
   description:
-    'Discover how Aitherapy supports students in managing academic stress and maintaining focus through personalized AI-driven mental wellness tools.',
+    'Discover how Faye supports students in managing academic stress and maintaining focus through personalized AI-driven mental wellness tools.',
   openGraph: {
-    title: 'Helping Students Manage Stress and Stay Focused | Aitherapy',
+    title: 'Helping Students Manage Stress and Stay Focused | Faye',
     description:
-      'Discover how Aitherapy supports students in managing academic stress and maintaining focus through personalized AI-driven mental wellness tools.',
-    url: 'https://aitherapy.care/how-aitherapy-helps/how-aitherapy-helps-students-manage-stress-and-stay-focused',
-    siteName: 'Aitherapy',
+      'Discover how Faye supports students in managing academic stress and maintaining focus through personalized AI-driven mental wellness tools.',
+    url: 'https://talktofayeai.com/how-aitherapy-helps/how-aitherapy-helps-students-manage-stress-and-stay-focused',
+    siteName: 'Faye',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Helping Students Manage Stress and Stay Focused | Aitherapy',
+    title: 'Helping Students Manage Stress and Stay Focused | Faye',
     description:
-      'Discover how Aitherapy supports students in managing academic stress and maintaining focus through personalized AI-driven mental wellness tools.',
+      'Discover how Faye supports students in managing academic stress and maintaining focus through personalized AI-driven mental wellness tools.',
   },
 };
 
@@ -24,14 +24,14 @@ export default function HowAitherapyHelpsStudents() {
   return (
     <article className="px-global-x-sm lg:px-global-x-lg">
       <header>
-        <h1>How Aitherapy Helps Students Manage Stress and Stay Focused</h1>
+        <h1>How Faye Helps Students Manage Stress and Stay Focused</h1>
       </header>
       <section>
         <p>
           Academic life can be overwhelming, with constant deadlines, exams, and
           the pressure to excel. Many students face challenges in managing
           stress and maintaining focus, which can impact their overall
-          well-being and academic performance. Aitherapy offers personalized
+          well-being and academic performance. Faye offers personalized
           AI-driven support to help students navigate these challenges
           effectively.
         </p>
@@ -47,11 +47,11 @@ export default function HowAitherapyHelpsStudents() {
         </p>
       </section>
       <section>
-        <h2>The Role of Aitherapy in Stress Management</h2>
+        <h2>The Role of Faye in Stress Management</h2>
         <p>
-          Aitherapy utilizes advanced AI algorithms to provide students with
+          Faye utilizes advanced AI algorithms to provide students with
           personalized coping strategies tailored to their unique stressors. By
-          analyzing individual patterns and preferences, Aitherapy offers:
+          analyzing individual patterns and preferences, Faye offers:
         </p>
         <ul>
           <li>
@@ -73,10 +73,8 @@ export default function HowAitherapyHelpsStudents() {
         </p>
       </section>
       <section>
-        <h2>Benefits of Using Aitherapy</h2>
-        <p>
-          By integrating Aitherapy into their routine, students can experience:
-        </p>
+        <h2>Benefits of Using Faye</h2>
+        <p>By integrating Faye into their routine, students can experience:</p>
         <ul>
           <li>
             <strong>Reduced Anxiety:</strong> Through mindfulness and cognitive
@@ -101,11 +99,11 @@ export default function HowAitherapyHelpsStudents() {
         </p>
       </section>
       <section>
-        <h2>Getting Started with Aitherapy</h2>
+        <h2>Getting Started with Faye</h2>
         <p>
-          Students can begin using Aitherapy by signing up on the platform.
-          Regular use and engagement with Aitherapy can lead to significant
-          improvements in stress management and focus.
+          Students can begin using Faye by signing up on the platform. Regular
+          use and engagement with Faye can lead to significant improvements in
+          stress management and focus.
         </p>
       </section>
       <section>

@@ -1,25 +1,22 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title:
-    'Aitherapy for Injured Athletes: Staying Focused and Motivated | Aitherapy',
+  title: 'Faye for Injured Athletes: Staying Focused and Motivated | Faye',
   description:
-    'Discover how Aitherapy helps injured athletes maintain focus, stay motivated, and support mental well-being during recovery through AI-driven guidance.',
+    'Discover how Faye helps injured athletes maintain focus, stay motivated, and support mental well-being during recovery through AI-driven guidance.',
   openGraph: {
-    title:
-      'Aitherapy for Injured Athletes: Staying Focused and Motivated | Aitherapy',
+    title: 'Faye for Injured Athletes: Staying Focused and Motivated | Faye',
     description:
-      'Discover how Aitherapy helps injured athletes maintain focus, stay motivated, and support mental well-being during recovery through AI-driven guidance.',
-    url: 'https://aitherapy.care/how-aitherapy-helps/staying-focused-and-motivated-during-recovery-aitherapy-for-injured-athletes',
-    siteName: 'Aitherapy',
+      'Discover how Faye helps injured athletes maintain focus, stay motivated, and support mental well-being during recovery through AI-driven guidance.',
+    url: 'https://talktofayeai.com/how-aitherapy-helps/staying-focused-and-motivated-during-recovery-aitherapy-for-injured-athletes',
+    siteName: 'Faye',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title:
-      'Aitherapy for Injured Athletes: Staying Focused and Motivated | Aitherapy',
+    title: 'Faye for Injured Athletes: Staying Focused and Motivated | Faye',
     description:
-      'Discover how Aitherapy helps injured athletes maintain focus, stay motivated, and support mental well-being during recovery through AI-driven guidance.',
+      'Discover how Faye helps injured athletes maintain focus, stay motivated, and support mental well-being during recovery through AI-driven guidance.',
   },
 };
 
@@ -28,7 +25,7 @@ export default function StayingFocusedDuringRecovery() {
     <article className="px-global-x-sm lg:px-global-x-lg">
       <header>
         <h1>
-          Staying Focused and Motivated During Recovery: Aitherapy for Injured
+          Staying Focused and Motivated During Recovery: Faye for Injured
           Athletes
         </h1>
       </header>
@@ -36,9 +33,9 @@ export default function StayingFocusedDuringRecovery() {
         <p>
           Injuries are a challenging part of any athletic career. They not only
           impact physical performance but can also affect motivation, mental
-          focus, and emotional well-being. Aitherapy provides AI-driven support
-          to help injured athletes stay mentally strong, maintain motivation,
-          and navigate the recovery process effectively.
+          focus, and emotional well-being. Faye provides AI-driven support to
+          help injured athletes stay mentally strong, maintain motivation, and
+          navigate the recovery process effectively.
         </p>
       </section>
       <section>
@@ -52,9 +49,9 @@ export default function StayingFocusedDuringRecovery() {
         </p>
       </section>
       <section>
-        <h2>How Aitherapy Supports Recovery</h2>
+        <h2>How Faye Supports Recovery</h2>
         <p>
-          Aitherapy offers tools and exercises to help injured athletes maintain
+          Faye offers tools and exercises to help injured athletes maintain
           focus and motivation:
         </p>
         <ul>
@@ -77,10 +74,9 @@ export default function StayingFocusedDuringRecovery() {
         </ul>
       </section>
       <section>
-        <h2>Benefits of Using Aitherapy During Recovery</h2>
+        <h2>Benefits of Using Faye During Recovery</h2>
         <p>
-          By engaging with Aitherapy during injury recovery, athletes can
-          experience:
+          By engaging with Faye during injury recovery, athletes can experience:
         </p>
         <ul>
           <li>
@@ -103,9 +99,9 @@ export default function StayingFocusedDuringRecovery() {
         </ul>
       </section>
       <section>
-        <h2>Getting Started with Aitherapy</h2>
+        <h2>Getting Started with Faye</h2>
         <p>
-          Injured athletes can begin using Aitherapy by exploring AI-guided
+          Injured athletes can begin using Faye by exploring AI-guided
           exercises, mindfulness practices, and motivational tools. Consistent
           use helps maintain mental strength, stay focused on recovery goals,
           and return to peak performance with confidence.

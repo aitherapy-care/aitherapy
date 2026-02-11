@@ -38,6 +38,7 @@ export default function useOAuthRedirectResult({
           auth,
           browserPopupRedirectResolver,
         );
+        console.log('result :>> ', result);
         if (!result) {
           sessionStorage.removeItem('auth_redirect_pending');
         }

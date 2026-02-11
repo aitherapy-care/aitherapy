@@ -1,5 +1,5 @@
 export const welcomeConfig = {
-  header: 'Welcome to Aitherapy Premium',
+  header: 'Welcome to Faye Premium',
   subheader:
     'You just took a meaningful step towards mental clarity & feeling better.',
   features: {
@@ -8,6 +8,6 @@ export const welcomeConfig = {
     deeperInsights: 'Personalized insights that evolve as you chat',
     moreOnTheWay: 'Even more tools to guide your journey are on the way',
   },
-  ctaText: 'Aitherapy is ready when you are.',
+  ctaText: 'Faye is ready when you are.',
   ctaButtonText: 'Continue Your Conversation',
 };

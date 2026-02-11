@@ -76,7 +76,7 @@ export default function DigitalMentalHealthToolsPage() {
         <li>Mindfulness and meditation apps for stress management</li>
       </ul>
       <p>
-        Platforms like <a href="https://www.aitherapy.care">Aitherapy</a>&nbsp;
+        Platforms like <a href="https://www.talktofayeai.com">Faye</a>&nbsp;
         provide AI-driven emotional support, helping users manage anxiety and
         stress anytime, anywhere.
       </p>
@@ -91,7 +91,7 @@ export default function DigitalMentalHealthToolsPage() {
       <p>Some of the best AI therapy chatbots include:</p>
       <ul className="list-disc">
         <li>
-          <a href="https://www.aitherapy.care">Aitherapy</a>, which provides
+          <a href="https://www.talktofayeai.com">Faye</a>, which provides
           AI-powered support for stress and anxiety management
         </li>
         <li>
@@ -128,7 +128,7 @@ export default function DigitalMentalHealthToolsPage() {
       <p>Some of the best AI therapy apps for mental health support include:</p>
       <ul className="list-disc">
         <li>
-          <a href="https://www.aitherapy.care">Aitherapy</a>, which provides
+          <a href="https://www.talktofayeai.com">Faye</a>, which provides
           AI-driven mental health guidance and therapy exercises
         </li>
         <li>
@@ -169,9 +169,9 @@ export default function DigitalMentalHealthToolsPage() {
         tend to be more effective in improving emotional well-being.
       </p>
       <p>
-        Platforms like <a href="https://www.aitherapy.care">Aitherapy</a> focus
-        on personalized AI-powered therapy, adapting to user input to provide
-        the most relevant mental health support.
+        Platforms like <a href="https://www.talktofayeai.com">Faye</a> focus on
+        personalized AI-powered therapy, adapting to user input to provide the
+        most relevant mental health support.
       </p>
       <hr />
       <h2>How AI is Making Mental Health Support More Accessible</h2>
@@ -190,7 +190,7 @@ export default function DigitalMentalHealthToolsPage() {
       </ul>
       <p>
         AI-powered platforms like&nbsp;
-        <a href="https://www.aitherapy.care">Aitherapy</a> offer&nbsp;
+        <a href="https://www.talktofayeai.com">Faye</a> offer&nbsp;
         <strong>an alternative to traditional therapy</strong>, ensuring that
         more people can access mental health care when they need it.
       </p>
@@ -235,7 +235,7 @@ export default function DigitalMentalHealthToolsPage() {
         <li>Mood changes over time</li>
       </ul>
       <p>
-        Apps like <a href="https://www.aitherapy.care">Aitherapy</a> use&nbsp;
+        Apps like <a href="https://www.talktofayeai.com">Faye</a> use&nbsp;
         <strong>real-time emotional data</strong> to adapt and offer the most
         effective mental health guidance for each user.
       </p>
@@ -280,17 +280,17 @@ export default function DigitalMentalHealthToolsPage() {
       <p>
         For those looking for an <strong>AI-powered mental health tool</strong>
         ,&nbsp;
-        <a href="https://www.aitherapy.care">Aitherapy</a> offers real-time
+        <a href="https://www.talktofayeai.com">Faye</a> offers real-time
         emotional support, stress management, and personalized self-help
         strategies.
       </p>
       <div className="mt-12 flex w-full flex-col items-center justify-center text-center text-base">
         <span className="font-semibold">Ali Yilmaz</span>
         <p className="max-w-[80%] text-center leading-8 text-balance md:max-w-[66%]">
-          Ali is the co-founder of Aitherapy, a 24/7 Free AI Therapist. Inspired
-          by personal experiences and a mission to make therapy more affordable
-          and accessible, Ali writes about mental health, self-care, and the
-          future of AI in therapy.
+          Ali is the co-founder of Faye, a 24/7 Free AI Therapist. Inspired by
+          personal experiences and a mission to make therapy more affordable and
+          accessible, Ali writes about mental health, self-care, and the future
+          of AI in therapy.
         </p>
       </div>
     </>

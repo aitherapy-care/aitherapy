@@ -13,12 +13,12 @@ export async function generateMetadata({
   const cityName = formatCityName(searchParams.location);
 
   return {
-    title: `24/7 Affordable Therapy Alternative in ${cityName} | Aitherapy`,
-    description: `Aitherapy offers 24/7 affordable, accessible therapy alternative for residents of ${cityName}. Get instant help without waitlists or high therapy costs.`,
+    title: `24/7 Affordable Therapy Alternative in ${cityName} | Faye`,
+    description: `Faye offers 24/7 affordable, accessible therapy alternative for residents of ${cityName}. Get instant help without waitlists or high therapy costs.`,
     openGraph: {
-      title: `24/7 Affordable Therapy Alternative in ${cityName} | Aitherapy`,
+      title: `24/7 Affordable Therapy Alternative in ${cityName} | Faye`,
       description: `24/7 affordable, accessible therapy alternative in ${cityName}. A more affordable alternative to traditional therapy.`,
-      url: `https://aitherapy.care/affordable-therapy-alternative/${searchParams.location}`,
+      url: `https://talktofayeai.com/affordable-therapy-alternative/${searchParams.location}`,
     },
   };
 }
@@ -40,19 +40,19 @@ export default async function AffordableTherapyAlternativeInLocationPage({
       <h1>24/7 Affordable Therapy Alternative in {locationName}</h1>
       <p>
         If you live in {locationName} and need mental support without the long
-        waiting times or high costs of traditional therapy, Aitherapy is here
-        for you. Our AI-powered support is available 24/7, fully private, and
-        far more affordable than in-person therapy sessions. Whether you&apos;re
-        dealing with stress, anxiety, burnout, or emotional overwhelm, Aitherapy
+        waiting times or high costs of traditional therapy, Faye is here for
+        you. Our AI-powered support is available 24/7, fully private, and far
+        more affordable than in-person therapy sessions. Whether you&apos;re
+        dealing with stress, anxiety, burnout, or emotional overwhelm, Faye
         provides instant support whenever you need it.
       </p>
 
-      <h2>Why Aitherapy Works for {locationName}</h2>
+      <h2>Why Faye Works for {locationName}</h2>
       <p>
         Getting professional mental help in {locationName} can be expensive and
         difficult to access, with waitlists often stretching for weeks or
-        months. Aitherapy is designed to provide instant & affordable
-        conversational support:
+        months. Faye is designed to provide instant & affordable conversational
+        support:
       </p>
       <ul className="list-check">
         <li>
@@ -60,8 +60,8 @@ export default async function AffordableTherapyAlternativeInLocationPage({
           anytime, day or night
         </li>
         <li>
-          <strong>Evidence-based techniques:</strong> Aitherapy is trained with
-          CBT techniques under the guidance of real therapists and with strong
+          <strong>Evidence-based techniques:</strong> Faye is trained with CBT
+          techniques under the guidance of real therapists and with strong
           references to scientific publications
         </li>
         <li>
@@ -82,17 +82,17 @@ export default async function AffordableTherapyAlternativeInLocationPage({
       <p>
         Traditional therapy in {locationName} can cost anywhere from $100 to
         $250+ per session, making consistent mental health support difficult for
-        many people. Aitherapy gives you continuous and instant access to
-        guidance and clarity for free. You can also subscribe to the Aitherapy
-        Premium to get unlimited mental wellness support for a small monthly
-        price or a discounted yearly price. Both plans often cost less than a
-        single therapy session.
+        many people. Faye gives you continuous and instant access to guidance
+        and clarity for free. You can also subscribe to the Faye Premium to get
+        unlimited mental wellness support for a small monthly price or a
+        discounted yearly price. Both plans often cost less than a single
+        therapy session.
       </p>
 
       <h2>Start Feeling Better Today</h2>
       <p>
-        You don&apos;t need to wait days or weeks to feel better. Aitherapy can
-        give you the conversational support you need in seconds, anytime and
+        You don&apos;t need to wait days or weeks to feel better. Faye can give
+        you the conversational support you need in seconds, anytime and
         anywhere.
       </p>
     </article>

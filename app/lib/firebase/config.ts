@@ -9,7 +9,7 @@ export const serverConfig = {
     httpOnly: true,
     secure: process.env.USE_SECURE_COOKIES === 'true',
     sameSite: 'lax' as const,
-    maxAge: 365 * 60 * 60 * 24 * 1000, // 365 days
+    maxAge: 12 * 60 * 60 * 24, // 12 days
   },
   serviceAccount: {
     projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID!,

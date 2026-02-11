@@ -44,9 +44,8 @@ export default function WelcomePage() {
     >
       <header className="flex items-center gap-2">
         <Image src={logo} width={36} height={36} alt="aitherapy logo" />
-        <span className="text-2xl font-bold md:text-3xl">
-          <span className="text-primary">ai</span>
-          <span>therapy</span>
+        <span className="text-primary text-2xl font-bold md:text-3xl">
+          Faye
         </span>
       </header>
       <article className="flex flex-col items-center gap-2">
@@ -59,7 +58,7 @@ export default function WelcomePage() {
 
         <article className="mt-8 flex flex-col items-start gap-2 pl-10">
           <p className="mb-4 -ml-2 text-left text-sm font-medium text-pretty text-black sm:text-sm md:text-base 2xl:text-xl">
-            With Aitherapy Premium, you now have access to:
+            With Faye Premium, you now have access to:
           </p>
           <span className="flex items-center text-sm font-medium text-pretty text-black md:text-base 2xl:text-lg">
             <Infinity className="text-primary mr-2 w-5 text-center" size={18} />

@@ -1,10 +1,5 @@
 import { getApps, initializeApp } from 'firebase/app';
-import {
-  Auth,
-  browserLocalPersistence,
-  indexedDBLocalPersistence,
-  initializeAuth,
-} from 'firebase/auth';
+import { browserLocalPersistence, initializeAuth } from 'firebase/auth';
 
 const firebaseConfig = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
@@ -19,26 +14,8 @@ const firebaseConfig = {
 const firebaseApp =
   getApps().length === 0 ? initializeApp(firebaseConfig) : getApps()[0];
 
-const getPersistence = () => {
-  if (typeof window === 'undefined') {
-    return browserLocalPersistence;
-  }
-
-  const isSafari = /^((?!chrome|android).)*safari/i.test(navigator?.userAgent);
-  return isSafari ? indexedDBLocalPersistence : browserLocalPersistence;
-};
-
-let auth: Auth;
-
-if (typeof window !== 'undefined') {
-  auth = initializeAuth(firebaseApp, {
-    persistence: getPersistence(),
-    popupRedirectResolver: undefined,
-  });
-} else {
-  auth = initializeAuth(firebaseApp, {
-    persistence: browserLocalPersistence,
-  });
-}
+const auth = initializeAuth(firebaseApp, {
+  persistence: browserLocalPersistence,
+});
 
 export { auth, firebaseApp };

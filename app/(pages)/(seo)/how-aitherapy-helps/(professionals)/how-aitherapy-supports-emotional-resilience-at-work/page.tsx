@@ -1,22 +1,22 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Supporting Emotional Resilience at Work | Aitherapy',
+  title: 'Supporting Emotional Resilience at Work | Faye',
   description:
-    'Learn how Aitherapy helps professionals build emotional resilience, manage workplace stress, and maintain well-being with AI-driven support.',
+    'Learn how Faye helps professionals build emotional resilience, manage workplace stress, and maintain well-being with AI-driven support.',
   openGraph: {
-    title: 'Supporting Emotional Resilience at Work | Aitherapy',
+    title: 'Supporting Emotional Resilience at Work | Faye',
     description:
-      'Learn how Aitherapy helps professionals build emotional resilience, manage workplace stress, and maintain well-being with AI-driven support.',
-    url: 'https://aitherapy.care/how-aitherapy-helps/how-aitherapy-supports-emotional-resilience-at-work',
-    siteName: 'Aitherapy',
+      'Learn how Faye helps professionals build emotional resilience, manage workplace stress, and maintain well-being with AI-driven support.',
+    url: 'https://talktofayeai.com/how-aitherapy-helps/how-aitherapy-supports-emotional-resilience-at-work',
+    siteName: 'Faye',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Supporting Emotional Resilience at Work | Aitherapy',
+    title: 'Supporting Emotional Resilience at Work | Faye',
     description:
-      'Learn how Aitherapy helps professionals build emotional resilience, manage workplace stress, and maintain well-being with AI-driven support.',
+      'Learn how Faye helps professionals build emotional resilience, manage workplace stress, and maintain well-being with AI-driven support.',
   },
 };
 
@@ -24,16 +24,16 @@ export default function HowAitherapySupportsResilienceAtWork() {
   return (
     <article className="px-global-x-sm lg:px-global-x-lg">
       <header>
-        <h1>How Aitherapy Supports Emotional Resilience at Work</h1>
+        <h1>How Faye Supports Emotional Resilience at Work</h1>
       </header>
       <section>
         <p>
           Workplace demands can challenge even the most experienced
           professionals. Emotional resilience—the ability to adapt to stress and
           recover from setbacks—is essential for sustaining well-being and
-          productivity. Aitherapy provides AI-driven guidance to help
-          professionals strengthen emotional resilience, manage stress, and
-          maintain a healthy work-life balance.
+          productivity. Faye provides AI-driven guidance to help professionals
+          strengthen emotional resilience, manage stress, and maintain a healthy
+          work-life balance.
         </p>
       </section>
       <section>
@@ -47,9 +47,9 @@ export default function HowAitherapySupportsResilienceAtWork() {
         </p>
       </section>
       <section>
-        <h2>How Aitherapy Builds Resilience</h2>
+        <h2>How Faye Builds Resilience</h2>
         <p>
-          Aitherapy supports professionals in developing emotional resilience
+          Faye supports professionals in developing emotional resilience
           through:
         </p>
         <ul>
@@ -98,9 +98,9 @@ export default function HowAitherapySupportsResilienceAtWork() {
         </ul>
       </section>
       <section>
-        <h2>Getting Started with Aitherapy</h2>
+        <h2>Getting Started with Faye</h2>
         <p>
-          Professionals can start building resilience by using Aitherapy&apos;s
+          Professionals can start building resilience by using Faye&apos;s
           AI-guided exercises and reflection prompts Consistent engagement
           allows users to track progress, reinforce coping strategies, and
           strengthen emotional resilience over time.

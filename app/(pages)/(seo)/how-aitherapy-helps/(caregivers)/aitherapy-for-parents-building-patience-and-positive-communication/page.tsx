@@ -2,24 +2,24 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title:
-    'Aitherapy for Parents: Building Patience and Positive Communication | Aitherapy',
+    'Faye for Parents: Building Patience and Positive Communication | Faye',
   description:
-    'Discover how Aitherapy helps parents develop patience, foster positive communication, and support family well-being through AI-driven mental wellness tools.',
+    'Discover how Faye helps parents develop patience, foster positive communication, and support family well-being through AI-driven mental wellness tools.',
   openGraph: {
     title:
-      'Aitherapy for Parents: Building Patience and Positive Communication | Aitherapy',
+      'Faye for Parents: Building Patience and Positive Communication | Faye',
     description:
-      'Discover how Aitherapy helps parents develop patience, foster positive communication, and support family well-being through AI-driven mental wellness tools.',
-    url: 'https://aitherapy.care/how-aitherapy-helps/aitherapy-for-parents-building-patience-and-positive-communication',
-    siteName: 'Aitherapy',
+      'Discover how Faye helps parents develop patience, foster positive communication, and support family well-being through AI-driven mental wellness tools.',
+    url: 'https://talktofayeai.com/how-aitherapy-helps/aitherapy-for-parents-building-patience-and-positive-communication',
+    siteName: 'Faye',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
     title:
-      'Aitherapy for Parents: Building Patience and Positive Communication | Aitherapy',
+      'Faye for Parents: Building Patience and Positive Communication | Faye',
     description:
-      'Discover how Aitherapy helps parents develop patience, foster positive communication, and support family well-being through AI-driven mental wellness tools.',
+      'Discover how Faye helps parents develop patience, foster positive communication, and support family well-being through AI-driven mental wellness tools.',
   },
 };
 
@@ -27,17 +27,15 @@ export default function AitherapyForParents() {
   return (
     <article className="px-global-x-sm lg:px-global-x-lg">
       <header>
-        <h1>
-          Aitherapy for Parents: Building Patience and Positive Communication
-        </h1>
+        <h1>Faye for Parents: Building Patience and Positive Communication</h1>
       </header>
       <section>
         <p>
           Parenting can be both rewarding and challenging. Managing daily
           responsibilities, balancing work and family, and responding calmly to
-          children&apos;s needs often lead to stress and emotional fatigue.
-          Aitherapy offers AI-driven support to help parents develop patience,
-          communicate positively, and maintain emotional balance.
+          children&apos;s needs often lead to stress and emotional fatigue. Faye
+          offers AI-driven support to help parents develop patience, communicate
+          positively, and maintain emotional balance.
         </p>
       </section>
       <section>
@@ -52,9 +50,9 @@ export default function AitherapyForParents() {
         </p>
       </section>
       <section>
-        <h2>How Aitherapy Supports Parents</h2>
+        <h2>How Faye Supports Parents</h2>
         <p>
-          Aitherapy provides tools and exercises tailored to help parents manage
+          Faye provides tools and exercises tailored to help parents manage
           stress and foster positive interactions:
         </p>
         <ul>
@@ -78,7 +76,7 @@ export default function AitherapyForParents() {
       </section>
       <section>
         <h2>Benefits for Parents and Families</h2>
-        <p>Parents who engage with Aitherapy regularly can experience:</p>
+        <p>Parents who engage with Faye regularly can experience:</p>
         <ul>
           <li>
             <strong>Increased Patience:</strong> Tools to respond calmly to
@@ -99,9 +97,9 @@ export default function AitherapyForParents() {
         </ul>
       </section>
       <section>
-        <h2>Getting Started with Aitherapy</h2>
+        <h2>Getting Started with Faye</h2>
         <p>
-          Parents can start using Aitherapy anytime by exploring the AI-guided
+          Parents can start using Faye anytime by exploring the AI-guided
           exercises, communication prompts, and mindfulness practices.
           Consistent engagement can help build sustainable patience, improve
           emotional regulation, and strengthen family relationships.

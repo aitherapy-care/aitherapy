@@ -88,15 +88,15 @@ export default function FreeAITPage() {
       Let&apos;s explore some leading options you can use today:
       <ol>
         <li>
-          <strong>Aitherapy</strong>
+          <strong>Faye</strong>
           <p>
-            Aitherapy is built in close collaboration with licensed therapists
-            and trained using real-world therapy data to ensure its guidance is
+            Faye is built in close collaboration with licensed therapists and
+            trained using real-world therapy data to ensure its guidance is
             grounded in evidence-based practices. It’s designed to deliver
             personalized, meaningful support, not just quick answers. Unlike
-            many chatbots, Aitherapy goes beyond surface-level replies by
-            helping users understand their emotions, explore mental health
-            challenges, and develop healthier coping strategies over time.
+            many chatbots, Faye goes beyond surface-level replies by helping
+            users understand their emotions, explore mental health challenges,
+            and develop healthier coping strategies over time.
           </p>
         </li>
         <li>
@@ -191,10 +191,10 @@ export default function FreeAITPage() {
       </ul>
       <h2>The Future of Free AI Therapists</h2>
       <p>
-        Platforms like <a href="https://www.aitherapy.care">Aitherapy</a>,
-        Woebot, Earkick, Wysa, 7 Cups, and Elomia showcase a promising future
-        for mental health care, making it more accessible and affordable than
-        ever. As AI technology evolves, these tools will likely become even more
+        Platforms like <a href="https://www.talktofayeai.com">Faye</a>, Woebot,
+        Earkick, Wysa, 7 Cups, and Elomia showcase a promising future for mental
+        health care, making it more accessible and affordable than ever. As AI
+        technology evolves, these tools will likely become even more
         sophisticated and personalized, further enhancing their effectiveness.
       </p>
       <h2>Final Thoughts</h2>
@@ -207,16 +207,16 @@ export default function FreeAITPage() {
       </p>
       <strong>
         Ready to experience AI therapy? Try{' '}
-        <a href="https://www.aitherapy.care">Aitherapy</a> today and see how it
-        can support your mental wellness journey.
+        <a href="https://www.talktofayeai.com">Faye</a> today and see how it can
+        support your mental wellness journey.
       </strong>
       <div className="mt-12 flex w-full flex-col items-center justify-center text-center text-base">
         <span className="font-semibold">Ali Yilmaz</span>
         <p className="max-w-[80%] text-center leading-8 text-balance md:max-w-[66%]">
-          Ali is the co-founder of Aitherapy, a 24/7 Free AI Therapist. Inspired
-          by personal experiences and a mission to make therapy more affordable
-          and accessible, Ali writes about mental health, self-care, and the
-          future of AI in therapy.
+          Ali is the co-founder of Faye, a 24/7 Free AI Therapist. Inspired by
+          personal experiences and a mission to make therapy more affordable and
+          accessible, Ali writes about mental health, self-care, and the future
+          of AI in therapy.
         </p>
       </div>
     </>

@@ -1,20 +1,20 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Interpersonal Therapy | Aitherapy',
+  title: 'Interpersonal Therapy | Faye',
   description:
     'Interpersonal Therapy (IPT) is a time-limited, evidence-based therapy focused on improving interpersonal relationships and social functioning to reduce distress and enhance emotional well-being.',
   openGraph: {
-    title: 'Interpersonal Therapy | Aitherapy',
+    title: 'Interpersonal Therapy | Faye',
     description:
       'Discover how Interpersonal Therapy can help individuals improve relationships, communication, and emotional health through targeted, structured interventions.',
-    url: 'https://aitherapy.care/therapy-types/interpersonal-therapy',
-    siteName: 'Aitherapy',
+    url: 'https://talktofayeai.com/therapy-types/interpersonal-therapy',
+    siteName: 'Faye',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Interpersonal Therapy | Aitherapy',
+    title: 'Interpersonal Therapy | Faye',
     description:
       'Learn about Interpersonal Therapy, a structured approach that helps improve communication, resolve interpersonal issues, and enhance emotional well-being.',
   },

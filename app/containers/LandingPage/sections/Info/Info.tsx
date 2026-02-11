@@ -105,7 +105,7 @@ const Info = () => {
         />
         <Image
           src={bgImage}
-          alt="Aitherapy logo in the background"
+          alt="Faye logo in the background"
           className="absolute -right-[30%] bottom-4 sm:top-16 sm:-right-[6%] lg:top-32"
         />
       </section>
@@ -119,7 +119,7 @@ const Info = () => {
           onClick={() => router.push('/free')}
           src={
             startLoadingVideo
-              ? 'https://assets.aitherapy.care/ait-demo-phone.mp4'
+              ? 'https://assets.talktofayeai.com/faye-demo-phone.mp4'
               : undefined
           }
         >

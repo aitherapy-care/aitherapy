@@ -1,23 +1,20 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title:
-    'Integrative Therapy: A Holistic Approach to Mental Health | Aitherapy',
+  title: 'Integrative Therapy: A Holistic Approach to Mental Health | Faye',
   description:
     'Integrative Therapy combines various therapeutic approaches to address the unique needs of each individual, promoting holistic healing and well-being.',
   openGraph: {
-    title:
-      'Integrative Therapy: A Holistic Approach to Mental Health | Aitherapy',
+    title: 'Integrative Therapy: A Holistic Approach to Mental Health | Faye',
     description:
       'Discover how Integrative Therapy blends multiple therapeutic modalities to provide personalized care, fostering emotional, cognitive, and behavioral healing.',
-    url: 'https://aitherapy.care/therapy-types/integrative-therapy',
-    siteName: 'Aitherapy',
+    url: 'https://talktofayeai.com/therapy-types/integrative-therapy',
+    siteName: 'Faye',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title:
-      'Integrative Therapy: A Holistic Approach to Mental Health | Aitherapy',
+    title: 'Integrative Therapy: A Holistic Approach to Mental Health | Faye',
     description:
       'Learn about Integrative Therapy, a flexible and personalized approach that combines various therapeutic techniques to meet individual client needs.',
   },

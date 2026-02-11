@@ -16,11 +16,11 @@ const Footer = () => {
             <div className="flex items-center gap-4">
               <Image
                 src={logoLight}
-                alt="Aitherapy logo"
+                alt="Faye logo"
                 className="h-[27px] w-[33px] md:h-[35px] md:w-[43px]"
               />
               <h2 className="inline-block text-[2rem] font-bold text-white">
-                aitherapy
+                Faye
               </h2>
             </div>
           </div>
@@ -33,11 +33,11 @@ const Footer = () => {
               Resources
             </Link>
             <Link
-              aria-label="How Aitherapy Helps"
+              aria-label="How Faye Helps"
               className="my-auto text-center text-base text-white no-underline transition-all md:leading-6 lg:hover:underline"
               href="/how-aitherapy-helps"
             >
-              How Aitherapy Helps
+              How Faye Helps
             </Link>
             <Link
               href="/data-privacy"
@@ -57,7 +57,7 @@ const Footer = () => {
         </div>
         <div className="mb-8 flex w-full flex-col justify-between gap-4 md:mb-0 md:flex-row">
           <span className="text-base text-white no-underline md:text-[18px] md:leading-6">
-            support@aitherapy.care
+            support@talktofayeai.com
           </span>
           <div className="flex items-center gap-6 md:gap-12">
             {/* Facebook logo svg has some gaps around, so to make it look better we have it 1px larger */}
@@ -98,7 +98,7 @@ const Footer = () => {
       <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
         <span className="">
           <span className="self-start text-xs text-white sm:text-sm md:text-base md:leading-6">
-            Copyright © {new Date().getFullYear()} aitherapy.
+            Copyright © {new Date().getFullYear()} Faye.
           </span>
           <span className="self-start text-xs text-white sm:text-sm md:text-base md:leading-6">
             &nbsp; All rights reserved.

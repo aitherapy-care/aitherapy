@@ -53,8 +53,8 @@ function DeleteAccountModal({ setIsPending }: DeleteAccountModalProps) {
     <>
       <h3 className="text-center text-lg font-bold">Delete Your Account?</h3>
       <p className="py-4 text-center text-sm text-pretty md:text-base">
-        This will permanently delete your Aitherapy account, including all your
-        chat history and personal data. If you are a Premium member, your
+        This will permanently delete your Faye account, including all your chat
+        history and personal data. If you are a Premium member, your
         subscription will be automatically canceled. Once deleted, your account
         cannot be recovered.
       </p>

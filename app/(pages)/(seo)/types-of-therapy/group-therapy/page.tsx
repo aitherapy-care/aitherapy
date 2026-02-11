@@ -1,20 +1,20 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Group Therapy | Aitherapy',
+  title: 'Group Therapy | Faye',
   description:
     'Group Therapy provides a supportive environment for individuals to share experiences, develop social skills, and foster emotional growth.',
   openGraph: {
-    title: 'Group Therapy | Aitherapy',
+    title: 'Group Therapy | Faye',
     description:
       'Explore how Group Therapy allows participants to connect, share, and learn in a collaborative and therapeutic setting.',
-    url: 'https://aitherapy.care/therapy-types/group-therapy',
-    siteName: 'Aitherapy',
+    url: 'https://talktofayeai.com/therapy-types/group-therapy',
+    siteName: 'Faye',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Group Therapy | Aitherapy',
+    title: 'Group Therapy | Faye',
     description:
       'Learn the benefits of Group Therapy for emotional support, social development, and personal growth.',
   },

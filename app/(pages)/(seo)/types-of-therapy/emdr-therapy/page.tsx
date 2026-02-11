@@ -1,19 +1,19 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'EMDR Therapy | Aitherapy',
+  title: 'EMDR Therapy | Faye',
   description:
     'Learn about EMDR (Eye Movement Desensitization and Reprocessing), a therapy used to process trauma and reduce distressing symptoms. Explore its benefits, techniques, and applications.',
   openGraph: {
-    title: 'EMDR Therapy | Aitherapy',
+    title: 'EMDR Therapy | Faye',
     description:
       'Explore EMDR therapy, a structured method to help process traumatic memories and alleviate psychological distress.',
-    url: 'https://aitherapy.care/therapy-types/emdr-therapy',
+    url: 'https://talktofayeai.com/therapy-types/emdr-therapy',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'EMDR Therapy | Aitherapy',
+    title: 'EMDR Therapy | Faye',
     description:
       'Discover EMDR, a therapy designed to help process trauma and reduce distressing symptoms effectively.',
   },

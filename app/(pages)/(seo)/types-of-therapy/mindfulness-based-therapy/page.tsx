@@ -1,19 +1,19 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Mindfulness-Based Therapy | Aitherapy',
+  title: 'Mindfulness-Based Therapy | Faye',
   description:
     'Learn about Mindfulness-Based Therapy, a practice that enhances awareness, reduces stress, and improves emotional regulation. Explore techniques, benefits, and applications.',
   openGraph: {
-    title: 'Mindfulness-Based Therapy | Aitherapy',
+    title: 'Mindfulness-Based Therapy | Faye',
     description:
       'Explore Mindfulness-Based Therapy, a method to enhance awareness, reduce stress, and support mental well-being.',
-    url: 'https://aitherapy.care/therapy-types/mindfulness-based-therapy',
+    url: 'https://talktofayeai.com/therapy-types/mindfulness-based-therapy',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Mindfulness-Based Therapy | Aitherapy',
+    title: 'Mindfulness-Based Therapy | Faye',
     description:
       'Discover Mindfulness-Based Therapy, a practice that enhances awareness, reduces stress, and improves emotional regulation.',
   },

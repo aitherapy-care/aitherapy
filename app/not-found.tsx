@@ -10,10 +10,9 @@ export default function NotFound() {
         className="flex flex-1 items-center justify-start gap-2 sm:gap-4"
         href="/"
       >
-        <Image src={logo} alt="aitherapy logo" />
-        <span className="text-2xl font-bold md:text-[2rem] md:leading-22">
-          <span className="text-primary">ai</span>
-          <span>therapy</span>
+        <Image src={logo} alt="faye logo" />
+        <span className="text-primary text-2xl font-bold md:text-[2rem] md:leading-22">
+          Faye
         </span>
       </Link>
       <h1 className="text-primary text-8xl font-bold md:text-9xl lg:text-[256px] lg:leading-none">
@@ -26,7 +25,7 @@ export default function NotFound() {
         className="bg-primary rounded-md px-6 py-2 text-center text-2xl font-semibold text-balance text-white"
         href="/"
       >
-        Go to Aitherapy
+        Go to Faye
       </Link>
     </main>
   );

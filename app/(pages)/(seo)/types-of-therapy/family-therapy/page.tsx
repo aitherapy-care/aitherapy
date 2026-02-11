@@ -1,20 +1,20 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Family Therapy | Aitherapy',
+  title: 'Family Therapy | Faye',
   description:
     'Family Therapy helps families improve communication, resolve conflicts, and strengthen bonds to promote healthier relationships and emotional well-being.',
   openGraph: {
-    title: 'Family Therapy | Aitherapy',
+    title: 'Family Therapy | Faye',
     description:
       'Explore how Family Therapy can support families in addressing challenges, enhancing communication, and building stronger relationships.',
-    url: 'https://aitherapy.care/therapy-types/family-therapy',
-    siteName: 'Aitherapy',
+    url: 'https://talktofayeai.com/therapy-types/family-therapy',
+    siteName: 'Faye',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Family Therapy | Aitherapy',
+    title: 'Family Therapy | Faye',
     description:
       'Learn how Family Therapy helps families navigate challenges, resolve conflicts, and foster emotional connection.',
   },

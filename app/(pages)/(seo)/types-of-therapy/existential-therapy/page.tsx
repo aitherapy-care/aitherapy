@@ -1,19 +1,19 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Existential Therapy | Aitherapy',
+  title: 'Existential Therapy | Faye',
   description:
     'Learn about Existential Therapy, a therapy that helps individuals explore meaning, freedom, and responsibility in their lives. Discover its benefits, principles, and applications.',
   openGraph: {
-    title: 'Existential Therapy | Aitherapy',
+    title: 'Existential Therapy | Faye',
     description:
       'Explore Existential Therapy, a therapeutic approach that focuses on meaning, personal responsibility, and self-awareness to support mental well-being.',
-    url: 'https://aitherapy.care/therapy-types/existential-therapy',
+    url: 'https://talktofayeai.com/therapy-types/existential-therapy',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Existential Therapy | Aitherapy',
+    title: 'Existential Therapy | Faye',
     description:
       'Discover Existential Therapy, a method that explores meaning, freedom, and personal responsibility to enhance self-understanding and mental health.',
   },

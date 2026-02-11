@@ -1,19 +1,19 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Dialectical Behavior Therapy (DBT) | Aitherapy',
+  title: 'Dialectical Behavior Therapy (DBT) | Faye',
   description:
     'Learn about Dialectical Behavior Therapy (DBT), an evidence-based therapy designed to manage intense emotions, improve coping skills, and enhance relationships. Explore its benefits, techniques, and applications.',
   openGraph: {
-    title: 'Dialectical Behavior Therapy (DBT) | Aitherapy',
+    title: 'Dialectical Behavior Therapy (DBT) | Faye',
     description:
       'Explore Dialectical Behavior Therapy (DBT), a structured therapy that helps manage emotions, build coping strategies, and improve relationships.',
-    url: 'https://aitherapy.care/therapy-types/dialectical-behavior-therapy',
+    url: 'https://talktofayeai.com/therapy-types/dialectical-behavior-therapy',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Dialectical Behavior Therapy (DBT) | Aitherapy',
+    title: 'Dialectical Behavior Therapy (DBT) | Faye',
     description:
       'Discover DBT, a therapy designed to help manage intense emotions, reduce stress, and improve relationships.',
   },

@@ -5,7 +5,7 @@ const locations = require('./app/lib/locations.js');
 
 /** @type {import('next-sitemap').IConfig} */
 module.exports = {
-  siteUrl: process.env.NEXT_PUBLIC_APP_URL || 'https://aitherapy.care',
+  siteUrl: process.env.NEXT_PUBLIC_APP_URL || 'https://talktofayeai.com',
   outDir: './public',
   priority: 0.2,
   changefreq: 'yearly',

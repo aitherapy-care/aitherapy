@@ -1,20 +1,20 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Music Therapy | Aitherapy',
+  title: 'Music Therapy | Faye',
   description:
     'Music Therapy uses the therapeutic power of music to address emotional, cognitive, and physical needs, promoting healing and well-being.',
   openGraph: {
-    title: 'Music Therapy | Aitherapy',
+    title: 'Music Therapy | Faye',
     description:
       'Explore how Music Therapy leverages music to support mental health and personal growth.',
-    url: 'https://aitherapy.care/therapy-types/music-therapy',
-    siteName: 'Aitherapy',
+    url: 'https://talktofayeai.com/therapy-types/music-therapy',
+    siteName: 'Faye',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Music Therapy | Aitherapy',
+    title: 'Music Therapy | Faye',
     description:
       'Discover the benefits of Music Therapy in enhancing emotional and physical health.',
   },

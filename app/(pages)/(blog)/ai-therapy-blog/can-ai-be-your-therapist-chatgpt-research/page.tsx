@@ -18,11 +18,11 @@ const articleStructuredData: ArticleStructuredData = {
 export const metadata: Metadata = {
   title: 'Can AI Be Your Therapist? ChatGPT vs Human Empathy in New Study',
   description:
-    'A new study finds ChatGPT rated more empathic than human therapists. Explore the science behind AI therapy and what it means for your mental health with Aitherapy.',
+    'A new study finds ChatGPT rated more empathic than human therapists. Explore the science behind AI therapy and what it means for your mental health with Faye.',
   openGraph: {
     title: 'Can AI Be Your Therapist? ChatGPT vs Human Empathy in New Study',
     description:
-      'A new study finds ChatGPT rated more empathic than human therapists. Explore the science behind AI therapy and what it means for your mental health with Aitherapy.',
+      'A new study finds ChatGPT rated more empathic than human therapists. Explore the science behind AI therapy and what it means for your mental health with Faye.',
     type: 'article',
   },
 };
@@ -50,8 +50,8 @@ export default function ChatGPTResearchPage() {
         question is no longer science fiction — it&apos;s science fact.
       </p>
       <p>
-        As the co-founder of Aitherapy, I&apos;ve watched both skepticism and
-        hope rise around this topic. In this article, we&apos;ll explore the
+        As the co-founder of Faye, I&apos;ve watched both skepticism and hope
+        rise around this topic. In this article, we&apos;ll explore the
         research, the risks, and the realities of AI-assisted therapy — and what
         it might mean for your mental health journey.
       </p>
@@ -67,8 +67,8 @@ export default function ChatGPTResearchPage() {
       <p>
         Today&apos;s AI tools act as chat-based companions, journaling
         assistants, or therapeutic guides. They offer text- or voice-based
-        communication, and in some cases, integrate with apps like Aitherapy
-        that emphasize emotional wellness and guided support.
+        communication, and in some cases, integrate with apps like Faye that
+        emphasize emotional wellness and guided support.
       </p>
       <p>
         This evolution of AI is not just about productivity. As Axios recently
@@ -149,10 +149,10 @@ export default function ChatGPTResearchPage() {
         severe psychiatric conditions. Human help is irreplaceable in such
         cases.
       </p>
-      <h2>Why We Built Aitherapy — AI That Feels Human</h2>
+      <h2>Why We Built Faye — AI That Feels Human</h2>
       <p>
-        At Aitherapy, we saw the need for a middle path: a tool that respects
-        the healing process, while making support more accessible.
+        At Faye, we saw the need for a middle path: a tool that respects the
+        healing process, while making support more accessible.
       </p>
       <p>
         Our platform is designed with ethical AI principles, trauma-awareness,
@@ -178,7 +178,7 @@ export default function ChatGPTResearchPage() {
         That’s valid. But consider blending both: use AI for support, and a
         therapist for depth and diagnosis.
       </p>
-      <h3>How does Aitherapy protect my privacy?</h3>
+      <h3>How does Faye protect my privacy?</h3>
       <p>
         We use encrypted systems and anonymized data. Your mental health journey
         is yours — and we honor that.
@@ -199,15 +199,15 @@ export default function ChatGPTResearchPage() {
       </strong>
       <p>
         Learn more or try it yourself at{' '}
-        <a href="https://www.aitherapy.care">aitherapy.care</a>
+        <a href="https://www.talktofayeai.com">talktofayeai.com</a>
       </p>
       <div className="mt-12 flex w-full flex-col items-center justify-center text-center text-base">
         <span className="font-semibold">Ali Yilmaz</span>
         <p className="max-w-[80%] text-center leading-8 text-balance md:max-w-[66%]">
-          Ali is the co-founder of Aitherapy, a 24/7 Free AI Therapist. Inspired
-          by personal experiences and a mission to make therapy more affordable
-          and accessible, Ali writes about mental health, self-care, and the
-          future of AI in therapy.
+          Ali is the co-founder of Faye, a 24/7 Free AI Therapist. Inspired by
+          personal experiences and a mission to make therapy more affordable and
+          accessible, Ali writes about mental health, self-care, and the future
+          of AI in therapy.
         </p>
       </div>
     </>

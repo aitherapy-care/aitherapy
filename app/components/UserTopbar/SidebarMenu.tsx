@@ -86,7 +86,7 @@ export default function SidebarMenu({
           onClick={closeSidebar}
         >
           <UserRoundPlus className="text-primary mr-2 inline-block" size={16} />
-          Earn with Aitherapy
+          Earn with Faye
         </Link>
         <Link
           href={`https://form.jotform.com/242607579855168?name=${name || ''}&email=${email}`}
@@ -107,7 +107,7 @@ export default function SidebarMenu({
           target="_blank"
         >
           <Phone className="text-primary mr-2 inline-block" size={16} />
-          Talk to the Aitherapy Team
+          Talk to the Faye Team
         </Link>
       </div>
       <div className="flex-1"></div>
@@ -121,13 +121,13 @@ export default function SidebarMenu({
         <div className="flex items-end pb-2">
           <Image
             src={logo}
-            alt="aitherapy logo"
+            alt="faye logo"
             className="mx-1 inline-block"
             width={18}
             height={18}
           />
-          <span className="text-[1rem] leading-4 font-bold">
-            <span className="text-primary">ai</span>therapy
+          <span className="text-primary text-[1rem] leading-4 font-bold">
+            Faye
           </span>
         </div>
       </div>

@@ -23,8 +23,7 @@ const WelcomeAnimation = () => (
       animate={{ opacity: [0, 1, 1, 0], y: [-50, 0, 0, 0] }}
       transition={{ duration: 4, times: [0, 0.15, 0.75, 1] }}
     >
-      Welcome to <span className="text-primary">ai</span>
-      therapy!
+      Faye
     </motion.span>
     <motion.span
       className="text-sm leading-10 md:text-[1.5rem] md:leading-22"
@@ -32,7 +31,7 @@ const WelcomeAnimation = () => (
       animate={{ opacity: [0, 1, 1, 0], y: [100, 0, 0, 0] }}
       transition={{ delay: 0.5, duration: 4, times: [0, 0.3, 0.75, 1] }}
     >
-      Your Personal Mental Health Companion
+      Your Personal Self-Care Companion
     </motion.span>
   </motion.div>
 );

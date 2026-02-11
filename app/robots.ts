@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: '/',
       disallow: ['/private/', '/admin', '/admin/'],
     },
-    sitemap: 'https://www.aitherapy.care/sitemap.xml',
+    sitemap: 'https://www.talktofayeai.com/sitemap.xml',
   };
 }

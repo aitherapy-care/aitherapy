@@ -9,8 +9,7 @@ export default function Value() {
   return (
     <section className="sm:px-global-x-sm lg:px-global-x-lg xl:px-global-x-xl relative mb-8 flex flex-col items-center justify-center gap-5 bg-white px-4 py-12 md:py-16 lg:mb-20">
       <h2 className="text-center text-[2.25rem] leading-16 font-bold text-balance text-black md:text-[3rem] lg:text-[3.5rem]">
-        When you have <span className="text-primary">Aitherapy</span> on your
-        side
+        When you have <span className="text-primary">Faye</span> on your side
       </h2>
       <p className="text-center text-base font-normal text-balance text-black">
         Discover a safe way to get mental health support with powerful memory,

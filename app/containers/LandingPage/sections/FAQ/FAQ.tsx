@@ -46,7 +46,7 @@ export default function FAQ() {
                 className="text-lg font-semibold lg:text-xl"
                 id="aitherapy-definition-header"
               >
-                What is Aitherapy?
+                What is Faye?
               </h3>
               <Image
                 src={faqPlus}
@@ -66,9 +66,9 @@ export default function FAQ() {
             className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8 [&>a]:text-blue-500"
           >
             <p>
-              Aitherapy is a private mental health companion designed to help
-              you talk things through, make sense of what you&apos;re feeling,
-              and move forward with more clarity.
+              Faye is a private mental health companion designed to help you
+              talk things through, make sense of what you&apos;re feeling, and
+              move forward with more clarity.
             </p>
             <br />
             <p>
@@ -79,7 +79,7 @@ export default function FAQ() {
             </p>
             <br />
             <p>
-              Aitherapy follows a simple, supportive flow:
+              Faye follows a simple, supportive flow:
               <br />
               <strong>
                 Start talking &rarr; Understand your situation &rarr; Take
@@ -88,17 +88,17 @@ export default function FAQ() {
             </p>
             <br />
             <p>
-              Instead of giving generic advice, Aitherapy helps you slow down
-              your thoughts, understand patterns in your feelings, and explore
+              Instead of giving generic advice, Faye helps you slow down your
+              thoughts, understand patterns in your feelings, and explore
               practical steps that can improve your day-to-day life. All
               conversations are private and designed to feel calm, respectful,
               and human.
             </p>
             <br />
             <p>
-              Aitherapy isn&apos;t a replacement for therapy. It&apos;s a
-              companion for reflection, clarity, and personal growth, available
-              whenever life feels overwhelming.
+              Faye isn&apos;t a replacement for therapy. It&apos;s a companion
+              for reflection, clarity, and personal growth, available whenever
+              life feels overwhelming.
             </p>
           </Accordion.Content>
           <hr className="group-data-[state=open]:mt-8" />
@@ -113,7 +113,7 @@ export default function FAQ() {
                 className="scroll-mt-[120px] text-lg font-semibold lg:text-xl"
                 id="how-can-aitherapy-help-me"
               >
-                How can Aitherapy help me?
+                How can Faye help me?
               </h3>
               <Image
                 src={faqPlus}
@@ -133,7 +133,7 @@ export default function FAQ() {
             className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8 [&>a]:text-blue-500"
           >
             <p>
-              Aitherapy helps you{' '}
+              Faye helps you{' '}
               <strong>
                 slow down your thoughts, understand what you&apos;re feeling,
                 and take small steps forward
@@ -143,12 +143,12 @@ export default function FAQ() {
             <br />
             <p>
               If you&apos;re dealing with stress, anxiety, overthinking, or low
-              mood, Aitherapy gives you a private space to talk things through
+              mood, Faye gives you a private space to talk things through
               without judgment. By talking things out, patterns become clearer
               and emotions feel more manageable.
             </p>
             <br />
-            Aitherapy supports you by:
+            Faye supports you by:
             <br />
             <ul className="list-disc [&>li]:my-2 [&>li]:ml-8">
               <li>
@@ -177,15 +177,15 @@ export default function FAQ() {
             </p>
             <br />
             <p>
-              Aitherapy doesn&apos;t rush you or tell you what to do. It helps
-              you build clarity, self-awareness, and momentum so you can feel
-              more grounded and in control of your day-to-day life.
+              Faye doesn&apos;t rush you or tell you what to do. It helps you
+              build clarity, self-awareness, and momentum so you can feel more
+              grounded and in control of your day-to-day life.
             </p>
             <br />
             <p>
-              Aitherapy is there whenever you need to think things through,
-              whether it&apos;s late at night, between therapy sessions, or
-              during moments when support feels out of reach.
+              Faye is there whenever you need to think things through, whether
+              it&apos;s late at night, between therapy sessions, or during
+              moments when support feels out of reach.
             </p>
           </Accordion.Content>
           <hr className="group-data-[state=open]:mt-8" />
@@ -203,7 +203,7 @@ export default function FAQ() {
                 className="text-lg font-semibold lg:text-xl"
                 id="aitherapy-reasons-header"
               >
-                Why Aitherapy?
+                Why Faye?
               </h3>
               <Image
                 src={faqPlus}
@@ -223,21 +223,20 @@ export default function FAQ() {
             className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8 [&_a]:text-blue-500"
           >
             <p>
-              Aitherapy exists for the moments when stress, anxiety,
-              overthinking, or low mood start piling up and you don&apos;t know
-              where to begin. It gives you a calm, private space to slow things
-              down, explore your thoughts, and gain clarity without judgment.
+              Faye exists for the moments when stress, anxiety, overthinking, or
+              low mood start piling up and you don&apos;t know where to begin.
+              It gives you a calm, private space to slow things down, explore
+              your thoughts, and gain clarity without judgment.
             </p>
             <br />
             <p>
-              What makes Aitherapy different is its focus on understanding
-              before action. You&apos;re not rushed into solutions. You&apos;re
-              guided to first make sense of your situation, recognize patterns
-              in how you think and feel, and then take small, realistic steps
-              forward.
+              What makes Faye different is its focus on understanding before
+              action. You&apos;re not rushed into solutions. You&apos;re guided
+              to first make sense of your situation, recognize patterns in how
+              you think and feel, and then take small, realistic steps forward.
             </p>
             <br />
-            People choose Aitherapy because it&apos;s:
+            People choose Faye because it&apos;s:
             <br />
             <ul className="list-disc [&>li]:my-2 [&>li]:ml-8">
               <li>Always available</li>
@@ -248,7 +247,7 @@ export default function FAQ() {
             </ul>
             <br />
             <p>
-              Aitherapy is here to support you in moments, during hard days, and
+              Faye is here to support you in moments, during hard days, and
               whenever you need clarity, grounding, and a way forward.
             </p>
           </Accordion.Content>
@@ -267,7 +266,7 @@ export default function FAQ() {
                 className="text-lg font-semibold lg:text-xl"
                 id="aitherapy-effective-header"
               >
-                Is Aitherapy effective?
+                Is Faye effective?
               </h3>
               <Image
                 src={faqPlus}
@@ -287,7 +286,7 @@ export default function FAQ() {
             className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8 [&>a]:text-blue-500"
           >
             <p>
-              Aitherapy is designed to help you{' '}
+              Faye is designed to help you{' '}
               <strong>
                 think more clearly, process your feelings, and take meaningful
                 steps forward
@@ -296,7 +295,7 @@ export default function FAQ() {
             </p>
             <br />
             Effectiveness looks different for everyone, but many people find
-            value in Aitherapy because it:
+            value in Faye because it:
             <br />
             <ul className="list-disc [&>li]:my-2 [&>li]:ml-8">
               <li>
@@ -317,15 +316,15 @@ export default function FAQ() {
             </ul>
             <br />
             <p>
-              Rather than offering quick fixes or generic advice, Aitherapy
-              focuses on helping you <strong>understand yourself better</strong>
-              , which can be a powerful first step toward feeling more grounded
-              and in control of your life.
+              Rather than offering quick fixes or generic advice, Faye focuses
+              on helping you <strong>understand yourself better</strong>, which
+              can be a powerful first step toward feeling more grounded and in
+              control of your life.
             </p>
             <br />
             <p>
-              Aitherapy works best when you use it regularly and honestly, as
-              part of your personal self-care or emotional maintenance routine.
+              Faye works best when you use it regularly and honestly, as part of
+              your personal self-care or emotional maintenance routine.
             </p>
             <br />
             <p>
@@ -349,7 +348,7 @@ export default function FAQ() {
                 className="text-left text-lg font-semibold lg:text-xl"
                 id="aitherapy-customization-header"
               >
-                Can I customize my Aitherapy experience?
+                Can I customize my Faye experience?
               </h3>
               <Image
                 src={faqPlus}
@@ -368,7 +367,7 @@ export default function FAQ() {
             id="aitherapy-customization-content"
             className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8 [&>a]:text-blue-500"
           >
-            <p>Yes. Aitherapy adapts to you over time.</p>
+            <p>Yes. Faye adapts to you over time.</p>
             <br />
             <p>
               You can guide how conversations feel, whether you prefer short and
@@ -378,7 +377,7 @@ export default function FAQ() {
             </p>
             <br />
             <p>
-              Simply let Aitherapy know during a session, and it will respond
+              Simply let Faye know during a session, and it will respond
               accordingly. These preferences are applied only to your
               experience, helping each conversation feel more natural,
               comfortable, and aligned with your needs.
@@ -396,7 +395,7 @@ export default function FAQ() {
                 className="scroll-mt-[120px] text-lg font-semibold lg:text-xl"
                 id="data-safe-with-aitherapy"
               >
-                Is my data safe with Aitherapy?
+                Is my data safe with Faye?
               </h3>
               <Image
                 src={faqPlus}
@@ -415,7 +414,7 @@ export default function FAQ() {
             id="data-secure-content"
             className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8 [&>a]:text-blue-500"
           >
-            <p>Yes. Protecting your privacy is a top priority at Aitherapy.</p>
+            <p>Yes. Protecting your privacy is a top priority at Faye.</p>
             <br />
             <p>
               Your conversations are encrypted using industry-standard security
@@ -448,7 +447,7 @@ export default function FAQ() {
                 className="text-left text-lg font-semibold lg:text-xl"
                 id="multilingual-header"
               >
-                Can Aitherapy talk in my language?
+                Can Faye talk in my language?
               </h3>
               <Image
                 src={faqPlus}
@@ -468,17 +467,16 @@ export default function FAQ() {
             className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8 [&>a]:text-blue-500"
           >
             <p>
-              Yes. Aitherapy automatically uses your browser&apos;s language to
-              start conversations in the language you&apos;re most comfortable
-              with.
+              Yes. Faye automatically uses your browser&apos;s language to start
+              conversations in the language you&apos;re most comfortable with.
             </p>
             <br />
             <p>
               If you ever want to switch, you can simply ask during the
               conversation, for example,{' '}
-              <em>&quot;Can we talk in Spanish?&quot;</em> and Aitherapy will
-              continue in that language. Aitherapy supports 50+ languages to
-              help make mental health support more accessible and inclusive.
+              <em>&quot;Can we talk in Spanish?&quot;</em> and Faye will
+              continue in that language. Faye supports 50+ languages to help
+              make mental health support more accessible and inclusive.
             </p>
             <br />
             <p>
@@ -499,7 +497,7 @@ export default function FAQ() {
                 className="text-left text-lg font-semibold lg:text-xl"
                 id="pricing-header"
               >
-                Is Aitherapy free to use?
+                Is Faye free to use?
               </h3>
               <Image
                 src={faqPlus}
@@ -519,14 +517,14 @@ export default function FAQ() {
             className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8 [&>a]:text-blue-500"
           >
             <p>
-              Yes. Aitherapy offers a free plan that lets you send up to{' '}
+              Yes. Faye offers a free plan that lets you send up to{' '}
               <strong>15 messages per day</strong>, with no credit card required
               to sign up.
             </p>
             <br />
             <p>
-              This gives you a chance to experience how Aitherapy works and see
-              if it feels helpful before deciding to upgrade.
+              This gives you a chance to experience how Faye works and see if it
+              feels helpful before deciding to upgrade.
             </p>
             <br />
             <p>
@@ -550,7 +548,7 @@ export default function FAQ() {
                 className="text-left text-lg font-semibold lg:text-xl"
                 id="different-than-human-header"
               >
-                How Is Aitherapy different from a human therapist?
+                How Is Faye different from a human therapist?
               </h3>
               <Image
                 src={faqPlus}
@@ -570,13 +568,13 @@ export default function FAQ() {
             className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8 [&>a]:text-blue-500"
           >
             <p>
-              Aitherapy is not a replacement for a human therapist, and
-              it&apos;s not meant to be.
+              Faye is not a replacement for a human therapist, and it&apos;s not
+              meant to be.
             </p>
             <br />
             <p>
               A human therapist offers licensed, clinical care through scheduled
-              sessions. Aitherapy, on the other hand, is a{' '}
+              sessions. Faye, on the other hand, is a{' '}
               <strong>private mental health companion</strong> designed for
               everyday moments when you need space to think, reflect, and gain
               clarity.
@@ -589,17 +587,17 @@ export default function FAQ() {
                 <strong>Availability</strong>
                 <br />
                 <p>
-                  Aitherapy is available anytime, without appointments or
-                  waiting lists.
+                  Faye is available anytime, without appointments or waiting
+                  lists.
                 </p>
               </li>
               <li>
                 <strong>Purpose</strong>
                 <br />
                 <p>
-                  Aitherapy helps you talk things out, understand your thoughts
-                  and feelings, and explore small, practical steps forward. It
-                  does not diagnose, treat, or provide medical care.
+                  Faye helps you talk things out, understand your thoughts and
+                  feelings, and explore small, practical steps forward. It does
+                  not diagnose, treat, or provide medical care.
                 </p>
               </li>
               <li>
@@ -615,15 +613,15 @@ export default function FAQ() {
                 <strong>Use case</strong>
                 <br />
                 <p>
-                  Many people use Aitherapy between therapy sessions, while
-                  waiting for therapy, or when therapy isn&apos;t accessible or
+                  Many people use Faye between therapy sessions, while waiting
+                  for therapy, or when therapy isn&apos;t accessible or
                   affordable.
                 </p>
               </li>
             </ul>
             <br />
             <p>
-              Aitherapy is best seen as a supportive companion for clarity and
+              Faye is best seen as a supportive companion for clarity and
               self-reflection, while human therapists provide personalized,
               professional treatment when deeper or clinical support is needed.
             </p>
@@ -663,22 +661,21 @@ export default function FAQ() {
             className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8 [&>a]:text-blue-500"
           >
             <p>
-              AI doesn&apos;t feel emotions the way humans do, and Aitherapy
+              AI doesn&apos;t feel emotions the way humans do, and Faye
               doesn&apos;t pretend to.
             </p>
             <br />
             <p>
               What it <em>can</em> do is recognize emotional patterns in how you
-              express yourself through language. Aitherapy is designed to notice
+              express yourself through language. Faye is designed to notice
               signs of stress, anxiety, low mood, or emotional overwhelm and
               respond in a calm, supportive, and relevant way.
             </p>
             <br />
             <p>
-              Instead of reacting randomly or giving generic advice, Aitherapy
-              uses structured, Cognitive Behavioral Therapy-informed thinking to
-              help you reflect, feel understood, and explore what might help
-              next.
+              Instead of reacting randomly or giving generic advice, Faye uses
+              structured, Cognitive Behavioral Therapy-informed thinking to help
+              you reflect, feel understood, and explore what might help next.
             </p>
           </Accordion.Content>
           <hr className="group-data-[state=open]:mt-8" />
@@ -696,7 +693,7 @@ export default function FAQ() {
                 className="text-left text-lg font-semibold lg:text-xl"
                 id="safe-for-mental-health-header"
               >
-                Is Aitherapy safe for my mental health?
+                Is Faye safe for my mental health?
               </h3>
               <Image
                 src={faqPlus}
@@ -716,8 +713,8 @@ export default function FAQ() {
             className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8 [&>a]:text-blue-500"
           >
             <p>
-              Yes. Aitherapy is designed to be a supportive and responsible tool
-              for self-reflection.
+              Yes. Faye is designed to be a supportive and responsible tool for
+              self-reflection.
             </p>
             <br />
             <p>
@@ -728,7 +725,7 @@ export default function FAQ() {
             </p>
             <br />
             <p>
-              Aitherapy has been developed with input from mental health
+              Faye has been developed with input from mental health
               professionals and follows ethical guidelines to reduce the risk of
               harmful or inappropriate responses. If conversations surface
               serious distress or safety concerns, users are encouraged to seek
@@ -747,7 +744,7 @@ export default function FAQ() {
                 className="text-left text-lg font-semibold lg:text-xl"
                 id="topics-to-talk-header"
               >
-                What topics can I talk about with Aitherapy?
+                What topics can I talk about with Faye?
               </h3>
               <Image
                 src={faqPlus}
@@ -769,23 +766,22 @@ export default function FAQ() {
             <p>You can talk about anything that&apos;s on your mind.</p>
             <br />
             <p>
-              Many people use Aitherapy to explore topics like stress, anxiety,
+              Many people use Faye to explore topics like stress, anxiety,
               overthinking, low mood, relationships, work pressure, self-doubt,
               life changes, and everyday emotional challenges.
             </p>
             <br />
             <p>
-              Aitherapy is designed to help you reflect, understand what
-              you&apos;re feeling, and think more clearly about your situation,
-              whatever the topic may be. There&apos;s no need to know the
-              &quot;right&quot; words or fit into a category, you can simply
-              start where you are.
+              Faye is designed to help you reflect, understand what you&apos;re
+              feeling, and think more clearly about your situation, whatever the
+              topic may be. There&apos;s no need to know the &quot;right&quot;
+              words or fit into a category, you can simply start where you are.
             </p>
             <br />
             <p>
               If something you share suggests that you may need professional or
-              emergency support, Aitherapy will gently encourage you to seek
-              help from a qualified mental health professional or local support
+              emergency support, Faye will gently encourage you to seek help
+              from a qualified mental health professional or local support
               services.
             </p>
           </Accordion.Content>
@@ -804,7 +800,7 @@ export default function FAQ() {
                 className="text-left text-lg font-semibold lg:text-xl"
                 id="good-for-anxiety-header"
               >
-                Is Aitherapy good for anxiety or panic attacks?
+                Is Faye good for anxiety or panic attacks?
               </h3>
               <Image
                 src={faqPlus}
@@ -824,12 +820,12 @@ export default function FAQ() {
             className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8 [&>a]:text-blue-500"
           >
             <p>
-              Many people use Aitherapy to help navigate moments of anxiety or
+              Many people use Faye to help navigate moments of anxiety or
               intense stress.
             </p>
             <br />
             <p>
-              Aitherapy can guide you through grounding exercises, breathing
+              Faye can guide you through grounding exercises, breathing
               techniques, and CBT-informed reflections that may help you slow
               things down and feel more anchored in the moment. It&apos;s
               designed to support understanding and regulation, not to diagnose
@@ -837,15 +833,15 @@ export default function FAQ() {
             </p>
             <br />
             <p>
-              Aitherapy is not a substitute for emergency care or professional
+              Faye is not a substitute for emergency care or professional
               therapy, especially for severe or ongoing panic attacks. If you
               feel unsafe or overwhelmed, it&apos;s important to seek immediate
               support from a qualified professional or local emergency services.
             </p>
             <br />
             <p>
-              Used as intended, Aitherapy can be a calming companion for
-              managing anxious moments and building clarity over time.
+              Used as intended, Faye can be a calming companion for managing
+              anxious moments and building clarity over time.
             </p>
           </Accordion.Content>
           <hr className="group-data-[state=open]:mt-8" />
@@ -863,7 +859,7 @@ export default function FAQ() {
                 className="text-left text-lg font-semibold lg:text-xl"
                 id="helpful-for-anyone-header"
               >
-                Is Aitherapy helpful for anyone?
+                Is Faye helpful for anyone?
               </h3>
               <Image
                 src={faqPlus}
@@ -883,27 +879,27 @@ export default function FAQ() {
             className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8 [&>a]:text-blue-500"
           >
             <p>
-              Aitherapy is designed for people who want a private, reflective
-              space to think through stress, anxiety, overthinking, or low mood.
+              Faye is designed for people who want a private, reflective space
+              to think through stress, anxiety, overthinking, or low mood.
             </p>
             <br />
             <p>
               It&apos;s especially helpful if you&apos;re open to exploring your
               thoughts, and working toward clarity and small changes. Many
-              people use Aitherapy as part of their self-care routine or
-              alongside other forms of support.
+              people use Faye as part of their self-care routine or alongside
+              other forms of support.
             </p>
             <br />
             <p>
-              That said, Aitherapy may not be the right fit for everyone. If
+              That said, Faye may not be the right fit for everyone. If
               you&apos;re experiencing severe distress, feel unsafe, or need
               immediate or clinical support, a human mental health professional
               or emergency services are the right place to turn.
             </p>
             <br />
             <p>
-              Aitherapy works best for everyday emotional support, reflection,
-              and personal growth, not as a replacement for professional care.
+              Faye works best for everyday emotional support, reflection, and
+              personal growth, not as a replacement for professional care.
             </p>
           </Accordion.Content>
           <hr className="group-data-[state=open]:mt-8" />
@@ -921,7 +917,7 @@ export default function FAQ() {
                 className="text-left text-lg font-semibold lg:text-xl"
                 id="compare-to-others-header"
               >
-                How does Aitherapy compare to other AI therapy apps?
+                How does Faye compare to other AI therapy apps?
               </h3>
               <Image
                 src={faqPlus}
@@ -941,20 +937,20 @@ export default function FAQ() {
             className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8 [&>a]:text-blue-500"
           >
             <p>
-              Aitherapy is designed to be a private mental health companion that
+              Faye is designed to be a private mental health companion that
               helps you talk things through, reflect on what you&apos;re
               feeling, and build clarity at your own pace.
             </p>
             <br />
             <p>
-              Unlike other apps that deliver generic suggestions, Aitherapy
-              focuses on structured, Cognitive Behavioral Therapy-informed
-              reflection. This means conversations are designed to help you slow
-              down your thoughts, explore emotional patterns, and think in ways
-              that feel more grounded and meaningful.
+              Unlike other apps that deliver generic suggestions, Faye focuses
+              on structured, Cognitive Behavioral Therapy-informed reflection.
+              This means conversations are designed to help you slow down your
+              thoughts, explore emotional patterns, and think in ways that feel
+              more grounded and meaningful.
             </p>
             <br />
-            Aitherapy also prioritizes:
+            Faye also prioritizes:
             <br />
             <ul className="list-disc [&>li]:my-2 [&>li]:ml-8">
               <li>
@@ -976,7 +972,7 @@ export default function FAQ() {
             </ul>
             <p>
               While every AI support tool has its own strengths, many users find
-              Aitherapy especially helpful as an everyday companion for stress,
+              Faye especially helpful as an everyday companion for stress,
               anxiety, overthinking, and low mood. It&apos;s designed to
               complement your personal wellness journey, whether you&apos;re in
               therapy, taking a break from it, or simply looking for reflection
@@ -1004,7 +1000,7 @@ export default function FAQ() {
                 className="text-left text-lg font-semibold lg:text-xl"
                 id="alongside-human-therapy-header"
               >
-                Can I use Aitherapy alongside human therapy?
+                Can I use Faye alongside human therapy?
               </h3>
               <Image
                 src={faqPlus}
@@ -1023,20 +1019,19 @@ export default function FAQ() {
             id="alongside-human-therapy-content"
             className="text-sm leading-6 tracking-[0.0125em] data-[state=closed]:animate-[slideUp_0.3s_ease] data-[state=open]:animate-[slideDown_0.3s_ease] lg:text-base lg:leading-8 [&>a]:text-blue-500"
           >
-            <p>Yes. Many people use Aitherapy alongside human therapy.</p>
+            <p>Yes. Many people use Faye alongside human therapy.</p>
             <br />
             <p>
-              Aitherapy can be helpful between sessions, when you want to
-              reflect on what came up in therapy, organize your thoughts, or
-              prepare topics you’d like to discuss with your therapist. It
-              offers a private space to think things through at your own pace,
-              anytime.
+              Faye can be helpful between sessions, when you want to reflect on
+              what came up in therapy, organize your thoughts, or prepare topics
+              you’d like to discuss with your therapist. It offers a private
+              space to think things through at your own pace, anytime.
             </p>
             <br />
             <p>
-              Aitherapy is not a replacement for professional care, but a
-              supportive companion that can complement therapy by helping you
-              build awareness, clarity, and consistency between sessions.
+              Faye is not a replacement for professional care, but a supportive
+              companion that can complement therapy by helping you build
+              awareness, clarity, and consistency between sessions.
             </p>
           </Accordion.Content>
           <hr className="group-data-[state=open]:mt-8" />

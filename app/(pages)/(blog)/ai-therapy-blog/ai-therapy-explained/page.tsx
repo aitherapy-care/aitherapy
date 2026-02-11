@@ -59,7 +59,7 @@ export default function AITExplainedPage() {
         anxiety.
       </p>
       <p>
-        Try <a href="https://www.aitherapy.care">Aitherapy</a>
+        Try <a href="https://www.talktofayeai.com">Faye</a>
         &nbsp;for AI-guided mental wellness support.
       </p>
       <h2>Key Benefits of AI in Mental Health Treatment</h2>
@@ -71,7 +71,7 @@ export default function AITExplainedPage() {
       <h3>Affordable and Accessible</h3>
       <p>
         Many AI therapy tools, like&nbsp;
-        <a href="https://www.aitherapy.care">Aitherapy</a>, offer&nbsp;
+        <a href="https://www.talktofayeai.com">Faye</a>, offer&nbsp;
         <strong>free or low-cost</strong> mental health support, making therapy
         accessible to more people.
       </p>
@@ -119,7 +119,7 @@ export default function AITExplainedPage() {
           strategies.
         </li>
       </ul>
-      <p>Try Aitherapy to experience AI-driven mental health support.</p>
+      <p>Try Faye to experience AI-driven mental health support.</p>
       <h2>Is AI Therapy Right for You? Who Can Benefit the Most?</h2>
       <p>AI therapy may be useful if you:</p>
       <ul className="list-check">
@@ -184,8 +184,8 @@ export default function AITExplainedPage() {
         </li>
       </ul>
       <p>
-        Explore <a href="https://www.aitherapy.care">Aitherapy</a> for
-        AI-powered self-help solutions.
+        Explore <a href="https://www.talktofayeai.com">Faye</a> for AI-powered
+        self-help solutions.
       </p>
       <h2>The Future of AI in Psychological Support</h2>
       <p>AI therapy continues to evolve, with advancements such as:</p>
@@ -221,15 +221,15 @@ export default function AITExplainedPage() {
       </p>
       <p>
         Ready to experience AI therapy? Try&nbsp;
-        <a href="https://www.aitherapy.care">Aitherapy</a> today.
+        <a href="https://www.talktofayeai.com">Faye</a> today.
       </p>
       <div className="mt-12 flex w-full flex-col items-center justify-center text-center text-base">
         <span className="font-semibold">Ali Yilmaz</span>
         <p className="max-w-[80%] text-center leading-8 text-balance md:max-w-[66%]">
-          Ali is the co-founder of Aitherapy, a 24/7 Free AI Therapist. Inspired
-          by personal experiences and a mission to make therapy more affordable
-          and accessible, Ali writes about mental health, self-care, and the
-          future of AI in therapy.
+          Ali is the co-founder of Faye, a 24/7 Free AI Therapist. Inspired by
+          personal experiences and a mission to make therapy more affordable and
+          accessible, Ali writes about mental health, self-care, and the future
+          of AI in therapy.
         </p>
       </div>
     </>

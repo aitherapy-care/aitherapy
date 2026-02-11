@@ -1,20 +1,20 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Art Therapy | Aitherapy',
+  title: 'Art Therapy | Faye',
   description:
     'Art Therapy uses creative expression to promote emotional, mental, and physical well-being, aiding individuals in exploring emotions and enhancing self-awareness.',
   openGraph: {
-    title: 'Art Therapy | Aitherapy',
+    title: 'Art Therapy | Faye',
     description:
       'Discover how Art Therapy utilizes creative processes to support mental health and personal growth.',
-    url: 'https://aitherapy.care/therapy-types/art-therapy',
-    siteName: 'Aitherapy',
+    url: 'https://talktofayeai.com/therapy-types/art-therapy',
+    siteName: 'Faye',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Art Therapy | Aitherapy',
+    title: 'Art Therapy | Faye',
     description:
       'Learn how Art Therapy can aid in emotional expression and mental health improvement.',
   },

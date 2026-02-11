@@ -265,7 +265,7 @@ export default function VirtualizedMessageList({
       return;
     }
 
-    // ----- last message is an Aitherapy message -----
+    // ----- last message is an Faye message -----
     const isLongUserMessage = secondLastHeight > viewportHeight * 0.5;
 
     if (isLongUserMessage) {
