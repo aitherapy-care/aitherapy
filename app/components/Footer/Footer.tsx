@@ -71,7 +71,7 @@ const Footer = () => {
                 className="h-5 w-5 md:h-[25px] md:w-[25px]"
               />
             </a>
-            <a href="https://www.instagram.com/aitherapy.care/" target="_blank">
+            <a href="https://www.instagram.com/talktofayeai/" target="_blank">
               <Image
                 src={instagramIcon}
                 alt="Instagram logo"
@@ -85,7 +85,7 @@ const Footer = () => {
                 className="h-5 w-5 md:h-6 md:w-6"
               />
             </a>
-            <a href="https://www.tiktok.com/@aitherapy.care" target="_blank">
+            <a href="https://www.tiktok.com/@talktofayeai" target="_blank">
               <Image
                 src={tiktokIcon}
                 alt="TikTok logo"
