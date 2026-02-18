@@ -1,6 +1,12 @@
 import { createAnthropic } from '@ai-sdk/anthropic';
 import { createGoogleGenerativeAI } from '@ai-sdk/google';
-import { Agent, createTool, saveMessage, vStreamArgs } from '@convex-dev/agent';
+import {
+  Agent,
+  createTool,
+  MessageDoc,
+  saveMessage,
+  vStreamArgs,
+} from '@convex-dev/agent';
 import { RAG } from '@convex-dev/rag';
 import { WorkflowManager } from '@convex-dev/workflow';
 import { type ModelMessage, stepCountIs } from 'ai';
@@ -9,7 +15,14 @@ import { ConvexError, v } from 'convex/values';
 import z from 'zod';
 
 import { api, components, internal } from '../_generated/api';
-import { action, internalAction, mutation, query } from '../_generated/server';
+import { Doc } from '../_generated/dataModel';
+import {
+  action,
+  internalAction,
+  internalQuery,
+  mutation,
+  query,
+} from '../_generated/server';
 import { prompts } from '../prompts';
 import { getTimeAgo } from '../utils';
 
@@ -23,6 +36,8 @@ const addValuesToJSONString = (
 };
 
 const chatThreadTitle = 'Main Chat';
+
+const summaryThreshold = 20;
 
 const workflow = new WorkflowManager(components.workflow);
 
@@ -142,8 +157,57 @@ const getHomeworkForDisorderTool = createTool({
 
 const faye = new Agent(components.agent, {
   name: 'Faye',
-  // languageModel: googleGenAi('gemini-2.5-flash'),
   languageModel: anthropic('claude-haiku-4-5'),
+  contextHandler: async (ctx, args): Promise<ModelMessage[]> => {
+    const identity = await ctx.auth.getUserIdentity();
+
+    if (!identity) {
+      return args.allMessages;
+    }
+
+    const userSummary: Doc<'summaries'> | null = await ctx.runQuery(
+      internal.summary.getSummary,
+      { userId: identity.subject },
+    );
+
+    if (!userSummary?.lastSummarizedMessageId) {
+      return args.allMessages;
+    }
+
+    const { page } = await ctx.runQuery(
+      components.agent.threads.listThreadsByUserId,
+      { userId: identity.subject },
+    );
+
+    const activeThreads = page.filter(({ status }) => status === 'active');
+
+    const chatThread = activeThreads.find(
+      thread => thread.title === chatThreadTitle,
+    );
+
+    if (!chatThread) {
+      return args.allMessages;
+    }
+
+    const messagesAfterSummary = await ctx.runQuery(
+      internal.v3.chat.getMessagesAfter,
+      {
+        messageId: userSummary.lastSummarizedMessageId,
+        threadId: chatThread._id,
+      },
+    );
+
+    return [
+      {
+        role: 'system',
+        content: `Here is the summary of your previous conversation with this user: <summary>${userSummary.summary}</summary>`,
+      },
+      ...messagesAfterSummary.map(
+        ({ message, text }) =>
+          ({ role: message?.role, content: text }) as ModelMessage,
+      ),
+    ];
+  },
   stopWhen: stepCountIs(20),
   tools: {
     getMessageDateApproximationTool,
@@ -375,6 +439,55 @@ export const createOrGetUserThread = mutation({
   },
 });
 
+export const getAllMessages = internalQuery({
+  args: {
+    threadId: v.string(),
+  },
+  handler: async (ctx, { threadId }) => {
+    let isDone = false;
+    let cursor = null;
+    const messages = [];
+
+    while (!isDone) {
+      const result = await faye.listMessages(ctx, {
+        paginationOpts: { cursor, numItems: 20 },
+        threadId,
+        excludeToolMessages: true,
+        statuses: ['success'],
+      });
+
+      messages.push(...(result.page as unknown as MessageDoc[]));
+      isDone = result.isDone;
+      cursor = result.continueCursor;
+    }
+
+    return messages;
+  },
+});
+
+export const getMessagesAfter = internalQuery({
+  args: {
+    threadId: v.string(),
+    messageId: v.string(),
+  },
+  handler: async (ctx, { messageId, threadId }) => {
+    const messages: MessageDoc[] = await ctx.runQuery(
+      internal.v3.chat.getAllMessages,
+      { threadId },
+    );
+
+    const messageIndex = messages.findIndex(
+      message => message._id === messageId,
+    );
+
+    if (messageIndex === -1) {
+      throw new ConvexError('Message not found');
+    }
+
+    return messages.slice(0, messageIndex).reverse();
+  },
+});
+
 export const deleteAllForUserAndCancelSubscription = action({
   args: {
     userEmail: v.string(),
@@ -449,9 +562,10 @@ export const streamAitResponse = internalAction({
         saveStreamDeltas: true,
         contextOptions: {
           excludeToolMessages: true,
-          recentMessages: 100,
+          recentMessages: 20,
+          searchOtherThreads: false,
           searchOptions: {
-            limit: 100,
+            limit: 20,
             textSearch: true,
           },
         },
@@ -459,27 +573,39 @@ export const streamAitResponse = internalAction({
     );
 
     await result.consumeStream();
+  },
+});
 
-    // const threadMessages = await ctx.runQuery(
-    //   faye.component.messages.listMessagesByThreadId,
-    //   { threadId, order: 'desc', excludeToolMessages: true },
-    // );
-    // const lastMessage = threadMessages.page[0];
+export const checkAndGenerateSummary = internalAction({
+  args: { userId: v.string(), threadId: v.string() },
+  handler: async (ctx, { userId, threadId }) => {
+    const userSummary = await ctx.runQuery(internal.summary.getSummary, {
+      userId,
+    });
 
-    // const emptyResponse =
-    //   !lastMessage.tool &&
-    //   lastMessage.status === 'success' &&
-    //   ((lastMessage.text?.trim()?.length ?? 0) < 1 ||
-    //     !lastMessage.message?.content ||
-    //     !lastMessage.message?.content[0]);
+    if (!userSummary?.lastSummarizedMessageId) {
+      const messages = await ctx.runQuery(internal.v3.chat.getAllMessages, {
+        threadId,
+      });
+      await ctx.runAction(internal.summary.updateUserSummaryWithMessages, {
+        messages,
+        userId,
+      });
 
-    // if (emptyResponse) {
-    //   await ctx.runMutation(faye.component.messages.deleteByIds, {
-    //     messageIds: [lastMessage._id],
-    //   });
+      return;
+    }
 
-    //   throw new ConvexError('Empty LLM response detected');
-    // }
+    const nonSummarizedMessages = await ctx.runQuery(
+      internal.v3.chat.getMessagesAfter,
+      { messageId: userSummary.lastSummarizedMessageId, threadId },
+    );
+
+    if (nonSummarizedMessages.length < summaryThreshold) return;
+
+    await ctx.runAction(internal.summary.updateUserSummaryWithMessages, {
+      messages: nonSummarizedMessages,
+      userId,
+    });
   },
 });
 
@@ -506,6 +632,11 @@ export const sendMessageWorkflow = workflow.define({
       },
       { retry: true },
     );
+
+    await step.runAction(internal.v3.chat.checkAndGenerateSummary, {
+      threadId,
+      userId,
+    });
 
     await step.runAction(internal.stats.handleUpdateUserStats, { userId });
   },
