@@ -7,6 +7,7 @@ export default defineSchema({
     summary: v.string(),
     createdAt: v.optional(v.number()),
     updatedAt: v.optional(v.number()),
+    lastSummarizedMessageId: v.optional(v.string()),
   }).index('by_user', ['userId']),
 
   stats: defineTable({

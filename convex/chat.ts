@@ -39,12 +39,6 @@ const anthropic = createAnthropic({
   apiKey: process.env.ANTHROPIC_API_KEY!,
 });
 
-const rag = new RAG(components.rag, {
-  textEmbeddingModel: gemini.textEmbeddingModel('gemini-embedding-001'),
-  embeddingDimension: 3072,
-  filterNames: ['issueType'],
-});
-
 const getMessageDateApproximationTool = createTool({
   description:
     'gets an approximation of how much time have passed since a message',

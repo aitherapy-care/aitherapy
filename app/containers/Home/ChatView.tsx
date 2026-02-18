@@ -56,9 +56,9 @@ export default function ChatView({
 
   const isSmallScreen = screenSize.width < 768;
 
-  const sendMessage = useMutation(api.v3.chat.sendMessage).withOptimisticUpdate(
+  const sendMessage = useMutation(api.v4.chat.sendMessage).withOptimisticUpdate(
     (store, args) => {
-      optimisticallySendMessage(api.v3.chat.listChatMessages)(store, {
+      optimisticallySendMessage(api.v4.chat.listChatMessages)(store, {
         threadId: args.threadId,
         prompt: args.message,
       });
@@ -68,7 +68,7 @@ export default function ChatView({
   const hasPremiumAccess = isUserSubscriber;
 
   const { isLoading, loadMore, status, results } = useThreadMessages(
-    api.v3.chat.listChatMessages,
+    api.v4.chat.listChatMessages,
     { threadId },
     {
       initialNumItems:

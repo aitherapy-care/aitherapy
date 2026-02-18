@@ -1,7 +1,33 @@
-import { ConvexError, v } from 'convex/values';
+import { createGoogleGenerativeAI } from '@ai-sdk/google';
+import { Agent, vMessageDoc } from '@convex-dev/agent';
+import { v } from 'convex/values';
 
-import { internal } from './_generated/api';
-import { internalMutation, internalQuery, mutation } from './_generated/server';
+import { components, internal } from './_generated/api';
+import {
+  internalAction,
+  internalMutation,
+  internalQuery,
+} from './_generated/server';
+import { prompts } from './prompts';
+
+const addValuesToJSONString = (
+  jsonString: string,
+  valueObj: Record<string, string>,
+) => {
+  const matchingString = /{{\s?([^{}\s]*)\s?}}/g;
+
+  return jsonString.replace(matchingString, (_substring, key) => valueObj[key]);
+};
+
+const gemini = createGoogleGenerativeAI({
+  apiKey: process.env.GEMINI_API_KEY!,
+});
+
+const summarizer = new Agent(components.agent, {
+  name: 'Summarizer',
+  languageModel: gemini('gemini-3-flash-preview'),
+  instructions: prompts.summaryPrompt,
+});
 
 export const getSummary = internalQuery({
   args: { userId: v.string() },
@@ -26,92 +52,101 @@ export const deleteUserSummary = internalMutation({
   },
 });
 
-export const insertSummary = mutation({
-  args: { newSummary: v.string(), userId: v.string() },
-  handler: async (ctx, { newSummary, userId }) => {
+export const insertSummary = internalMutation({
+  args: {
+    newSummary: v.string(),
+    userId: v.string(),
+    lastSummarizedMessageId: v.string(),
+  },
+  handler: async (ctx, { newSummary, userId, lastSummarizedMessageId }) => {
     await ctx.db.insert('summaries', {
       summary: newSummary,
       userId,
       createdAt: new Date().getTime(),
       updatedAt: new Date().getTime(),
+      lastSummarizedMessageId,
     });
   },
 });
 
-// export const updateSummary = internalMutation({
-//   args: {
-//     newSummary: v.string(),
-//     summaryId: v.id('summaries'),
-//     userId: v.string(),
-//   },
-//   handler: async (ctx, { newSummary, summaryId, userId }) => {
-//     await ctx.db.patch(summaryId, {
-//       summary: newSummary,
-//       userId,
-//       updatedAt: new Date().getTime(),
-//     });
-//   },
-// });
+export const updateSummary = internalMutation({
+  args: {
+    newSummary: v.string(),
+    summaryId: v.id('summaries'),
+    lastSummarizedMessageId: v.string(),
+    userId: v.string(),
+  },
+  handler: async (
+    ctx,
+    { newSummary, summaryId, userId, lastSummarizedMessageId },
+  ) => {
+    await ctx.db.patch(summaryId, {
+      summary: newSummary,
+      userId,
+      lastSummarizedMessageId,
+      updatedAt: new Date().getTime(),
+    });
+  },
+});
 
-// export const updateUserSummaryWithMessage = internalAction({
-//   args: { message: v.string(), userId: v.string() },
-//   handler: async (ctx, { message, userId }) => {
-//     if (!message.length) return;
+export const updateUserSummaryWithMessages = internalAction({
+  args: {
+    messages: v.array(vMessageDoc),
+    userId: v.string(),
+  },
+  handler: async (ctx, { messages, userId }) => {
+    if (!messages.length) return;
 
-//     const { page } = await ctx.runQuery(
-//       components.agent.threads.listThreadsByUserId,
-//       { userId },
-//     );
+    const prevSummary = await ctx.runQuery(internal.summary.getSummary, {
+      userId,
+    });
 
-//     const activeThreads = page.filter(({ status }) => status === 'active');
+    if (prevSummary?.summary.length) {
+      const prompt = addValuesToJSONString(prompts.summaryContextPrompt, {
+        newMessages: JSON.stringify(
+          messages.map(({ message }) => ({ ...message })),
+        ),
+        previousSummary: prevSummary.summary,
+      });
 
-//     const summaryThread = activeThreads.find(
-//       thread => thread.title === summaryThreadTitle,
-//     );
-//     let summaryThreadId = summaryThread?._id;
+      const newSummary = await summarizer.generateText(
+        ctx,
+        { userId },
+        {
+          system: prompts.summaryPrompt,
+          prompt,
+        },
+      );
+      await ctx.runMutation(internal.summary.updateSummary, {
+        newSummary: newSummary.text,
+        summaryId: prevSummary._id,
+        lastSummarizedMessageId: messages[0]._id,
+        userId,
+      });
 
-//     if (!summaryThreadId) {
-//       const { threadId } = await summarizer.createThread(ctx, {
-//         userId,
-//         title: summaryThreadTitle,
-//       });
-//       summaryThreadId = threadId;
-//     }
+      return;
+    }
 
-//     const { thread } = await summarizer.continueThread(ctx, {
-//       threadId: summaryThreadId,
-//     });
+    const prompt = addValuesToJSONString(prompts.summaryContextPrompt, {
+      newMessages: JSON.stringify(
+        messages.map(({ message }) => ({ ...message })),
+      ),
+      previousSummary: '',
+    });
 
-//     const metadata = await thread.getMetadata();
+    const newSummary = await summarizer.generateText(
+      ctx,
+      { userId },
+      {
+        system: prompts.summaryPrompt,
+        prompt,
+      },
+    );
 
-//     if (metadata.userId !== userId) {
-//       throw new ConvexError(
-//         'User does not have permission for this summary thread',
-//       );
-//     }
-
-//     const summaryResult = await thread.generateText({
-//       system: prompts.summaryPrompt,
-//       prompt: message,
-//     });
-
-//     const prevSummary = await ctx.runQuery(internal.summary.getSummary, {
-//       userId,
-//     });
-
-//     if (prevSummary) {
-//       await ctx.runMutation(internal.summary.updateSummary, {
-//         newSummary: summaryResult.text,
-//         summaryId: prevSummary._id,
-//         userId,
-//       });
-
-//       return;
-//     }
-
-//     await ctx.runMutation(internal.summary.insertSummary, {
-//       newSummary: summaryResult.text,
-//       userId,
-//     });
-//   },
-// });
+    await ctx.runMutation(internal.summary.insertSummary, {
+      newSummary: newSummary.text,
+      userId,
+      lastSummarizedMessageId: messages[0]._id,
+    });
+  },
+});

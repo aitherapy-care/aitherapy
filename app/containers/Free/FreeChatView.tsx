@@ -47,16 +47,16 @@ export default function FreeChatView({
   const isSmallScreen = screenSize.width < 768;
 
   const sendPlaygroundMessage = useMutation(
-    api.v3.chat.sendPlaygroundMessage,
+    api.v4.chat.sendPlaygroundMessage,
   ).withOptimisticUpdate((store, args) => {
-    optimisticallySendMessage(api.v3.chat.listPlaygroundChatMessages)(store, {
+    optimisticallySendMessage(api.v4.chat.listPlaygroundChatMessages)(store, {
       threadId: args.threadId,
       prompt: args.message,
     });
   });
 
   const { results, isLoading, status } = useThreadMessages(
-    api.v3.chat.listPlaygroundChatMessages,
+    api.v4.chat.listPlaygroundChatMessages,
     { threadId },
     {
       initialNumItems: playgroundMaxMessageCount,
