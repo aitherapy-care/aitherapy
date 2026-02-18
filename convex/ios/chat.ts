@@ -467,8 +467,6 @@ export const getAllMessages = internalQuery({
       cursor = result.continueCursor;
     }
 
-    console.log('messages :>> ', messages);
-
     return messages;
   },
 });

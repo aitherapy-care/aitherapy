@@ -88,8 +88,6 @@ export default async function Root() {
 
   const userNameInFirestore = await getUserDBFieldFromAdmin(user.uid, 'name');
 
-  console.log('tokens :>> ', tokens);
-
   return (
     <AuthProvider user={user} tokens={tokens}>
       <ConvexClientProvider>
