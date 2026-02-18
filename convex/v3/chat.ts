@@ -304,10 +304,6 @@ export const createOrGetUserThread = mutation({
 
     const offsetMiliseconds = userTimezoneOffset * 60 * 60 * 1000;
 
-    const summary = await ctx.runQuery(internal.summary.getSummary, {
-      userId: identity.subject,
-    });
-
     await faye.saveMessage(ctx, {
       threadId,
       message: {
@@ -315,7 +311,6 @@ export const createOrGetUserThread = mutation({
         content: addValuesToJSONString(prompts.contextPrompt, {
           language: userLanguage || '',
           offsetMiliseconds: `${offsetMiliseconds}`,
-          summary: summary?.summary || '',
           name: userName || '',
         }),
         providerOptions: { hidden: { value: true } },

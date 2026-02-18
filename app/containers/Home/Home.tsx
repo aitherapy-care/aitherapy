@@ -51,7 +51,7 @@ const Home = ({ user, isUserSubscriber, recordedUserName }: HomeProps) => {
     setHasHitTodaysLimit,
   } = useUserStore(state => state);
 
-  const createOrGetThread = useMutation(api.v3.chat.createOrGetUserThread);
+  const createOrGetThread = useMutation(api.v4.chat.createOrGetUserThread);
   const usageStats = useQuery(api.stats.queryUserStats, { userId: user.uid });
 
   const searchParams = useSearchParams();
