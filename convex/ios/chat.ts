@@ -70,14 +70,22 @@ const getMessageDateApproximationTool = createTool({
       .describe('user timezone offset that is provided to you'),
   }),
   handler: async (ctx, { message, offsetMiliseconds }): Promise<string> => {
-    const messageData = await ctx.runAction(
-      faye.component.messages.searchMessages,
-      {
-        limit: 1,
-        text: message,
-        threadId: ctx.threadId,
+    const messageData = await faye.fetchContextMessages(ctx, {
+      threadId: ctx.threadId,
+      userId: ctx.userId,
+      searchText: message,
+      contextOptions: {
+        searchOptions: {
+          limit: 1,
+          vectorSearch: true,
+          textSearch: false,
+          vectorScoreThreshold: 0.55,
+        },
+        excludeToolMessages: true,
+        searchOtherThreads: false,
+        recentMessages: summaryThreshold,
       },
-    );
+    });
 
     return getTimeAgo(
       messageData[0]._creationTime - offsetMiliseconds,
@@ -161,6 +169,7 @@ const faye = new Agent(components.agent, {
   textEmbeddingModel: gemini.textEmbeddingModel('gemini-embedding-001'),
   contextOptions: {
     searchOptions: { limit: 1, vectorSearch: true, textSearch: false },
+    recentMessages: summaryThreshold,
   },
   contextHandler: async (ctx, args): Promise<ModelMessage[]> => {
     const identity = await ctx.auth.getUserIdentity();
@@ -193,23 +202,12 @@ const faye = new Agent(components.agent, {
       return args.allMessages;
     }
 
-    const messagesAfterSummary = await ctx.runQuery(
-      internal.v4.chat.getMessagesAfter,
-      {
-        messageId: userSummary.lastSummarizedMessageId,
-        threadId: chatThread._id,
-      },
-    );
-
     return [
       {
         role: 'system',
         content: `Here is the summary of your previous conversation with this user: <summary>${userSummary.summary}</summary>`,
       },
-      ...messagesAfterSummary.map(
-        ({ message, text }) =>
-          ({ role: message?.role, content: text }) as ModelMessage,
-      ),
+      ...args.recent,
     ];
   },
   stopWhen: stepCountIs(20),
