@@ -37,7 +37,7 @@ const addValuesToJSONString = (
 
 const chatThreadTitle = 'Main Chat';
 
-const summaryThreshold = 20;
+const summaryThreshold = 10;
 
 const workflow = new WorkflowManager(components.workflow);
 
@@ -158,6 +158,10 @@ const getHomeworkForDisorderTool = createTool({
 const faye = new Agent(components.agent, {
   name: 'Faye',
   languageModel: anthropic('claude-haiku-4-5'),
+  textEmbeddingModel: gemini.textEmbeddingModel('gemini-embedding-001'),
+  contextOptions: {
+    searchOptions: { limit: 1, vectorSearch: true, textSearch: false },
+  },
   contextHandler: async (ctx, args): Promise<ModelMessage[]> => {
     const identity = await ctx.auth.getUserIdentity();
 
@@ -444,19 +448,13 @@ export const getAllMessages = internalQuery({
     threadId: v.string(),
   },
   handler: async (ctx, { threadId }) => {
-    const identity = await ctx.auth.getUserIdentity();
-
-    if (!identity) {
-      throw new ConvexError('Unauthorized');
-    }
-
     let isDone = false;
     let cursor = null;
     const messages = [];
 
     while (!isDone) {
       const result = await faye.listMessages(ctx, {
-        paginationOpts: { cursor, numItems: 20 },
+        paginationOpts: { cursor, numItems: 200 },
         threadId,
         excludeToolMessages: true,
         statuses: ['success'],
@@ -477,12 +475,6 @@ export const getMessagesAfter = internalQuery({
     messageId: v.string(),
   },
   handler: async (ctx, { messageId, threadId }) => {
-    const identity = await ctx.auth.getUserIdentity();
-
-    if (!identity) {
-      throw new ConvexError('Unauthorized');
-    }
-
     const messages: MessageDoc[] = await ctx.runQuery(
       internal.v4.chat.getAllMessages,
       { threadId },
@@ -496,7 +488,7 @@ export const getMessagesAfter = internalQuery({
       throw new ConvexError('Message not found');
     }
 
-    return messages.slice(0, messageIndex);
+    return messages.slice(0, messageIndex).reverse();
   },
 });
 
@@ -572,18 +564,6 @@ export const streamAitResponse = internalAction({
       },
       {
         saveStreamDeltas: true,
-        // contextHandler: async (ctx, args) => {
-        //   args.
-        // },
-        contextOptions: {
-          excludeToolMessages: true,
-          recentMessages: 20,
-          searchOtherThreads: false,
-          searchOptions: {
-            limit: 20,
-            textSearch: true,
-          },
-        },
       },
     );
 
@@ -648,10 +628,14 @@ export const sendMessageWorkflow = workflow.define({
       { retry: true },
     );
 
-    await step.runAction(internal.v4.chat.checkAndGenerateSummary, {
-      threadId,
-      userId,
-    });
+    await step.runAction(
+      internal.v4.chat.checkAndGenerateSummary,
+      {
+        threadId,
+        userId,
+      },
+      { retry: true },
+    );
 
     await step.runAction(internal.stats.handleUpdateUserStats, { userId });
   },
