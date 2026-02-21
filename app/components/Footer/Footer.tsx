@@ -26,13 +26,6 @@ const Footer = () => {
           </div>
           <div className="mb-6 flex flex-col items-start gap-2 md:mb-0">
             <Link
-              aria-label="Resources"
-              className="my-auto text-center text-base text-white no-underline transition-all md:leading-6 lg:hover:underline"
-              href="/resources"
-            >
-              Resources
-            </Link>
-            <Link
               aria-label="How Faye Helps"
               className="my-auto text-center text-base text-white no-underline transition-all md:leading-6 lg:hover:underline"
               href="/how-aitherapy-helps"
