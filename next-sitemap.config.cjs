@@ -1,4 +1,3 @@
-const resources = require('./app/(pages)/(seo)/resources/resources.json');
 const typesOfTherapy = require('./app/(pages)/(seo)/types-of-therapy/therapyTypes.json');
 const howAitherapyHelps = require('./app/(pages)/(seo)/how-aitherapy-helps/howAitherapyHelps.json');
 const locations = require('./app/lib/locations.js');
@@ -11,13 +10,6 @@ module.exports = {
   changefreq: 'yearly',
 
   async additionalPaths() {
-    const resourcesPaths = resources.map(resource => ({
-      loc: resource.url,
-      lastmod: new Date().toISOString(),
-      changefreq: 'yearly',
-      priority: 0.8,
-    }));
-
     const typesOfTherapyPaths = typesOfTherapy.categories
       .map(category => {
         return category.types.map(type => ({
@@ -99,7 +91,6 @@ module.exports = {
 
     return [
       ...staticPaths,
-      ...resourcesPaths,
       ...typesOfTherapyPaths,
       ...howAitherapyHelpsPaths,
       ...locationPaths,

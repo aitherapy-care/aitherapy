@@ -37,7 +37,7 @@ const addValuesToJSONString = (
 
 const chatThreadTitle = 'Main Chat';
 
-const summaryThreshold = 20;
+const summaryThreshold = 10;
 
 const workflow = new WorkflowManager(components.workflow);
 
@@ -70,14 +70,22 @@ const getMessageDateApproximationTool = createTool({
       .describe('user timezone offset that is provided to you'),
   }),
   handler: async (ctx, { message, offsetMiliseconds }): Promise<string> => {
-    const messageData = await ctx.runAction(
-      faye.component.messages.searchMessages,
-      {
-        limit: 1,
-        text: message,
-        threadId: ctx.threadId,
+    const messageData = await faye.fetchContextMessages(ctx, {
+      threadId: ctx.threadId,
+      userId: ctx.userId,
+      searchText: message,
+      contextOptions: {
+        searchOptions: {
+          limit: 1,
+          vectorSearch: true,
+          textSearch: false,
+          vectorScoreThreshold: 0.55,
+        },
+        excludeToolMessages: true,
+        searchOtherThreads: false,
+        recentMessages: summaryThreshold,
       },
-    );
+    });
 
     return getTimeAgo(
       messageData[0]._creationTime - offsetMiliseconds,
@@ -97,7 +105,7 @@ const getDisorderTypeTool = createTool({
       ),
   }),
   handler: async (ctx, { userMessage }): Promise<string> => {
-    const result = await ctx.runAction(api.v3.chat.searchInformation, {
+    const result = await ctx.runAction(api.v4.chat.searchInformation, {
       query: userMessage,
     });
 
@@ -121,7 +129,7 @@ const getSolutionForDisorderTool = createTool({
       ),
   }),
   handler: async (ctx, { disorder, userMessage }): Promise<string> => {
-    const result = await ctx.runAction(api.v3.chat.searchSolution, {
+    const result = await ctx.runAction(api.v4.chat.searchSolution, {
       query: userMessage,
       issueType: disorder,
     });
@@ -146,7 +154,7 @@ const getHomeworkForDisorderTool = createTool({
       ),
   }),
   handler: async (ctx, { disorder, userMessage }): Promise<string> => {
-    const result = await ctx.runAction(api.v3.chat.searchHomework, {
+    const result = await ctx.runAction(api.v4.chat.searchHomework, {
       query: userMessage,
       issueType: disorder,
     });
@@ -158,6 +166,11 @@ const getHomeworkForDisorderTool = createTool({
 const faye = new Agent(components.agent, {
   name: 'Faye',
   languageModel: anthropic('claude-haiku-4-5'),
+  textEmbeddingModel: gemini.textEmbeddingModel('gemini-embedding-001'),
+  contextOptions: {
+    searchOptions: { limit: 1, vectorSearch: true, textSearch: false },
+    recentMessages: summaryThreshold,
+  },
   contextHandler: async (ctx, args): Promise<ModelMessage[]> => {
     const identity = await ctx.auth.getUserIdentity();
 
@@ -189,23 +202,12 @@ const faye = new Agent(components.agent, {
       return args.allMessages;
     }
 
-    const messagesAfterSummary = await ctx.runQuery(
-      internal.v3.chat.getMessagesAfter,
-      {
-        messageId: userSummary.lastSummarizedMessageId,
-        threadId: chatThread._id,
-      },
-    );
-
     return [
       {
         role: 'system',
         content: `Here is the summary of your previous conversation with this user: <summary>${userSummary.summary}</summary>`,
       },
-      ...messagesAfterSummary.map(
-        ({ message, text }) =>
-          ({ role: message?.role, content: text }) as ModelMessage,
-      ),
+      ...args.recent,
     ];
   },
   stopWhen: stepCountIs(20),
@@ -450,7 +452,7 @@ export const getAllMessages = internalQuery({
 
     while (!isDone) {
       const result = await faye.listMessages(ctx, {
-        paginationOpts: { cursor, numItems: 20 },
+        paginationOpts: { cursor, numItems: 200 },
         threadId,
         excludeToolMessages: true,
         statuses: ['success'],
@@ -472,7 +474,7 @@ export const getMessagesAfter = internalQuery({
   },
   handler: async (ctx, { messageId, threadId }) => {
     const messages: MessageDoc[] = await ctx.runQuery(
-      internal.v3.chat.getAllMessages,
+      internal.v4.chat.getAllMessages,
       { threadId },
     );
 
@@ -560,15 +562,6 @@ export const streamAitResponse = internalAction({
       },
       {
         saveStreamDeltas: true,
-        contextOptions: {
-          excludeToolMessages: true,
-          recentMessages: 20,
-          searchOtherThreads: false,
-          searchOptions: {
-            limit: 20,
-            textSearch: true,
-          },
-        },
       },
     );
 
@@ -584,7 +577,7 @@ export const checkAndGenerateSummary = internalAction({
     });
 
     if (!userSummary?.lastSummarizedMessageId) {
-      const messages = await ctx.runQuery(internal.v3.chat.getAllMessages, {
+      const messages = await ctx.runQuery(internal.v4.chat.getAllMessages, {
         threadId,
       });
       await ctx.runAction(internal.summary.updateUserSummaryWithMessages, {
@@ -596,7 +589,7 @@ export const checkAndGenerateSummary = internalAction({
     }
 
     const nonSummarizedMessages = await ctx.runQuery(
-      internal.v3.chat.getMessagesAfter,
+      internal.v4.chat.getMessagesAfter,
       { messageId: userSummary.lastSummarizedMessageId, threadId },
     );
 
@@ -622,7 +615,7 @@ export const sendMessageWorkflow = workflow.define({
     { message, messageId, threadId, userId, isFirstSession },
   ) => {
     await step.runAction(
-      internal.v3.chat.streamAitResponse,
+      internal.v4.chat.streamAitResponse,
       {
         message,
         messageId,
@@ -633,10 +626,14 @@ export const sendMessageWorkflow = workflow.define({
       { retry: true },
     );
 
-    await step.runAction(internal.v3.chat.checkAndGenerateSummary, {
-      threadId,
-      userId,
-    });
+    await step.runAction(
+      internal.v4.chat.checkAndGenerateSummary,
+      {
+        threadId,
+        userId,
+      },
+      { retry: true },
+    );
 
     await step.runAction(internal.stats.handleUpdateUserStats, { userId });
   },
@@ -650,7 +647,7 @@ export const sendPlaygroundMessageWorkflow = workflow.define({
   },
   handler: async (step, { message, messageId, threadId }) => {
     await step.runAction(
-      internal.v3.chat.streamAitPlaygroundMessage,
+      internal.v4.chat.streamAitPlaygroundMessage,
       {
         message,
         messageId,
@@ -689,7 +686,7 @@ export const sendMessage = mutation({
       messageId = promptMessageId;
     }
 
-    await workflow.start(ctx, internal.v3.chat.sendMessageWorkflow, {
+    await workflow.start(ctx, internal.v4.chat.sendMessageWorkflow, {
       message,
       messageId,
       threadId,
@@ -728,7 +725,7 @@ export const sendPlaygroundMessage = mutation({
       messageId = savedMessageId;
     }
 
-    await workflow.start(ctx, internal.v3.chat.sendPlaygroundMessageWorkflow, {
+    await workflow.start(ctx, internal.v4.chat.sendPlaygroundMessageWorkflow, {
       message,
       messageId,
       threadId,
