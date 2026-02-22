@@ -98,7 +98,18 @@ export const metadata: Metadata = {
     icon: [
       { url: '/metadata/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
       { url: '/metadata/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
-      { url: '/metadata/favicon-192x192.png', sizes: '192x192', type: 'image/png' },
+      {
+        url: '/metadata/favicon-192x192.png',
+        sizes: '192x192',
+        type: 'image/png',
+      },
+    ],
+    apple: [
+      {
+        url: '/metadata/apple-touch-icon.png',
+        sizes: '180x180',
+        type: 'image/png',
+      },
     ],
     other: [
       {

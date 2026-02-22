@@ -1,7 +1,7 @@
 {
   "name": "Faye",
   "short_name": "Faye",
-  "description": "Discover the benefits of AI therapy with Faye.",
+  "description": "Take control of your emotions with Faye.",
   "icons": [
     {
       "src": "../public/metadata/favicon-16x16.png",
@@ -14,6 +14,11 @@
       "type": "image/png"
     },
     {
+      "src": "../public/metadata/favicon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
       "src": "../public/metadata/android-chrome-192x192.png",
       "sizes": "192x192",
       "type": "image/png"
@@ -21,6 +26,11 @@
     {
       "src": "../public/metadata/android-chrome-512x512.png",
       "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "../public/metadata/apple-touch-icon.png",
+      "sizes": "180x180",
       "type": "image/png"
     }
   ],
