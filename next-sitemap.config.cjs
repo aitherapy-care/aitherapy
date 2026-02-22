@@ -78,14 +78,29 @@ module.exports = {
         priority: 0.4,
       },
       {
-        loc: '/resources',
+        loc: '/types-of-therapy',
         changefreq: 'monthly',
         priority: 0.8,
       },
       {
-        loc: '/types-of-therapy',
+        loc: '/lgbtq-friendly-online-support',
         changefreq: 'monthly',
-        priority: 0.8,
+        priority: 0.4,
+      },
+      {
+        loc: '/eating-disorder-symptoms-causes-treatment',
+        changefreq: 'monthly',
+        priority: 0.4,
+      },
+      {
+        loc: '/anonymous-free-self-care-chat-24-7',
+        changefreq: 'monthly',
+        priority: 0.4,
+      },
+      {
+        loc: '/free-cbt-worksheets',
+        changefreq: 'monthly',
+        priority: 0.4,
       },
     ];
 
