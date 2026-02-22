@@ -1,6 +1,5 @@
 const typesOfTherapy = require('./app/(pages)/(seo)/types-of-therapy/therapyTypes.json');
 const howAitherapyHelps = require('./app/(pages)/(seo)/how-aitherapy-helps/howAitherapyHelps.json');
-const locations = require('./app/lib/locations.js');
 
 /** @type {import('next-sitemap').IConfig} */
 module.exports = {
@@ -31,15 +30,6 @@ module.exports = {
         }));
       })
       .flat();
-
-    const locationPaths = locations.map(location => {
-      return {
-        loc: `/affordable-therapy-alternative/${location}`,
-        lastmod: new Date().toISOString(),
-        changefreq: 'yearly',
-        priority: 0.8,
-      };
-    });
 
     const staticPaths = [
       {
@@ -104,11 +94,6 @@ module.exports = {
       },
     ];
 
-    return [
-      ...staticPaths,
-      ...typesOfTherapyPaths,
-      ...howAitherapyHelpsPaths,
-      ...locationPaths,
-    ];
+    return [...staticPaths, ...typesOfTherapyPaths, ...howAitherapyHelpsPaths];
   },
 };
