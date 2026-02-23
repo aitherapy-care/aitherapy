@@ -77,9 +77,9 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: 'AI Self-Care Companion | Faye',
+  title: 'Regain Control of Your Emotions | Faye',
   description:
-    'Get free daily support from Faye, your AI self-care companion. Manage stress, practice wellness, and feel better with private 24/7 available support.',
+    'Take control of your emotions. Faye offers private, personalized, science-based emotional support in a simple and reliable AI companion.',
   formatDetection: {
     email: true,
     telephone: false,
@@ -123,19 +123,19 @@ export const metadata: Metadata = {
     'msapplication-TileColor': '#da532c',
   },
   openGraph: {
-    title: 'AI Self-Care Companion | Faye',
+    title: 'Regain Control of Your Emotions | Faye',
     description:
-      'Get free daily support from Faye, your AI self-care companion. Manage stress, practice wellness, and feel better with private 24/7 available support.',
+      'Take control of your emotions. Faye offers private, personalized, science-based emotional support in a simple and reliable AI companion.',
     url: siteUrl,
     siteName: 'faye',
     locale: 'en-US',
     type: 'website',
   },
   twitter: {
-    title: 'AI Self-Care Companion | Faye',
+    title: 'Regain Control of Your Emotions | Faye',
     card: 'summary_large_image',
     description:
-      'Get free daily support from Faye, your AI self-care companion. Manage stress, practice wellness, and feel better with private 24/7 available support.',
+      'Take control of your emotions. Faye offers private, personalized, science-based emotional support in a simple and reliable AI companion.',
     creator: '@faye',
   },
 };
