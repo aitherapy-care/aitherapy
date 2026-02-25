@@ -7,9 +7,9 @@ import { BillingPortalDetails } from '@lib/stripe/types';
 
 import { returnUrl } from '../checkout/config';
 
-const getBillingDetailsFromRequest = async (
+export const getBillingPortalSessionCreateParamsFromRequest = async (
   req: NextRequest,
-): Promise<BillingPortalDetails> => {
+): Promise<Stripe.BillingPortal.SessionCreateParams> => {
   const body: BillingPortalDetails = await req.json();
   const { email = '' } = body;
 
@@ -17,21 +17,14 @@ const getBillingDetailsFromRequest = async (
     throw new Error('Email is required');
   }
 
-  return {
-    email,
-  };
-};
-
-export const getBillingPortalSessionCreateParamsFromRequest = async (
-  req: NextRequest,
-): Promise<Stripe.BillingPortal.SessionCreateParams> => {
-  const { email } = await getBillingDetailsFromRequest(req);
-
   const customerList = await AitStripe.customers.list({
     email,
   });
 
-  const customerId = customerList.data[0]?.id;
+  const customerId = customerList.data[0].id;
+
+  console.log('email :>> ', email);
+  console.log('customerId :>> ', customerId);
 
   return {
     customer: customerId,

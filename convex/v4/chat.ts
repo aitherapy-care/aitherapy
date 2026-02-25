@@ -452,7 +452,7 @@ export const getAllMessages = internalQuery({
 
     while (!isDone) {
       const result = await faye.listMessages(ctx, {
-        paginationOpts: { cursor, numItems: 200 },
+        paginationOpts: { cursor, numItems: 100 },
         threadId,
         excludeToolMessages: true,
         statuses: ['success'],
