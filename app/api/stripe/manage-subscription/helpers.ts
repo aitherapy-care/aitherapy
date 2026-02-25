@@ -17,15 +17,11 @@ export const getBillingPortalSessionCreateParamsFromRequest = async (
     throw new Error('Email is required');
   }
 
-  console.log('email :>> ', email);
-
   const customerList = await AitStripe.customers.search({
     query: "email:\'" + email + "\'",
   });
 
   const customerId = customerList.data[0].id;
-
-  console.log('customerId :>> ', customerId);
 
   return {
     customer: customerId,

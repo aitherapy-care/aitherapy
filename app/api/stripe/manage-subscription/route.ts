@@ -24,8 +24,6 @@ export async function POST(req: NextRequest) {
     const portalParams =
       await getBillingPortalSessionCreateParamsFromRequest(req);
 
-      console.log('portalParams :>> ', portalParams);
-
     const portalSession =
       await AitStripe.billingPortal.sessions.create(portalParams);
 
