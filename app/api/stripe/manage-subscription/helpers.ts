@@ -20,7 +20,7 @@ export const getBillingPortalSessionCreateParamsFromRequest = async (
   console.log('email :>> ', email);
 
   const customerList = await AitStripe.customers.search({
-    query: `email:'${email}'`,
+    query: "email:\'" + email + "\'",
   });
 
   const customerId = customerList.data[0].id;
