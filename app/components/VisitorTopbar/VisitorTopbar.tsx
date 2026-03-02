@@ -101,7 +101,7 @@ export default async function VisitorTopbar() {
         </Link>
         <Link
           className="rounded-lg px-2 py-1 hover:bg-slate-200"
-          href="/how-aitherapy-works"
+          href="/how-faye-works"
         >
           How It Works
         </Link>

@@ -171,7 +171,7 @@ export default function DataPrivacy() {
               <Link href="/terms-and-conditions">Terms and Conditions</Link>
             </li>
             <li>
-              <Link href="/how-aitherapy-works">How Faye Works</Link>
+              <Link href="/how-faye-works">How Faye Works</Link>
             </li>
           </ul>
         </section>

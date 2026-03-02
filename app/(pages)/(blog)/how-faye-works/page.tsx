@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   description:
     'See how Faye combines AI and Cognitive Behavioral Therapy to deliver personalized emotional regulation support. Safe, private, and available 24/7.',
   alternates: {
-    canonical: 'https://www.talktofayeai.com/how-aitherapy-works',
+    canonical: 'https://www.talktofayeai.com/how-faye-works',
   },
   openGraph: {
     title: 'How Faye Works | AI-Powered Emotional Regulation Support',
