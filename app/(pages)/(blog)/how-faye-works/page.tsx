@@ -1,56 +1,76 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'How Faye Works | AI-Powered CBT Support',
+  title: 'How Faye Works | AI-Powered Emotional Regulation Support',
   description:
-    'See how Faye combines AI and Cognitive Behavioral Therapy to deliver personalized mental health support. Safe, private, and available 24/7.',
+    'See how Faye combines AI and Cognitive Behavioral Therapy to deliver personalized emotional regulation support. Safe, private, and available 24/7.',
   alternates: {
     canonical: 'https://www.talktofayeai.com/how-aitherapy-works',
   },
   openGraph: {
-    title: 'How Faye Works | AI-Powered CBT Support',
+    title: 'How Faye Works | AI-Powered Emotional Regulation Support',
     description:
-      'See how Faye combines AI and Cognitive Behavioral Therapy to deliver personalized mental health support. Safe, private, and available 24/7.',
+      'See how Faye combines AI and Cognitive Behavioral Therapy to deliver personalized emotional regulation support. Safe, private, and available 24/7.',
   },
 };
 
-export default function HowAITWorksPage() {
+export default function HowFayeWorksPage() {
   return (
     <>
       <h1 className="text-center">
-        How Faye Works: Built on Research, Backed by Experts
+        How Faye Works: Your Personal Emotional Regulation Companion
       </h1>
       <p>
         Faye isn&apos;t just another AI chatbot. It&apos;s a carefully designed
-        mental wellness platform powered by{' '}
+        emotional regulation platform powered by{' '}
         <strong>Cognitive Behavioral Therapy (CBT)</strong>, one of the most
-        researched and effective methods for improving emotional wellbeing.
+        researched and effective methods for managing emotions and building
+        resilience.
       </p>
       <p>
         Our mission is simple:{' '}
         <strong>
-          to make evidence-based mental health support accessible, private, and
-          affordable for everyone.
+          to make evidence-based emotional regulation tools accessible, private,
+          and available whenever you need them.
         </strong>
       </p>
 
-      {/* Why CBT? */}
+      {/* Why Emotional Regulation? */}
       <section>
-        <h2>Why CBT?</h2>
+        <h2>Why Emotional Regulation?</h2>
         <p>
-          <strong>Cognitive Behavioral Therapy (CBT)</strong> focuses on the
+          Emotional regulation is the ability to understand, manage, and respond
+          to your emotions in healthy ways. It&apos;s not about suppressing
+          feelings &mdash; it&apos;s about recognizing them, understanding what
+          triggers them, and choosing how to respond rather than react.
+        </p>
+        <p>Strong emotional regulation skills help you:</p>
+        <ul className="list-check">
+          <li>Navigate stress without becoming overwhelmed</li>
+          <li>Respond thoughtfully instead of impulsively</li>
+          <li>Maintain stable relationships and communication</li>
+          <li>Build resilience through daily challenges</li>
+          <li>Feel more in control of your emotional life</li>
+        </ul>
+      </section>
+
+      {/* Why CBT for Emotional Regulation? */}
+      <section>
+        <h2>Why CBT for Emotional Regulation?</h2>
+        <p>
+          <strong>Cognitive Behavioral Therapy (CBT)</strong> is the gold
+          standard for teaching emotional regulation because it focuses on the
           connection between our{' '}
           <strong>thoughts, emotions, and actions</strong>. It teaches us that
           while we can&apos;t always control what happens to us, we can control
           how we interpret and respond to those experiences.
         </p>
         <p>
-          <strong>Cognitive Behavioral Therapy (CBT)</strong> is especially
-          compatible with AI because:
+          <strong>CBT</strong> is especially compatible with AI because:
         </p>
         <ul className="list-check">
           <li>
-            <strong>CBT is structured and skills-based.</strong> It relies on
+            <strong>It&apos;s structured and skills-based.</strong> It relies on
             guided reflection, self-questioning, and practical exercises that
             can be learned and practiced through conversation. Check out{' '}
             <a href="https://www.apa.org/ptsd-guideline/patients-and-families/cognitive-behavioral">
@@ -68,14 +88,14 @@ export default function HowAITWorksPage() {
             </a>
           </li>
           <li>
-            <strong>It encourages active participation.</strong> Faye helps you
-            become your own coach, using proven CBT frameworks to build
-            healthier thought patterns over time.
+            <strong>It builds lasting skills.</strong> Faye helps you become
+            your own emotional regulation coach, using proven CBT frameworks to
+            build healthier response patterns over time.
           </li>
         </ul>
         <p>
-          That&apos;s why Faye is not just <em>using AI to chat</em>, it&apos;s
-          using AI to help you <strong>practice CBT techniques</strong> anytime,
+          That&apos;s why Faye uses AI to help you{' '}
+          <strong>practice emotional regulation techniques</strong> anytime,
           anywhere.
         </p>
       </section>
@@ -85,8 +105,8 @@ export default function HowAITWorksPage() {
         <h2>Grounded in Proven Methods</h2>
         <p>
           Faye blends <strong>Cognitive Behavioral Therapy (CBT)</strong>,
-          mindfulness, and emotional regulation strategies. Our design is
-          informed by respected research from:
+          mindfulness, and evidence-based emotional regulation strategies. Our
+          design is informed by respected research from:
         </p>
         <ul className="list-disc">
           <li>The American Psychological Association (APA)</li>
@@ -97,9 +117,9 @@ export default function HowAITWorksPage() {
           </li>
         </ul>
         <p>
-          These methods help Faye guide you through reflection, challenge
-          unhelpful thoughts, and encourage action, the same core steps used in
-          traditional CBT sessions.
+          These methods help Faye guide you through the core skills of emotional
+          regulation: recognizing emotions, understanding triggers, challenging
+          unhelpful thoughts, and practicing healthier responses.
         </p>
       </section>
 
@@ -115,11 +135,12 @@ export default function HowAITWorksPage() {
         </p>
         <ul className="list-disc">
           <li>
-            Build emotionally intelligent dialogue that feels warm, validating,
-            and human
+            Build emotionally intelligent dialogue that validates your feelings
+            while teaching regulation skills
           </li>
           <li>
-            Design exercises that promote consistent growth and self-awareness
+            Design exercises that promote consistent emotional awareness and
+            growth
           </li>
           <li>
             Integrate safeguards for ethical and safe use of AI in mental
@@ -135,26 +156,29 @@ export default function HowAITWorksPage() {
       {/* How It Works in Practice */}
       <section>
         <h2>How It Works in Practice</h2>
-        <p>Every Faye session follows CBT&apos;s proven structure:</p>
+        <p>
+          Every Faye session follows a proven emotional regulation structure:
+        </p>
         <ol>
           <li>
-            <strong>Check-in:</strong> Identify how you&apos;re feeling and
-            what&apos;s on your mind.
+            <strong>Identify:</strong> Name the emotion you&apos;re experiencing
+            and rate its intensity.
           </li>
           <li>
-            <strong>Explore:</strong> Reflect on your thoughts, beliefs, and
-            reactions.
+            <strong>Explore:</strong> Understand what triggered this emotion and
+            how you&apos;re responding.
           </li>
           <li>
-            <strong>Challenge:</strong> Gently reframe unhelpful thinking
-            patterns.
+            <strong>Reframe:</strong> Challenge unhelpful thought patterns that
+            amplify difficult emotions.
           </li>
           <li>
-            <strong>Act:</strong> Practice CBT exercises, mindfulness prompts,
-            or small behavioral steps.
+            <strong>Regulate:</strong> Practice CBT exercises, breathing
+            techniques, or grounding prompts.
           </li>
           <li>
-            <strong>Reflect:</strong> Track your progress and celebrate growth.
+            <strong>Reflect:</strong> Track your emotional patterns and
+            celebrate progress.
           </li>
         </ol>
       </section>
@@ -164,8 +188,12 @@ export default function HowAITWorksPage() {
         <h2>What Makes Faye Different?</h2>
         <ul className="list-disc">
           <li>
-            <h3>24/7 Emotional Support:</h3> Always available when you need to
-            talk or reset.
+            <h3>24/7 Emotional Support:</h3> Always available when emotions feel
+            overwhelming or you need to reset.
+          </li>
+          <li>
+            <h3>Personalized to Your Patterns:</h3> Faye learns your emotional
+            triggers and adapts techniques to what works best for you.
           </li>
           <li>
             <h3>Private and Secure:</h3> Built with HIPAA-inspired safeguards
@@ -173,11 +201,11 @@ export default function HowAITWorksPage() {
           </li>
           <li>
             <h3>Accessible for Everyone:</h3> No appointments, waitlists, or
-            high costs.
+            high costs &mdash; just immediate support.
           </li>
           <li>
             <h3>Smart and Compassionate:</h3> Uses adaptive AI to guide you with
-            empathy and accuracy.
+            empathy and evidence-based techniques.
           </li>
         </ul>
       </section>
@@ -187,34 +215,36 @@ export default function HowAITWorksPage() {
         <h2>Real-World Results</h2>
         <p>Faye users report:</p>
         <ul className="list-disc">
-          <li>Feeling calmer and more self-aware after just a few sessions</li>
-          <li>Catching negative thought patterns earlier</li>
-          <li>Sleeping better and setting healthier boundaries</li>
-          <li>Rebuilding motivation and self-confidence</li>
+          <li>Recognizing and naming their emotions more quickly</li>
+          <li>Catching emotional triggers before they escalate</li>
+          <li>Responding to stress with more clarity and less reactivity</li>
+          <li>Sleeping better and communicating more effectively</li>
+          <li>Feeling more confident in managing difficult emotions</li>
         </ul>
       </section>
 
       {/* A Tool for Everyday Growth */}
       <section>
-        <h2>A Tool for Everyday Growth</h2>
+        <h2>A Tool for Everyday Emotional Fitness</h2>
         <p>Faye is ideal for people who:</p>
         <ul className="list-disc">
+          <li>Want to strengthen their emotional regulation skills</li>
           <li>
-            Want structured mental wellness support outside therapy sessions
+            Need accessible tools to manage stress, anxiety, and overwhelm
           </li>
-          <li>Need accessible tools to manage stress and emotions</li>
           <li>Value privacy and evidence-based guidance</li>
+          <li>Want to build resilience and take control of their life</li>
         </ul>
         <p>
           While it&apos;s not a replacement for therapy in crisis situations,
-          Faye can be your <strong>first step</strong> toward building emotional
-          awareness and resilience.
+          Faye can be your <strong>daily practice partner</strong> for building
+          emotional awareness and regulation skills.
         </p>
       </section>
 
       {/* Continue Learning About CBT */}
       <section>
-        <h2>Continue Learning About CBT</h2>
+        <h2>Continue Learning About Emotional Regulation &amp; CBT</h2>
         <ul className="list-disc">
           <li>
             <a href="https://www.apa.org/ptsd-guideline/patients-and-families/cognitive-behavioral">

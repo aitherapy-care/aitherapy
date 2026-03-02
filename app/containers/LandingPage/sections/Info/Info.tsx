@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
 import useScreenSize from '@hooks/useScreenSize';
@@ -70,8 +71,8 @@ const Info = () => {
 
   return (
     <>
-      <section className="bg-primary sm:px-global-x-sm 2xl:px-global-x-xl relative mb-8 flex flex-col items-center px-4 sm:mb-20 sm:h-[calc(20rem+600px)] md:mb-0 lg:h-112 lg:flex-row lg:gap-20 xl:h-120">
-        <div className="flex max-w-full flex-col gap-6 lg:ml-[5%] lg:max-w-[40%] lg:items-start">
+      <section className="bg-primary sm:px-global-x-sm 2xl:px-global-x-xl relative mb-8 flex flex-col items-center px-4 pb-6 sm:mb-20 sm:h-[calc(20rem+600px)] md:mb-0 lg:h-112 lg:flex-row lg:gap-20 xl:h-120">
+        <div className="flex max-w-full flex-col items-center gap-6 lg:ml-[5%] lg:max-w-[40%] lg:items-start">
           <div className="mt-10 flex flex-wrap items-center justify-center gap-2 lg:justify-start">
             <span className="text-light-base text-lg sm:text-xl xl:text-2xl">
               No amount of
@@ -89,12 +90,12 @@ const Info = () => {
               can hold you back
             </span>
           </div>
-          <p className="border-gray-link text-gray-link border-t py-6 text-center text-sm text-balance lg:text-left lg:text-wrap xl:text-base">
-            We continuously learn from global CBT research and proven
-            techniques, avoiding anything harmful to build the safest most
-            effective model. We&apos;re here to support you with care and
-            compassion.
-          </p>
+          <Link
+            className="text-primary z-50 rounded-full border-2 border-white bg-white px-4 py-2 text-xl font-semibold shadow-lg transition-all active:translate-y-0.5 active:shadow-sm"
+            href="/free"
+          >
+            Start Your First Conversation
+          </Link>
         </div>
         <Image
           src={phoneImage}
@@ -117,6 +118,7 @@ const Info = () => {
           loop
           muted
           onClick={() => router.push('/free')}
+          aria-description="using AI emotional regulation app to manage anxiety and stress"
           src={
             startLoadingVideo
               ? 'https://assets.talktofayeai.com/faye-demo-phone.mp4'

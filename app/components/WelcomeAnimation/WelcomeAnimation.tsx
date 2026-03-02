@@ -31,7 +31,7 @@ const WelcomeAnimation = () => (
       animate={{ opacity: [0, 1, 1, 0], y: [100, 0, 0, 0] }}
       transition={{ delay: 0.5, duration: 4, times: [0, 0.3, 0.75, 1] }}
     >
-      Regain Control of Your Emotions
+      Take Control of Your Emotions
     </motion.span>
   </motion.div>
 );

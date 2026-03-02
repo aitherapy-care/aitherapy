@@ -46,7 +46,7 @@ export default function HeroSSO({ userAgent }: HeroSSOProps) {
       <div className="divider max-w-80 before:h-px before:bg-[rgba(0,0,0,0.3)] after:h-px after:bg-[rgba(0,0,0,0.3)]">
         or
       </div>
-      <div className="relative flex flex-col items-center gap-4 self-start">
+      <div className="relative flex flex-col items-start gap-2 self-start">
         {isPending ? <Spinner isOverlay /> : null}
         <GoogleAuthButton setIsPending={setIsPending} />
         <AppleAuthButton setIsPending={setIsPending} />

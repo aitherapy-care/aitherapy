@@ -25,7 +25,7 @@ const gemini = createGoogleGenerativeAI({
 
 const summarizer = new Agent(components.agent, {
   name: 'Summarizer',
-  languageModel: gemini('gemini-3-flash-preview'),
+  languageModel: gemini('gemini-2.5-flash'),
   instructions: prompts.summaryPrompt,
 });
 
