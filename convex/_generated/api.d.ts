@@ -8,7 +8,6 @@
  * @module
  */
 
-import type * as chat from "../chat.js";
 import type * as createReferralCode from "../createReferralCode.js";
 import type * as crons from "../crons.js";
 import type * as deletedUsers from "../deletedUsers.js";
@@ -21,7 +20,6 @@ import type * as stats from "../stats.js";
 import type * as stripe from "../stripe.js";
 import type * as summary from "../summary.js";
 import type * as utils from "../utils.js";
-import type * as v2_chat from "../v2/chat.js";
 import type * as v3_chat from "../v3/chat.js";
 import type * as v4_chat from "../v4/chat.js";
 
@@ -32,7 +30,6 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
-  chat: typeof chat;
   createReferralCode: typeof createReferralCode;
   crons: typeof crons;
   deletedUsers: typeof deletedUsers;
@@ -45,7 +42,6 @@ declare const fullApi: ApiFromModules<{
   stripe: typeof stripe;
   summary: typeof summary;
   utils: typeof utils;
-  "v2/chat": typeof v2_chat;
   "v3/chat": typeof v3_chat;
   "v4/chat": typeof v4_chat;
 }>;

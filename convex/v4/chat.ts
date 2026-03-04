@@ -527,12 +527,8 @@ export const streamAitResponse = internalAction({
     message: v.string(),
     messageId: v.string(),
     userId: v.string(),
-    isFirstSession: v.optional(v.boolean()),
   },
-  handler: async (
-    ctx,
-    { message, messageId, threadId, userId, isFirstSession },
-  ) => {
+  handler: async (ctx, { message, messageId, threadId, userId }) => {
     const { thread } = await faye.continueThread(ctx, {
       threadId,
     });
@@ -608,12 +604,8 @@ export const sendMessageWorkflow = workflow.define({
     messageId: v.string(),
     threadId: v.string(),
     userId: v.string(),
-    isFirstSession: v.optional(v.boolean()),
   },
-  handler: async (
-    step,
-    { message, messageId, threadId, userId, isFirstSession },
-  ) => {
+  handler: async (step, { message, messageId, threadId, userId }) => {
     await step.runAction(
       internal.v4.chat.streamAitResponse,
       {
@@ -621,7 +613,6 @@ export const sendMessageWorkflow = workflow.define({
         messageId,
         threadId,
         userId,
-        isFirstSession,
       },
       { retry: true },
     );
@@ -691,7 +682,6 @@ export const sendMessage = mutation({
       messageId,
       threadId,
       userId: identity?.subject,
-      isFirstSession,
     });
   },
 });

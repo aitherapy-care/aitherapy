@@ -154,7 +154,6 @@ export default function ChatView({
       sendMessage({
         threadId,
         message: '',
-        isFirstSession,
       });
     }
 

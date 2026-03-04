@@ -10,7 +10,7 @@ export const subscribeConfig = {
       'Take control of your emotions with science-backed support and make the most out of this year.',
   },
   features: {
-    unlimitedMessaging: 'Unlimited access to your self-care companion',
+    unlimitedMessaging: 'Unlimited access to Faye',
     conversationHistory:
       'Full history of your past conversations to track your progress',
     deeperInsights: 'Personalized insights that evolve as you chat',

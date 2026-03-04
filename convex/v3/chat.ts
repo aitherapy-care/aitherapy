@@ -105,7 +105,7 @@ const getDisorderTypeTool = createTool({
       ),
   }),
   handler: async (ctx, { userMessage }): Promise<string> => {
-    const result = await ctx.runAction(api.v4.chat.searchInformation, {
+    const result = await ctx.runAction(api.v3.chat.searchInformation, {
       query: userMessage,
     });
 
@@ -129,7 +129,7 @@ const getSolutionForDisorderTool = createTool({
       ),
   }),
   handler: async (ctx, { disorder, userMessage }): Promise<string> => {
-    const result = await ctx.runAction(api.v4.chat.searchSolution, {
+    const result = await ctx.runAction(api.v3.chat.searchSolution, {
       query: userMessage,
       issueType: disorder,
     });
@@ -154,7 +154,7 @@ const getHomeworkForDisorderTool = createTool({
       ),
   }),
   handler: async (ctx, { disorder, userMessage }): Promise<string> => {
-    const result = await ctx.runAction(api.v4.chat.searchHomework, {
+    const result = await ctx.runAction(api.v3.chat.searchHomework, {
       query: userMessage,
       issueType: disorder,
     });
@@ -474,7 +474,7 @@ export const getMessagesAfter = internalQuery({
   },
   handler: async (ctx, { messageId, threadId }) => {
     const messages: MessageDoc[] = await ctx.runQuery(
-      internal.v4.chat.getAllMessages,
+      internal.v3.chat.getAllMessages,
       { threadId },
     );
 
@@ -577,7 +577,7 @@ export const checkAndGenerateSummary = internalAction({
     });
 
     if (!userSummary?.lastSummarizedMessageId) {
-      const messages = await ctx.runQuery(internal.v4.chat.getAllMessages, {
+      const messages = await ctx.runQuery(internal.v3.chat.getAllMessages, {
         threadId,
       });
       await ctx.runAction(internal.summary.updateUserSummaryWithMessages, {
@@ -589,7 +589,7 @@ export const checkAndGenerateSummary = internalAction({
     }
 
     const nonSummarizedMessages = await ctx.runQuery(
-      internal.v4.chat.getMessagesAfter,
+      internal.v3.chat.getMessagesAfter,
       { messageId: userSummary.lastSummarizedMessageId, threadId },
     );
 
@@ -615,7 +615,7 @@ export const sendMessageWorkflow = workflow.define({
     { message, messageId, threadId, userId, isFirstSession },
   ) => {
     await step.runAction(
-      internal.v4.chat.streamAitResponse,
+      internal.v3.chat.streamAitResponse,
       {
         message,
         messageId,
@@ -627,7 +627,7 @@ export const sendMessageWorkflow = workflow.define({
     );
 
     await step.runAction(
-      internal.v4.chat.checkAndGenerateSummary,
+      internal.v3.chat.checkAndGenerateSummary,
       {
         threadId,
         userId,
@@ -647,7 +647,7 @@ export const sendPlaygroundMessageWorkflow = workflow.define({
   },
   handler: async (step, { message, messageId, threadId }) => {
     await step.runAction(
-      internal.v4.chat.streamAitPlaygroundMessage,
+      internal.v3.chat.streamAitPlaygroundMessage,
       {
         message,
         messageId,
@@ -686,7 +686,7 @@ export const sendMessage = mutation({
       messageId = promptMessageId;
     }
 
-    await workflow.start(ctx, internal.v4.chat.sendMessageWorkflow, {
+    await workflow.start(ctx, internal.v3.chat.sendMessageWorkflow, {
       message,
       messageId,
       threadId,
@@ -725,7 +725,7 @@ export const sendPlaygroundMessage = mutation({
       messageId = savedMessageId;
     }
 
-    await workflow.start(ctx, internal.v4.chat.sendPlaygroundMessageWorkflow, {
+    await workflow.start(ctx, internal.v3.chat.sendPlaygroundMessageWorkflow, {
       message,
       messageId,
       threadId,
