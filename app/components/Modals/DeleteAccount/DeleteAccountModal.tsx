@@ -21,7 +21,7 @@ function DeleteAccountModal({ setIsPending }: DeleteAccountModalProps) {
     setAccountDeletedRecently,
   } = useUserStore(state => state);
   const deleteAllForUserAndCancelSubscription = useAction(
-    api.chat.deleteAllForUserAndCancelSubscription,
+    api.v4.chat.deleteAllForUserAndCancelSubscription,
   );
 
   const handleDeleteButtonClick = async () => {
