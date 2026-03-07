@@ -80,15 +80,6 @@ export default function SidebarMenu({
           Account
         </button>
         <Link
-          className="rounded-lg border border-slate-200 px-4 py-2 hover:bg-slate-200"
-          href="/earn"
-          prefetch
-          onClick={closeSidebar}
-        >
-          <UserRoundPlus className="text-primary mr-2 inline-block" size={16} />
-          Earn with Faye
-        </Link>
-        <Link
           href={`https://form.jotform.com/242607579855168?name=${name || ''}&email=${email}`}
           className="rounded-lg border border-slate-200 px-4 py-2 hover:bg-slate-200"
           rel="noopener noreferrer"

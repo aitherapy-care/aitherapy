@@ -77,6 +77,10 @@ export async function middleware(request: NextRequest) {
         return redirectToHome(request);
       }
 
+      if (request.nextUrl.pathname === '/earn') {
+        return redirectToHome(request);
+      }
+
       if (
         PUBLIC_PATHS.includes(request.nextUrl.pathname) ||
         request.nextUrl.pathname === '/free'
@@ -105,6 +109,7 @@ export async function middleware(request: NextRequest) {
 
       if (
         request.nextUrl.pathname === '/welcome' ||
+        request.nextUrl.pathname === '/earn' ||
         request.nextUrl.pathname.includes('admin')
       ) {
         return setCSPHeadersToResponse(redirectToHome(request));
