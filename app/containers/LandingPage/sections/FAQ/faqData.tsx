@@ -86,7 +86,8 @@ export const faqItems: FAQItemData[] = [
           by them.
         </p>
         <br />
-        Good emotional regulation means:<br />
+        Good emotional regulation means:
+        <br />
         <ul className="list-check [&>li]:my-2 [&>li]:ml-4">
           <li>&nbsp;Calming yourself when anxious or overwhelmed</li>
           <li>&nbsp;Processing anger without destructive reactions</li>
@@ -118,12 +119,15 @@ export const faqItems: FAQItemData[] = [
           and guide you through proven regulation techniques.
         </p>
         <br />
-        Faye is designed to:<br />
+        Faye is designed to:
+        <br />
         <ul className="list-check [&>li]:my-2 [&>li]:ml-4">
           <li>&nbsp;Identify signs of emotional distress in your language</li>
           <li>&nbsp;Remember your personal triggers and patterns over time</li>
           <li>&nbsp;Guide you through structured CBT exercises</li>
-          <li>&nbsp;Provide immediate support when emotions feel overwhelming</li>
+          <li>
+            &nbsp;Provide immediate support when emotions feel overwhelming
+          </li>
         </ul>
         <br />
         <p>
@@ -149,7 +153,8 @@ export const faqItems: FAQItemData[] = [
           skills through consistent practice and evidence-based techniques.
         </p>
         <br />
-        Many users report feeling:<br />
+        Many users report feeling:
+        <br />
         <ul className="list-check [&>li]:my-2 [&>li]:ml-4">
           <li>&nbsp;More aware of their emotional triggers</li>
           <li>&nbsp;Better able to calm themselves during anxious moments</li>

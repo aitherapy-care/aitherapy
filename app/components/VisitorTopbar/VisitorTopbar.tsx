@@ -74,7 +74,7 @@ export default async function VisitorTopbar() {
   const isAuthenticated = tokens && user && user.email;
 
   return (
-    <header className="drawer fixed top-0 z-50 drawer-end flex w-screen max-w-screen items-center justify-between bg-white p-4 sm:px-global-x-sm lg:px-global-x-sm 2xl:px-global-x-xl">
+    <header className="drawer drawer-end sm:px-global-x-sm lg:px-global-x-sm 2xl:px-global-x-xl fixed top-0 z-50 flex w-screen max-w-screen items-center justify-between bg-white p-4">
       <Link
         className="flex flex-1 items-center justify-start gap-2 sm:gap-2"
         href="/"

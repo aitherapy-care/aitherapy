@@ -5,7 +5,7 @@ import verifiedIcon from '@public/verified.svg';
 
 export default function Subhero() {
   return (
-    <div className="border-primary bg-infobox-bg mt-8 flex max-w-5/6 sm:max-w-240 flex-col gap-6 self-center rounded-3xl border p-4 sm:flex-row sm:gap-8 sm:p-8">
+    <div className="border-primary bg-infobox-bg mt-8 flex max-w-5/6 flex-col gap-6 self-center rounded-3xl border p-4 sm:max-w-240 sm:flex-row sm:gap-8 sm:p-8">
       <div className="border-primary flex items-center gap-4 rounded-3xl border p-5">
         <Image className="h-8 w-8" src={secureIcon} alt="lock icon" />
         <article>
@@ -15,7 +15,8 @@ export default function Subhero() {
             </h2>
           </header>
           <p className="text-xs leading-5 text-balance text-slate-700 md:text-[0.875rem] xl:leading-6">
-            Your conversations stay completely confidential. HIPAA-aligned security.
+            Your conversations stay completely confidential. HIPAA-aligned
+            security.
           </p>
         </article>
       </div>

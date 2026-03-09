@@ -1,6 +1,7 @@
 // import Banner from '@components/Banner/Banner';
 import Link from 'next/link';
 
+import Banner from '@components/Banner/Banner';
 import Footer from '@components/Footer';
 import VisitorTopbar from '@components/VisitorTopbar/VisitorTopbar';
 
@@ -14,13 +15,13 @@ export default function LandingPage() {
   return (
     <div className="relative flex max-w-screen flex-col scroll-smooth">
       <VisitorTopbar />
-      {/* <Banner /> */}
+      <Banner />
       <Hero />
       <Info />
       <Value />
       <DeferredUserReviews />
       <FAQ />
-      <section className="flex flex-col items-center gap-4 px-global-x-sm">
+      <section className="px-global-x-sm flex flex-col items-center gap-4">
         <h2 className="text-2xl font-bold">
           Ready to take control of your emotions?
         </h2>

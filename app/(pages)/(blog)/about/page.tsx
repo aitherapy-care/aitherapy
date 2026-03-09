@@ -48,9 +48,9 @@ export default function AboutAITPage() {
       <h2>What Faye Is</h2>
 
       <p>
-        Faye is an emotional regulation companion designed to help people recognize,
-        understand, and manage their emotions using evidence-based approaches
-        rooted in Cognitive Behavioral Therapy (CBT).
+        Faye is an emotional regulation companion designed to help people
+        recognize, understand, and manage their emotions using evidence-based
+        approaches rooted in Cognitive Behavioral Therapy (CBT).
       </p>
 
       <p>

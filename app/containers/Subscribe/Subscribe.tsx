@@ -4,7 +4,7 @@ import { type Dispatch, type SetStateAction, useState } from 'react';
 import Image from 'next/image';
 
 import { motion } from 'framer-motion';
-import { HandHeart, History, Infinity, Tag, X } from 'lucide-react';
+import { HandHeart, History, Infinity, Tag, Tags, X } from 'lucide-react';
 
 import type { Plan } from '@lib/stripe';
 
@@ -62,6 +62,10 @@ function Header() {
             <History className="text-primary mr-2 inline-block" size={20} />
             {features.conversationHistory}
           </span>
+          <span className="text-sm font-medium text-pretty text-black md:text-base 2xl:text-lg">
+            <Tag className="text-primary mr-2 inline-block" size={20} />
+            {features.discount}
+          </span>
         </article>
       </article>
     </>
@@ -90,8 +94,11 @@ function Plans({ selectedPlan, setSelectedPlan }: PlansProps) {
           <span className="text-base font-semibold 2xl:text-lg">Monthly</span>
         </div>
         <span className="flex flex-col items-end gap-1">
-          <span className="text-base font-semibold 2xl:text-lg">
+          <span className="text-sm line-through">
             ${Number(monthlyPrice).toFixed(2)}/month
+          </span>
+          <span className="text-base font-semibold 2xl:text-lg">
+            ${Number(monthlyPrice * 0.75).toFixed(2)}/month
           </span>
         </span>
       </button>
@@ -115,13 +122,13 @@ function Plans({ selectedPlan, setSelectedPlan }: PlansProps) {
         </div>
         <div className="flex flex-col items-end gap-1">
           <span className="text-sm line-through">
-            ${Number(monthlyPrice).toFixed(2)}/month
-          </span>
-          <span className="text-base font-semibold 2xl:text-lg">
             ${Number(yearlyPrice / 12).toFixed(2)}/month
           </span>
+          <span className="text-base font-semibold 2xl:text-lg">
+            ${Number((yearlyPrice * 0.75) / 12).toFixed(2)}/month
+          </span>
           <span className="text-xs font-normal text-slate-600">
-            ($149.90 billed annually)
+            ($112.42 billed annually)
           </span>
         </div>
       </button>

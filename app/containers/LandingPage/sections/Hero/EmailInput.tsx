@@ -24,7 +24,10 @@ const EmailInput = () => {
   };
 
   return (
-    <form className="flex w-full max-w-80 gap-4 items-center" onSubmit={handleCTASubmit}>
+    <form
+      className="flex w-full max-w-80 items-center gap-4"
+      onSubmit={handleCTASubmit}
+    >
       <TextInput
         type="email"
         required
