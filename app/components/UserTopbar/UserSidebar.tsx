@@ -118,6 +118,7 @@ export default function UserSidebar({
           {sidebarMode === 'account' ? (
             <AccountMenu
               email={user.email}
+              userName={userName || 'User'}
               isUserPremium={isUserPremium}
               labelRef={labelRef}
               providerId={providerId}

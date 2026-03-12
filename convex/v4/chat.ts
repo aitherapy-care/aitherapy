@@ -10,7 +10,7 @@ import {
 import { RAG } from '@convex-dev/rag';
 import { WorkflowManager } from '@convex-dev/workflow';
 import { type ModelMessage, stepCountIs } from 'ai';
-import { paginationOptsValidator } from 'convex/server';
+import { paginationOptsValidator, PaginationResult } from 'convex/server';
 import { ConvexError, v } from 'convex/values';
 import z from 'zod';
 
@@ -441,24 +441,40 @@ export const createOrGetUserThread = mutation({
   },
 });
 
-export const getAllMessages = internalQuery({
+export const getMessagesPage = internalQuery({
   args: {
     threadId: v.string(),
+    paginationOpts: paginationOptsValidator,
   },
+  handler: async (ctx, { threadId, paginationOpts }) => {
+    const result = await faye.listMessages(ctx, {
+      paginationOpts,
+      threadId,
+      excludeToolMessages: true,
+      statuses: ['success'],
+    });
+
+    return result;
+  },
+});
+
+export const getAllMessages = internalAction({
+  args: { threadId: v.string() },
   handler: async (ctx, { threadId }) => {
+    let messages: any[] = [];
+    let cursor: string | null = null;
     let isDone = false;
-    let cursor = null;
-    const messages = [];
 
     while (!isDone) {
-      const result = await faye.listMessages(ctx, {
-        paginationOpts: { cursor, numItems: 100 },
-        threadId,
-        excludeToolMessages: true,
-        statuses: ['success'],
-      });
+      const result: PaginationResult<MessageDoc> = await ctx.runQuery(
+        internal.v4.chat.getMessagesPage,
+        {
+          threadId,
+          paginationOpts: { cursor, numItems: 100 },
+        },
+      );
 
-      messages.push(...(result.page as unknown as MessageDoc[]));
+      messages.push(...result.page);
       isDone = result.isDone;
       cursor = result.continueCursor;
     }
@@ -467,13 +483,13 @@ export const getAllMessages = internalQuery({
   },
 });
 
-export const getMessagesAfter = internalQuery({
+export const getMessagesAfter = internalAction({
   args: {
     threadId: v.string(),
     messageId: v.string(),
   },
   handler: async (ctx, { messageId, threadId }) => {
-    const messages: MessageDoc[] = await ctx.runQuery(
+    const messages: any[] = await ctx.runAction(
       internal.v4.chat.getAllMessages,
       { threadId },
     );
@@ -483,7 +499,7 @@ export const getMessagesAfter = internalQuery({
     );
 
     if (messageIndex === -1) {
-      throw new ConvexError('Message not found');
+      throw new Error('Reference message not found in thread history');
     }
 
     return messages.slice(0, messageIndex).reverse();
@@ -573,18 +589,18 @@ export const checkAndGenerateSummary = internalAction({
     });
 
     if (!userSummary?.lastSummarizedMessageId) {
-      const messages = await ctx.runQuery(internal.v4.chat.getAllMessages, {
+      const messages = await ctx.runAction(internal.v4.chat.getAllMessages, {
         threadId,
       });
+
       await ctx.runAction(internal.summary.updateUserSummaryWithMessages, {
         messages,
         userId,
       });
-
       return;
     }
 
-    const nonSummarizedMessages = await ctx.runQuery(
+    const nonSummarizedMessages = await ctx.runAction(
       internal.v4.chat.getMessagesAfter,
       { messageId: userSummary.lastSummarizedMessageId, threadId },
     );

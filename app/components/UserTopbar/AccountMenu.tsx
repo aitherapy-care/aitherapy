@@ -1,15 +1,29 @@
-import type { Dispatch, RefObject, SetStateAction } from 'react';
+import {
+  type Dispatch,
+  type RefObject,
+  type SetStateAction,
+  useState,
+} from 'react';
+import toast from 'react-hot-toast';
 
 import Link from 'next/link';
 
-import { KeyRound, Star, UserRoundMinus } from 'lucide-react';
+import {
+  KeyRound,
+  Loader2,
+  NotebookText,
+  Star,
+  UserRoundMinus,
+} from 'lucide-react';
 
 import { useUIStore } from '@providers/uiStoreProvider';
 
 import type { SidebarMode } from './types';
+import { useUserStore } from '@/app/providers/userStoreProvider';
 
 type AccountMenuProps = {
   email: string;
+  userName: string;
   providerId: AuthProvider;
   labelRef: RefObject<HTMLLabelElement | null>;
   isUserPremium: boolean;
@@ -19,15 +33,20 @@ type AccountMenuProps = {
 
 export default function AccountMenu({
   email,
+  userName,
   providerId,
   labelRef,
   isUserPremium,
   setSidebarMode,
   reauthenticationModalRef,
 }: AccountMenuProps) {
+  const [isDownloadPending, setIsDownloadPending] = useState(false);
+
   const setIsSubscribeOverlayVisible = useUIStore(
     state => state.setIsSubscribeOverlayVisible,
   );
+
+  const mainChatThreadId = useUserStore(state => state.mainChatThreadId);
 
   const stripeCustomerPortalRoute = '/api/stripe/manage-subscription';
 
@@ -61,6 +80,39 @@ export default function AccountMenu({
     window.location.href = portalUrl;
   };
 
+  const handleDownloadConversationClick = async () => {
+    if (isDownloadPending) return;
+
+    setIsDownloadPending(true);
+    try {
+      const response = await fetch(
+        `/api/chat/download?threadId=${mainChatThreadId}&userName=${encodeURIComponent(userName)}&userLocale=${navigator.language || 'en-US'}`,
+      );
+
+      if (!response.ok) throw new Error('Download failed');
+
+      const blob = await response.blob();
+
+      const url = window.URL.createObjectURL(blob);
+
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `faye_conversation_history_${userName}.txt`;
+      document.body.appendChild(a);
+      a.click();
+
+      document.body.removeChild(a);
+      window.URL.revokeObjectURL(url);
+    } catch (error) {
+      console.error('Error downloading file:', error);
+      toast.error('Could not copy to the clipboard', {
+        position: 'top-right',
+      });
+    } finally {
+      setIsDownloadPending(false);
+    }
+  };
+
   const handleDeleteAccountModalClick = () => {
     if (!reauthenticationModalRef.current) return;
 
@@ -90,6 +142,18 @@ export default function AccountMenu({
             Reset Password
           </Link>
         )}
+        <button
+          onClick={handleDownloadConversationClick}
+          className={`inline-flex items-center rounded-md border border-slate-200 px-4 py-2 text-start hover:cursor-pointer hover:bg-slate-200 ${isDownloadPending && 'cursor-not-allowed bg-slate-200'}`}
+        >
+          {' '}
+          {isDownloadPending ? (
+            <Loader2 className="text-primary mr-2 animate-spin" size={16} />
+          ) : (
+            <NotebookText className="text-primary mr-2" size={16} />
+          )}
+          Download Conversation
+        </button>
         <button
           onClick={handleDeleteAccountModalClick}
           className="inline-flex items-center rounded-md border border-red-400 px-4 py-2 text-start text-red-400 hover:cursor-pointer hover:bg-red-50"
