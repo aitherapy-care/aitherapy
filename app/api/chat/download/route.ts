@@ -25,8 +25,8 @@ export async function GET(request: NextRequest) {
 
   return new Response(text, {
     headers: {
-      'Content-Type': 'text/plain',
-      'Content-Disposition': `attachment; filename="${userName}_conversation_history.txt"`,
+      'Content-Type': 'text/plain; charset=utf-8',
+      'Content-Disposition': `attachment; filename="faye_conversation_history.txt"`,
     },
   });
 }

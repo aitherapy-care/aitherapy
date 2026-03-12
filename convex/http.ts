@@ -40,7 +40,7 @@ http.route({
       status: 200,
       headers: {
         'Content-Type': 'text/plain; charset=utf-8',
-        'Content-Disposition': `attachment; filename="chat_history.txt"`,
+        'Content-Disposition': `attachment; filename="faye_conversation_history.txt"`,
       },
     });
   }),
