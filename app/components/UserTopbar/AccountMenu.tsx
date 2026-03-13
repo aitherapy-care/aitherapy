@@ -105,7 +105,7 @@ export default function AccountMenu({
       window.URL.revokeObjectURL(url);
     } catch (error) {
       console.error('Error downloading file:', error);
-      toast.error('Could not copy to the clipboard', {
+      toast.error('An error occured', {
         position: 'top-right',
       });
     } finally {
