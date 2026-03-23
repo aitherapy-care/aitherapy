@@ -61,12 +61,8 @@ export default function PricingAITPage() {
         <li>
           <ul>
             <strong>Price:</strong>
-            <li>
-              <span className="line-through">$14.99/month</span> $11.24/month
-            </li>
-            <li>
-              <span className="line-through">$149.90/year</span> $112.42/year
-            </li>
+            <li>$14.99/month</li>
+            <li>$149.90/year</li>
           </ul>
         </li>
       </ul>
