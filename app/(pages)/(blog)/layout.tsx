@@ -1,6 +1,5 @@
 import { ReactNode } from 'react';
 
-import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import FAQ from '@containers/LandingPage/sections/FAQ';
@@ -8,17 +7,6 @@ import UserReviews from '@containers/LandingPage/sections/UserReviews';
 
 import Footer from '@components/Footer';
 import VisitorTopbar from '@components/VisitorTopbar/VisitorTopbar';
-
-export const metadata: Metadata = {
-  title: 'AI Therapy Blog | Expert Insights on Mental Health & AI',
-  description:
-    'Discover how AI therapy is shaping mental health. Get expert insights on AI therapy, emotional well-being, digital counseling, and self-help strategies.',
-  openGraph: {
-    title: 'AI Therapy Blog | Expert Insights on Mental Health & AI',
-    description:
-      'Discover how AI therapy is shaping mental health. Get expert insights on AI therapy, emotional well-being, digital counseling, and self-help strategies.',
-  },
-};
 
 export default function BlogLayout({ children }: { children: ReactNode }) {
   return (

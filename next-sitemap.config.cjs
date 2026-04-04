@@ -53,11 +53,6 @@ module.exports = {
         priority: 0.4,
       },
       {
-        loc: 'https://blog.aitherapy.care',
-        changefreq: 'weekly',
-        priority: 0.8,
-      },
-      {
         loc: '/privacy-policy',
         changefreq: 'yearly',
         priority: 0.4,
