@@ -4,7 +4,7 @@ import { type Dispatch, type SetStateAction, useState } from 'react';
 import Image from 'next/image';
 
 import { motion } from 'framer-motion';
-import { HandHeart, History, Infinity, Tag, X } from 'lucide-react';
+import { HandHeart, History, Infinity, Tag, Tags, X } from 'lucide-react';
 
 import type { Plan } from '@lib/stripe';
 
@@ -61,6 +61,10 @@ function Header() {
           <span className="text-sm font-medium text-pretty text-black md:text-base 2xl:text-lg">
             <History className="text-primary mr-2 inline-block" size={20} />
             {features.conversationHistory}
+          </span>
+          <span className="text-sm font-medium text-pretty text-black md:text-base 2xl:text-lg">
+            <Tags className="text-primary mr-2 inline-block" size={20} />
+            {features.discount}
           </span>
         </article>
       </article>

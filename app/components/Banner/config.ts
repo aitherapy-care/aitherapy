@@ -1,6 +1,6 @@
 export const bannerConfig = {
-  text: 'Choose to be happy on International Day of Happiness - 25% off. Ends March 21st.',
-  mobileText: '25% off for Happiness Day! Ends March 21st.',
+  text: 'Stay stress-free on Stress Month - 25% off. Ends May 1st.',
+  mobileText: '25% off for Stress Month! Ends May 1st.',
   linkText: 'Sign Up',
   linkUrl: '/signup',
 };

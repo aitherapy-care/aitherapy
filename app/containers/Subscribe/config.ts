@@ -7,14 +7,14 @@ export const subscribeConfig = {
       'You’ve hit today’s limit, but your growth doesn’t have to wait.',
     subscribeHeader: 'Take control of your emotions, take control of your life',
     subheader:
-      'Take control of your emotions with science-backed support and choose to be happy on the International Day of Happiness.',
+      'Take control of your emotions with science-backed support and avoid stress on the Stress Month.',
   },
   features: {
     unlimitedMessaging: 'Unlimited access to Faye',
     conversationHistory:
       'Full history of your past conversations to track your progress',
     deeperInsights: 'Personalized insights that evolve as you chat',
-    discount: '25% Off for International Day of Happiness. Ends March 21st.',
+    discount: '25% Off for the Stress Month. Ends May 1st.',
     moneyBackGuarantee: '30-day money-back guarantee',
   },
 };
