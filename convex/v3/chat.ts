@@ -165,51 +165,50 @@ const getHomeworkForDisorderTool = createTool({
 
 const faye = new Agent(components.agent, {
   name: 'Faye',
-  languageModel: anthropic('claude-haiku-4-5'),
-  textEmbeddingModel: gemini.textEmbeddingModel('gemini-embedding-001'),
-  contextOptions: {
-    searchOptions: { limit: 1, vectorSearch: true, textSearch: false },
-    recentMessages: summaryThreshold,
-  },
-  contextHandler: async (ctx, args): Promise<ModelMessage[]> => {
-    const identity = await ctx.auth.getUserIdentity();
+  languageModel: gemini('gemini-flash-lite-latest'),
+  // contextOptions: {
+  //   searchOptions: { limit: 1, vectorSearch: true, textSearch: false },
+  //   recentMessages: summaryThreshold,
+  // },
+  // contextHandler: async (ctx, args): Promise<ModelMessage[]> => {
+  //   const identity = await ctx.auth.getUserIdentity();
 
-    if (!identity) {
-      return args.allMessages;
-    }
+  //   if (!identity) {
+  //     return args.allMessages;
+  //   }
 
-    const userSummary: Doc<'summaries'> | null = await ctx.runQuery(
-      internal.summary.getSummary,
-      { userId: identity.subject },
-    );
+  //   const userSummary: Doc<'summaries'> | null = await ctx.runQuery(
+  //     internal.summary.getSummary,
+  //     { userId: identity.subject },
+  //   );
 
-    if (!userSummary?.lastSummarizedMessageId) {
-      return args.allMessages;
-    }
+  //   if (!userSummary?.lastSummarizedMessageId) {
+  //     return args.allMessages;
+  //   }
 
-    const { page } = await ctx.runQuery(
-      components.agent.threads.listThreadsByUserId,
-      { userId: identity.subject },
-    );
+  //   const { page } = await ctx.runQuery(
+  //     components.agent.threads.listThreadsByUserId,
+  //     { userId: identity.subject },
+  //   );
 
-    const activeThreads = page.filter(({ status }) => status === 'active');
+  //   const activeThreads = page.filter(({ status }) => status === 'active');
 
-    const chatThread = activeThreads.find(
-      thread => thread.title === chatThreadTitle,
-    );
+  //   const chatThread = activeThreads.find(
+  //     thread => thread.title === chatThreadTitle,
+  //   );
 
-    if (!chatThread) {
-      return args.allMessages;
-    }
+  //   if (!chatThread) {
+  //     return args.allMessages;
+  //   }
 
-    return [
-      {
-        role: 'system',
-        content: `Here is the summary of your previous conversation with this user: <summary>${userSummary.summary}</summary>`,
-      },
-      ...args.recent,
-    ];
-  },
+  //   return [
+  //     {
+  //       role: 'system',
+  //       content: `Here is the summary of your previous conversation with this user: <summary>${userSummary.summary}</summary>`,
+  //     },
+  //     ...args.recent,
+  //   ];
+  // },
   stopWhen: stepCountIs(20),
   tools: {
     getMessageDateApproximationTool,
@@ -467,28 +466,28 @@ export const getAllMessages = internalQuery({
   },
 });
 
-export const getMessagesAfter = internalQuery({
-  args: {
-    threadId: v.string(),
-    messageId: v.string(),
-  },
-  handler: async (ctx, { messageId, threadId }) => {
-    const messages: MessageDoc[] = await ctx.runQuery(
-      internal.v3.chat.getAllMessages,
-      { threadId },
-    );
+// export const getMessagesAfter = internalQuery({
+//   args: {
+//     threadId: v.string(),
+//     messageId: v.string(),
+//   },
+//   handler: async (ctx, { messageId, threadId }) => {
+//     const messages: MessageDoc[] = await ctx.runQuery(
+//       internal.v3.chat.getAllMessages,
+//       { threadId },
+//     );
 
-    const messageIndex = messages.findIndex(
-      message => message._id === messageId,
-    );
+//     const messageIndex = messages.findIndex(
+//       message => message._id === messageId,
+//     );
 
-    if (messageIndex === -1) {
-      throw new ConvexError('Message not found');
-    }
+//     if (messageIndex === -1) {
+//       throw new ConvexError('Message not found');
+//     }
 
-    return messages.slice(0, messageIndex).reverse();
-  },
-});
+//     return messages.slice(0, messageIndex).reverse();
+//   },
+// });
 
 export const deleteAllForUserAndCancelSubscription = action({
   args: {
@@ -569,38 +568,38 @@ export const streamAitResponse = internalAction({
   },
 });
 
-export const checkAndGenerateSummary = internalAction({
-  args: { userId: v.string(), threadId: v.string() },
-  handler: async (ctx, { userId, threadId }) => {
-    const userSummary = await ctx.runQuery(internal.summary.getSummary, {
-      userId,
-    });
+// export const checkAndGenerateSummary = internalAction({
+//   args: { userId: v.string(), threadId: v.string() },
+//   handler: async (ctx, { userId, threadId }) => {
+//     const userSummary = await ctx.runQuery(internal.summary.getSummary, {
+//       userId,
+//     });
 
-    if (!userSummary?.lastSummarizedMessageId) {
-      const messages = await ctx.runQuery(internal.v3.chat.getAllMessages, {
-        threadId,
-      });
-      await ctx.runAction(internal.summary.updateUserSummaryWithMessages, {
-        messages,
-        userId,
-      });
+//     if (!userSummary?.lastSummarizedMessageId) {
+//       const messages = await ctx.runQuery(internal.v3.chat.getAllMessages, {
+//         threadId,
+//       });
+//       await ctx.runAction(internal.summary.updateUserSummaryWithMessages, {
+//         messages,
+//         userId,
+//       });
 
-      return;
-    }
+//       return;
+//     }
 
-    const nonSummarizedMessages = await ctx.runQuery(
-      internal.v3.chat.getMessagesAfter,
-      { messageId: userSummary.lastSummarizedMessageId, threadId },
-    );
+//     const nonSummarizedMessages = await ctx.runQuery(
+//       internal.v3.chat.getMessagesAfter,
+//       { messageId: userSummary.lastSummarizedMessageId, threadId },
+//     );
 
-    if (nonSummarizedMessages.length < summaryThreshold) return;
+//     if (nonSummarizedMessages.length < summaryThreshold) return;
 
-    await ctx.runAction(internal.summary.updateUserSummaryWithMessages, {
-      messages: nonSummarizedMessages,
-      userId,
-    });
-  },
-});
+//     await ctx.runAction(internal.summary.updateUserSummaryWithMessages, {
+//       messages: nonSummarizedMessages,
+//       userId,
+//     });
+//   },
+// });
 
 export const sendMessageWorkflow = workflow.define({
   args: {
@@ -626,14 +625,14 @@ export const sendMessageWorkflow = workflow.define({
       { retry: true },
     );
 
-    await step.runAction(
-      internal.v3.chat.checkAndGenerateSummary,
-      {
-        threadId,
-        userId,
-      },
-      { retry: true },
-    );
+    // await step.runAction(
+    //   internal.v3.chat.checkAndGenerateSummary,
+    //   {
+    //     threadId,
+    //     userId,
+    //   },
+    //   { retry: true },
+    // );
 
     await step.runAction(internal.stats.handleUpdateUserStats, { userId });
   },

@@ -48,11 +48,6 @@ module.exports = {
         priority: 0.4,
       },
       {
-        loc: '/ai-therapy-blog',
-        changefreq: 'yearly',
-        priority: 0.4,
-      },
-      {
         loc: '/privacy-policy',
         changefreq: 'yearly',
         priority: 0.4,
