@@ -4,22 +4,22 @@ import Link from 'next/link';
 import VisitorTopbar from '@components/VisitorTopbar/VisitorTopbar';
 
 export const metadata: Metadata = {
-  title: 'Faye HIPAA Safeguards & Data Privacy',
+  title: 'Faye Safeguards & Data Privacy',
   description:
-    'Learn how Faye keeps your data private with HIPAA-aligned safeguards, encryption, and strict confidentiality for your chats.',
+    'Learn how Faye keeps your data private with safeguards, encryption, and strict confidentiality for your chats.',
   openGraph: {
-    title: 'Faye HIPAA Safeguards & Data Privacy',
+    title: 'Faye Safeguards & Data Privacy',
     description:
-      'Learn how Faye keeps your data private with HIPAA-aligned safeguards, encryption, and strict confidentiality for your chats.',
+      'Learn how Faye keeps your data private with safeguards, encryption, and strict confidentiality for your chats.',
     url: 'https://talktofayeai.com/data-privacy',
     siteName: 'Faye',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Faye HIPAA Safeguards & Data Privacy',
+    title: 'Faye Safeguards & Data Privacy',
     description:
-      'Learn how Faye keeps your data private with HIPAA-aligned safeguards, encryption, and strict confidentiality for your chats.',
+      'Learn how Faye keeps your data private with safeguards, encryption, and strict confidentiality for your chats.',
   },
 };
 
@@ -29,7 +29,7 @@ export default function DataPrivacy() {
       <VisitorTopbar />
       <main className="prose xl:prose-lg prose-headings:leading-9 prose-h1:mb-2 prose-h1:text-2xl prose-h1:font-bold prose-h2:text-[20px] prose-h2:font-semibold prose-h3:text-[16px] prose-h3:font-semibold prose-a:text-primary prose-img:mb-0 prose-img:mt-0 px-global-x-sm lg:px-global-x-lg mb-12 py-8 pt-32 md:max-w-none">
         <header>
-          <h1>HIPAA-Aligned Privacy at Faye: How We Protect Your Data</h1>
+          <h1>Privacy at Faye: How We Protect Your Data</h1>
         </header>
         <section>
           <h2>Why Privacy Matters in Emotional Wellness</h2>
@@ -37,38 +37,13 @@ export default function DataPrivacy() {
             Your emotional safety is as important as your emotional growth. When
             you open up to Faye about your feelings, triggers, and struggles,
             you share deeply personal information that deserves the highest
-            level of protection. That&apos;s why we follow HIPAA-aligned
+            level of protection. That&apos;s why we follow
             safeguards to ensure your data remains secure, confidential, and
             entirely under your control.
           </p>
         </section>
         <section>
-          <h2>What Is HIPAA and Why It Exists</h2>
-          <p>
-            HIPAA stands for the{' '}
-            <strong>Health Insurance Portability and Accountability Act</strong>
-            , a U.S. law created in 1996 to protect the privacy and security of
-            individuals&apos; health information.
-          </p>
-          It sets strict standards for how healthcare organizations handle{' '}
-          <strong>Protected Health Information (PHI)</strong> &mdash; any data
-          that could identify you and relate to your mental or physical health.
-          HIPAA requires that covered entities:
-          <ul className="list-disc">
-            <li>Keep sensitive information private and secure</li>
-            <li>Limit who can access personal data</li>
-            <li>Maintain logs and audit trails of how data is used</li>
-            <li>Give users clear rights over their information</li>
-          </ul>
-        </section>
-        <section>
-          <h2>How Faye Aligns With HIPAA Standards</h2>
-          <p>
-            While Faye is not a medical institution and therefore cannot be
-            HIPAA compliant, we voluntarily adopt HIPAA-inspired privacy and
-            security practices because we believe your emotional health data
-            deserves the same level of protection.
-          </p>
+          <h2>How Faye Protects Your Data</h2>
           <h3>a. Encryption</h3>
           <p>
             All conversations between you and Faye are encrypted. This ensures
@@ -112,7 +87,7 @@ export default function DataPrivacy() {
             Trust is the foundation of emotional growth. Whether you&apos;re
             managing anxiety, recognizing emotional triggers, or building
             healthier emotional responses, you deserve a space that honors your
-            privacy. Faye&apos;s HIPAA-aligned safeguards are our promise that
+            privacy. Faye&apos;s safeguards are our promise that
             your emotional regulation journey stays yours, secure, confidential,
             and protected. We care about you.
           </p>
@@ -151,14 +126,6 @@ export default function DataPrivacy() {
             outside partners. Any integrations (such as payment processors)
             follow their own security standards and are used solely to deliver
             the Faye service.
-          </p>
-          <h3>6. Is Faye HIPAA compliant?</h3>
-          <p>
-            Faye is not a medical institution, so we cannot be HIPAA compliant
-            under the law. However, we voluntarily follow HIPAA-aligned privacy
-            practices because we believe your emotional health data deserves the
-            same rigorous protection standards that medical institutions must
-            follow.
           </p>
         </section>
         <section>

@@ -213,11 +213,7 @@ export default function ChatView({
               <p
                 className={`text-[10px] ${isFirstSession ? 'text-slate-500' : 'text-slate-400'} text-center`}
               >
-                Your chats with Faye are private and protected with{' '}
-                <Link className="underline" href="/data-privacy">
-                  HIPAA safeguards
-                </Link>
-                .
+                Faye is AI and can make mistakes.
               </p>
             ) : null}
           </>

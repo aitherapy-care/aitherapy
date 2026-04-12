@@ -167,11 +167,7 @@ export default function FreeChatView({
         />
         {!isVirtualKeyboardOpen ? (
           <p className="text-center text-[10px] text-slate-500">
-            Your chats with Faye are private and protected with{' '}
-            <Link className="underline" href="/data-privacy">
-              HIPAA safeguards
-            </Link>
-            .
+            Faye is AI and can make mistakes.
           </p>
         ) : null}
       </section>

@@ -15,8 +15,7 @@ export default function Subhero() {
             </h2>
           </header>
           <p className="text-xs leading-5 text-balance text-slate-700 md:text-[0.875rem] xl:leading-6">
-            Your conversations stay completely confidential. HIPAA-aligned
-            security.
+            Your conversations stay completely confidential.
           </p>
         </article>
       </div>

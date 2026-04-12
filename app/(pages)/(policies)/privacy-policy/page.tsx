@@ -18,7 +18,7 @@ export default function PrivacyPolicy() {
       <p>
         Your conversations are encrypted, securely stored, and never shared,
         sold, or used to train AI models. Our infrastructure partners are{' '}
-        <strong>HIPAA-aligned and security-certified</strong>, ensuring that
+        <strong>security-certified</strong>, ensuring that
         your personal data remains protected at every stage.
       </p>
       <p>
@@ -41,8 +41,7 @@ export default function PrivacyPolicy() {
       </p>
       <p>
         We comply with <strong>GDPR</strong>, <strong>CCPA</strong>, and other
-        global privacy standards, and follow <strong>HIPAA-aligned</strong>{' '}
-        safeguards to protect sensitive data.
+        global privacy standards, and follow safeguards to protect sensitive data.
       </p>
       <h3>2. What Faye Is (and Isn&apos;t)</h3>
       <p>
@@ -162,7 +161,7 @@ export default function PrivacyPolicy() {
         Faye follows the same principles that govern healthcare-level data
         protection. We maintain{' '}
         <strong>
-          HIPAA-aligned technical, physical, and administrative safeguards
+          technical, physical, and administrative safeguards
         </strong>
         , including:
       </p>
@@ -198,7 +197,7 @@ export default function PrivacyPolicy() {
       </ul>
       <p>
         We work only with{' '}
-        <strong>secure, HIPAA-aligned third-party service providers</strong>{' '}
+        <strong>secure third-party service providers</strong>{' '}
         when needed to host, store, or process limited technical data necessary
         for operating our platform.
       </p>
@@ -368,7 +367,7 @@ export default function PrivacyPolicy() {
         encrypted, and never read by anyone, including us.
       </p>
       <p>
-        We use HIPAA-aligned safeguards, follow GDPR and CCPA standards, and
+        We use safeguards, follow GDPR and CCPA standards, and
         give you full control over your data. You can delete your account and
         all related information at any time.
       </p>

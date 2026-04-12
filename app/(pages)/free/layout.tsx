@@ -18,7 +18,7 @@ import { ConvexClientProvider } from '@providers/convexClientProvider';
 export const metadata: Metadata = {
   title: 'Free AI Therapist | AI Therapy Helps You Feel Better',
   description:
-    'Get free daily support from Faye, your CBT based and HIPAA aligned AI therapist. Manage anxiety, talk anytime, and feel better with private and compassionate support.',
+    'Take control of your emotions with Faye. Private, personalized, science-based emotional support through a simple and reliable AI companion, available 24/7.',
   alternates: {
     canonical: 'https://www.talktofayeai.com/free',
   },

@@ -196,8 +196,7 @@ export default function HowFayeWorksPage() {
             triggers and adapts techniques to what works best for you.
           </li>
           <li>
-            <h3>Private and Secure:</h3> Built with HIPAA-inspired safeguards
-            and full transparency.
+            <h3>Private and Secure:</h3> Your messages are encrypted and secure.
           </li>
           <li>
             <h3>Accessible for Everyone:</h3> No appointments, waitlists, or

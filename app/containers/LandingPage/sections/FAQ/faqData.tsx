@@ -242,7 +242,7 @@ export const faqItems: FAQItemData[] = [
         <p>
           Your conversations are encrypted using industry-standard security
           practices, and we follow strict data protection principles, including
-          GDPR. Our systems are designed to align with HIPAA-level privacy and
+          GDPR. Our systems are designed to align with privacy and
           security standards.
         </p>
         <br />
