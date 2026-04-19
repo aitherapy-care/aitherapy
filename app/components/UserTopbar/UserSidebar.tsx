@@ -14,6 +14,7 @@ import { useUIStore } from '@providers/uiStoreProvider';
 import ReauthenticationModal, {
   type ProviderId,
 } from '@components/Modals/DeleteAccount/ReauthenticationModal';
+import ConfirmDeleteHistoryModal from '@components/Modals/DeleteConversationHistory/ConfirmDeleteHistoryModal';
 
 import { labelId } from './config';
 
@@ -73,6 +74,7 @@ export default function UserSidebar({
 
   const labelRef = useRef<HTMLLabelElement>(null);
   const reauthenticationModalRef = useRef<HTMLDialogElement>(null);
+  const confirmDeleteHistoryModalRef = useRef<HTMLDialogElement>(null);
 
   const setIsSidebarOpen = useUIStore(state => state.setIsSidebarOpen);
 
@@ -92,6 +94,7 @@ export default function UserSidebar({
         ref={reauthenticationModalRef}
         providers={user.providerData.map(data => data.providerId as ProviderId)}
       />
+      <ConfirmDeleteHistoryModal ref={confirmDeleteHistoryModalRef} />
       <div className="drawer-side z-30">
         <label
           htmlFor={labelId}
@@ -124,6 +127,7 @@ export default function UserSidebar({
               providerId={providerId}
               setSidebarMode={setSidebarMode}
               reauthenticationModalRef={reauthenticationModalRef}
+              confirmDeleteHistoryModalRef={confirmDeleteHistoryModalRef}
             />
           ) : null}
         </div>

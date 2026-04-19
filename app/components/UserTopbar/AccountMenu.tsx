@@ -9,6 +9,7 @@ import toast from 'react-hot-toast';
 import Link from 'next/link';
 
 import {
+  Eraser,
   KeyRound,
   Loader2,
   NotebookText,
@@ -29,6 +30,7 @@ type AccountMenuProps = {
   isUserPremium: boolean;
   setSidebarMode: Dispatch<SetStateAction<SidebarMode>>;
   reauthenticationModalRef: RefObject<HTMLDialogElement | null>;
+  confirmDeleteHistoryModalRef: RefObject<HTMLDialogElement | null>;
 };
 
 export default function AccountMenu({
@@ -39,6 +41,7 @@ export default function AccountMenu({
   isUserPremium,
   setSidebarMode,
   reauthenticationModalRef,
+  confirmDeleteHistoryModalRef,
 }: AccountMenuProps) {
   const [isDownloadPending, setIsDownloadPending] = useState(false);
 
@@ -120,6 +123,13 @@ export default function AccountMenu({
     reauthenticationModalRef.current.showModal();
   };
 
+  const handleDeleteConversationClick = () => {
+    if (!confirmDeleteHistoryModalRef.current) return;
+
+    closeDrawer();
+    confirmDeleteHistoryModalRef.current.showModal();
+  };
+
   return (
     <>
       <span className="mt-16 px-8 text-center text-lg font-semibold md:text-left">
@@ -153,6 +163,13 @@ export default function AccountMenu({
             <NotebookText className="text-primary mr-2" size={16} />
           )}
           Download Conversation
+        </button>
+        <button
+          onClick={handleDeleteConversationClick}
+          className={`inline-flex items-center rounded-md border border-orange-400 px-4 py-2 text-start text-orange-400 hover:cursor-pointer hover:bg-orange-200 ${isDownloadPending && 'cursor-not-allowed bg-slate-200'}`}
+        >
+          <Eraser className="mr-2 text-orange-400" size={16} />
+          Delete Conversation
         </button>
         <button
           onClick={handleDeleteAccountModalClick}

@@ -13,6 +13,7 @@ import { useUserStore } from '@providers/userStoreProvider';
 type DeleteAccountModalProps = {
   setIsPending: Dispatch<SetStateAction<boolean>>;
 };
+
 function DeleteAccountModal({ setIsPending }: DeleteAccountModalProps) {
   const {
     clearPlaygroundMessages,
