@@ -165,7 +165,7 @@ const getHomeworkForDisorderTool = createTool({
 
 const faye = new Agent(components.agent, {
   name: 'Faye',
-  languageModel: gemini("gemini-2.5-flash"),
+  languageModel: gemini('gemini-flash-lite-latest'),
   // textEmbeddingModel: gemini.textEmbeddingModel('gemini-embedding-001'),
   // contextOptions: {
   //   searchOptions: { limit: 1, vectorSearch: true, textSearch: false },
@@ -438,6 +438,20 @@ export const createOrGetUserThread = mutation({
     return {
       threadId,
     };
+  },
+});
+
+export const deleteConversationHistory = mutation({
+  handler: async ctx => {
+    const identity = await ctx.auth.getUserIdentity();
+
+    if (!identity) {
+      throw new ConvexError('No user identity found');
+    }
+
+    await ctx.runMutation(components.agent.users.deleteAllForUserIdAsync, {
+      userId: identity.subject,
+    });
   },
 });
 
@@ -798,6 +812,21 @@ export const listChatMessages = query({
 
     if (!identity || !identity?.subject) {
       throw new ConvexError('No user identity found');
+    }
+
+    const { page } = await ctx.runQuery(
+      components.agent.threads.listThreadsByUserId,
+      { userId: identity.subject },
+    );
+
+    const activeThreads = page.filter(({ status }) => status === 'active');
+
+    const thread = activeThreads.find(
+      thread => thread._id === threadId,
+    );
+
+    if (!thread) {
+      return;
     }
 
     const metadata = await faye.getThreadMetadata(ctx, { threadId });
