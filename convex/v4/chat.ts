@@ -826,7 +826,7 @@ export const listChatMessages = query({
     );
 
     if (!thread) {
-      return;
+      throw new ConvexError('This thread does not exist or does not belong to this user');
     }
 
     const metadata = await faye.getThreadMetadata(ctx, { threadId });
