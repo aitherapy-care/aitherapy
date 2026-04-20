@@ -165,7 +165,7 @@ const getHomeworkForDisorderTool = createTool({
 
 const faye = new Agent(components.agent, {
   name: 'Faye',
-  languageModel: gemini('gemini-flash-lite-latest'),
+  languageModel: gemini('gemini-flash-latest'),
   // textEmbeddingModel: gemini.textEmbeddingModel('gemini-embedding-001'),
   // contextOptions: {
   //   searchOptions: { limit: 1, vectorSearch: true, textSearch: false },
