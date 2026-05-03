@@ -5,7 +5,7 @@ export const subscribeConfig = {
   headers: {
     limitHeader:
       'You’ve hit today’s limit, but your growth doesn’t have to wait.',
-    subscribeHeader: 'Stress Less, Save More',
+    subscribeHeader: 'Take control of your emotions, take control of your life',
     subheader:
       'Take control of your emotions with science-backed support and avoid stress.',
   },
