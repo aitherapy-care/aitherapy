@@ -22,7 +22,7 @@ http.route({
 
     const textContent = messages
       .filter(
-        msg => msg.message.role !== 'system' && !msg.text.includes('greet me'),
+        msg => msg.message.role !== 'system' && !msg?.text?.includes('greet me'),
       )
       .map((msg: any) => {
         const timestamp = new Date(msg._creationTime).toLocaleString(
