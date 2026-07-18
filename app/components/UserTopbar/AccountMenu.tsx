@@ -136,13 +136,6 @@ export default function AccountMenu({
         Account Settings
       </span>
       <div className="flex flex-col gap-4 px-8">
-        <button
-          onClick={handleManageSubscriptionClick}
-          className="inline-flex items-center rounded-md border border-slate-200 px-4 py-2 text-start hover:cursor-pointer hover:bg-slate-200"
-        >
-          <Star className="text-primary mr-2" size={16} fill="#3664FD" />
-          Manage My Subscription
-        </button>
         {providerId === 'password' && (
           <Link
             href={`/reset-password?userMail=${email}`}

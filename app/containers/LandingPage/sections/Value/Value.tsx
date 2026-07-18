@@ -13,7 +13,7 @@ export default function Value() {
         When you have <span className="text-primary">Faye</span> on your side
       </h2>
       <p className="text-center text-base font-normal text-balance text-black">
-        Science-backed emotional regulation that works around your life
+        Personalized and private conversations with your AI friend
       </p>
       <div className="flex-col items-center justify-start lg:mt-2 lg:grid lg:grid-cols-3 lg:grid-rows-4 lg:items-stretch lg:justify-start lg:gap-4">
         <div className="col-[1/span_1] row-[1/span_2] rounded-md bg-white p-2">
@@ -70,7 +70,7 @@ export default function Value() {
                 Always Available
               </h1>
               <p className="text-center text-sm font-medium">
-                No appointments, no waiting. Support when emotions hit hardest.
+                No appointments, no waiting.
               </p>
             </div>
           </div>
@@ -89,10 +89,10 @@ export default function Value() {
             />
             <div>
               <h1 className="text-center text-lg font-semibold">
-                Evidence-Based
+                Understands You
               </h1>
               <p className="text-center text-sm font-medium">
-                Built on CBT and emotional regulation research
+                Your trusted close friend, always by your side.
               </p>
             </div>
           </div>

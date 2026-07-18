@@ -27,11 +27,6 @@ const nextConfig = {
         destination: '/about',
         permanent: true,
       },
-      {
-        source: '/pricing-ai-therapy',
-        destination: '/pricing',
-        permanent: true,
-      },
     ];
   },
   async rewrites() {

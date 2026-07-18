@@ -11,8 +11,7 @@ export const faqItems: FAQItemData[] = [
     content: (
       <>
         <p>
-          Faye is an AI emotional regulation companion that helps you understand
-          and manage your emotions through private, personalized conversations.
+          Faye is an AI friend that can hold private, personalized conversations.
         </p>
         <br />
         <p>

@@ -6,8 +6,6 @@ import { clientConfig, serverConfig } from '@lib/firebase';
 
 const PUBLIC_PATHS = ['/login', '/signup'];
 
-const welcomePageSeenCookieName = 'ait_wel_sn';
-
 const commonOptions = {
   apiKey: clientConfig.apiKey,
   cookieName: serverConfig.cookieName,
@@ -55,21 +53,6 @@ export async function middleware(request: NextRequest) {
 
       let response = NextResponse.next({ headers: request.headers });
 
-      if (request.nextUrl.pathname === '/welcome') {
-        const welcomeSeenCookie = request.cookies.get(
-          welcomePageSeenCookieName,
-        );
-        if (!welcomeSeenCookie) {
-          response.cookies.set({
-            name: welcomePageSeenCookieName,
-            value: Date.now().toString(),
-          });
-          return setCSPHeadersToResponse(response);
-        } else {
-          return redirectToHome(request);
-        }
-      }
-
       if (
         request.nextUrl.pathname.includes('admin') &&
         !decodedToken?.isAdmin
@@ -108,7 +91,6 @@ export async function middleware(request: NextRequest) {
       }
 
       if (
-        request.nextUrl.pathname === '/welcome' ||
         request.nextUrl.pathname === '/earn' ||
         request.nextUrl.pathname.includes('admin')
       ) {
@@ -137,7 +119,6 @@ export const config = {
     '/',
     '/admin/:path*',
     '/earn',
-    '/welcome',
     '/((?!_next|favicon.ico|__/auth|__/firebase|api|.*\\.).*)',
     '/api/login',
     '/api/logout',

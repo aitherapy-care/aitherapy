@@ -76,15 +76,6 @@ export default function VisitorSidebar() {
             How It Works
           </Link>
         </li>
-        <li>
-          <Link
-            className="w-max font-semibold hover:bg-slate-200"
-            href="/pricing"
-            onClick={toggleDrawer}
-          >
-            Pricing
-          </Link>
-        </li>
         <li className="absolute bottom-4 flex list-none flex-col justify-end self-center">
           <div className="flex items-end">
             <span className="text-xs">© {new Date().getFullYear()} </span>

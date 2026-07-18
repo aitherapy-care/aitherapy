@@ -57,7 +57,7 @@ export default function UserTopbar({
   return (
     <>
       {isSubscribeOverlayVisible && !isSubscriber ? (
-        <Subscribe userEmail={user.email as string} userId={user.uid} />
+        <Subscribe />
       ) : null}
       <header className="drawer drawer-end fixed top-0 z-10 w-full bg-white px-4 shadow-xs md:px-8">
         <input
@@ -72,16 +72,6 @@ export default function UserTopbar({
           <div className="navbar w-full bg-white p-0 py-6">
             <AitherapyLogo size="lg" />
             <div className="flex-1"></div>
-            <div className="mr-4 flex items-center justify-start gap-2 md:mr-6 md:gap-4">
-              {!isSubscriber && (
-                <button
-                  className={`btn btn-primary xsm:px-3 xsm:text-sm rounded-full px-3 py-1 text-center text-xs font-semibold text-white transition duration-300 ease-in-out hover:brightness-90 md:px-4 md:text-base ${pathname === '/earn' ? 'hidden md:block' : ''}`}
-                  onClick={handleSubscribeClick}
-                >
-                  Upgrade to Premium
-                </button>
-              )}
-            </div>
             <SidebarOpenToggle />
           </div>
         </div>

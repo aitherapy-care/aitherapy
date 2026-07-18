@@ -195,12 +195,7 @@ export default function ChatView({
       </section>
       <section className="3xl:w-[45vw] mb-4 flex max-h-[20vh] w-full flex-col items-center justify-center gap-4 pt-1 sm:px-16 md:px-20 lg:w-[60vw]">
         {subscriptionRequired ? (
-          <button
-            className="btn btn-primary btn-lg rounded-full text-xl text-white"
-            onClick={() => setIsSubscribeOverlayVisible(true)}
-          >
-            Get Unlimited Messaging!
-          </button>
+          <></>
         ) : (
           <>
             <Input

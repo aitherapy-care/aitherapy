@@ -52,15 +52,6 @@ function MessageWithPaywall({ message }: MessageWithPaywallProps) {
           data-message-id={message.key}
         />
       </div>
-      <div className="z-0 col-start-1 row-start-1 flex flex-col items-center justify-center gap-12 py-4">
-        <p className="text-2xl font-medium">Unlock full chat history.</p>
-        <button
-          className="border-primary bg-primary xsm:px-2 xsm:text-sm rounded-full border-2 px-1 py-2 text-center text-xs font-semibold text-white transition duration-300 ease-in-out hover:cursor-pointer hover:brightness-90 md:px-4 md:text-base"
-          onClick={() => setIsSubscribeOverlayVisible(true)}
-        >
-          Upgrade to Premium
-        </button>
-      </div>
     </div>
   );
 }

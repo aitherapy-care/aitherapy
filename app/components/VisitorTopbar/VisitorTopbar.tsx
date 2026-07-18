@@ -99,12 +99,6 @@ export default async function VisitorTopbar() {
         >
           How It Works
         </Link>
-        <Link
-          className="rounded-lg px-2 py-1 hover:bg-slate-200"
-          href="/pricing"
-        >
-          Pricing
-        </Link>
       </nav>
       <>
         {isAuthenticated ? (
