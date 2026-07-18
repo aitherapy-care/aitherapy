@@ -1,7 +1,7 @@
 export const welcomeConfig = {
   header: 'Welcome to Faye Premium',
   subheader:
-    'You just took a meaningful step towards mental clarity & feeling better.',
+    'You just unlocked limitless chat with your AI friend.',
   features: {
     unlimitedSupport: 'Unlimited, always-on conversations',
     fullChatHistory: 'Ability to go back and review your past conversations',

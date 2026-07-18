@@ -1,20 +1,20 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'About Faye | Your Everyday Emotional Regulation Partner',
+  title: 'About Faye | Your Everyday AI Friend',
   description:
-    'Learn how Faye provides private, AI-powered emotional regulation support for everyday stress, anxiety, and emotional clarity - without judgment or pressure.',
+    'Learn how Faye provides private, AI-powered and personalized conversations.',
   openGraph: {
-    title: 'About Faye | Your Everyday Emotional Regulation Partner',
+    title: 'About Faye | Your Everyday AI Friend',
     description:
-      'Learn how Faye provides private, AI-powered emotional regulation support for everyday stress, anxiety, and emotional clarity - without judgment or pressure.',
+      'Learn how Faye provides private, AI-powered and personalized conversations.',
   },
 };
 
 export default function AboutAITPage() {
   return (
     <>
-      <h1>Faye: Your Everyday Emotional Regulation Partner</h1>
+      <h1>Faye: Your Everyday AI Friend</h1>
 
       <p>
         Faye was started by two founders who experienced firsthand how difficult
@@ -27,8 +27,7 @@ export default function AboutAITPage() {
       <p>
         We built Faye to bridge the gap between struggling alone and seeking
         professional help. A place where people can pause, recognize their
-        emotions, and learn to regulate them without pressure, judgment, or
-        appointments.
+        emotions, and talk about them freely and privately.
       </p>
 
       <p>
@@ -48,15 +47,13 @@ export default function AboutAITPage() {
       <h2>What Faye Is</h2>
 
       <p>
-        Faye is an emotional regulation companion designed to help people
-        recognize, understand, and manage their emotions using evidence-based
-        approaches rooted in Cognitive Behavioral Therapy (CBT).
+        Faye is an AI friend designed to help people
+        recognize, understand, and manage their emotions. 
       </p>
 
       <p>
         It&apos;s built for everyday moments. Late nights. Stressful work days.
-        Times when emotions feel overwhelming, but not urgent enough to book a
-        therapy appointment or call someone for help.
+        Times when emotions feel overwhelming.
       </p>
 
       <p>

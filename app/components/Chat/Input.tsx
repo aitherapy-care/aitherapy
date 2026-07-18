@@ -31,7 +31,6 @@ const placeholders = [
   'I’m stuck on the same negative thought.',
   'I’m struggling with motivation lately.',
   'I want to understand myself better.',
-  'I’m anxious, but I don’t know the reason.',
   'I’m here, but I’m not sure where to begin.',
   'I feel disconnected from everything today.',
   'I keep imagining the worst-case scenario.',

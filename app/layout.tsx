@@ -19,10 +19,7 @@ const faqStructuredData: FAQStructuredData = {
         text: `AI therapy is a form of mental health support that utilizes
             artificial intelligence to provide personalized therapy sessions.
             Faye is trained to use Cognitive Behavioral Therapy techniques
-            under the guidance of professional therapists. At Faye, we are
-            using proven Cognitive Behavioral Therapy techniques that are backed
-            by science. Faye is designed to provide accessible,
-            affordable, and effective mental wellness support at any given time.`,
+            under the guidance of professional therapists.`,
       },
     },
     {
@@ -77,9 +74,9 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: 'Take Control of Your Emotions | Faye',
+  title: 'Your AI Friend | Faye',
   description:
-    'Take control of your emotions with Faye. Private, personalized, science-based emotional support through a simple and reliable AI companion, available 24/7.',
+    'Have a conversation with your AI friend. Private, personalized, science-based emotional support through a simple and reliable AI companion, available 24/7.',
   formatDetection: {
     email: true,
     telephone: false,
@@ -123,19 +120,19 @@ export const metadata: Metadata = {
     'msapplication-TileColor': '#da532c',
   },
   openGraph: {
-    title: 'Take Control of Your Emotions | Faye',
+    title: 'Your AI Friend | Faye',
     description:
-      'Take control of your emotions with Faye. Private, personalized, science-based emotional support through a simple and reliable AI companion, available 24/7.',
+      'Have a conversation with your AI friend. Private, personalized, science-based emotional support through a simple and reliable AI companion, available 24/7.',
     url: siteUrl,
     siteName: 'faye',
     locale: 'en-US',
     type: 'website',
   },
   twitter: {
-    title: 'Take Control of Your Emotions | Faye',
+    title: 'Your AI Friend | Faye',
     card: 'summary_large_image',
     description:
-      'Take control of your emotions with Faye. Private, personalized, science-based emotional support through a simple and reliable AI companion, available 24/7.',
+      'Have a conversation with your AI friend. Private, personalized, science-based emotional support through a simple and reliable AI companion, available 24/7.',
     creator: '@faye',
   },
 };

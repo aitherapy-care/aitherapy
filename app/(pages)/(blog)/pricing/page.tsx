@@ -2,13 +2,13 @@ import { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Faye Pricing | Affordable Emotional Regulation Support',
-  description: `When 10 free messages a day aren't enough, upgrade to Faye Premium. Get unlimited 24/7 emotional regulation support powered by CBT.`,
+  description: `When 5 free messages a day aren't enough, upgrade to Faye Premium. Get unlimited 24/7 intimate conversations with your AI friend.`,
   alternates: {
     canonical: 'https://www.talktofayeai.com/pricing',
   },
   openGraph: {
     title: 'Faye Pricing | Affordable Emotional Regulation Support',
-    description: `When 10 free messages a day aren't enough, upgrade to Faye Premium. Get unlimited 24/7 emotional regulation support powered by CBT.`,
+    description: `When 5 free messages a day aren't enough, upgrade to Faye Premium. Get unlimited 24/7 intimate conversations with your AI friend.`,
   },
 };
 
@@ -32,9 +32,7 @@ export default function PricingAITPage() {
 
       <ul>
         <li>10 free messages per day</li>
-        <li>Instant emotional support and guidance</li>
         <li>Private, secure space, no credit card needed</li>
-        <li>CBT-based emotional regulation techniques</li>
         <li>Delete your account and your data anytime</li>
         <li>
           <strong>Price:</strong> FREE

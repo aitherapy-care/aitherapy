@@ -3,11 +3,11 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'Cognitive Behavioral Therapy (CBT) | Faye',
   description:
-    'Learn about Cognitive Behavioral Therapy (CBT), an evidence-based therapy that helps change negative thought patterns and behaviors. Discover its benefits, applications, how it works and how we use it in Faye.',
+    'Learn about Cognitive Behavioral Therapy (CBT), an evidence-based therapy that helps change negative thought patterns and behaviors. Discover its benefits, applications.',
   openGraph: {
     title: 'Cognitive Behavioral Therapy (CBT) | Faye',
     description:
-      'Learn about Cognitive Behavioral Therapy (CBT), an evidence-based therapy that helps change negative thought patterns and behaviors. Discover its benefits, applications, how it works and how we use it in Faye.',
+    'Learn about Cognitive Behavioral Therapy (CBT), an evidence-based therapy that helps change negative thought patterns and behaviors. Discover its benefits, applications.',
     url: 'https://talktofayeai.com/therapy-types/cognitive-behavioral-therapy',
     type: 'website',
   },
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Cognitive Behavioral Therapy (CBT) | Faye',
     description:
-      'Learn about Cognitive Behavioral Therapy (CBT), an evidence-based therapy that helps change negative thought patterns and behaviors. Discover its benefits, applications, how it works and how we use it in Faye.',
+    'Learn about Cognitive Behavioral Therapy (CBT), an evidence-based therapy that helps change negative thought patterns and behaviors. Discover its benefits, applications.',
   },
 };
 
@@ -204,33 +204,6 @@ export default function CBT() {
             like Faye, allowing users to practice exercises consistently.
           </li>
         </ul>
-      </section>
-
-      <section>
-        <h2>Why Faye Prefers CBT</h2>
-        <p>
-          At Faye, CBT is the primary therapeutic framework because of its
-          clarity, step-by-step methodology, and proven results. Unlike more
-          abstract or interpretive approaches, CBT provides clear exercises,
-          worksheets, and strategies that can be adapted into digital platforms.
-        </p>
-        <p>
-          Another reason CBT aligns well with Faye is that{' '}
-          <strong>
-            AI systems can effectively guide users through CBT techniques
-          </strong>
-          . Since CBT involves structured steps like identifying thoughts,
-          evaluating evidence, and practicing coping skills, AI can facilitate
-          these processes reliably. For example, an AI can prompt a user to
-          record their automatic thoughts, guide them in challenging
-          distortions, and suggest healthier alternatives in real time.
-        </p>
-        <p>
-          While human therapists bring empathy and personal insight, AI-based
-          support allows for scalable, consistent, and accessible mental health
-          assistance. This makes CBT not only effective but also adaptable to
-          modern digital mental health tools like Faye.
-        </p>
       </section>
 
       <section>

@@ -32,7 +32,7 @@ export default function PrivacyPolicy() {
       <h3>1. Introduction and Overview</h3>
       <p>
         Aitherapy LLC (&quot;Faye,&quot; &quot;we,&quot; &quot;our,&quot; or
-        &quot;us&quot;) provides an AI-powered CBT self-help platform and
+        &quot;us&quot;) provides an AI-powered digital friend and
         related digital services (“Services”).
       </p>
       <p>
@@ -139,7 +139,7 @@ export default function PrivacyPolicy() {
       <h3>4. How We Use Your Information</h3>
       <p>We use your information only for clear and legitimate purposes:</p>
       <ol>
-        <li>To provide personalized CBT-based AI support.</li>
+        <li>To provide personalized conversations with AI.</li>
         <li>
           To maintain your account, process payments, and provide customer
           assistance.
